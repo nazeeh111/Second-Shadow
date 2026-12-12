@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -38,8 +39,20 @@ def obtain(suffix, fetch):
         blob = dest.read_bytes()
     else:
         need(fetch, "supply PDS files locally or pass --fetch")
-        with urllib.request.urlopen(URL + "." + suffix, timeout=90) as stream:
-            blob = stream.read(limit + 1)
+        req = urllib.request.Request(
+            URL + "." + suffix,
+            headers={
+                "User-Agent": "Second-Shadow/1.0 (stellar photometry study, https://github.com/nazeeh111/Second-Shadow)"
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as stream:
+                blob = stream.read(limit + 1)
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(
+                f"The public archive returned HTTP {exc.code} for the {suffix} file. "
+                f"Use a permitted PDS copy with MD5 {CHECKS[suffix]} in {dest}."
+            ) from None
     need(
         1 <= len(blob) <= limit
         and hashlib.md5(blob, usedforsecurity=False).hexdigest() == CHECKS[suffix],
