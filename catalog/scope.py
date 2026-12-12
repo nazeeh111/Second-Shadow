@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import json
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -18,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from archive import DATA, digest, table
 
 VIZ = "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"
+MIRROR = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 FIELDS = ("Date", "Dur", "Np", "Num", "Seq")
 PDS = "https://sbnarchive.psi.edu/pds4/non_mission/smallbodiesoccultations_V4_0.zip"
 PIN = "751e562971b7f4ba5dd90880c305eef5737c7c173bfad7d66d56d0c50bbfc169"
@@ -173,16 +175,30 @@ if __name__ == "__main__":
         query = urllib.parse.urlencode(
             {
                 "-source": "B/occ/asteroid",
-                "-out.max": "unlimited",
-                "-out": ",".join(FIELDS),
-            }
+                "-out.max": "50000",
+                "-out": " ".join(FIELDS),
+            },
+            safe="/",
+            quote_via=urllib.parse.quote,
         )
-        raw = fetch(VIZ + "?" + query, 8_000_000)
-        parse(raw.decode("utf8"))
+        for server in (VIZ, MIRROR):
+            try:
+                raw = fetch(server + "?" + query, 8_000_000)
+                selected = parse(raw.decode("utf8"))
+                need(12558 <= len(selected) < 50000, "possible incomplete result")
+            except urllib.error.HTTPError as exc:
+                print(server, "returned HTTP", exc.code)
+            except (ValueError, urllib.error.URLError) as exc:
+                print(server, "invalid response", type(exc).__name__, str(exc)[:60])
+            else:
+                print(server, "validated", len(selected), "rows")
+                break
+        else:
+            raise RuntimeError("no verified five-column response")
         with source.open("xb") as f:
             f.write(raw)
     obs = parse(source.read_text())
-    need(len(obs) >= 12558, "possible incomplete result")
+    need(12558 <= len(obs) < 50000, "possible incomplete result")
     data = audit(obs, pds(args.fetch))
     blob = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
     print("catalog.json", hashlib.sha256(blob).hexdigest())
