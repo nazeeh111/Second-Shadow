@@ -38,7 +38,10 @@ jobs:
           python3 -m comparison.export --check
           node comparison/view-test.cjs
       - name: Verify blinded recovery counts on real recordings
-        run: python3 check_recovery.py
+        run: |
+          python3 check_recovery.py
+          python3 dips/forty/audit.py
+          python3 dips/forty/test_audit.py -v
       - name: Compare circular diffraction, full-window injection and clock gates
         run: |
           python3 dips/disc/recovery.py --check

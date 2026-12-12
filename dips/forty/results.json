@@ -1,0 +1,437 @@
+{
+  "domain": "conditional_raw_spacecraft_telemetry",
+  "field": "ABSTAIN",
+  "field_credit": false,
+  "target": "NGC4151",
+  "rootname": "F64Y0106M",
+  "cadence_ms": 25,
+  "absolute_timing_verified": false,
+  "stellar_baseline_verified": false,
+  "source_sha256": "1aa50edcfb6aff799098cc809acb25906be0d9b47a01ef86392074fcac4f96d6",
+  "detector_sha256": "fcbddd851d9581dae7544d1e57c842828f6fd42b2952fcb1e2f1b978f4406d88",
+  "plan_sha256": "73095b53da4dee80de616c60dbb6199aece3d6937799b66a68ba279351653a14",
+  "schedule_sha256": "57dd8f411e98f38500053323f11489c783b574bd12d64f740c3bfebdf2ab0d7f",
+  "selection_seed": 396401221,
+  "count_seed": 20001029396,
+  "injections": 15360,
+  "windows": {
+    "20": {
+      "complete_blocks": 112,
+      "eligible": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        59,
+        60,
+        61,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "discarded_samples": 88,
+      "rejected": {
+        "0": {
+          "out_of_range": 0,
+          "nonpositive": 400
+        },
+        "1": {
+          "out_of_range": 4,
+          "nonpositive": 45
+        },
+        "19": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "40": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "51": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "58": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "62": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "64": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "84": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "106": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        }
+      },
+      "median_range": [
+        675.0,
+        1180.0
+      ],
+      "control_alarms": [
+        4
+      ]
+    },
+    "241": {
+      "complete_blocks": 9,
+      "eligible": [
+        2,
+        6
+      ],
+      "discarded_samples": 2928,
+      "rejected": {
+        "0": {
+          "out_of_range": 4,
+          "nonpositive": 445
+        },
+        "1": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "3": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "4": {
+          "out_of_range": 8,
+          "nonpositive": 0
+        },
+        "5": {
+          "out_of_range": 8,
+          "nonpositive": 0
+        },
+        "7": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        },
+        "8": {
+          "out_of_range": 4,
+          "nonpositive": 0
+        }
+      },
+      "median_range": [
+        1157.0,
+        1158.0
+      ],
+      "control_alarms": []
+    }
+  },
+  "pairs": [
+    {
+      "seconds": 20,
+      "impact_km": 0.0,
+      "light": 1,
+      "n": 1024,
+      "additive": {
+        "matches": 1017,
+        "lower_ppm": 982025,
+        "mask": "ffffffffffffffffffffffffffffffffffbfffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffbfffffffffffffffffffffffffffffffffffffeffffdffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 1017,
+        "lower_ppm": 982025,
+        "mask": "ffffffffffffffffffffffffffffffffffbfffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffbfffffffffffffffffffffffffffffffffffffeffffdffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 20,
+      "impact_km": 0.0,
+      "light": 0.5,
+      "n": 1024,
+      "additive": {
+        "matches": 1017,
+        "lower_ppm": 982025,
+        "mask": "ffffffffffffffffffffffffffffffffffbfffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffbfffffffffffffffffffffffffffffffffffffeffffdffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 1017,
+        "lower_ppm": 982025,
+        "mask": "ffffffffffffffffffffffffffffffffffbfffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffbfffffffffffffffffffffffffffffffffffffeffffdffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 20,
+      "impact_km": 1.0,
+      "light": 1,
+      "n": 1024,
+      "additive": {
+        "matches": 1011,
+        "lower_ppm": 973687,
+        "mask": "fffffffffffffffffffffffffbfffffffffffffeffffffff7ffffffffd7ffffffffffffffffffffffffffeffffffffffffff7ffffffffffffffffffffffffffffffffffdfdfffffffffffffffff7ff7fffffffffffffffffffffffffffffffffffffffffeffffffffffffbffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 1011,
+        "lower_ppm": 973687,
+        "mask": "fffffffffffffffffffffffffbfffffffffffffeffffffff7ffffffffd7ffffffffffffffffffffffffffeffffffffffffff7ffffffffffffffffffffffffffffffffffdfdfffffffffffffffff7ff7fffffffffffffffffffffffffffffffffffffffffeffffffffffffbffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 20,
+      "impact_km": 1.0,
+      "light": 0.5,
+      "n": 1024,
+      "additive": {
+        "matches": 1011,
+        "lower_ppm": 973687,
+        "mask": "fffffffffffffffffffffffffbfffffffffffffeffffffff7ffffffffd7ffffffffffffffffffffffffffeffffffffffffff7ffffffffffffffffffffffffffffffffffdfdfffffffffffffffff7ff7fffffffffffffffffffffffffffffffffffffffffeffffffffffffbffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 1011,
+        "lower_ppm": 973687,
+        "mask": "fffffffffffffffffffffffffbfffffffffffffeffffffff7ffffffffd7ffffffffffffffffffffffffffeffffffffffffff7ffffffffffffffffffffffffffffffffffdfdfffffffffffffffff7ff7fffffffffffffffffffffffffffffffffffffffffeffffffffffffbffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 20,
+      "impact_km": 1.935,
+      "light": 1,
+      "n": 1024,
+      "additive": {
+        "matches": 1018,
+        "lower_ppm": 983501,
+        "mask": "fffffffefffffffffffffffffffffffffffbffbffffffffffffffffefbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 1018,
+        "lower_ppm": 983501,
+        "mask": "fffffffefffffffffffffffffffffffffffbffbffffffffffffffffefbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 20,
+      "impact_km": 1.935,
+      "light": 0.5,
+      "n": 1024,
+      "additive": {
+        "matches": 1009,
+        "lower_ppm": 971039,
+        "mask": "bffffffeffffffffffffffff7ffffffffffbffbffffffffffbfffffefbfffffffffffffffffffffefefffffffffffffffffffffffffffffffffffffffffffffffffffffbffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfffffffffffffffffffffbfffffffffdfffff"
+      },
+      "counts": {
+        "matches": 1009,
+        "lower_ppm": 971039,
+        "mask": "bffffffeffffffffffffffff7ffffffffffbffbffffffffffbfffffefbfffffffffffffffffffffefefffffffffffffffffffffffffffffffffffffffffffffffffffffbffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfffffffffffffffffffffbfffffffffdfffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 241,
+      "impact_km": 0.0,
+      "light": 1,
+      "n": 256,
+      "additive": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 241,
+      "impact_km": 0.0,
+      "light": 0.5,
+      "n": 256,
+      "additive": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 241,
+      "impact_km": 1.0,
+      "light": 1,
+      "n": 256,
+      "additive": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 241,
+      "impact_km": 1.0,
+      "light": 0.5,
+      "n": 256,
+      "additive": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 241,
+      "impact_km": 1.935,
+      "light": 1,
+      "n": 256,
+      "additive": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    },
+    {
+      "seconds": 241,
+      "impact_km": 1.935,
+      "light": 0.5,
+      "n": 256,
+      "additive": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts": {
+        "matches": 256,
+        "lower_ppm": 976172,
+        "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "counts_gained": 0,
+      "counts_lost": 0
+    }
+  ]
+}

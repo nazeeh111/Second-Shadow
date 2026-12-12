@@ -16,6 +16,8 @@ python3 packet.py
 python3 audit_packet.py
 python3 tests.py
 python3 check_recovery.py
+python3 dips/forty/audit.py
+python3 dips/forty/test_audit.py -v
 python3 planner.py coverage.csv
 shasum -a 256 -c SHA256SUMS
 ```

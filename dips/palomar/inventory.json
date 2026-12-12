@@ -1,0 +1,124 @@
+{
+  "field_credit": false,
+  "label": {
+    "fields": {
+      "1": [
+        "Observed Event Time",
+        0,
+        16
+      ],
+      "10": [
+        "Observed Ring Azimuth",
+        135,
+        144
+      ],
+      "11": [
+        "Ring Event TDB",
+        146,
+        162
+      ],
+      "12": [
+        "Unocculted Star Model",
+        164,
+        180
+      ],
+      "13": [
+        "Background Model",
+        182,
+        198
+      ],
+      "14": [
+        "Number Of Samples Per Bin",
+        200,
+        204
+      ],
+      "15": [
+        "Note Flag",
+        206,
+        210
+      ],
+      "2": [
+        "Observed Event TDB",
+        18,
+        34
+      ],
+      "3": [
+        "Mean Signal",
+        36,
+        52
+      ],
+      "4": [
+        "Normalized Signal",
+        54,
+        64
+      ],
+      "5": [
+        "Sky-plane F",
+        66,
+        79
+      ],
+      "6": [
+        "Sky-plane G",
+        81,
+        94
+      ],
+      "7": [
+        "Sky-plane Radius",
+        96,
+        109
+      ],
+      "8": [
+        "Ring Radius",
+        111,
+        123
+      ],
+      "9": [
+        "Ring Longitude",
+        125,
+        133
+      ]
+    },
+    "lid": "urn:nasa:pds:uranus_occ_u0201_palomar_508cm:data:2200nm_counts-v-time_occult",
+    "offset": 264,
+    "rows": 695552,
+    "size": 212,
+    "version": "1.0"
+  },
+  "plan_sha256": "d410856c3376daa930e8d2fa0f65637ae94ffe6e8751ff2824e04b066fba681d",
+  "tab_sha256": "4bb6c390fe951d217fc172aff634c61166a41dc87af8a7dd2b385b187bf9fedd",
+  "windows": {
+    "block_length": 48200,
+    "cadence_us": 5000,
+    "complete": 14,
+    "duration_us": 3477999700,
+    "eligible": [],
+    "first_time_s": "33481.9545",
+    "flags": {
+      "0": 605758,
+      "2": 6400,
+      "4": 80666,
+      "64": 800,
+      "68": 1928
+    },
+    "intervals_us": {
+      "5000": 693104,
+      "5100": 2447
+    },
+    "last_time_s": "36959.9542",
+    "reasons_per_block": {
+      "flag": 6,
+      "ring_distance": 5,
+      "spacing": 14
+    },
+    "reasons_per_row": {
+      "flag": 89794,
+      "ring_distance": 212075,
+      "spacing": 2447
+    },
+    "samples_per_bin": {
+      "1": 695552
+    },
+    "tail": 20752
+  },
+  "xml_sha256": "72e00dfe41591da92d399be42a6fe60aff904163bcd4c1c5f56fe275aeb576fa"
+}

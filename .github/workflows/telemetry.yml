@@ -16,10 +16,10 @@ jobs:
           python-version: '3.14'
       - name: Read the pinned public fixture and recover with the original detector
         run: |
-          python3 -u dips/forty/experiment.py --fetch mirror
+          python3 -u dips/forty/experiment.py --fetch mirror --check
           python3 dips/forty/test_telemetry.py -v
+          python3 dips/forty/audit.py --raw
+          python3 dips/forty/test_audit.py -v
           sha256sum .work/fgs/results.json
-          if test -f dips/forty/results.json; then
-            cmp .work/fgs/results.json dips/forty/results.json
-          fi
+          cmp .work/fgs/results.json dips/forty/results.json
           git diff --exit-code
