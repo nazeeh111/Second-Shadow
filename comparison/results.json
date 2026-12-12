@@ -1,6 +1,7 @@
 {
   "field": "ABSTAIN",
   "domain": "simulated sites only",
+  "loss_condition": "fixed deletion with conditional survivor guarantees",
   "mass_denominator": 192,
   "arrokoth": {
     "event": "MU20170603",

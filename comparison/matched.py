@@ -223,6 +223,7 @@ def result():
     return {
         "field": "ABSTAIN",
         "domain": "simulated sites only",
+        "loss_condition": "fixed deletion with conditional survivor guarantees",
         "mass_denominator": 192,
         "arrokoth": reproduce(),
         "matched": {str(n): compare(h, n) for n in (6, 9)},

@@ -31,6 +31,9 @@ jobs:
         run: |
           python3 -m comparison.matched
           python3 -m comparison.check
+          python3 -m comparison.selective
+          python3 -m unittest comparison.test_selection -v
+          python3 -m comparison.selective --coverage coverage.csv
           python3 -m comparison.export --check
           node comparison/view-test.cjs
       - name: Verify blinded recovery counts on real recordings

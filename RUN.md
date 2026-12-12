@@ -54,3 +54,15 @@ Run `python3 paper/build.py` from this directory with Tectonic or pdfLaTeX avail
 ## Interactive comparison
 
 Open `docs/chords.html` directly in a browser with both JavaScript files in the same folder. It works offline without requesting locations or credentials. The always-available [numeric tables](comparison/README.md) need no scripts. With Node 20+ use `node comparison/view-test.cjs` to exercise the counts for all 3,456 station subsets across twelve control settings. A worst-case value of 100% indicates that certification fails.
+
+## Quality mask and attrition
+
+Before inspecting the target signal, record which data are usable and why. Treat the legacy planner's 4% conditional output as a scenario with externally established bounds for the specific surviving stations. A post-hoc selection can invalidate it. The follow-up [loss analysis](comparison/README.md#can-the-missing-instrument-depend-on-the-outcome) quantifies the issue under the hypothetical model.
+
+```sh
+python3 -m comparison.selective
+python3 -m comparison.selective --coverage coverage.csv
+python3 -m unittest comparison.test_selection -v
+```
+
+Use a private file in place of the blank coverage form. The second command prints aggregate counts, review status and a vacuous 100% bound by default, even for a complete geometric cover. The optional `--mask-audited` attests external verification of the tail, regional and camera bounds conditional on the fixed usable mask. Never infer this from a quiet light curve. Any candidate, unresolved blend or other ambiguity requires independent review. No output changes the field decision.

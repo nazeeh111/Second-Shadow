@@ -266,6 +266,8 @@ def verify(data):
     expect(
         data["field"] == "ABSTAIN"
         and data["domain"] == "simulated sites only"
+        and data["loss_condition"]
+        == "fixed deletion with conditional survivor guarantees"
         and data["mass_denominator"] == 192,
         "unsafe scope",
     )
@@ -276,6 +278,10 @@ def verify(data):
 
 if __name__ == "__main__":
     for file, expected in (
+        (
+            "event.json",
+            "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8",
+        ),
         (
             "certificate.json",
             "39fab2010d96f5bd91e4783a646adb48a2f89b24543774b28cac8da1d3025b81",
