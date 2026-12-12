@@ -1,0 +1,90 @@
+"""Render only the public, hash-verified field sheet and simulated coordinates."""
+
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+WEB = ROOT / "docs"
+PROJECT = "https://github.com/nazeeh111/Second-Shadow"
+SNAPSHOT = "ab6f2d95aedff0c5b9d3e7cfdc45beb62af4fbd5"
+
+
+def public_files():
+    recorded = {
+        name: digest
+        for digest, name in (
+            line.split() for line in (ROOT / "SHA256SUMS").read_text().splitlines()
+        )
+    }
+
+    def read(name):
+        path = ROOT / name
+        content = path.read_bytes()
+        if path.is_symlink() or hashlib.sha256(content).hexdigest() != recorded[name]:
+            raise ValueError("unexpected public input " + name)
+        return content
+
+    if len(read("coverage.csv").splitlines()) != 1:
+        raise ValueError("only a blank return form may be distributed")
+    points = read("sites.csv")
+    if {r["status"] for r in csv.DictReader(points.decode().splitlines())} != {
+        "SIMULATED"
+    }:
+        raise ValueError("public points must be simulations")
+    field = read("observe.html").decode()
+    proof = json.loads(read("attrition.json"))
+    if proof["field"] != "ABSTAIN" or len(proof["ideal_after"]) != 9:
+        raise ValueError("forecast mismatch")
+    # The observer view must stay useful with scripting disabled and without cookies.
+    field = field.replace('href="RUN.md"', f'href="{PROJECT}/blob/{SNAPSHOT}/RUN.md"')
+    body = f"""
+<nav aria-label="Observing packet">
+<a href="{PROJECT}/archive/{SNAPSHOT}.zip">Download offline packet</a>
+<a href="{PROJECT}/blob/{SNAPSHOT}/paper/aeolia.pdf">Research note</a>
+<a href="{PROJECT}/blob/{SNAPSHOT}/RESEARCH.md">Why abstain</a>
+<a href="{PROJECT}">Code and evidence</a>
+</nav>"""
+    field = field.replace("</header>", "</header>" + body)
+    field = field.replace(
+        "</style>",
+        """nav{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin:15px 0}
+nav a{font-weight:600}a:focus-visible{outline:3px solid #b65412;outline-offset:4px}
+@media print{nav{display:none}h1{font-size:26pt}section{grid-template-columns:1fr 1fr}svg{max-height:170px}}
+</style>""",
+    )
+    field = (
+        field.replace('<html lang="en">', '<html lang="en"><head>')
+        .replace("</style><main>", "</style></head><body><main>")
+        .replace("</main></html>", "</main></body></html>")
+    )
+    if field.count("<nav ") != 1 or field.count("openstreetmap.org/") != 18:
+        raise ValueError("public map lost required links")
+    return {
+        "index.html": field.encode(),
+        "map.kml": read("map.kml"),
+        "coverage.csv": read("coverage.csv"),
+        "sites.csv": points,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--check", action="store_true")
+    args = p.parse_args()
+    for name, content in public_files().items():
+        dest = WEB / name
+        if dest.is_symlink():
+            raise ValueError("linked public file")
+        if args.check:
+            if dest.read_bytes() != content:
+                raise ValueError("stale " + name)
+        else:
+            dest.write_bytes(content)
+    print("Verified public map, 18 simulation links and blank form")
+
+
+if __name__ == "__main__":
+    main()

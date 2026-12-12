@@ -8,6 +8,8 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 [Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
+[Open the Aeolia observer map and UTC field sheet](https://nazeeh111.github.io/Second-Shadow/). The map shows simulated positions and backup transects. The sheet is printable and makes no network requests for map tiles.
+
 ## Check the result
 
 Use Python 3.14. The core runs offline with the standard library.
