@@ -42,7 +42,7 @@ def verify():
         for k in group.split(",")
     }
     require(
-        len(refs) == len(set(refs)) == 11 and set(refs) == cites, "mismatched citations"
+        len(refs) == len(set(refs)) == 13 and set(refs) == cites, "mismatched citations"
     )
     require(
         r"\begin{abstract}" in text and r"\author{}" in text,
@@ -100,9 +100,9 @@ def compile_texlive(source):
     for i, page in enumerate(pages, 1):
         print(i, len(page), page.strip().splitlines()[0][:100])
     require(
-        len(pages) == 5 and all(len(p) > 2000 for p in pages), "unexpected pagination"
+        len(pages) == 6 and all(len(p) > 2000 for p in pages), "unexpected pagination"
     )
-    require("??" not in content and "[11]" in pages[-1], "broken reference")
+    require("??" not in content and "[13]" in pages[-1], "broken reference")
     print("Extracted-archive compile passed", doc)
 
 
