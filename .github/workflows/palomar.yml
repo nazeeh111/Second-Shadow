@@ -1,0 +1,23 @@
+name: Verify public PDS ground photometry
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  records:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Check both PDS manifest entries and audit quality without selecting on brightness
+        run: |
+          python3 -u dips/palomar/archive.py --fetch
+          if test -f dips/palomar/inventory.json; then
+            cmp dips/palomar/inventory.json .work/palomar/inventory.json
+          fi
+          git diff --exit-code
