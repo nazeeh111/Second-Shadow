@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "docs"
 PROJECT = "https://github.com/nazeeh111/Second-Shadow"
-SNAPSHOT = "ab6f2d95aedff0c5b9d3e7cfdc45beb62af4fbd5"
+SNAPSHOT = "4252b8d1eec970f72727d487a61548c08e227a41"
 
 
 def public_files():
@@ -43,6 +43,7 @@ def public_files():
     body = f"""
 <nav aria-label="Observing packet">
 <a href="{PROJECT}/archive/{SNAPSHOT}.zip">Download offline packet</a>
+<a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/paper/aeolia.pdf">Research note</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/RESEARCH.md">Why abstain</a>
 <a href="{PROJECT}">Code and evidence</a>
