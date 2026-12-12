@@ -66,3 +66,7 @@ python3 -m unittest comparison.test_selection -v
 ```
 
 Use a private file in place of the blank coverage form. The second command prints aggregate counts, review status and a vacuous 100% bound by default, even for a complete geometric cover. The optional `--mask-audited` attests external verification of the tail, regional and camera bounds conditional on the fixed usable mask. Never infer this from a quiet light curve. Any candidate, unresolved blend or other ambiguity requires independent review. No output changes the field decision.
+
+## Independent paper check
+
+`python3 paper/check.py` checks the single-file LaTeX archive and every citation key. With pdfLaTeX and Poppler, use `python3 paper/check.py --texlive` to compile the extracted file in an isolated folder and inspect its fonts and pagination. It leaves the published rendering intact. The 40 Hz spacecraft test in the revised paper used the [published protocol](dips/forty/plan.md) and [Linux replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/48971486941).
