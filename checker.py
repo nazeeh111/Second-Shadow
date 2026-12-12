@@ -17,6 +17,19 @@ def require(ok, what):
         raise ValueError(what)
 
 
+def contained(row):
+    """Independently bound sin from above at the most distant endpoint."""
+    R, D, A, P, f = (F(str(row[k])) for k in ("R", "d", "a", "h", "uniform_lower"))
+    if f == 0:
+        return True
+    x = F("3.141592653589793239") * (f / 2 + 1 / (3 * P))
+    if not 0 < x < 1:
+        return False
+    # Alternating series through the positive x^13 term.
+    upper = sum((-1)**j * x**(2*j+1) / math.factorial(2*j+1) for j in range(7))
+    return A * upper + D / 2 <= R
+
+
 def regular_or_staggered(y):
     from itertools import combinations
 
@@ -92,6 +105,7 @@ def verify(path):
         # Inspect distance at extreme time, and tightness if reporting a positive arc.
         f = w["uniform_lower"]
         require(math.isfinite(f) and 0 <= f <= 1, name)
+        require(contained(w), name + " outward interval")
         limit = (R - D / 2) / A
         reach = math.pi * f / 2 + math.pi / (3 * P)
         require(
@@ -145,6 +159,7 @@ def verify(path):
     )
     require(
         sub["worst_lower"] == 1
+        and contained(sub)
         and 0.10 < sub["uniform_lower"] < 0.12
         and abs(
             math.sin(math.pi * (sub["uniform_lower"] / 2 + 1 / (3 * 14.27))) * 72

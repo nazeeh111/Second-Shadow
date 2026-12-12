@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
 
@@ -19,15 +20,25 @@ full = (1 << len(cells)) - 1
 
 
 def hidden(R, d, a, p):
-    # Angular range about each conjunction remaining inside for the full window.
-    half = math.asin(max(0, (R - d / 2) / a)) - math.tau * 600 / (3600 * p)
+    # Treat the reported decimal values as inputs. All omitted terms in
+    # asin(x) are nonnegative. Avoid platform libm variation at the last bit.
+    radius, diameter, axis, period = (Fraction(str(v)) for v in (R, d, a, p))
+    x = max(0, (radius - diameter / 2) / axis)
+    if x > Fraction(1, 4) or min(axis, period, diameter, radius) <= 0:
+        raise ValueError("outside the frozen phase calculation domain")
+    arc = sum(
+        Fraction(math.comb(2 * k, k), 4**k * (2 * k + 1)) * x ** (2 * k + 1)
+        for k in range(14)
+    )
+    f = 2 * arc / Fraction("3.141592653589793239") - 2 / (3 * period)
+    lower = max(0, math.floor(f * 10**14)) / 10**14
     return dict(
         R=R,
         d=d,
         a=a,
         h=p,
-        uniform_lower=max(0, 2 * half / math.pi),
-        worst_lower=int(half > 0),
+        uniform_lower=lower if lower else 0,
+        worst_lower=int(lower > 0),
     )
 
 

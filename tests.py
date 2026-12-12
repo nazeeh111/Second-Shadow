@@ -9,6 +9,17 @@ from planner import base, grid, minimum, replay, uncovered
 
 
 class Tests(unittest.TestCase):
+    def test_conservative_arcs(self):
+        from checker import contained
+        from planner import hidden
+
+        row = hidden(19.7, 4.30, 104.78, 14.27)
+        self.assertEqual(row["uniform_lower"], 0.06041677611141)
+        self.assertTrue(contained(row))
+        self.assertFalse(contained(row | {"uniform_lower": 0.06041677611142}))
+        with self.assertRaises(ValueError):
+            hidden(19.7, 4.30, 40, 14.27)
+
     def setUp(self):
         self.tmp = tempfile.NamedTemporaryFile(dir=base)
         self.addCleanup(self.tmp.close)
