@@ -9,6 +9,7 @@ python3 checker.py
 python3 attrition.py
 python3 -m comparison.matched
 python3 -m comparison.check
+python3 -m comparison.export --check
 python3 planner.py
 python3 equator.py
 python3 packet.py
@@ -49,3 +50,7 @@ The first Linux replay agreed on the decision but differed at the last bit of tw
 ## Rebuild the note
 
 Run `python3 paper/build.py` from this directory with Tectonic or pdfLaTeX available. The script builds a stable gzip tar archive containing just `main.tex`, checks the archived source and compiles that extracted copy. Use `--engine tectonic --offline` if the required TeX files are cached. The manuscript deliberately leaves author attribution blank for the submitting researchers.
+
+## Interactive comparison
+
+Open `docs/chords.html` directly in a browser with both JavaScript files in the same folder. It works offline without requesting locations or credentials. The always-available [numeric tables](comparison/README.md) need no scripts. With Node 20+ use `node comparison/view-test.cjs` to exercise the counts for all 3,456 station subsets across twelve control settings. A worst-case value of 100% indicates that certification fails.

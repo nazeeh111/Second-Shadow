@@ -44,6 +44,7 @@ def public_files():
 <nav aria-label="Observing packet">
 <a href="{PROJECT}/archive/{SNAPSHOT}.zip">Download offline packet</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>
+<a href="chords.html">Try a station loss</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/paper/aeolia.pdf">Research note</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/RESEARCH.md">Why abstain</a>
 <a href="{PROJECT}">Code and evidence</a>

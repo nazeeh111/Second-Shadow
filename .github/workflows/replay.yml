@@ -31,6 +31,8 @@ jobs:
         run: |
           python3 -m comparison.matched
           python3 -m comparison.check
+          python3 -m comparison.export --check
+          node comparison/view-test.cjs
       - name: Verify blinded recovery counts on real recordings
         run: python3 check_recovery.py
       - name: Compare circular diffraction, full-window injection and clock gates

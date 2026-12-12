@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Remove a telescope, check the covered intervals and compare one-chord and two-chord objectives on two hypothetical bands.">
+<title>Coverage after a station loss · Second Shadow</title>
+<style>
+:root{--ink:#112f3d;--paper:#f7f6f0;--line:#ccd4d1;--quiet:#425d64;--one:#158481;--two:#123d54;--light:#e4f1ec;--amber:#974313}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{margin:auto;max-width:1024px;padding:28px 38px 44px}
+nav,.spread,.bar,.filters,.legend,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+nav,.spread{justify-content:space-between}
+nav{border-top:5px solid #0e6464;padding:15px 0 12px}
+a{color:#00635d;text-underline-offset:3px;font-weight:650}
+nav a{font-size:14px}
+.eyebrow,legend,.mini{font-size:12px;font-weight:730;letter-spacing:1.4px;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}
+h1{font:clamp(34px,5.45vw,56px)/1.1 Georgia,serif;letter-spacing:-1.1px;margin:13px 0}
+h2{font:normal 27px/1.25 Georgia,serif}
+h3{font-size:15px;font-weight:700}
+p{max-width:76ch}
+aside{background:#f9e8d8;border-left:4px solid #ad4b17;padding:11px 15px;margin:19px 0 23px;font-size:15px}
+.filters{gap:14px 26px;margin:8px 0 21px;align-items:end}
+fieldset{border:0;min-width:0;margin:0;padding:0}
+legend{margin:0;padding:0 0 6px;color:var(--quiet);letter-spacing:.7px}
+.options{display:flex;align-items:stretch;gap:3px}
+label{position:relative;display:block}
+label input{position:absolute;opacity:0;height:1px;width:1px}
+label span,button{display:block;text-align:center;background:transparent;border:1px solid #9badae;color:var(--ink);padding:8px 12px;line-height:1.35;font-size:15px;font-weight:600;border-radius:5px;cursor:pointer}
+label span{min-width:48px}
+label:hover span,button:hover{background:#e3eeea}
+button:focus-visible,input:focus-visible+span,a:focus-visible,summary:focus-visible{outline:3px solid #b65412;outline-offset:3px}
+label input:checked+span{background:var(--two);color:white;border-color:var(--two)}
+.statistics{display:grid;grid-template-columns:1fr 1fr 1.3fr;border-block:1px solid #99adad;margin-bottom:26px;padding:17px 0}
+.statistics>div{padding-left:24px;border-left:1px solid var(--line)}
+.statistics>div:first-child{padding-left:0;border-left:0}
+.statistics span{display:block;font-size:14px;font-weight:650;color:var(--quiet)}
+.statistics strong{display:block;font:normal clamp(31px,4.4vw,45px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.statistics small{font-size:13px;color:var(--quiet)}
+.statistics .bad{color:var(--amber)}
+.legend{gap:14px;font-size:13px}
+.key{display:inline-block;width:17px;height:13px;margin-right:5px;vertical-align:-2px;border-radius:2px}
+.band{min-width:0;margin:22px 0}
+.band h3{display:flex;justify-content:space-between}
+.band h3 span{color:var(--quiet);font-weight:500;font-size:14px}
+#tracks{padding-inline:12px}
+.track{display:grid;margin:27px 0 24px;grid-auto-flow:column;grid-auto-columns:1fr;gap:1px;position:relative;border-inline:1px solid #abc2bf}
+.segment{line-height:34px;height:34px;text-align:center;color:#fff;font-size:14px;font-weight:700}
+.zero{background:repeating-linear-gradient(-45deg,#f5e3d3,#f5e3d3 4px,#ead0ba 4px,#ead0ba 6px);color:#6d330e}
+.one{background:var(--one)}
+.two{background:var(--two)}
+.ticks,.pins{position:absolute;inset:0;font-size:12px;font-variant-numeric:tabular-nums;color:var(--quiet);pointer-events:none}
+.tick{position:absolute;transform:translateX(-50%);top:39px;white-space:nowrap}
+.pin{position:absolute;transform:translateX(-50%);top:-20px;background:var(--two);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--two);width:12px;height:12px;border-radius:50%}
+.pin.absent{background:var(--paper);box-shadow:0 0 0 1px #a5542a}
+.pin::after{content:"";position:absolute;height:7px;width:1px;left:3.5px;top:10px;background:var(--quiet)}
+#gap{font-size:15px;border-left:3px solid var(--one);background:#e7f0eb;margin-top:36px;padding:10px 14px;line-height:1.45;overflow-wrap:anywhere}
+#gap.alert{border-color:#ad4b17;background:#f9e8d8}
+#remove{margin-top:26px}
+.buttons{gap:7px;margin:12px 0}
+.buttons button{min-width:66px;min-height:41px;font-family:inherit;font-variant-numeric:tabular-nums;border-color:#3c797d;background:#e5f1eb}
+.buttons [aria-pressed="false"]{background:#fbede0;text-decoration:line-through;color:var(--amber);border-color:#be744c}
+#restore{padding:8px 12px;font-family:inherit;background:none;color:#00635d;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.hint{color:var(--quiet);font-size:14px}
+details{padding:14px 0;border-top:1px solid var(--line);margin-top:25px}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin:10px 0 0}
+footer{padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:720px){main{padding:15px 19px 36px}.statistics{grid-template-columns:1fr 1fr;gap:12px 0}.statistics>div{padding-left:12px}.statistics>div:last-child{grid-column:1/-1;border-left:0;padding:11px 0 0;border-top:1px solid var(--line)}.statistics>div:last-child strong{font-size:30px}.filters{gap:14px 20px}.band h3{font-size:14px}.band h3 span{font-size:13px}.tick{font-size:11px}#tracks{padding-inline:9px}label span{font-size:14px;padding:10px 9px}.legend{margin-top:3px}.buttons button{min-height:44px}h2{font-size:24px}}
+@media(max-width:420px){.statistics span{font-size:13px}#tracks{padding-inline:6px}#restore{padding:6px 0}.buttons button{min-width:60px;padding-inline:8px}.buttons{gap:6px}}
+@media print{main{padding:0}nav a,#restore,footer a{display:none}body{background:white;font-size:11pt;print-color-adjust:exact}.statistics{break-inside:avoid}.band{break-inside:avoid}aside{border:1px solid}.segment{border:1px solid var(--ink);color:var(--ink);background:#fff}}
+</style>
+<script defer src="chord-data.js"></script>
+<script defer src="chords.js"></script>
+</head>
+<body>
+<main>
+<nav><span class="eyebrow">Second Shadow &nbsp; / &nbsp; Coverage study</span><a href="index.html">← Observing packet</a></nav>
+<h1>Which stations close the gaps?</h1>
+<p>Compare two ways to place the same telescopes. Spread them to catch one dip, or overlap their coverage to confirm it twice. Switch off a station to see what is lost.</p>
+<aside><b>Simulated configurations only.</b> The actual Aeolia forecast remains <b>ABSTAIN</b>. These two bands assume a future measurement that rules out a hidden moon.</aside>
+<noscript>Interactive changes require JavaScript. The <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/comparison">comparison tables</a> give all results.</noscript>
+<div id="tool" hidden>
+<form class="filters" id="options">
+<fieldset><legend>Telescopes</legend><div class="options">
+<label><input type="radio" name="budget" value="6"><span>6</span></label>
+<label><input type="radio" name="budget" value="9" checked><span>9</span></label></div></fieldset>
+<fieldset><legend>Spacing</legend><div class="options">
+<label><input type="radio" name="layout" value="unrestricted" checked><span>Any grid sites</span></label>
+<label><input type="radio" name="layout" value="regular"><span>Equal</span></label>
+<label><input type="radio" name="layout" value="half_stagger"><span>Staggered</span></label></div></fieldset>
+<fieldset><legend>Maximize probability of</legend><div class="options">
+<label><input type="radio" name="priority" value="one_first" checked><span>≥1 chord</span></label>
+<label><input type="radio" name="priority" value="two_first"><span>≥2 chords</span></label></div></fieldset>
+</form>
+<div class="statistics" aria-live="polite" aria-atomic="true">
+<div><span>At least one chord</span><strong id="first"></strong><small>Geometric average</small></div>
+<div><span>At least two chords</span><strong id="second"></strong><small>Geometric average</small></div>
+<div><span>Worst-case miss bound</span><strong id="limit"></strong><small id="why"></small></div>
+</div>
+<figure>
+<div class="spread"><h2>Cross-track coverage</h2><div class="legend"><span><i class="key zero"></i>Gap</span><span><i class="key one"></i>One</span><span><i class="key two"></i>Two</span></div></div>
+<figcaption class="hint">Each cell spans 1 km. Numbers count usable stations. Dots mark station offsets.</figcaption>
+<div id="tracks"></div>
+<p id="gap" role="status"></p>
+</figure>
+<section id="remove"><div class="spread"><h2>Station availability</h2><button type="button" id="restore">Restore all</button></div>
+<p class="hint">Select a station to remove or restore it. Changing the design resets all stations.</p>
+<div id="stations" class="buttons" role="group" aria-label="Simulated A stations"></div>
+<p class="hint" id="active"></p>
+</section>
+</div>
+<details><summary>How the numbers are calculated</summary>
+<p>Each band has probability one half. Within a band, an uncertain moon position and a common path error give less weight to the edges. The geometric averages integrate those weights. Spacing and placement are optimized over 28 possible offsets with one telescope per offset. A staggered layout uses two balanced subteams with a common pitch and a half-step offset.</p>
+<p>A usable instrument is assumed to cover exactly 1 km on each side. For one required chord, continuous coverage gives a conditional 4% upper bound from the assumed model tail, regional outage and detector loss. Requiring two chords allows up to 5% only if two telescopes cover every point. A gap gives a vacuous bound of 100%. This does not predict how often a miss will occur.</p>
+<p>The simulated positions are idealized. Real locations have error. Reserving 50 m makes the nine-site guarantee fail, even before a station is lost. No user locations are needed or stored.</p>
+</details>
+<footer class="spread"><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/comparison">Methods and all layouts ↗</a><span>21 December 2026 &nbsp; · &nbsp; (396) Aeolia</span></footer>
+</main></body>
+</html>
