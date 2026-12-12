@@ -7,6 +7,8 @@ shasum -a 256 -c SHA256SUMS
 python3 replay_event.py
 python3 checker.py
 python3 attrition.py
+python3 -m comparison.matched
+python3 -m comparison.check
 python3 planner.py
 python3 equator.py
 python3 packet.py

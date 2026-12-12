@@ -27,6 +27,10 @@ jobs:
           git diff --exit-code -- sites.csv map.kml observe.html actual.json certificate.json
           sha256sum --check SHA256SUMS
           python3 checker.py
+      - name: Reconstruct historical chord probabilities and all matched optima
+        run: |
+          python3 -m comparison.matched
+          python3 -m comparison.check
       - name: Verify blinded recovery counts on real recordings
         run: python3 check_recovery.py
       - name: Compare circular diffraction, full-window injection and clock gates

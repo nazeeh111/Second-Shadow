@@ -48,6 +48,8 @@ All six-station worst bounds are 100%. Mean columns integrate the union before a
 
 **Sensitivity to wrong assumptions.** Reuse the nine simulated points with unconstrained phase, static aligned DR4 circular orbits, single star, perfect geometric detection outside the primary stripe and shared shifts −10/0/+10 km weighted ¼/½/¼. [Exact arcsine integration](equator.json) yields 85.08% and 68.28% nominal miss for the area-equivalent branches. The broad uniform array gives 76.06% and 11.15%. These illustrative calculations freeze relative motion and omit optics. They are not bounds. The narrow layout can be much worse without the invented measurement.
 
+**Replaying a published planning method.** The [post-forecast comparison](comparison/README.md) integrates the Gaussian centre and minimum chord rule in Buie et al. over 24 reported Arrokoth offsets. For the 20 km scenario, the chance of no useful chord is 4.87%. Counting a singleton as inconclusive gives 14.17%. With the same budgets and common error law as the Aeolia table, we also optimize both criteria over every grid subset. Giving two chords priority at nine instruments attains 52.08% geometric two-hit probability while leaving 22.92% of the probability mass without even one hit. This is a different objective and cannot qualify a field null.
+
 ## Evidence limits
 
 * [NASA PDS v4](https://doi.org/10.26033/ehqs-jp27) supplies timed contacts. Eight measured Linus chords give 32.6 km versus [33 ± 3 km published](https://doi.org/10.1017/S1743921308018875). The fitted position angle differs by 2.8°. This is development data. All 1,227 held-out 2023 events fail the recording-window gate. Zero exclusions among seven satellite-flagged positives cannot estimate a conditional false-exclusion rate.

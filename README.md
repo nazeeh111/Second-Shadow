@@ -38,6 +38,8 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 
 A [follow-up diffraction audit](dips/disc/README.md) compares an opaque disk against the strip approximation on the same disclosed noise. At the simulated 1 km boundary the disk recovered 212 of 256 full-light injections on the faster camera. Try the [private rehearsal](dips/disc/README.md#private-camera-rehearsal) on a quiet baseline from your own camera.
 
+The [Arrokoth campaign replay](comparison/README.md) recovers the published rounded 3% and 14% null probabilities with different rules for a single short chord. At nine simulated Aeolia stations, maximizing two-chord coverage yields 52.08% probability of two hits but sacrifices the worst-case guarantee.
+
 The [Gaia DR4 analysis](gaia/README.md) retains both wobble periods and both size branches. The [decision protocol](protocol.md) keeps shared errors common across stations. Missing, cloudy or uncalibrated recordings provide no negative evidence.
 
 ## Reuse and review

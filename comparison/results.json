@@ -1,0 +1,929 @@
+{
+  "field": "ABSTAIN",
+  "domain": "simulated sites only",
+  "mass_denominator": 192,
+  "arrokoth": {
+    "event": "MU20170603",
+    "domain": "published plot offsets, development only",
+    "stations": 24,
+    "sigma_m": 44614,
+    "probability_denominator": 1000000000000,
+    "cases": [
+      {
+        "diameter_km": 40,
+        "required_chords": 1,
+        "nominal": [
+          30394083105,
+          30394083107
+        ],
+        "each_offset_within_50m": [
+          30308376167,
+          30479998172
+        ]
+      },
+      {
+        "diameter_km": 40,
+        "required_chords": 2,
+        "nominal": [
+          53308329277,
+          53308329279
+        ],
+        "each_offset_within_50m": [
+          53171661568,
+          53445290219
+        ]
+      },
+      {
+        "diameter_km": 20,
+        "required_chords": 1,
+        "nominal": [
+          48738587791,
+          48738587793
+        ],
+        "each_offset_within_50m": [
+          48610552370,
+          48866906230
+        ]
+      },
+      {
+        "diameter_km": 20,
+        "required_chords": 2,
+        "nominal": [
+          141679265571,
+          141679265581
+        ],
+        "each_offset_within_50m": [
+          139538657212,
+          143820270720
+        ]
+      }
+    ]
+  },
+  "matched": {
+    "6": {
+      "original": {
+        "minimax": {
+          "offsets_km": [
+            -90,
+            -88,
+            -86,
+            67,
+            69,
+            71
+          ],
+          "at_least_one": 160,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        "detection_first": {
+          "offsets_km": [
+            -90,
+            -88,
+            -86,
+            67,
+            69,
+            71
+          ],
+          "at_least_one": 160,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        "uniform": {
+          "offsets_km": [
+            64,
+            66,
+            68,
+            70,
+            72,
+            74
+          ],
+          "at_least_one": 96,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        "uniform_mean": {
+          "offsets_km": [
+            64,
+            66,
+            68,
+            70,
+            72,
+            74
+          ],
+          "at_least_one": 96,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        "Arrokoth_adaptation": {
+          "offsets_km": [
+            -90,
+            -88,
+            -86,
+            67,
+            69,
+            71
+          ],
+          "at_least_one": 160,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        }
+      },
+      "new": {
+        "regular": {
+          "one_first": {
+            "offsets_km": [
+              64,
+              66,
+              68,
+              70,
+              72,
+              74
+            ],
+            "at_least_one": 96,
+            "at_least_two": 0,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          },
+          "two_first": {
+            "offsets_km": [
+              -91,
+              -90,
+              -89,
+              -88,
+              -87,
+              -86
+            ],
+            "at_least_one": 92,
+            "at_least_two": 76,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          }
+        },
+        "half_stagger": {
+          "one_first": {
+            "offsets_km": [
+              -90,
+              -88,
+              -86,
+              67,
+              69,
+              71
+            ],
+            "at_least_one": 160,
+            "at_least_two": 0,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          },
+          "two_first": {
+            "offsets_km": [
+              -91,
+              -90,
+              -89,
+              -88,
+              -87,
+              -86
+            ],
+            "at_least_one": 92,
+            "at_least_two": 76,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          }
+        },
+        "unrestricted": {
+          "one_first": {
+            "offsets_km": [
+              -90,
+              -88,
+              -86,
+              67,
+              69,
+              71
+            ],
+            "at_least_one": 160,
+            "at_least_two": 0,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          },
+          "two_first": {
+            "offsets_km": [
+              -91,
+              -90,
+              -89,
+              -88,
+              -87,
+              -86
+            ],
+            "at_least_one": 92,
+            "at_least_two": 76,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          }
+        }
+      },
+      "frontier": [
+        {
+          "offsets_km": [
+            -90,
+            -88,
+            -86,
+            67,
+            69,
+            71
+          ],
+          "at_least_one": 160,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -87,
+            67,
+            69,
+            71
+          ],
+          "at_least_one": 148,
+          "at_least_two": 16,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -86,
+            67,
+            69
+          ],
+          "at_least_one": 136,
+          "at_least_two": 32,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -87,
+            67,
+            69
+          ],
+          "at_least_one": 124,
+          "at_least_two": 48,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -87,
+            -86,
+            67
+          ],
+          "at_least_one": 112,
+          "at_least_two": 64,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -91,
+            -90,
+            -89,
+            -88,
+            -87,
+            -86
+          ],
+          "at_least_one": 92,
+          "at_least_two": 76,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        }
+      ],
+      "regular_count": 16,
+      "half_stagger_count": 50
+    },
+    "9": {
+      "original": {
+        "minimax": {
+          "offsets_km": [
+            -91,
+            -89,
+            -87,
+            -85,
+            65,
+            67,
+            69,
+            71,
+            73
+          ],
+          "at_least_one": 192,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            4,
+            100
+          ]
+        },
+        "detection_first": {
+          "offsets_km": [
+            -91,
+            -89,
+            -87,
+            -85,
+            65,
+            67,
+            69,
+            71,
+            73
+          ],
+          "at_least_one": 192,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            4,
+            100
+          ]
+        },
+        "uniform": {
+          "offsets_km": [
+            -91,
+            -71,
+            -51,
+            -31,
+            -11,
+            9,
+            29,
+            49,
+            69
+          ],
+          "at_least_one": 40,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        "uniform_mean": {
+          "offsets_km": [
+            -92,
+            -91,
+            -90,
+            -89,
+            -88,
+            -87,
+            -86,
+            -85,
+            -84
+          ],
+          "at_least_one": 96,
+          "at_least_two": 96,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        "Arrokoth_adaptation": {
+          "offsets_km": [
+            -91,
+            -89,
+            -87,
+            -85,
+            64,
+            66,
+            68,
+            70,
+            72
+          ],
+          "at_least_one": 189,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        }
+      },
+      "new": {
+        "regular": {
+          "one_first": {
+            "offsets_km": [
+              -92,
+              -91,
+              -90,
+              -89,
+              -88,
+              -87,
+              -86,
+              -85,
+              -84
+            ],
+            "at_least_one": 96,
+            "at_least_two": 96,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          },
+          "two_first": {
+            "offsets_km": [
+              -92,
+              -91,
+              -90,
+              -89,
+              -88,
+              -87,
+              -86,
+              -85,
+              -84
+            ],
+            "at_least_one": 96,
+            "at_least_two": 96,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          }
+        },
+        "half_stagger": {
+          "one_first": {
+            "offsets_km": [
+              -91,
+              -89,
+              -87,
+              -85,
+              64,
+              66,
+              68,
+              70,
+              72
+            ],
+            "at_least_one": 189,
+            "at_least_two": 0,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          },
+          "two_first": {
+            "offsets_km": [
+              -92,
+              -91,
+              -90,
+              -89,
+              -88,
+              -87,
+              -86,
+              -85,
+              -84
+            ],
+            "at_least_one": 96,
+            "at_least_two": 96,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          }
+        },
+        "unrestricted": {
+          "one_first": {
+            "offsets_km": [
+              -91,
+              -89,
+              -87,
+              -85,
+              65,
+              67,
+              69,
+              71,
+              73
+            ],
+            "at_least_one": 192,
+            "at_least_two": 0,
+            "conditional_upper_percent": [
+              4,
+              100
+            ]
+          },
+          "two_first": {
+            "offsets_km": [
+              -90,
+              -89,
+              -88,
+              -87,
+              -86,
+              67,
+              68,
+              69,
+              70
+            ],
+            "at_least_one": 148,
+            "at_least_two": 100,
+            "conditional_upper_percent": [
+              100,
+              100
+            ]
+          }
+        }
+      },
+      "frontier": [
+        {
+          "offsets_km": [
+            -91,
+            -89,
+            -87,
+            -85,
+            65,
+            67,
+            69,
+            71,
+            73
+          ],
+          "at_least_one": 192,
+          "at_least_two": 0,
+          "conditional_upper_percent": [
+            4,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -91,
+            -89,
+            -87,
+            -85,
+            65,
+            67,
+            68,
+            70,
+            72
+          ],
+          "at_least_one": 189,
+          "at_least_two": 12,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -91,
+            -89,
+            -88,
+            -86,
+            65,
+            67,
+            69,
+            71,
+            73
+          ],
+          "at_least_one": 188,
+          "at_least_two": 16,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -91,
+            -89,
+            -88,
+            -87,
+            -85,
+            66,
+            68,
+            70,
+            72
+          ],
+          "at_least_one": 186,
+          "at_least_two": 32,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -91,
+            -89,
+            -88,
+            -87,
+            -86,
+            66,
+            68,
+            70,
+            72
+          ],
+          "at_least_one": 182,
+          "at_least_two": 48,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -87,
+            -86,
+            66,
+            68,
+            70,
+            72
+          ],
+          "at_least_one": 178,
+          "at_least_two": 64,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -87,
+            -86,
+            66,
+            67,
+            69,
+            71
+          ],
+          "at_least_one": 169,
+          "at_least_two": 76,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -87,
+            -86,
+            67,
+            68,
+            69,
+            71
+          ],
+          "at_least_one": 160,
+          "at_least_two": 88,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        },
+        {
+          "offsets_km": [
+            -90,
+            -89,
+            -88,
+            -87,
+            -86,
+            67,
+            68,
+            69,
+            70
+          ],
+          "at_least_one": 148,
+          "at_least_two": 100,
+          "conditional_upper_percent": [
+            100,
+            100
+          ]
+        }
+      ],
+      "regular_count": 6,
+      "half_stagger_count": 23
+    }
+  },
+  "two_required": [
+    {
+      "capacity": 1,
+      "radius_m": 1000,
+      "losses": 0,
+      "feasible": true,
+      "count": 20,
+      "instruments": [
+        "A+64",
+        "A+65",
+        "A+66",
+        "A+67",
+        "A+68",
+        "A+69",
+        "A+70",
+        "A+71",
+        "A+72",
+        "A+73",
+        "A+74",
+        "A-84",
+        "A-85",
+        "A-86",
+        "A-87",
+        "A-88",
+        "A-89",
+        "A-90",
+        "A-91",
+        "A-92"
+      ],
+      "deletions_verified": 0,
+      "conditional_upper_percent": 5
+    },
+    {
+      "capacity": 1,
+      "radius_m": 1000,
+      "losses": 1,
+      "feasible": false,
+      "maximum_at_obstruction": 2
+    },
+    {
+      "capacity": 1,
+      "radius_m": 950,
+      "losses": 0,
+      "feasible": false,
+      "maximum_at_obstruction": 1
+    },
+    {
+      "capacity": 1,
+      "radius_m": 950,
+      "losses": 1,
+      "feasible": false,
+      "maximum_at_obstruction": 1
+    },
+    {
+      "capacity": 2,
+      "radius_m": 1000,
+      "losses": 0,
+      "feasible": true,
+      "count": 18,
+      "instruments": [
+        "A+65",
+        "A+67",
+        "A+69",
+        "A+71",
+        "A+73",
+        "A-85",
+        "A-87",
+        "A-89",
+        "A-91",
+        "B+65",
+        "B+67",
+        "B+69",
+        "B+71",
+        "B+73",
+        "B-85",
+        "B-87",
+        "B-89",
+        "B-91"
+      ],
+      "deletions_verified": 0,
+      "conditional_upper_percent": 5
+    },
+    {
+      "capacity": 2,
+      "radius_m": 1000,
+      "losses": 1,
+      "feasible": true,
+      "count": 29,
+      "instruments": [
+        "A+64",
+        "A+65",
+        "A+66",
+        "A+67",
+        "A+68",
+        "A+69",
+        "A+70",
+        "A+71",
+        "A+72",
+        "A+73",
+        "A+74",
+        "A-84",
+        "A-85",
+        "A-86",
+        "A-87",
+        "A-88",
+        "A-89",
+        "A-90",
+        "A-91",
+        "A-92",
+        "B+65",
+        "B+67",
+        "B+69",
+        "B+71",
+        "B+73",
+        "B-85",
+        "B-87",
+        "B-89",
+        "B-91"
+      ],
+      "deletions_verified": 29,
+      "conditional_upper_percent": 5
+    },
+    {
+      "capacity": 2,
+      "radius_m": 950,
+      "losses": 0,
+      "feasible": true,
+      "count": 40,
+      "instruments": [
+        "A+64",
+        "A+65",
+        "A+66",
+        "A+67",
+        "A+68",
+        "A+69",
+        "A+70",
+        "A+71",
+        "A+72",
+        "A+73",
+        "A+74",
+        "A-84",
+        "A-85",
+        "A-86",
+        "A-87",
+        "A-88",
+        "A-89",
+        "A-90",
+        "A-91",
+        "A-92",
+        "B+64",
+        "B+65",
+        "B+66",
+        "B+67",
+        "B+68",
+        "B+69",
+        "B+70",
+        "B+71",
+        "B+72",
+        "B+73",
+        "B+74",
+        "B-84",
+        "B-85",
+        "B-86",
+        "B-87",
+        "B-88",
+        "B-89",
+        "B-90",
+        "B-91",
+        "B-92"
+      ],
+      "deletions_verified": 0,
+      "conditional_upper_percent": 5
+    },
+    {
+      "capacity": 2,
+      "radius_m": 950,
+      "losses": 1,
+      "feasible": false,
+      "maximum_at_obstruction": 2
+    }
+  ]
+}
