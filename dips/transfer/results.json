@@ -1,0 +1,91 @@
+{
+  "selected": {
+    "20180902_SUpington.txt": {
+      "cadence": 0.5002587999915704,
+      "blank": 1,
+      "small": 13,
+      "large": 21,
+      "decision": "ABSTAIN"
+    },
+    "20190528_Aosta.txt": {
+      "cadence": 1.1499837040901184,
+      "blank": 0,
+      "small": 0,
+      "large": 1,
+      "decision": "ABSTAIN"
+    },
+    "20190605_LaPalma.txt": {
+      "cadence": 0.6298497319221497,
+      "blank": 0,
+      "small": 0,
+      "large": 5,
+      "decision": "ABSTAIN"
+    },
+    "20190926_Michael.txt": {
+      "cadence": 0.9996727108955383,
+      "blank": 0,
+      "small": 0,
+      "large": 0,
+      "decision": "ABSTAIN"
+    },
+    "20190926_Mike.txt": {
+      "cadence": 0.2998173236846924,
+      "blank": 0,
+      "small": 4,
+      "large": 128,
+      "decision": "ABSTAIN"
+    },
+    "20200616_Ned.txt": {
+      "cadence": 0.5002588033676147,
+      "blank": 0,
+      "small": 0,
+      "large": 0,
+      "decision": "ABSTAIN"
+    },
+    "20200616_Tony.txt": {
+      "cadence": 1.0679081082344055,
+      "blank": 0,
+      "small": 0,
+      "large": 42,
+      "decision": "ABSTAIN"
+    },
+    "20220809_SPM.txt": {
+      "cadence": 0.20474642515182495,
+      "blank": 0,
+      "small": 0,
+      "large": 116,
+      "decision": "ABSTAIN"
+    },
+    "20220809_sum.txt": {
+      "cadence": 0.9002968668937683,
+      "blank": 0,
+      "small": 0,
+      "large": 0,
+      "decision": "ABSTAIN"
+    },
+    "20250828_bobcat.txt": {
+      "cadence": 1.0679999999938445,
+      "blank": 0,
+      "small": 0,
+      "large": 39,
+      "decision": "ABSTAIN"
+    },
+    "20250828_bobcat1.txt": {
+      "cadence": 1.0679999999938445,
+      "blank": 0,
+      "small": 0,
+      "large": 36,
+      "decision": "ABSTAIN"
+    }
+  },
+  "dates": 7,
+  "total_files": 45,
+  "total": {
+    "small": 17,
+    "large": 388,
+    "blank": 1
+  },
+  "per_size": 1408,
+  "challenge_sha256": "fde71b8532e72b14e343b1944e4e8292e91a3f67f63bd19a468a97c499f117f0",
+  "predictions_sha256": "6fa59bf816592b39fad2e96252f202b52c13a37ecfc31ff0e9157f942231dc2c"
+}

@@ -1,0 +1,1 @@
+{"mode":"review","files":[{"path":"geometry.py","phase2":"WGS84 AU radians seconds","phase3":"plane and local km, s, deg","phase4":"independent numerical check and site round trip"},{"path":"planner.py","phase2":"km hours seconds probabilities","phase3":"phase, projected distance and interval mass","phase4":"independent replay, measured-coordinate rounding fixed"}]}

@@ -1,0 +1,18 @@
+# Aeolia observer guide
+
+**21 December 2026 UTC · Exploratory observations only.** Every proposed point is simulated. No access, team, instrument or weather clearance has been confirmed. A null result cannot reject the frozen family. The nominal GaiaMoons track follows the system barycentre. The frozen primary forecast assumes negligible reflex motion. Preserve it for scoring and check for an updated ephemeris before travelling.
+
+[Download the project](https://github.com/nazeeh111/second-shadow/archive/refs/heads/main.zip), extract it and open **observe.html** in a browser. It includes both transects, alternative sites and nominal local UTC times. Import [map.kml](map.kml) in a GIS for terrain. The [site list](sites.csv) also includes comparator locations.
+
+| Field | Frozen prediction |
+|---|---|
+| Star | Gaia DR3 3378935816413954176, G 13.8 |
+| ICRF | 06h 39m 06.4170s, +21° 31′ 03.839″ |
+| German transects | Rehearse by 00:16, record from **00:36:00 to 00:40:01 UTC** |
+| Nominal local crossing | Around 00:37:46 UTC, depending on site |
+| Geocentric closest approach | 00:38:16.2 UTC |
+
+1. Recheck [GaiaMoons](https://gaiamoons.imcce.fr/occ.php?p=111926), the star field, the [IOTA planning feed](https://occultations.org/observing/software/ow/) and actual ground access. Recalculate for any site change or prediction update. B is an alternate for A at the same nominal offset. Clouds can affect both.
+2. Test tracked video in the actual field. Target at least 40 Hz, 20–25 ms exposures, ≥90% duty cycle, S/N ≥10 per frame and verified UTC mid-exposures accurate to 5 ms or better. Check latency before and after. These are screening targets. Measure recovery on actual recordings.
+3. Save original frames, timing logs, finder image, calibration data and every interruption. Preserve ambiguous dips for independent review. Never convert cloud, missing frames or an unresolved blend into a clean negative.
+4. Make a private copy of [coverage.csv](coverage.csv). Follow the [return contract](RUN.md#observer-returns) and run `python3 planner.py returns.csv`. No data are uploaded. The family verdict remains **ABSTAIN**.

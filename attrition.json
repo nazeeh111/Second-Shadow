@@ -1,0 +1,205 @@
+{
+  "evidence": "SIMULATED ONLY",
+  "field": "ABSTAIN",
+  "ideal_core_km": 1,
+  "ideal_minimum": 9,
+  "ideal_one_loss_minimum": 18,
+  "ideal_before": 0.04,
+  "ideal_after": {
+    "A-91": {
+      "gap_km": [
+        -92,
+        -90
+      ],
+      "conditional_bound": 1
+    },
+    "A-89": {
+      "gap_km": [
+        -90,
+        -88
+      ],
+      "conditional_bound": 1
+    },
+    "A-87": {
+      "gap_km": [
+        -88,
+        -86
+      ],
+      "conditional_bound": 1
+    },
+    "A-85": {
+      "gap_km": [
+        -86,
+        -84
+      ],
+      "conditional_bound": 1
+    },
+    "A+65": {
+      "gap_km": [
+        64,
+        66
+      ],
+      "conditional_bound": 1
+    },
+    "A+67": {
+      "gap_km": [
+        66,
+        68
+      ],
+      "conditional_bound": 1
+    },
+    "A+69": {
+      "gap_km": [
+        68,
+        70
+      ],
+      "conditional_bound": 1
+    },
+    "A+71": {
+      "gap_km": [
+        70,
+        72
+      ],
+      "conditional_bound": 1
+    },
+    "A+73": {
+      "gap_km": [
+        72,
+        74
+      ],
+      "conditional_bound": 1
+    }
+  },
+  "printed_core_km": 0.95,
+  "printed_minimum": 20,
+  "printed_one_loss_minimum": 40,
+  "printed_before": 0.04,
+  "printed_after": {
+    "A+64": {
+      "uncovered_km": 0.05043,
+      "conditional_bound": 1,
+      "replace_with": "B+64",
+      "restored_bound": 0.04
+    },
+    "A+65": {
+      "uncovered_km": 0.09972,
+      "conditional_bound": 1,
+      "replace_with": "B+65",
+      "restored_bound": 0.04
+    },
+    "A+66": {
+      "uncovered_km": 0.09951,
+      "conditional_bound": 1,
+      "replace_with": "B+66",
+      "restored_bound": 0.04
+    },
+    "A+67": {
+      "uncovered_km": 0.10028,
+      "conditional_bound": 1,
+      "replace_with": "B+67",
+      "restored_bound": 0.04
+    },
+    "A+68": {
+      "uncovered_km": 0.10008,
+      "conditional_bound": 1,
+      "replace_with": "B+68",
+      "restored_bound": 0.04
+    },
+    "A+69": {
+      "uncovered_km": 0.09988,
+      "conditional_bound": 1,
+      "replace_with": "B+69",
+      "restored_bound": 0.04
+    },
+    "A+70": {
+      "uncovered_km": 0.09968,
+      "conditional_bound": 1,
+      "replace_with": "B+70",
+      "restored_bound": 0.04
+    },
+    "A+71": {
+      "uncovered_km": 0.10044,
+      "conditional_bound": 1,
+      "replace_with": "B+71",
+      "restored_bound": 0.04
+    },
+    "A+72": {
+      "uncovered_km": 0.10024,
+      "conditional_bound": 1,
+      "replace_with": "B+72",
+      "restored_bound": 0.04
+    },
+    "A+73": {
+      "uncovered_km": 0.10004,
+      "conditional_bound": 1,
+      "replace_with": "B+73",
+      "restored_bound": 0.04
+    },
+    "A+74": {
+      "uncovered_km": 0.05006,
+      "conditional_bound": 1,
+      "replace_with": "B+74",
+      "restored_bound": 0.04
+    },
+    "A-84": {
+      "uncovered_km": 0.05007,
+      "conditional_bound": 1,
+      "replace_with": "B-84",
+      "restored_bound": 0.04
+    },
+    "A-85": {
+      "uncovered_km": 0.10043,
+      "conditional_bound": 1,
+      "replace_with": "B-85",
+      "restored_bound": 0.04
+    },
+    "A-86": {
+      "uncovered_km": 0.09964,
+      "conditional_bound": 1,
+      "replace_with": "B-86",
+      "restored_bound": 0.04
+    },
+    "A-87": {
+      "uncovered_km": 0.09982,
+      "conditional_bound": 1,
+      "replace_with": "B-87",
+      "restored_bound": 0.04
+    },
+    "A-88": {
+      "uncovered_km": 0.10001,
+      "conditional_bound": 1,
+      "replace_with": "B-88",
+      "restored_bound": 0.04
+    },
+    "A-89": {
+      "uncovered_km": 0.10019,
+      "conditional_bound": 1,
+      "replace_with": "B-89",
+      "restored_bound": 0.04
+    },
+    "A-90": {
+      "uncovered_km": 0.10038,
+      "conditional_bound": 1,
+      "replace_with": "B-90",
+      "restored_bound": 0.04
+    },
+    "A-91": {
+      "uncovered_km": 0.09958,
+      "conditional_bound": 1,
+      "replace_with": "B-91",
+      "restored_bound": 0.04
+    },
+    "A-92": {
+      "uncovered_km": 0.0499,
+      "conditional_bound": 1,
+      "replace_with": "B-92",
+      "restored_bound": 0.04
+    }
+  },
+  "double_team_surviving_single_deletions": 40,
+  "failed_paired_deletions": 20,
+  "literal_half_pitch_or_regular_mean_hit": {
+    "6": 0.5,
+    "9": 0.5
+  }
+}

@@ -1,0 +1,37 @@
+# Independent replay
+
+Use a fresh copy of this directory with Python 3.14 (tested on macOS). The core needs only the standard library. Open [observe.html](observe.html) locally, with the data folder next to it. Import map.kml in a GIS for terrain. In a terminal here, verify the freeze before and after reconstruction.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+python3 replay_event.py
+python3 checker.py
+python3 attrition.py
+python3 planner.py
+python3 equator.py
+python3 packet.py
+python3 audit_packet.py
+python3 tests.py
+python3 check_recovery.py
+python3 planner.py coverage.csv
+shasum -a 256 -c SHA256SUMS
+```
+
+For the optional Kalliope reconstruction, download [the PDS bundle](https://sbnarchive.psi.edu/pds4/non_mission/smallbodiesoccultations_V4_0.zip) to `data/pds.zip` and run `python3 archive.py`. The script checks its SHA-256 before parsing. For optional raw Gaia extraction, follow [the Gaia instructions](gaia/README.md) to obtain the two tables and DuckDB 1.5.6. Run `python3 gaia/extract.py --check` with it installed. [Gaia](gaia/README.md), [PDS](archive.md) and [photometry](dips/README.md) give acquisition details. Platform math and random library differences can affect byte hashes. Investigate differences without overwriting the original. The manifest covers the frozen science inputs and outputs. Git history separately records the public release. The local freeze predates publication.
+
+## Scope of the software
+
+planner.py is specific to the frozen event and protocols. It computes the orbit witness, the minimum interval cover and matched comparisons. The finite comparison grid contains 28 distinct offsets with duplicate reserve locations. Only one per offset enters a nominal team. Six and nine are exact budgets with identical instruments and observing intervals. The grid was expanded after review to allow compact uniform arrays. Every feasible regular start and step and balanced equal-pitch half-stagger is searched. Unconstrained selectors enumerate useful subsets. Sites with zero mass can be omitted by monotonicity. Secondary tie breakers are mean and then two-hit mass for minimax, two-hit and then weaker-mode mass for detection first. The independent checker reads the frozen data and certificate, tests both strict witnesses, recomputes the integration by a different formula and verifies the lower bound and covering layout. An independent dynamic program integrates integer trapezoid masses on the finite grid. It retains the largest double-hit mass for each count, previous selection and two mode masses. A separate endpoint-pair search reconstructs all regular and staggered options. The verifier checks the optimum objective for each method, without assuming a unique layout. None of this certifies external feasibility.
+
+geometry.py uses the WGS84 fundamental plane and a linear geocentric track. The supplied PA rotates the tangent axes. UTC approximates UT1 and the nominal projection neglects nutation, light-time corrections, acceleration and surveyed terrain. The chart is a coarse cross-check only. A milliarcsecond here spans about 1.60 km. A ±1 km absolute path would need roughly 0.63 mas combined precision, already comparable with the published star errors. The catalog RUWE of 2.58 warrants a blend check. It cannot diagnose a double by itself.
+
+The common 241 s capture bracket covers nominal local times, ±1,091 km of along-track search (about 75 s at 14.5 km/s) and baseline. It cannot bound ephemeris tails. For the hypothetical narrow model the ±136 km along allowance is about 9.4 s. Over roughly 42 s from closest approach a 126 km, 14 h orbit can move 0.66 km. The ±1 km credited core would need to survive this, the station's changing projection, finite chord, star size and dilution. At 550 nm the Fresnel length is about 0.30 km. A 4.3 km central geometric chord lasts about 0.30 s. Exposure smearing, gaps and grazing can erase it. Field requirements are screening targets only. Validate actual response with timestamp-level injections spanning those effects and the full search window. Use independent calibration runs to bound false alarms and non-detections. For example, even 256/256 successes cannot support 99% simultaneous recovery over 40 cells. A one-sided 95% Bonferroni design needs at least 666 independent successes per cell with zero failures, before accounting for transfer.
+
+## Observer returns
+
+Copy coverage.csv to a new path in an ignored private/ directory. Preserve the exact column order. Extra or duplicated headers and surplus fields are invalid. The default output reports counts only. Use `python3 planner.py --private-detail private/returns.csv` to see projected coordinates, veto IDs and gap bounds locally. Never publish this output. Supply a single line per station. Retain the unmodified video, location, timing residuals, gap list, weather and blinded recovery report separately. Record timestamps relative to 2026-12-21 00:38:16.2 UTC. Use WGS84 decimal latitude and longitude and ellipsoidal height in metres. Run `python3 planner.py returns.csv`. No upload is performed.
+
+* Use a listed ID. Mark lost, missing or cloud for unusable recordings. Mark candidate or ambiguous if anything remains unresolved. Use null only after independent inspection. Partial valid intervals are conservatively discarded by this version. Flag any unresolved dip before recording other losses.
+* For a null, require continuous data from at least −136 to +104 s, maximum frame interval ≤0.025 s, absolute clock error ≤0.005 s and S/N ≥10. Supply yes only for audited continuous coverage, matched injection sensitivity, cleared blends and timing. An ambiguous candidate or unresolved blend vetoes inference. This code trusts attestations. It cannot audit video from a CSV.
+* Replay projects actual sites, rejects deviations over 50 m from their assigned cross coordinate, erodes both edges by 50 m for residual local error and recomputes the union. Detailed gaps are in km. This margin itself needs survey validation. A backup counts only when it recorded. No gap bridging, imputed weather or product of independent station probabilities is allowed.
+* The conditional bound concerns the hypothetical narrowed model only. The field decision remains ABSTAIN even if the conditional coverage is complete. Any updated ephemeris, measured orbit or different statistic requires a new protocol, validated uncertainty envelope and separate forecast. Preserve the original when reporting independent outcomes.

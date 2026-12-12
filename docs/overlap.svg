@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="276" viewBox="0 0 960 276" role="img" aria-labelledby="t d">
+<title id="t">When two shadows produce one dip</title>
+<desc id="d">A schematic comparison of two silhouettes and their light curves. A separate moon can make its own dip. When the moon falls inside the primary silhouette it leaves no separate geometric dip.</desc>
+<rect width="960" height="276" fill="#0c2232" rx="12"/>
+<g font-family="system-ui, sans-serif" fill="#ecf6f3">
+<path d="M480 26V250" stroke="#365363"/>
+<g font-size="23" font-weight="600"><text x="32" y="41">Separated shadows</text><text x="512" y="41">At conjunction</text></g>
+<g stroke="#7addcf" stroke-width="2" fill="#1a4855"><circle cx="177" cy="117" r="55"/><circle cx="657" cy="117" r="55"/></g>
+<g stroke="#febe6e" stroke-width="2" fill="#894d30"><circle cx="343" cy="117" r="10"/><circle cx="679" cy="117" r="10"/></g>
+<g stroke="#febe6e" stroke-width="1.2" fill="none"><path d="M353 107L368 84H389"/><path d="M689 107L728 83H767"/></g>
+<g fill="#ffcf93" font-size="17"><text x="355" y="76">Moon</text><text x="727" y="75">Moon hidden</text></g>
+<path d="M32 117H447M512 117H927" stroke="#d0edee" stroke-dasharray="4 6" opacity=".75"/>
+<g stroke="#7addcf" stroke-width="3" fill="none" stroke-linejoin="round">
+<path d="M32 193H122V235H232V193H333M353 193H447M512 193H602V235H712V193H927"/>
+<path d="M333 193V235H353V193" stroke="#febe6e"/></g>
+<g fill="#c4d7df" font-size="16"><text x="32" y="260">Relative flux  ·  Two dips</text><text x="512" y="260">Relative flux  ·  One dip</text></g>
+</g></svg>

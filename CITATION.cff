@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite Second Shadow and the source observations listed in DATA.md."
+title: "Second Shadow"
+type: software
+authors:
+  - name: "nazeeh111"
+repository-code: "https://github.com/nazeeh111/second-shadow"
+abstract: "A reproducible test of whether a null stellar occultation can exclude a declared asteroid moon family, with a case study of (396) Aeolia."
+keywords:
+  - stellar occultations
+  - binary asteroids
+  - experimental design

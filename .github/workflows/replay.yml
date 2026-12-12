@@ -1,0 +1,30 @@
+name: Replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Verify frozen inputs, certificate and field packet
+        run: |
+          sha256sum --check SHA256SUMS
+          python3 checker.py
+          python3 replay_event.py
+          python3 tests.py
+          python3 planner.py > /dev/null
+          python3 packet.py
+          python3 audit_packet.py
+          python3 planner.py coverage.csv > actual.json
+          git diff --exit-code -- sites.csv map.kml observe.html actual.json certificate.json
+          sha256sum --check SHA256SUMS
+          python3 checker.py
+      - name: Verify blinded recovery counts on real recordings
+        run: python3 check_recovery.py

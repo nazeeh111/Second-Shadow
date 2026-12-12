@@ -1,0 +1,41 @@
+# Second Shadow
+
+Can observers rule out an asteroid moon if every telescope records a clean light curve outside the main occultation? Second Shadow tests that question for **(396) Aeolia on 21 December 2026**. It includes a telescope placement optimizer, an independent proof checker and an observing packet.
+
+![Separated shadows can produce two distinct dips. When the moon is hidden inside the primary shadow, the light curve has only one geometric dip.](docs/overlap.svg)
+
+**Decision for Aeolia · Abstain from exclusion.** One allowed edge-on orbit hides the moon throughout the search window for at least **11.00% of uniformly distributed phases**. The limit is 5% for every model. Adding telescopes cannot fix that geometry. The drawing is schematic. No moon position is predicted.
+
+[Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
+
+## Check the result
+
+Use Python 3.14. The core runs offline with the standard library.
+
+```sh
+git clone https://github.com/nazeeh111/second-shadow.git
+cd second-shadow
+python3 replay_event.py
+python3 checker.py
+python3 attrition.py
+python3 tests.py
+```
+
+The checker should print `PASS`. It verifies the geometric obstruction and independently checks the minimum for a **separate simulation**. The nine-telescope solution assumes new position measurements and verified detection performance. No station is confirmed and field validation is pending.
+
+**Try losing a station.** In the separate simulation, removing A−89 opens a 2 km gap and the 4% conditional guarantee becomes vacuous. After a 50 m allowance, even the nine-station layout fails. The printed grid needs 20 stations, or 40 for any one loss. [Every deletion and replacement](attrition.json) is replayable. The field decision stays ABSTAIN.
+
+## Inspect the evidence
+
+| Question | Result |
+|---|---|
+| Does the historical reconstruction recover a known moon? | [Eight Linus chords](archive.md) give 32.6 km, compared with 33 ± 3 km published. |
+| Can archived misses certify a null? | [All 1,227 held-out events](data/archive.json) lacked structured recording windows. No exclusions were issued. |
+| Does the detector work on real noise? | [10,240 blinded injections](dips/README.md) show sensitivity to cadence, grazing chords and stellar dilution. [Seven other dates](dips/transfer/results.json) showed poor transfer. |
+| Would a tighter orbit help? | [Matched comparisons](RESEARCH.md#what-measurement-could-change-the-decision) show when nine ideal stations suffice. A detection-first design ties that result. |
+
+The [Gaia DR4 analysis](gaia/README.md) retains both wobble periods and both size branches. The [decision protocol](protocol.md) keeps shared errors common across stations. Missing, cloudy or uncalibrated recordings provide no negative evidence.
+
+## Reuse and review
+
+[MIT](LICENSE) covers the original software. [Data terms and citations](DATA.md) apply separately. For a correction, [open an issue](https://github.com/nazeeh111/second-shadow/issues) with the revision, command and a minimal anonymized example. Keep personal station locations and unpublished recordings private.

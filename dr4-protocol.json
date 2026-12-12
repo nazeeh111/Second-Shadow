@@ -1,0 +1,7 @@
+{
+ "additional_family":"Both DR4 branches, each crossed with each epoch period as stress tests only. Circular, all phases, all poles, including equatorial alignment with the reported rotational pole as a subset. Uniform phase at fixed pole separate from worst case. No assumed orbital epoch.",
+ "primary_radius_km":19.715,"ratios":[0.1481,0.9173],"relative_radii":[4.32,5.23],
+ "periods_h":[7.088,14.293],
+ "phase_average_witness":"edge on, line of nodes normal to the ground track, restrict |time|<=600 s. Also show idealized static single-star equatorial point scenarios at shared errors -10,0,+10 km with weights 1/4,1/2,1/4, no overlap credit within primary stripe.",
+ "loss_budget_percent":[1,2,1],"threshold_percent":5
+}

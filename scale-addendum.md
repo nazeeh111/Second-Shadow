@@ -1,0 +1,1 @@
+Before choosing coordinates, include both interpretations of DR4 radius. Apply the DR4 protocol separately at R = 19.715 km and R = 19.715 / sqrt(1+k²) km. No mixing of k and relative separation between branches. No change to the decision rule.

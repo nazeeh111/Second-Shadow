@@ -1,0 +1,9 @@
+{
+  "action": "ABSTAIN",
+  "field": "ABSTAIN",
+  "conditional_bound": 1,
+  "reason": "geometric veto survives all site reports",
+  "usable_count": 0,
+  "veto_count": 0,
+  "gap_count": 2
+}

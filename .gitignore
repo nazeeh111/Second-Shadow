@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.ruff_cache/
+.venv/
+.work/
+data/pds.zip
+gaia/*.parquet
+dips/scores.csv
+returns*.csv
+*.zip
+/tmp*/
+.stackplus-review/
+gaia/aeolia.json
+private/

@@ -1,0 +1,53 @@
+{
+  "extract_sha256": "bf7aad048a665845a8b23acf7e5e5daec2d69041d8f354ff064ac8edf4fbf9f6",
+  "sources": {
+    "PhysModel": {
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/AstrometricSatellitePhysModel/data/AstrometricSatellitePhysModel.parquet",
+      "checksum_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/AstrometricSatellitePhysModel/_MD5SUM.txt",
+      "md5": "c62aa8b5fbebf63797152291c73ed5a7",
+      "sha256": "afcaeb5f7b399f2a1c5793a629591c91a840d9046659bfceaa6262c88465d824",
+      "total_rows": 719
+    },
+    "Detections": {
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/AstrometricSatelliteDetections/data/AstrometricSatelliteDetections.parquet",
+      "checksum_url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/AstrometricSatelliteDetections/_MD5SUM.txt",
+      "md5": "b76f820c0db43b2c682218130d7dceef",
+      "sha256": "b6072d584fe97692af0126187f2a02f098095b3d96beb72be6461553ded63078",
+      "total_rows": 1200
+    }
+  },
+  "conditional_scales": [
+    {
+      "model_number": 1,
+      "branch": "1",
+      "radius_convention": "area_equivalent",
+      "primary_radius_km": 19.5023,
+      "satellite_diameter_km": 5.7766,
+      "separation_km": 84.2499
+    },
+    {
+      "model_number": 1,
+      "branch": "1",
+      "radius_convention": "primary",
+      "primary_radius_km": 19.715,
+      "satellite_diameter_km": 5.8396,
+      "separation_km": 85.1688
+    },
+    {
+      "model_number": 1,
+      "branch": "2",
+      "radius_convention": "area_equivalent",
+      "primary_radius_km": 14.5284,
+      "satellite_diameter_km": 26.6538,
+      "separation_km": 75.9836
+    },
+    {
+      "model_number": 1,
+      "branch": "2",
+      "radius_convention": "primary",
+      "primary_radius_km": 19.715,
+      "satellite_diameter_km": 36.1691,
+      "separation_km": 103.1095
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "all_rows": {
+    "FREE_TEXT_filled": 7742,
+    "M/M_identical_time_strings": 10385,
+    "OBS_TIMESRC_filled": 22851,
+    "SN_filled": 7474,
+    "TRANSPARENCY_filled": 13997,
+    "both_uncert_filled": 16388,
+    "codes_D/R": 18489,
+    "codes_G/B": 116,
+    "codes_M/M": 10396,
+    "codes_N/N": 71,
+    "codes_P/P": 9730,
+    "codes_d/r": 332,
+    "codes_e/f": 10,
+    "codes_m/m": 1,
+    "codes_n/n": 10,
+    "other_rows": 29415,
+    "rows": 39155
+  },
+  "bundle": "751e562971b7f4ba5dd90880c305eef5737c7c173bfad7d66d56d0c50bbfc169",
+  "development": {
+    "1": {
+      "linus": {
+        "east": 2516.293503407386,
+        "major_km": 32.89066512981031,
+        "major_pa_deg": null,
+        "mean_abs_fractional_radial_error": 0.09389437784637036,
+        "minor_km": 32.89066512981031,
+        "north": 1196.7313995695492
+      },
+      "pa_deg": 316.716805890822,
+      "primary": {
+        "east": 2743.579779335168,
+        "major_km": 181.77047251373585,
+        "major_pa_deg": 174.61816147892125,
+        "mean_abs_fractional_radial_error": 0.03630423317676399,
+        "minor_km": 115.90767279737364,
+        "north": 955.3992777357794
+      },
+      "separation_mas": 245.8630428245707
+    },
+    "5": {
+      "linus": {
+        "east": 2515.3984463728566,
+        "major_km": 32.62018512943545,
+        "major_pa_deg": null,
+        "mean_abs_fractional_radial_error": 0.09659505432129797,
+        "minor_km": 32.62018512943545,
+        "north": 1197.4344544623782
+      },
+      "pa_deg": 316.6071308012299,
+      "primary": {
+        "east": 2742.058674449753,
+        "major_km": 186.27276305109248,
+        "major_pa_deg": 174.131242652989,
+        "mean_abs_fractional_radial_error": 0.03868690202634643,
+        "minor_km": 111.13562027604324,
+        "north": 957.6882217460889
+      },
+      "separation_mas": 244.6889483131295
+    }
+  },
+  "development_rows": {
+    "FREE_TEXT_filled": 9,
+    "M/M_identical_time_strings": 12,
+    "OBS_TIMESRC_filled": 28,
+    "SN_filled": 0,
+    "TRANSPARENCY_filled": 0,
+    "both_uncert_filled": 10,
+    "codes_D/R": 9,
+    "codes_G/B": 8,
+    "codes_M/M": 12,
+    "codes_P/P": 2,
+    "other_rows": 29,
+    "rows": 31
+  },
+  "events": 9645,
+  "fields": [
+    "SEQ_NUM",
+    "OBS_NUM",
+    "OBS_NAME1",
+    "OBS_NAME2",
+    "OBS_NAME_ETAL",
+    "OBS_NEARBY",
+    "OBS_COUNTRY",
+    "OBS_LONGITUDE_EW",
+    "OBS_LONGITUDE_DEG",
+    "OBS_LONGITUDE_MIN",
+    "OBS_LONGITUDE_SEC",
+    "OBS_LATITUDE_NS",
+    "OBS_LATITUDE_DEG",
+    "OBS_LATITUDE_MIN",
+    "OBS_LATITUDE_SEC",
+    "OBS_ALTITUDE",
+    "OBS_DATUM",
+    "OBS_APERTURE",
+    "OBS_TELESCOPE",
+    "OBS_METHOD",
+    "OBS_TIMESRC",
+    "STABILITY",
+    "TRANSPARENCY",
+    "SN",
+    "TIME_ADJUST",
+    "FREE_TEXT",
+    "D_HR",
+    "D_MIN",
+    "D_SEC",
+    "D_EVENTCODE",
+    "D_UNCERT",
+    "D_PE",
+    "D_WEIGHT",
+    "D_PLOTCODE",
+    "R_HR",
+    "R_MIN",
+    "R_SEC",
+    "R_EVENTCODE",
+    "R_UNCERT",
+    "R_PE",
+    "R_WEIGHT",
+    "R_PLOTCODE"
+  ],
+  "holdout": {
+    "decisions": {
+      "ABSTAIN_NO_STRUCTURED_WINDOW": 1227
+    },
+    "events": 1227,
+    "flagged_exclusions": 0,
+    "rows": {
+      "FREE_TEXT_filled": 860,
+      "M/M_identical_time_strings": 555,
+      "OBS_TIMESRC_filled": 2479,
+      "SN_filled": 1761,
+      "TRANSPARENCY_filled": 2095,
+      "both_uncert_filled": 1908,
+      "codes_D/R": 1897,
+      "codes_G/B": 10,
+      "codes_M/M": 555,
+      "codes_P/P": 1235,
+      "codes_d/r": 21,
+      "codes_e/f": 1,
+      "other_rows": 2483,
+      "rows": 3719
+    },
+    "satellite_flag": [
+      "8491",
+      "8500",
+      "9030",
+      "9187",
+      "9316",
+      "9413",
+      "9426"
+    ]
+  },
+  "protocol": "c4c7b6313241209c4668ce8a4a99b84272cc35aeb68ce623abf306fc59960d27",
+  "unlinked": []
+}
