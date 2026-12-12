@@ -12,6 +12,8 @@
 
 Each entry is recoveries out of 256. Full target light unless specified. The 5.78 and 26.66 km trials were added with a separate seed after the initial three sizes. The detector remained fixed.
 
+The [circular diffraction audit](disc/README.md) uses paired draws on these same recordings, checks an independent area integral and provides a private camera rehearsal. It leaves the original experiment unchanged.
+
 ## Provenance and selection
 
 The two unmodified `.txt` files are from G. Margoti et al., [Quaoar occultation light curves v1](https://zenodo.org/records/21185812), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), 24 August 2023. See the [observing paper](https://doi.org/10.3847/1538-4357/ae907e). To re-extract, run `python3 extract.py /path/to/Quaoar_paper.zip 20230824_SOAR.txt 20230824_Silla.txt` and compare SHA-256 with report.json. Complete member sizes and CRCs checked during download. Full 572.5 MB ZIP subsequently verified against Zenodo MD5 420a1e9435d569a600c195d39d87dce8. Both members also match byte for byte. These particular files contain three comma-separated columns. Use time differences in seconds and target photometry, excluding the ghost column. Their time zero is local to each series, unsuitable for absolute UTC claims.

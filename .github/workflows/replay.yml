@@ -29,3 +29,8 @@ jobs:
           python3 checker.py
       - name: Verify blinded recovery counts on real recordings
         run: python3 check_recovery.py
+      - name: Compare circular diffraction, full-window injection and clock gates
+        run: |
+          python3 dips/disc/recovery.py --check
+          python3 dips/disc/test_disc.py -v
+          git diff --exit-code

@@ -1,0 +1,276 @@
+{
+  "usage": "conditional on two disclosed baselines only",
+  "field": "ABSTAIN",
+  "detector_sha256": "fcbddd851d9581dae7544d1e57c842828f6fd42b2952fcb1e2f1b978f4406d88",
+  "strip_sha256": "b80196f65d6e44ddd0b48e2b1d474637409ea13114f1a2cb67475b46a0d0ee4b",
+  "photometry": {
+    "20230824_SOAR.txt": "6173d38389fda34b165e18a335128564ef3336321edf052937c74f465ef566f0",
+    "20230824_Silla.txt": "33f800977ff7d7944cd12f274078055197b86aa0b26279bf0b2d799dd1a7af03"
+  },
+  "seed": 39620261221,
+  "decisions_sha256": "3e1e7591c8b6eecd32e53298d656e2d4c16262a684c632ed07aa19d70316dbdc",
+  "blanks": {
+    "20230824_SOAR.txt": {
+      "blocks": 4,
+      "alarms": 0
+    },
+    "20230824_Silla.txt": {
+      "blocks": 9,
+      "alarms": 0
+    }
+  },
+  "paired": [
+    {
+      "file": "20230824_SOAR.txt",
+      "impact_km": 0.0,
+      "light": 1,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_SOAR.txt",
+      "impact_km": 0.0,
+      "light": 0.5,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_SOAR.txt",
+      "impact_km": 1.0,
+      "light": 1,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_SOAR.txt",
+      "impact_km": 1.0,
+      "light": 0.5,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_SOAR.txt",
+      "impact_km": 1.935,
+      "light": 1,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_SOAR.txt",
+      "impact_km": 1.935,
+      "light": 0.5,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_Silla.txt",
+      "impact_km": 0.0,
+      "light": 1,
+      "n": 256,
+      "circle_lower_ppm": 823775,
+      "strip_lower_ppm": 828449,
+      "strip": 229,
+      "circle": 228,
+      "fine": 228,
+      "gain": 0,
+      "loss": 1,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_Silla.txt",
+      "impact_km": 0.0,
+      "light": 0.5,
+      "n": 256,
+      "circle_lower_ppm": 967,
+      "strip_lower_ppm": 967,
+      "strip": 3,
+      "circle": 3,
+      "fine": 3,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_Silla.txt",
+      "impact_km": 1.0,
+      "light": 1,
+      "n": 256,
+      "circle_lower_ppm": 751387,
+      "strip_lower_ppm": 760229,
+      "strip": 214,
+      "circle": 212,
+      "fine": 212,
+      "gain": 0,
+      "loss": 2,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_Silla.txt",
+      "impact_km": 1.0,
+      "light": 0.5,
+      "n": 256,
+      "circle_lower_ppm": 8,
+      "strip_lower_ppm": 8,
+      "strip": 1,
+      "circle": 1,
+      "fine": 1,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_Silla.txt",
+      "impact_km": 1.935,
+      "light": 1,
+      "n": 256,
+      "circle_lower_ppm": 38019,
+      "strip_lower_ppm": 19876,
+      "strip": 13,
+      "circle": 20,
+      "fine": 20,
+      "gain": 9,
+      "loss": 2,
+      "refinement_flip": 0
+    },
+    {
+      "file": "20230824_Silla.txt",
+      "impact_km": 1.935,
+      "light": 0.5,
+      "n": 256,
+      "circle_lower_ppm": 0,
+      "strip_lower_ppm": 0,
+      "strip": 0,
+      "circle": 0,
+      "fine": 0,
+      "gain": 0,
+      "loss": 0,
+      "refinement_flip": 0
+    }
+  ],
+  "optics": {
+    "area_abs_error_below_1e_minus_9": true,
+    "refinement_max_rounded_up": 0.000559,
+    "profiles": [
+      {
+        "impact_km": 0.0,
+        "exposure_ms": 20,
+        "refinement_abs_max_rounded_up": 0.000559,
+        "min_peak_drop": 0.691297,
+        "max_peak_drop": 0.69148,
+        "duty_at_40hz": 0.8
+      },
+      {
+        "impact_km": 0.0,
+        "exposure_ms": 25,
+        "refinement_abs_max_rounded_up": 0.000473,
+        "min_peak_drop": 0.691245,
+        "max_peak_drop": 0.691429,
+        "duty_at_40hz": 1.0
+      },
+      {
+        "impact_km": 0.0,
+        "exposure_ms": 101,
+        "refinement_abs_max_rounded_up": 0.000117
+      },
+      {
+        "impact_km": 0.0,
+        "exposure_ms": 1000,
+        "refinement_abs_max_rounded_up": 1.2e-05
+      },
+      {
+        "impact_km": 1.0,
+        "exposure_ms": 20,
+        "refinement_abs_max_rounded_up": 0.000231,
+        "min_peak_drop": 0.691093,
+        "max_peak_drop": 0.691195,
+        "duty_at_40hz": 0.8
+      },
+      {
+        "impact_km": 1.0,
+        "exposure_ms": 25,
+        "refinement_abs_max_rounded_up": 0.000187,
+        "min_peak_drop": 0.691093,
+        "max_peak_drop": 0.691182,
+        "duty_at_40hz": 1.0
+      },
+      {
+        "impact_km": 1.0,
+        "exposure_ms": 101,
+        "refinement_abs_max_rounded_up": 3.1e-05
+      },
+      {
+        "impact_km": 1.0,
+        "exposure_ms": 1000,
+        "refinement_abs_max_rounded_up": 4e-06
+      },
+      {
+        "impact_km": 1.935,
+        "exposure_ms": 20,
+        "refinement_abs_max_rounded_up": 0.000169,
+        "min_peak_drop": 0.639107,
+        "max_peak_drop": 0.641787,
+        "duty_at_40hz": 0.8
+      },
+      {
+        "impact_km": 1.935,
+        "exposure_ms": 25,
+        "refinement_abs_max_rounded_up": 0.000159,
+        "min_peak_drop": 0.638735,
+        "max_peak_drop": 0.641492,
+        "duty_at_40hz": 1.0
+      },
+      {
+        "impact_km": 1.935,
+        "exposure_ms": 101,
+        "refinement_abs_max_rounded_up": 3.5e-05
+      },
+      {
+        "impact_km": 1.935,
+        "exposure_ms": 1000,
+        "refinement_abs_max_rounded_up": 6e-06
+      }
+    ]
+  }
+}

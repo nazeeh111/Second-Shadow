@@ -36,6 +36,10 @@ Copy coverage.csv to a new path in an ignored private/ directory. Preserve the e
 * Replay projects actual sites, rejects deviations over 50 m from their assigned cross coordinate, erodes both edges by 50 m for residual local error and recomputes the union. Detailed gaps are in km. This margin itself needs survey validation. A backup counts only when it recorded. No gap bridging, imputed weather or product of independent station probabilities is allowed.
 * The conditional bound concerns the hypothetical narrowed model only. The field decision remains ABSTAIN even if the conditional coverage is complete. Any updated ephemeris, measured orbit or different statistic requires a new protocol, validated uncertainty envelope and separate forecast. Preserve the original when reporting independent outcomes.
 
+## Private rehearsal
+
+Use the [full-window rehearsal](dips/disc/README.md#private-camera-rehearsal) before the event. Its sampling checker reports withheld data, including gaps and clouds. Its optional blind injection run uses the recorded exposure times. Keep its input, output and original video private. A rehearsal supplies no automatic negative evidence.
+
 ## Phase bound portability
 
 The first Linux replay agreed on the decision but differed at the last bit of two reported fractions. For the archived decimal inputs the planner now sums the first 14 nonnegative terms of the inverse sine series in rational arithmetic. For `x ≤ 1/4` the omitted tail is at most `x^29/(1−x²)`, since each coefficient is at most one. The calculation uses 3.141592653589793239 as an upper bound on π and rounds each nonnegative phase fraction down to 14 decimal places. The checker independently bounds the sine of each positive endpoint from above through degree 13. The original forecast, independent 10% witness and site decisions are unchanged.

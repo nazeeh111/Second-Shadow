@@ -13,6 +13,6 @@
 | Geocentric closest approach | 00:38:16.2 UTC |
 
 1. Recheck [GaiaMoons](https://gaiamoons.imcce.fr/occ.php?p=111926), the star field, the [IOTA planning feed](https://occultations.org/observing/software/ow/) and actual ground access. Recalculate for any site change or prediction update. B is an alternate for A at the same nominal offset. Clouds can affect both.
-2. Test tracked video in the actual field. Target at least 40 Hz, 20–25 ms exposures, ≥90% duty cycle, S/N ≥10 per frame and verified UTC mid-exposures accurate to 5 ms or better. Check latency before and after. These are screening targets. Measure recovery on actual recordings.
+2. Test tracked video in the actual field. Target at least 40 Hz, 20–25 ms exposures, ≥90% duty cycle, S/N ≥10 per frame and verified UTC mid-exposures accurate to 5 ms or better. At exactly 40 Hz, expose for 22.5–25 ms. A 20 ms exposure requires at least 45 Hz. Verify actual shutter duty and check latency before and after. Run a [private full-window rehearsal](dips/disc/README.md#private-camera-rehearsal). These are screening targets. Measure recovery on actual recordings.
 3. Save original frames, timing logs, finder image, calibration data and every interruption. Preserve ambiguous dips for independent review. Never convert cloud, missing frames or an unresolved blend into a clean negative.
 4. Make a private copy of [coverage.csv](coverage.csv). Follow the [return contract](RUN.md#observer-returns) and run `python3 planner.py returns.csv`. No data are uploaded. The family verdict remains **ABSTAIN**.
