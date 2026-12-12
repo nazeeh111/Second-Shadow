@@ -21,10 +21,12 @@ jobs:
             cmp dips/palomar/inventory.json .work/palomar/inventory.json
           fi
           git diff --exit-code
+      - name: Independently parse PDS, integrate each dip and check every answer using C
+        run: |
+          python3 dips/palomar/test_transfer.py -v
+          python3 -u dips/palomar/check.py --raw
       - name: Run the separate recorded-time comparison at the native and two averaged cadences
         run: |
-          python3 -u dips/palomar/transfer.py
-          if test -f dips/palomar/results.json; then
-            cmp dips/palomar/results.json .work/palomar/results.json
-          fi
+          python3 -u dips/palomar/transfer.py --check
+          cmp dips/palomar/results.json .work/palomar/results.json
           git diff --exit-code

@@ -42,6 +42,8 @@ jobs:
           python3 check_recovery.py
           python3 dips/forty/audit.py
           python3 dips/forty/test_audit.py -v
+          python3 dips/palomar/test_transfer.py -v
+          python3 dips/palomar/check.py
       - name: Compare circular diffraction, full-window injection and clock gates
         run: |
           python3 dips/disc/recovery.py --check
