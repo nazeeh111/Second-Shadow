@@ -6,7 +6,7 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **Decision for Aeolia · Abstain from exclusion.** One allowed edge-on orbit hides the moon throughout the search window for at least **11.00% of uniformly distributed phases**. The limit is 5% for every model. Adding telescopes cannot fix that geometry. The drawing is schematic. No moon position is predicted.
 
-[Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
+[Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
 ## Check the result
 

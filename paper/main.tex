@@ -1,0 +1,287 @@
+% Standalone LaTeX source. The bibliography is included below.
+% The submitting authors should supply their names and affiliations before submission.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1in,top=0.86in,bottom=0.93in,footskip=29pt]{geometry}
+\usepackage{amsmath,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can a single occultation rule out a satellite of (396) Aeolia?},pdfauthor={}}
+\title{Can a single occultation rule out a satellite\\of (396) Aeolia?}
+\author{}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries \@title\par}
+  \ifx\@author\@empty\else\medskip{\large\@author\par}\fi
+  \end{center}}
+\makeatother
+\newcommand{\km}{\,\mathrm{km}}
+\newcommand{\secs}{\,\mathrm{s}}
+\newcommand{\hours}{\,\mathrm{h}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a network exclude a proposed moon if no telescope sees a separate stellar dip?
+For the predicted 21 December 2026 occultation by (396) Aeolia, we require a
+miss probability of at most 5\% for every allowed orbit. In one edge-on case
+the secondary silhouette stays inside the primary for the full search window
+over 11.00\% of uniformly distributed starting phases. Even perfect spatial
+coverage fails this requirement. We give the conditional station counts for
+a hypothetical tighter orbit constraint and test observational assumptions
+with archived contacts and signal injections into recorded photometry.
+The available evidence supports an exploratory search only.
+\end{abstract}
+
+\section{The single-event limit}
+GaiaMoons \cite{event} predicts that the suspected binary (396) Aeolia will
+occult the star Gaia DR3 3378935816413954176 ($G=13.8$). The JPL79 chart
+places geocentric closest approach at 00:38:16.2 UTC on 21 December 2026.
+The nominal speed is $14.50\km\,\mathrm{s}^{-1}$ at 2.2023 au. The reference
+track follows the system barycentre. This prediction supplies neither an
+orbital phase nor a unique satellite path.
+
+Let $p_0(\theta,\phi)$ be the probability that no station detects a genuine,
+geometrically distinct secondary dip for orbit $\theta$ and phase $\phi$ at
+closest approach. A station need not see the primary. Shared errors in the star
+and track act on the entire network. We require
+$\sup_{\theta,\phi}p_0(\theta,\phi)\le0.05$ for exclusion. We also test
+the weaker criterion $\sup_\theta \overline p_0(\theta)\le0.05$ under a uniform
+phase for each fixed orbit. Averaging over different orbits could conceal a
+poorly covered case.
+
+For opaque spheres with radii $R>r$, use parallel stellar rays and an edge-on
+circular relative orbit of radius $a$ and period $P$. Measure phase from
+conjunction. At time $t$ from closest approach the projected separation is
+$a|\sin(\phi+2\pi t/P)|$. Set $T=600\secs$ and define
+\begin{equation}
+  \alpha=\max\left\{0,\ \arcsin\!\left(\frac{R-r}{a}\right)
+                            -\frac{2\pi T}{P}\right\}.
+  \label{eq:arc}
+\end{equation}
+If $\alpha>0$, phases within $\alpha$ of either conjunction keep the separation
+at most $R-r$ for every $|t|\le T$. Every ray blocked by the moon is then
+already blocked by the primary. A common translation preserves containment.
+The two arcs have total length $4\alpha$, so
+\begin{equation}
+  \sup_\phi p_0(\theta,\phi)=1,\qquad
+  \overline p_0(\theta)=\frac{1}{2\pi}\int_0^{2\pi}p_0(\theta,\phi)\,d\phi
+  \ \ge\ \frac{2\alpha}{\pi}.
+  \label{eq:miss}
+\end{equation}
+A single point source suffices for this counterexample. The statistic gives no
+credit for false alarms, diffraction structure or residual flux inside a primary dip.
+Under containment even a continuous array of perfect telescopes sees the same
+geometric stellar flux as it would for the primary alone. The bound concerns
+the probability of missing a signal if a moon exists. It assigns no probability
+to the existence of the moon.
+
+\newpage
+\section{Which orbits defeat a 5\% test?}
+The frozen family admits all poles, both senses of motion and each nominal
+period and size pair in the forecast \cite{event}. With $R=19.70\km$, the
+two distinct windows give periods of 14.54 and 14.27~h, with satellite
+diameters $(4.80,38.00)$ and $(4.30,38.10)$ km respectively. Repeated entries
+add no weight. We vary the relative orbital radius over the listed separation
+plus or minus its quoted uncertainty, with a lower cutoff of $R+r+1\km$.
+These are kinematic tests. The intervals have no assigned confidence level.
+
+The Gaia DR4 tables \cite{dr4data,gaia} for minor planet 396 give wobble
+periods of \mbox{$7.088\pm0.030$ h} and \mbox{$14.293\pm0.392$ h}. One physical model supplies
+two pairs $(k,a/R)=(0.1481,4.32)$ and $(0.9173,5.23)$ with $k=r/R$. We test each
+pair with both nominal periods. The spin pole constrains the orbit only under
+an alignment assumption. We use either $R=19.715\km$ or
+$R=19.715\km/\sqrt{1+k^2}$ for a combined area scale. The ratio
+$(R-r)/a$ and hence the bound are invariant to this choice.
+
+\begin{table}[h]
+\centering
+\caption{Full-window containment for selected edge-on cases. The last column
+is the uniform-phase lower bound in equation~\eqref{eq:miss}, rounded.
+A zero means this argument is inconclusive.}
+\label{tab:bounds}
+\medskip
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Case & $2r$ (km) & $a$ (km) & $P$ (h) & $2\alpha/\pi$ \\
+\midrule
+GaiaMoons, first window    & 4.80 & 125.60 & 14.54  & 4.21\% \\
+GaiaMoons, second window   & 4.30 & 104.78 & 14.27  & 6.04\% \\
+Second window, interior    & 4.30 &  72.00 & 14.27  & 11.00\% \\
+DR4, small, combined area  & 5.78 &  84.25 &  7.088 & 3.23\% \\
+DR4, small, combined area  & 5.78 &  84.25 & 14.293 & 7.97\% \\
+DR4, large, combined area  & 26.65 & 75.98 & 14.293 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nominal second-window example already fails both tests. For a strict
+check, take $f=0.059$ and $P=14.27\hours$ in consistent time units. Since
+$\sin x\le x$ for $x\ge0$ and $\pi<22/7$,
+\begin{equation}
+  a\,\frac{22}{7}\left(\frac f2+\frac{2T}{P}\right)+r<R
+  \quad\Longrightarrow\quad \overline p_0>f.
+\end{equation}
+This inequality holds at $a=104.78\km$ and also at $a=72\km$ with $f=0.10$.
+No discretization of phase enters the test.
+
+For equal-density spheres, Kepler's law gives
+$\rho=3\pi a^3/[G_{\rm N}P^2(R^3+r^3)]$. The nominal example implies
+$8.04\,\mathrm{g\,cm^{-3}}$, above the $0.8$--$5.5\,\mathrm{g\,cm^{-3}}$ range used in the DR4 analysis
+\cite{gaia}. This prompted a subsequent check at $72\km$, inside the original
+$70.23$--$139.33\km$ interval. It gives $2.61\,\mathrm{g\,cm^{-3}}$.
+Neither value measures Aeolia's density. The examples establish a failure
+for the stipulated family without claiming a joint fit to the astrometry.
+
+For the $4.30\km$ diameter and $14.27\hours$ period, the edge-on bound alone
+exceeds 5\% whenever
+\begin{equation}
+ a < \frac{R-r}{\sin(0.025\pi+2\pi T/P)}
+   \simeq 115.96\km .
+\end{equation}
+Thus, excluding just the two tested radii in the second window would still
+leave a continuum of counterexamples. Even larger separations can admit
+some fully hidden phases.
+
+\newpage
+\section{A network after hypothetical new astrometry}
+Suppose a future measurement restricts the moon's projected cross-track
+displacement from the primary to $[-91,-85]$ or $[65,73]$ km. Assume the
+primary's total cross-track error, including reflex displacement relative to
+the reference track, is within $\pm1\km$. The set to cover is then
+\begin{equation}
+  S=[-92,-84]\cup[64,74]\quad(\mathrm{km}),\qquad
+  S\subseteq\bigcup_{i\in Q}[y_i-h,y_i+h].
+  \label{eq:cover}
+\end{equation}
+Here $Q$ contains qualified recordings at offsets $y_i$. The assumed
+half-width $h$ must hold through motion, exposure, timing and chord
+constraints. We have no empirical guarantee of this width.
+
+At $h=1\km$, the total length of $18\km$ requires at least nine stations.
+Use 2 km steps from $-91$ to $-85$ km and from 65 to 73 km to attain this minimum.
+To survive any one loss every point needs double coverage. Integrating
+multiplicity gives a minimum of 18, attained by duplicating these nine sites
+at the same offsets. With full coverage, suppose the probabilities of model
+tails, regional outage and missed signal under valid conditions are bounded
+by 1\%, 2\% and 1\%, respectively. The union bound then gives
+$p_0\le0.04$ without assuming independent sites. A gap leaves only $p_0\le1$
+at the least favourable position.
+
+\begin{table}[h]
+\centering
+\caption{Simulated layouts with $h=1\km$. The 28 allowed offsets in km are
+the integers from $-92$ to $-83$ and 64 to 74, plus $-71$ to 49 in steps of
+20. All six-station worst-case miss bounds are 100\%.}
+\label{tab:plans}
+\medskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Layout criterion & Mean, 6 & Mean, 9 & Miss bound, 9 \\
+\midrule
+Maximize weaker mode, unrestricted & 83.33\% & 100\% & 4\% \\
+Maximize mean, unrestricted & 83.33\% & 100\% & 4\% \\
+Regular array, weaker mode & 50.00\% & 20.83\% & 100\% \\
+Regular array, mean & 50.00\% & 50.00\% & 100\% \\
+Regular or half-step stagger, mean & 83.33\% & 98.44\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each layout we integrate the covered union over equally weighted
+modes, uniform displacement within a mode and an independent uniform
+$\pm1\km$ shift shared by all stations. Optimizing the weaker mode may
+reduce the mean. The stagger adapts an Arrokoth strategy \cite{buie}.
+Balanced subteams share a pitch with starts offset by a half-integer number
+of pitches. Requiring exactly half a pitch limits the best mean to 50\%
+at either budget. Unrestricted mean optimization ties full coverage at nine.
+
+\paragraph{Station loss.}
+Reserving 50 m for position error gives $h=0.95\km$, requiring at least
+$5+6=11$ sites even with continuous placement. On the simulated grid each
+of the 20 integer points in $S$ can be covered only by its own A or B
+station. Other centres are at least $0.9995\km$ away. One per point covers
+$S$, giving exact minima of 20 without loss and 40 to survive one loss.
+Dropping any of the 20 A stations breaks coverage. Its B standby restores
+the 4\% bound only with a usable recording. Losing both leaves a gap.
+
+\paragraph{Sensitivity to orbital phase.}
+With uniform phase, static equatorial DR4 orbits, combined area radii and
+shared shifts of $-10,0,10$ km weighted $1:2:1$, the nine targeted offsets
+miss 85.08\% and 68.28\% of cases in the two branches. The corresponding
+regular array for the weaker mode misses 76.06\% and 11.15\%. These estimates
+assume perfect detection outside the primary stripe and none inside it.
+
+\newpage
+\section{What the observations establish}
+\paragraph{Archived contacts.}
+We projected the 7 November 2006 Kalliope event from the NASA PDS archive
+\cite{pds} (sequence 996) onto the sky plane and subtracted the tabulated motion.
+Algebraic fits of an ellipse to seven complete primary chords and a circle
+to eight Linus chords, weighting video five times visual timings, gave a
+Linus diameter of $32.6\km$ ($32.9\km$ with equal weights).
+The published value is $33\pm3\km$ \cite{soma}. The fitted separation and
+position angle were 244.7 mas and $316.6^\circ$, compared with
+$246\pm11$ mas and $313.8^\circ\pm2.7^\circ$. The angle differs by
+$2.8^\circ$ and the star was a close double. This development case tests
+contact reconstruction. In 1,227 held-out events from 2023, no structured
+recording interval established continuity. All decisions were abstentions,
+including seven satellite-flagged events. This gives no estimate of the
+false-exclusion rate for qualifying networks.
+
+\paragraph{Injection and transfer.}
+We placed 10,240 synthetic dips into 13 off-event 20 s blocks of 24 August
+2023 Quaoar photometry \cite{quaoar,data}. Each of 40 combinations of series,
+diameter, impact parameter and stellar fraction received 256 random placements.
+A strip diffraction model at 550 and 700 nm includes source blur and integration
+over one cadence, following SORA \cite{sora}. A fixed box search received
+only times and fluxes. It required at least two frames, depth above 18\% and
+a score above six nominal noise units. The peak time had to match within
+the largest of one cadence, 0.1~s and 20\% of the chord duration.
+
+At 0.101~s cadence it matched 231 of 256 central, full-light
+$4.30\km$ dips, versus 15 at 0.9 radius and three with half the light.
+At 1 s cadence the central case scored zero. The simultaneous one-sided
+95\% binomial lower limit for 231 matches is 83.4\% after Bonferroni
+correction, conditional on placement in these fixed blocks. No blank triggered.
+On 11 additional clips from seven other dates, matches fell to 17/1,408
+for $4.30\km$ and 388/1,408 for $26.66\km$. One blank triggered and its
+clip supplied 13 small matches. Repeated placements cannot establish field
+sensitivity or a network false-alarm rate.
+
+\paragraph{Prospective decision.}
+There are no confirmed stations or usable returns at the 12 December 2026
+UTC forecast freeze. The proposed recording window is 00:36:00--00:40:01 UTC,
+inside the wider $\pm600\secs$ proof interval. The screening targets of
+40 Hz, clock errors at most 5 ms and per-frame signal-to-noise ratio at
+least ten still require injection tests. Cloud, gaps and uncalibrated runs
+earn no coverage.
+Candidates or unresolved blends require independent review. Even clean
+nulls leave the original family unrejected. Relative astrometry excluding
+conjunction or joint observations at a different phase could change this result.
+
+\smallskip
+{\small\noindent
+Data from ESA's \emph{Gaia} mission were processed by DPAC, funded by national
+institutions including those participating in the Gaia Multilateral Agreement.\par}
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{event} GaiaMoons, \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{(396) Aeolia, event 111926}, JPL79, updated 6 August 2026.
+\bibitem{dr4data} ESA, Gaia DR4, \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/}{Astrometric satellite detections} and \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/}{physical models}, minor planet 396.
+\bibitem{gaia} Gaia Collaboration, P. Tanga et al. (2026), \href{https://arxiv.org/abs/2612.04628v1}{arXiv:2612.04628v1}, small-body epoch astrometry.
+\bibitem{buie} M. W. Buie et al. (2020), \emph{AJ} \textbf{159}, 130. \doi{10.3847/1538-3881/ab6ced}.
+\bibitem{pds} D. Herald et al. (2024), \emph{Asteroid Occultations V4.0}, NASA PDS. \doi{10.26033/ehqs-jp27}.
+\bibitem{soma} M. S\^oma et al. (2008), \emph{Proc. IAU Symp.} \textbf{248}, 130--131. \doi{10.1017/S1743921308018875}.
+\bibitem{quaoar} G. Margoti et al. (2026), \emph{ApJ} \textbf{1008}, 159. \doi{10.3847/1538-4357/ae907e}.
+\bibitem{data} G. Margoti et al. (2026), Quaoar light curves, v1, Zenodo. \doi{10.5281/zenodo.21185812}.
+\bibitem{sora} A. R. Gomes-J\'unior et al. (2022), \emph{MNRAS} \textbf{511}, 1167--1181. \doi{10.1093/mnras/stac032}.
+\end{thebibliography}
+\endgroup
+\end{document}
