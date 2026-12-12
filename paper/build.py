@@ -47,6 +47,8 @@ def compile_bundle(bundle, dest, engine, offline):
             subprocess.run(cmd, cwd=dest, env=env, check=True)
     else:
         cmd = [engine, "--keep-logs"]
+        if bundle_path := env.get("SECOND_SHADOW_TEX_BUNDLE"):
+            cmd.extend(["--bundle", str(Path(bundle_path).resolve())])
         if offline:
             cmd.append("--only-cached")
         subprocess.run(cmd + ["main.tex"], cwd=dest, env=env, check=True)

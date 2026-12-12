@@ -77,3 +77,18 @@ Use a private file in place of the blank coverage form. The second command print
 ## Independent paper check
 
 `python3 paper/check.py` checks the single-file LaTeX archive and every citation key. With pdfLaTeX and Poppler, use `python3 paper/check.py --texlive` to compile the extracted file in an isolated folder and inspect its fonts and pagination. It leaves the published rendering intact. The 40 Hz spacecraft test in the revised paper used the [published protocol](dips/forty/plan.md) and [Linux replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/48971486941).
+
+
+## Two predicted nights
+
+The [joint geometry](epochs/) has its own source pins and never edits the frozen prediction. Both commands below replay bounds using only the standard library. The last command checks malformed claims, adverse phase propagation and alternate poles.
+
+```sh
+python3 -m epochs.geometry --check
+python3 -m epochs.check
+python3 -m unittest epochs.test_joint -v
+```
+
+The independent reading packet `20c3c865d6e9b83486465bca170494f6d17f1ecfc97b2735b92c7989b4727081` flagged ambiguity about depth ordering and sensitivity beyond the timing assumption. The revision `f91048ed46b75ea5eeb89c5efd96e8b2c9286bd6ca22fecebd3981067358cad9` clarifies projected overlap and tests a 530 s perturbation. The local packet identifiers describe review history. The public replays take only files in this checkout. Empirical propagation errors are unknown.
+
+For TeX builds with an existing local Tectonic resource bundle, set `SECOND_SHADOW_TEX_BUNDLE` to its absolute path and run `python3 paper/build.py --engine tectonic --offline`.

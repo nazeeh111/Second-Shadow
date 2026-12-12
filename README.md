@@ -10,6 +10,8 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 [Open the Aeolia observer map and UTC field sheet](https://nazeeh111.github.io/Second-Shadow/). The map shows simulated positions and backup transects. The sheet is printable and makes no network requests for map tiles.
 
+**[Would a second night help?](epochs/README.md)** The December 30 IOTA India prediction falls near 33 half orbits after the first event for the longer-period small Gaia model. Even allowing a 20-minute search on each night, a fixed orbit can keep the projected disk inside the primary on both nights for 7.06% of uniform starting phases. The two-night calculation is separate from the unchanged December 21 forecast.
+
 ## Check the result
 
 Use Python 3.14. The core runs offline with the standard library.

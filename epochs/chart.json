@@ -1,0 +1,16 @@
+{
+  "body": "(396) Aeolia",
+  "source": "https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/",
+  "chart": "https://iota-india.in/media/vbl-oEn1h9ZZf7wt/30-dec-26-396-aeolia-c97c3e80.png",
+  "checked_utc": "2026-12-12",
+  "prediction_label": "2026 Oct 13.6",
+  "star": "TYC 1340-02064-1",
+  "astrometric": "06 29 39.2781 +21 33 02.461",
+  "span": ["2026-12-30T20:30:00Z", "2026-12-30T20:45:00Z"],
+  "half_window_s": 600,
+  "sensitivity": {
+    "sightline_deg": ["2.0", "2.5"],
+    "phase_slip_s": 180,
+    "period_h": ["14.291", "14.295"]
+  }
+}

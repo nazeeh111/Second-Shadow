@@ -31,8 +31,9 @@ For the predicted 21 December 2026 occultation by (396) Aeolia, we require a
 miss probability of at most 5\% for every allowed orbit. In one edge-on case
 the secondary silhouette stays inside the primary for the full search window
 over 11.00\% of uniformly distributed starting phases. Even perfect spatial
-coverage fails this requirement. We give the conditional station counts for
-a hypothetical tighter orbit constraint. In a paired test on ground
+coverage fails this requirement. A second predicted event still leaves
+7.06\% of phases hidden on one allowed orbit. We also test a
+hypothetical tighter orbit constraint. In a paired test on ground
 photometry near 40 Hz, recovered dips at $1\km$ impact fell from 1,024
 to 681 out of 1,024 when only half the target light was occulted.
 The available evidence supports an exploratory search only.
@@ -147,6 +148,61 @@ exceeds 5\% whenever
 Thus, excluding just the two tested radii in the second window would still
 leave a continuum of counterexamples. Even larger separations can admit
 some fully hidden phases.
+
+\newpage
+\section{Would a second night suffice?}
+The first forecast is unchanged. For a separate calculation, take the
+IOTA India prediction for TYC 1340-02064-1 on 30 December \cite{india}.
+Center a second $\pm600\secs$ window at 20:37:30 UTC, the midpoint of
+its 20:30--20:45 UT chart span. This convention covers the chart with
+150 s extra on each side. It gives $\Delta=849{,}553.8\secs$ between
+centers. The two astrometric star directions, treated as fixed in a
+common frame, differ by $2.19836^\circ$. Propagate one unknown phase
+across both events under constant circular motion.
+
+Measure angles in half turns. Opposite vectors give the same containment
+test. Let $q$ be the acute angle of the two star axes divided by $\pi$,
+$\tau=\arcsin((R-r)/a)/\pi$, $h=2T/P$ and
+$d=\min_m|2\Delta/P-m|$ over integers $m$. For $q\le d$ and
+$2\tau+q<1/2$, the largest fraction of initial phases giving continuous
+containment on both nights, over all fixed poles and senses, is
+\begin{equation}
+ L=\max\{0,\,2(\tau-h)-d+q\}.
+\end{equation}
+
+\paragraph{Proof.}
+The scalar product of the unit radius vector with a sight line is a
+sinusoid with amplitude at most one. Its absolute value must exceed or
+equal $\cos(\pi\tau)$. In a circle of circumference one, each complete
+window admits at most one arc of length at most $2(\tau-h)$ when
+$\tau>h$. Otherwise its measure is zero. The arcs are shorter than a
+semicircle, so a positive intersection is a single arc of length $w$.
+Choose one phase in this intersection for the first night and another
+for the second. Varying these phases and the times in their windows
+allows every unfolded angular difference from $d$ to $d+w+2h$ in the
+direction of increasing separation. The triangle inequality for
+unoriented lines bounds the folded angle by $2\tau+q$. The interval
+cannot reach $1/2$, so $d+w+2h\le2\tau+q$. A plane containing both
+star axes attains the bound by choosing the sense with centers $d-q$
+apart. The pole is fixed before drawing the phase.
+
+\paragraph{Aeolia.}
+For the smaller DR4 branch at $14.293\hours$ the advance is 33 half
+turns plus $3.84524^\circ$. The single-window fraction is 7.9726\%.
+The joint maximum is 7.0577\%. Treating the phases as independent
+would instead give 0.64\%. Even at $70.23\km$ in the $14.27\hours$ GaiaMoons case,
+$L=5.1701\%$. These are lower bounds on missing a separate dip.
+Zero containment for some other models does not establish sensitivity.
+
+As a stress test, vary the longer period over 14.291--14.295 h, the star
+angle over $2^\circ$--$2.5^\circ$ and the inter-epoch phase error by up to
+180 s of motion. Intersecting the arcs over those ranges still leaves
+5.37\% of phases. This narrow period range has no confidence assignment.
+A separate check uses forward sine inequalities. Differential light time
+and orbital evolution must fit the assumed phase allowance. We lack a
+measured bound on these effects. A hypothetical additional 530 s of
+motion at the nominal inputs reduces this particular fraction to 4.9976\%.
+Longer windows and pole constraints require fresh analysis.
 
 \newpage
 \section{A network after hypothetical new astrometry}
@@ -388,8 +444,8 @@ Data from ESA's \emph{Gaia} mission were processed by DPAC, funded by national
 institutions including those participating in the Gaia Multilateral Agreement.\par}
 \begingroup
 \small
-\begin{thebibliography}{13}
-\setlength{\itemsep}{1pt}
+\begin{thebibliography}{14}
+\setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
 \bibitem{event} GaiaMoons, \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{(396) Aeolia, event 111926}, JPL79, updated 6 August 2026.
 \bibitem{dr4data} ESA, Gaia DR4, \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/}{Astrometric satellite detections} and \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/}{physical models}, minor planet 396.
@@ -404,6 +460,7 @@ institutions including those participating in the Gaia Multilateral Agreement.\p
 \bibitem{telemetry} STScI, \emph{Fine Guidance Sensor Data Handbook}, \href{https://hst-docs.stsci.edu/fgsdhb/chapter-2-fgs-data-products/2-1-engineering-telemetry-data}{Sec.~2.1, Engineering telemetry data}.
 \bibitem{bocc} D. Herald et al. (2016), \href{https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/B/occ}{CDS B/occ, Occultation light curves}, asteroid index, updated 8 July 2026.
 \bibitem{palomar} R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA PDS, Uranus occultation U0201, Palomar 508 cm, global time series v1.0. \doi{10.17189/1518621}.
+\bibitem{india} IOTA India, \href{https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/}{396 Aeolia and TYC 1340-02064-1}, 30 December 2026, chart dated 13 October 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -1,0 +1,404 @@
+{
+  "angle_unit": "half turn",
+  "decision": "ABSTAIN",
+  "denominator": 1000000000000,
+  "elapsed_tenths_s": 8495538,
+  "field_verified": false,
+  "records": {
+    "DR4.1.area_equivalent.1": {
+      "advance_mod_pi": [
+        412199021820,
+        412199021821
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 67,
+      "one_window": [
+        32313386773,
+        32313386774
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "DR4.1.area_equivalent.2": {
+      "advance_mod_pi": [
+        21362438489,
+        21362438490
+      ],
+      "joint_maximum_full_containment": [
+        70576852808,
+        70576852809
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        79726188938,
+        79726188939
+      ],
+      "reverse_coplanar": [
+        46150648089,
+        46150648090
+      ],
+      "veto_by_containment": true,
+      "worst_phase_miss_is_one_witnessed": true
+    },
+    "DR4.1.primary.1": {
+      "advance_mod_pi": [
+        412199021820,
+        412199021821
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 67,
+      "one_window": [
+        32313386773,
+        32313386774
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "DR4.1.primary.2": {
+      "advance_mod_pi": [
+        21362438489,
+        21362438490
+      ],
+      "joint_maximum_full_containment": [
+        70576852808,
+        70576852809
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        79726188938,
+        79726188939
+      ],
+      "reverse_coplanar": [
+        46150648089,
+        46150648090
+      ],
+      "veto_by_containment": true,
+      "worst_phase_miss_is_one_witnessed": true
+    },
+    "DR4.2.area_equivalent.1": {
+      "advance_mod_pi": [
+        412199021820,
+        412199021821
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 67,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "DR4.2.area_equivalent.2": {
+      "advance_mod_pi": [
+        21362438489,
+        21362438490
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "DR4.2.primary.1": {
+      "advance_mod_pi": [
+        412199021820,
+        412199021821
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 67,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "DR4.2.primary.2": {
+      "advance_mod_pi": [
+        21362438489,
+        21362438490
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM1.1": {
+      "advance_mod_pi": [
+        460408069692,
+        460408069693
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 32,
+      "one_window": [
+        42116411554,
+        42116411555
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM1.2": {
+      "advance_mod_pi": [
+        460408069692,
+        460408069693
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 32,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM2.1": {
+      "advance_mod_pi": [
+        74585377248,
+        74585377249
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        60416776111,
+        60416776112
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM2.1.at_70.23": {
+      "advance_mod_pi": [
+        74585377248,
+        74585377249
+      ],
+      "joint_maximum_full_containment": [
+        51700700578,
+        51700700579
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        114072975467,
+        114072975468
+      ],
+      "reverse_coplanar": [
+        27274495859,
+        27274495860
+      ],
+      "veto_by_containment": true,
+      "worst_phase_miss_is_one_witnessed": true
+    },
+    "GM2.1.at_72.0": {
+      "advance_mod_pi": [
+        74585377248,
+        74585377249
+      ],
+      "joint_maximum_full_containment": [
+        47664942474,
+        47664942475
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        110037217363,
+        110037217364
+      ],
+      "reverse_coplanar": [
+        23238737755,
+        23238737756
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": true
+    },
+    "GM2.2": {
+      "advance_mod_pi": [
+        74585377248,
+        74585377249
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM3.1": {
+      "advance_mod_pi": [
+        460408069692,
+        460408069693
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 32,
+      "one_window": [
+        42116411554,
+        42116411555
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM3.2": {
+      "advance_mod_pi": [
+        460408069692,
+        460408069693
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 32,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM4.1": {
+      "advance_mod_pi": [
+        74585377248,
+        74585377249
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        60416776111,
+        60416776112
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    },
+    "GM4.2": {
+      "advance_mod_pi": [
+        74585377248,
+        74585377249
+      ],
+      "joint_maximum_full_containment": [
+        0,
+        0
+      ],
+      "nearest_half_turns": 33,
+      "one_window": [
+        0,
+        0
+      ],
+      "reverse_coplanar": [
+        0,
+        0
+      ],
+      "veto_by_containment": false,
+      "worst_phase_miss_is_one_witnessed": false
+    }
+  },
+  "scope": "full containment only",
+  "second_midpoint_convention": "2026-12-30T20:37:30+00:00",
+  "sensitivity_DR4_1_long": {
+    "common_inner_interval": [
+      -35717939571,
+      17989811471
+    ],
+    "floor": 53707751042,
+    "residual_span": [
+      -4141891105,
+      21870019205
+    ]
+  },
+  "sightline_separation_deg": [
+    2198358424711,
+    2198358424712
+  ]
+}
