@@ -6,7 +6,7 @@ jobs:
   records:
     if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 85
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -19,5 +19,12 @@ jobs:
           python3 -u dips/palomar/archive.py --fetch
           if test -f dips/palomar/inventory.json; then
             cmp dips/palomar/inventory.json .work/palomar/inventory.json
+          fi
+          git diff --exit-code
+      - name: Run the separate recorded-time comparison at the native and two averaged cadences
+        run: |
+          python3 -u dips/palomar/transfer.py
+          if test -f dips/palomar/results.json; then
+            cmp dips/palomar/results.json .work/palomar/results.json
           fi
           git diff --exit-code
