@@ -16,8 +16,7 @@ jobs:
           python-version: '3.14'
       - name: Count records without printing any station details
         run: |
-          python3 catalog/scope.py --fetch
-          if test -f catalog/catalog.json; then
-            cmp catalog/catalog.json .work/catalog/catalog.json
-          fi
+          python3 catalog/test_scope.py -v
+          python3 catalog/scope.py --fetch --check
+          cmp catalog/catalog.json .work/catalog/catalog.json
           git diff --exit-code

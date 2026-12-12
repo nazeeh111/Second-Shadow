@@ -1,0 +1,80 @@
+{
+  "2024_2025": {
+    "20": {
+      "both": 622,
+      "duration": 5341,
+      "samples": 667
+    },
+    "240": {
+      "both": 0,
+      "duration": 50,
+      "samples": 0
+    },
+    "241": {
+      "both": 0,
+      "duration": 41,
+      "samples": 0
+    },
+    "entries": 7705,
+    "max_centiseconds": 457320,
+    "max_samples": 5985
+  },
+  "all": {
+    "20": {
+      "both": 1122,
+      "duration": 8889,
+      "samples": 1195
+    },
+    "240": {
+      "both": 0,
+      "duration": 114,
+      "samples": 0
+    },
+    "241": {
+      "both": 0,
+      "duration": 104,
+      "samples": 0
+    },
+    "entries": 12558,
+    "max_centiseconds": 457320,
+    "max_samples": 6137
+  },
+  "canonical_sha256": "f40e2909a1d4a128efb67134682cc63a16efe8d8d8728856f023153cae9154d3",
+  "field": "ABSTAIN",
+  "field_credit": false,
+  "kalliope_proxy": {
+    "20": {
+      "both": 0,
+      "duration": 0,
+      "samples": 0
+    },
+    "240": {
+      "both": 0,
+      "duration": 0,
+      "samples": 0
+    },
+    "241": {
+      "both": 0,
+      "duration": 0,
+      "samples": 0
+    },
+    "entries": 0,
+    "max_centiseconds": null,
+    "max_samples": null
+  },
+  "pds_proxy": {
+    "entries": 827,
+    "events": 1227,
+    "events_with_proxy": 662,
+    "flagged": 7,
+    "flagged_with_proxy": 7,
+    "matched_keys": 659,
+    "matched_pass_240": 0,
+    "matched_pass_241": 0,
+    "no_positive_number": 1,
+    "same_day_repeated_keys": 3
+  },
+  "pds_sha256": "751e562971b7f4ba5dd90880c305eef5737c7c173bfad7d66d56d0c50bbfc169",
+  "protocol_sha256": "b812202c2f0d0e36084fabb363a90ee8438aa0705fc6f0b99c3e3b62de9495e4",
+  "scope": "metadata_only"
+}

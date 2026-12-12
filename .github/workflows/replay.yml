@@ -19,6 +19,7 @@ jobs:
           python3 checker.py
           python3 paper/check.py
           python3 replay_event.py
+          python3 catalog/test_scope.py -v
           python3 tests.py
           python3 planner.py > /dev/null
           python3 packet.py
