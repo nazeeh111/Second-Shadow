@@ -1,0 +1,17 @@
+# Small-moon sensitivity audit
+
+Frozen before scoring this extension. This is a diagnostic follow-up to the disclosed Quaoar results. No forecast, likelihood, core width, return rule, exclusion decision or baseline detection threshold changes. The same photometry cannot be relabeled as untouched data.
+
+## Question
+
+Does representing a 4.30 km satellite by a straight opaque strip change conditional recovered counts relative to a circular opaque obstacle? Inspect the central chord, the 1 km core boundary and a grazing chord at 0.9 radii. Keep every cell. No extrapolation to other diameters or the full orbit family.
+
+* Use the original two unchanged public light curves and the identical 20 s block selector. Exposure equals median sampling interval for these two series. No resampling the flux or manufacturing a 40 Hz light curve from those data.
+* Compare the previous strip model (including its three-point blur) with scalar Fresnel diffraction by a circle including a uniform circular stellar image of radius 50 m. Set the two wavelength samples to 550 and 700 nm with equal weight. Retain 14.5 km/s, 2.2023 au, a full-system drop of 1.3 mag and affected fractions of 1 or 1/2. This tests the two forward models as packages. A half-depth trial represents one component with the other fully visible. It cannot model a second occultation of that component.
+* Each recording and impact parameter uses 256 independent uniform block and time draws (3–17 s), paired across optics and flux fractions. Use Python Random seeded with 39620261221. Run the unchanged detector in isolation, exposing only relative timestamps and normalized flux in shuffled order. Require its unique top peak within max(one cadence, 0.1 s) of truth. Each blank block is evaluated once. Count blank alarms, gains and losses as well as raw recoveries.
+* Use simultaneous one-sided 95% exact binomial lower limits with Bonferroni over 24 injection cells, conditional on random location in these fixed recordings. Pairing does not invalidate the union bound. Even 256 successes in a cell cannot establish 99% recovery here. There is no numerical integration error allowance in this probability statement.
+* Validate the circle field independently against area quadrature, check the on-axis unit intensity and compare two integration resolutions. Report changed classifications for a finer grid. Treat the numerical comparison as sensitivity analysis. No model is a certified representation of light at a real station.
+* As a separate diagnostic, report 20 and 25 ms exposures at 40 Hz over uniformly spaced shutter offsets. These are noiseless calculations only. At 20 ms the duty cycle is below the 90% screen. A session requires both a high enough cadence and sufficient open-shutter time.
+* A private rehearsal may use a continuous, independently verified, correctly time-tagged baseline from the actual field and instrument. Use full-window searches and both signs of the 5 ms absolute offset. A private replay must never convert its results into an exclusion or authorize checking the observer attestations. Preserve negative controls and every failure.
+
+The geometric witness in [the original decision](../../RESEARCH.md) is sufficient regardless of these outcomes. Brightening inside a primary event or diffraction alone remains outside the statistic. For simultaneous primary and secondary light loss, unresolved blends, unmodeled source structure, weather, unknown clock or shutter behavior, or missing data, refer for review and abstain.
