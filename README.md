@@ -32,13 +32,15 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 | Question | Result |
 |---|---|
 | Does the historical reconstruction recover a known moon? | [Eight Linus chords](archive.md) give 32.6 km, compared with 33 ± 3 km published. |
-| Can archived misses certify a null? | [All 1,227 held-out events](data/archive.json) lacked structured recording windows. No exclusions were issued. |
+| Can archived misses certify a null? | [All 1,227 held-out events](data/archive.json) lacked structured recording windows. [None of 12,558 VizieR entries](catalog/README.md) documents 241 s at 40 Hz. No exclusions were issued. |
 | Does the detector work on real noise? | [10,240 blinded injections](dips/README.md) show sensitivity to cadence, grazing chords and stellar dilution. [Seven other dates](dips/transfer/results.json) showed poor transfer. |
 | Would a tighter orbit help? | [Matched comparisons](RESEARCH.md#what-measurement-could-change-the-decision) show when nine ideal stations suffice. A detection-first design ties that result. |
 
 A [follow-up diffraction audit](dips/disc/README.md) compares an opaque disk against the strip approximation on the same disclosed noise. At the simulated 1 km boundary the disk recovered 212 of 256 full-light injections on the faster camera. Try the [private rehearsal](dips/disc/README.md#private-camera-rehearsal) on a quiet baseline from your own camera.
 
 The [40 Hz spacecraft test](dips/forty/README.md) replays 15,360 blinded injections. Recovery of every long-window trial gives a simultaneous lower limit of 97.62% on just two usable blocks. No ground camera receives credit.
+
+In the [ground cadence comparison](dips/palomar/README.md), averaging five samples on the same eight Palomar windows gave about 40 Hz. At 1 km impact, the detector matched 1,024 of 1,024 full-light dips and 681 with half the light. All eight unmodified native windows triggered an alarm. These results apply to the declared injections on this single record.
 
 The [Arrokoth campaign replay](comparison/README.md) recovers the published rounded 3% and 14% null probabilities with different rules for a single short chord. At nine simulated Aeolia stations, maximizing two-chord coverage yields 52.08% probability of two hits but sacrifices the worst-case guarantee.
 

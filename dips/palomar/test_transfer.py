@@ -1,9 +1,38 @@
 """Check the selection and paired exposure rule without downloading a light curve."""
 
+import json
 import math
 import unittest
 
+from check import HERE, floor, inspect
 from transfer import DEPTH, GROUPS, average, clean, plan, qualify, stream
+
+
+class Controls(unittest.TestCase):
+    def setUp(self):
+        self.report = json.loads((HERE / "results.json").read_bytes())
+        self.original = json.loads((HERE / "inventory.json").read_bytes())
+
+    def test_retains_original_failure(self):
+        self.original["windows"]["eligible"] = [2]
+        with self.assertRaisesRegex(ValueError, "retroactive"):
+            inspect(self.report, self.original)
+
+    def test_night_and_alarms(self):
+        self.report["groups"]["1"]["alarms"] = []
+        with self.assertRaisesRegex(ValueError, "alarm"):
+            inspect(self.report, self.original)
+
+    def test_wrong_duty_and_detector_bound(self):
+        self.report["absolute_time_verified"] = True
+        with self.assertRaisesRegex(ValueError, "domain"):
+            inspect(self.report, self.original)
+        self.assertTrue(floor(0, 0))
+        self.assertTrue(floor(1024, 994268))
+        self.assertFalse(floor(1024, 994269))
+        self.assertTrue(floor(12, 4489))
+        self.assertTrue(floor(681, 622843))
+        self.assertFalse(floor(681, 622842))
 
 
 class Transfer(unittest.TestCase):
