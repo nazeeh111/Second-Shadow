@@ -17,5 +17,9 @@ jobs:
       - name: Verify the source index and identify public product names
         run: |
           python3 -m unittest field.test_manifest -v
-          python3 -u -m field.manifest
+          python3 -m pip install --only-binary=:all: duckdb==1.4.3
+          python3 -m unittest field.test_regional -v
+          python3 -u -m field.regional --fetch
+          if test -f field/regional.json; then cmp field/regional.json .work/target/region/summary.json; fi
+          test -z "$(git status --porcelain)"
           git diff --exit-code
