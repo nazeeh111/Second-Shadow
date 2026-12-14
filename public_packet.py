@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "docs"
 PROJECT = "https://github.com/nazeeh111/Second-Shadow"
-SNAPSHOT = "967e14dea5078ca70cdd97939ff669c706dd3f8d"
+SNAPSHOT = "d47f8415e1ce4641970605460bca925fcf46ab84"
 
 
 def public_files():

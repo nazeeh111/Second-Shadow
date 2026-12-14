@@ -94,6 +94,10 @@ Neither reader licenses a field exclusion.
 
 Use the [full-window rehearsal](dips/disc/README.md#private-camera-rehearsal) before the event. Its sampling checker reports withheld data, including gaps and clouds. Its optional blind injection run uses the recorded exposure times. Keep its input, output and original video private. A rehearsal supplies no automatic negative evidence.
 
+## Stellar field and print packet
+
+Run `python3 -m field.handout` to verify the source and [printable checklist](docs/field-sheet.pdf). Use `python3 -m field.check` to verify the stellar identity relationships and nominal dilution from the aggregate records. See [the catalog replay](field/README.md) for twelve public source objects, a local-only finder and limits of the astrometry. Run `python3 dips/red/blends.py` to check every archived center and conditional recovery bound. The `--fetch` option on this last command downloads the CTIO source and repeats both detectors. Keep a completed log and chart private.
+
 ## Phase bound portability
 
 The first Linux replay agreed on the decision but differed at the last bit of two reported fractions. For the archived decimal inputs the planner now sums the first 14 nonnegative terms of the inverse sine series in rational arithmetic. For `x ≤ 1/4` the omitted tail is at most `x^29/(1−x²)`, since each coefficient is at most one. The calculation uses 3.141592653589793239 as an upper bound on π and rounds each nonnegative phase fraction down to 14 decimal places. The checker independently bounds the sine of each positive endpoint from above through degree 13. The original forecast, independent 10% witness and site decisions are unchanged.

@@ -48,6 +48,8 @@ In the [ground cadence comparison](dips/palomar/README.md), averaging five sampl
 
 At [Cerro Tololo](dips/red/README.md) the 100 Hz detector matched every full-light injection and 849 of 1,024 half-light injections. All 175 misses fell in two windows that also triggered without an injection. In 166 of those misses the detector returned exactly the original peak time. Both windows remain in the analysis.
 
+In the [eight-fraction follow-up](dips/red/README.md#which-star-disappeared), both detector implementations agreed on 8,197 returned peak times or absences. The assumed G-band dilution left every bright-source placement detectable but none when only the faint candidate disappeared. The flux, motion and effective aperture at the real event require verification.
+
 The [Arrokoth campaign replay](comparison/README.md) recovers the published rounded 3% and 14% null probabilities with different rules for a single short chord. At nine simulated Aeolia stations, maximizing two-chord coverage yields 52.08% probability of two hits but sacrifices the worst-case guarantee.
 
 The [Gaia DR4 analysis](gaia/README.md) retains both wobble periods and both size branches. The [decision protocol](protocol.md) keeps shared errors common across stations. Missing, cloudy or uncalibrated recordings provide no negative evidence.
