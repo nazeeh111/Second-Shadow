@@ -1,0 +1,85 @@
+{
+  "action": "ABSTAIN",
+  "blend_cleared": false,
+  "complete_cone": false,
+  "files": {
+    "NssResolvedPairSupp_5313_001_001.parquet": {
+      "bytes": 59527,
+      "sha256": "8ca85b5ac56ee00507211676a0ca0cf46766ce35234b7e3e8dd4daf65643d0b9"
+    },
+    "NssResolvedPair_5313_001_001.parquet": {
+      "bytes": 6009265,
+      "sha256": "ea08eb57ba27866a0066db3ed2b45762d59dc6f46935f2fe753f0295bb70815b"
+    },
+    "OpticalPair_5313_001_001.parquet": {
+      "bytes": 123799,
+      "sha256": "9d0e386696f8c99d87b78a1fbda12394b24580003758d3a5c292a0adab0b2150"
+    }
+  },
+  "pair_index": "fe91b25903c8d4aa30ba4a8fced8c351e5ffc3837508c826f6f6e589b5fbfa2e",
+  "pair_tables": {
+    "NssResolvedPair": {
+      "records": [],
+      "total": 15982
+    },
+    "NssResolvedPairSupp": {
+      "records": [],
+      "total": 5
+    },
+    "OpticalPair": {
+      "records": [
+        {
+          "acceleration_flag": 0,
+          "both_candidates": false,
+          "digest": "fe971cdbae0a4f3d0d261597fc303e10fbaa732bf1b272dfd40c9fea264d6290",
+          "has_separation": true,
+          "primary": "probable",
+          "secondary": "additional",
+          "separation_mas_nearest_integer": 2588
+        }
+      ],
+      "total": 6039
+    }
+  },
+  "path_update": false,
+  "plan": "eb3d4e015f1008df92e8c88751ceefd9b1bb81373a782f6c3c90af6da96baa5d",
+  "regional": "6f77c6c4e3a680206188f26f6a319bb570a297e94098ae04e40c037f4cdfda3f",
+  "relations": [
+    {
+      "additional_ids": 1,
+      "other_candidate_in_list": false,
+      "pair_count": 1,
+      "relations": 1,
+      "rows_digest": "9dae19189c82ac95ffb6a374639dc42c7b7bd9c8a1e7bd5ac1e5d801849d67b4",
+      "self_reference": false,
+      "source": "probable"
+    }
+  ],
+  "stellar": {
+    "catalog_epoch": {
+      "absolute_seconds": 42.7161,
+      "cross_km": 242.6328,
+      "separation_mas": 416.4695
+    },
+    "g_ratio": 0.028101,
+    "linear_at_event": {
+      "absolute_seconds": 35.9461,
+      "cross_km": 80.013,
+      "separation_mas": 330.1424
+    },
+    "other_star_light_fraction": 0.027333,
+    "probable_star_light_fraction": 0.972667,
+    "quality": [
+      {
+        "astrometry_origin": "gaia_source_environment",
+        "unreliable_g": false,
+        "unreliable_motion": null
+      },
+      {
+        "astrometry_origin": "gaia_source_environment",
+        "unreliable_g": true,
+        "unreliable_motion": true
+      }
+    ]
+  }
+}
