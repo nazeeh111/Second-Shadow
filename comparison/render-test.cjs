@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","chords.html","chords.js","chord-data.js","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -72,6 +72,45 @@ async function main() {
     await check("first","83.33%");
     await page.locator("summary").click();
     assert.ok(await page.locator("details[open]").isVisible());
+    await page.getByRole("link",{name:/Observing packet/}).click();
+    assert.equal(await page.locator("svg circle").count(),9);
+    await page.getByRole("link",{name:"Compare dates",exact:true}).click();
+    await page.getByRole("button",{name:"Select all four"}).waitFor();
+    async function calendarShot(name,width,height) {
+      await page.setViewportSize({width,height});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name);
+      assert.equal(await page.locator(".position").count(),4);
+      assert.ok((await page.locator("aside").innerText()).includes("ABSTAIN"));
+      assert.equal(await page.locator("time").count(),4);
+      assert.equal(await page.locator(".position").evaluateAll(rows=>rows.some(r=>{
+        const v=r.querySelector(".value").getBoundingClientRect();
+        const t=r.querySelector("div").getBoundingClientRect();
+        return t.right>v.left+.5 || v.right>innerWidth;
+      })),false,"chart overflow");
+      await page.screenshot({path:resolve(dir,(live?"live-":"offline-")+name+".png"),fullPage:true});
+    }
+    await check("finding","Protrusion guaranteed");
+    assert.ok((await page.locator("#reason").innerText()).includes("12.47 km"));
+    await calendarShot("calendar",1200,960);
+    await page.getByText("Include quoted errors",{exact:true}).click();
+    await check("finding","Protrusion uncertain");
+    assert.ok((await page.locator("#reason").innerText()).includes("13.58%"));
+    await page.getByRole("button",{name:"Select all four"}).click();
+    await check("finding","Protrusion guaranteed");
+    await page.locator("#padding").focus();
+    await page.keyboard.press("End");
+    await check("slip","±180 s");
+    for(let n=0;n<34;n++)await page.keyboard.press("ArrowLeft");
+    await check("slip","±146 s");
+    await check("finding","Protrusion uncertain");
+    await calendarShot("calendar-stress",320,660);
+    await page.keyboard.press("ArrowLeft");
+    await check("slip","±145 s");
+    await check("finding","Protrusion guaranteed");
+    await page.locator("#period").selectOption("7088");
+    await page.getByRole("button",{name:"Keep first only"}).click();
+    await check("finding","Protrusion uncertain");
+    await calendarShot("calendar-single",390,800);
     await page.getByRole("link",{name:/Observing packet/}).click();
     assert.equal(await page.locator("svg circle").count(),9);
     assert.deepEqual(errors,[]);

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare four December predictions for asteroid Aeolia, keeping one unknown orbital phase across every date.">
+<meta name="color-scheme" content="light">
+<title>Which follow-up helps? · Second Shadow</title>
+<style>
+:root{--ink:#102e3a;--paper:#f8f7f2;--rule:#c5d2cd;--soft:#e7efeb;--sea:#00635d;--blue:#14485d;--amber:#8e3b10;--dim:#425d65}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 42px 46px}
+nav,.title,.tools,.status,.legend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px}
+nav{font-size:14px;border-top:5px solid var(--sea);padding:12px 0 21px}
+a{color:var(--sea);font-weight:650;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(34px,5.5vw,58px)/1.08 Georgia,serif;letter-spacing:-1.2px;margin:7px 0 11px}
+h2{font:normal clamp(24px,3vw,32px)/1.18 Georgia,serif}
+h3,legend,.stamp,.small{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--dim)}
+.title>div{max-width:810px}
+.lede{max-width:77ch}
+aside{background:#f8e9d9;border-left:4px solid #a95020;padding:10px 16px;margin:20px 0 24px;font-size:15px}
+aside b{color:var(--amber)}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+button{background:transparent;border:1px solid #79908d;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:14px;font-weight:640}
+button:hover{background:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b95318;outline-offset:3px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{margin-bottom:9px;padding:0}
+.tools{justify-content:start;align-items:end;gap:22px 36px}
+.toggle{display:flex;gap:4px}
+.toggle label{display:flex;position:relative;cursor:pointer}
+.toggle input{position:absolute;opacity:0;top:50%;left:20px;width:2px;height:2px}
+.toggle span{border:1px solid #79908d;border-radius:4px;padding:8px 13px;font-weight:620;font-size:15px;background:white}
+.toggle :checked+span{background:var(--ink);color:white;border-color:var(--ink)}
+.toggle :focus-visible+span{outline:3px solid #a74e17;outline-offset:3px}
+.slide{min-width:235px;flex:1;max-width:360px}
+.slide label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+output,.numbers,time,.value{font-variant-numeric:tabular-nums}
+output{font-weight:680;white-space:nowrap;color:var(--ink)}
+input[type=range]{width:100%;cursor:pointer;min-height:30px;display:block;margin:0}
+.hint{font-size:14px;line-height:1.45;color:var(--dim);margin:10px 0 22px}
+.uiblock{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr);gap:25px;align-items:stretch}
+.picker{padding-top:3px}
+.picker .title{margin-bottom:8px}
+.epochs{border-bottom:1px solid var(--rule)}
+.event{display:grid;grid-template-columns:24px 1fr auto;gap:5px 10px;align-items:center;padding:11px 8px;border-top:1px solid var(--rule);min-height:67px;cursor:pointer}
+.event:hover{background:white}
+.event:has(:checked){background:var(--soft)}
+.event input{width:19px;height:19px;margin:0;cursor:pointer}
+.event:has(:disabled){cursor:default}
+.event :disabled{cursor:default}
+.event small{display:block;color:var(--dim);font-size:13px}
+.event b{font-weight:680}
+.event time{font-size:15px;font-weight:650;color:var(--blue)}
+.status{background:var(--blue);color:#fff;padding:23px 24px;display:flex;gap:13px;justify-content:start;align-items:start;flex-direction:column;border-radius:4px}
+.status[data-certain="false"]{background:#5a3223}
+.status .small{color:inherit;opacity:.87}
+.status h2{font-size:30px}
+.status p{font-size:15px;line-height:1.52}
+#detail{border-top:1px solid #ffffff45;padding-top:13px;font-size:14px;width:100%;margin-top:auto}
+figure{margin:30px 0 0;border-top:1px solid var(--rule);padding-top:20px}
+select{font-size:14px;padding:7px 9px;background:white;border:1px solid #7d928f;border-radius:4px}
+.legend{font-size:13px;color:var(--dim);margin:10px 0}
+.chart{--left:116px;--right:77px;margin:17px 0 10px}
+.position,.scale{display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);align-items:center;min-height:35px;font-size:14px}
+.position .value{text-align:right}
+.scale{min-height:25px;font-size:12px;color:var(--dim)}
+.scale .ticks{display:flex;align-items:center;justify-content:space-between;position:relative;height:22px}
+.scale b{position:absolute;font-weight:500;transform:translateX(-50%)}
+.scale b:first-child{transform:none}
+.scale b:last-child{transform:translateX(-100%)}
+.position>div{height:22px;border-inline:1px solid #79918d;position:relative;background:linear-gradient(to right,#bbcdc6 1px,transparent 1px) 0 0/25% 100%,linear-gradient(#e5ebe7,#e5ebe7)}
+.position i{position:absolute;background:#78bcb4;height:100%;top:0}
+.position em{position:absolute;background:var(--ink);height:100%;border-inline:1px solid white;min-width:4px;top:0;transform:translateX(-50%)}
+.position[data-use="no"]{color:#687578}
+.position[data-use="no"] em{background:#58696f}
+.position[data-use="no"] i{background:#becac9}
+.position[data-use="no"]>span:first-child{text-decoration:line-through}
+figcaption,details{color:var(--dim);font-size:14px}
+details{border-top:1px solid var(--rule);padding-top:16px;margin:22px 0}
+summary{font-size:16px;color:var(--ink);font-weight:650;cursor:pointer}
+details p{max-width:83ch;margin:10px 0}
+footer{border-top:1px solid var(--rule);padding-top:14px;font-size:14px}
+footer a{display:inline-block;margin:5px 18px 3px 0}
+@media(max-width:760px){main{padding:18px 20px 28px}.uiblock{grid-template-columns:minmax(0,1fr);gap:18px}.status{padding:20px}.slide{flex-basis:100%;max-width:100%}.tools{gap:12px}h1{letter-spacing:-.6px}nav{font-size:13px;gap:8px 16px}.title{gap:12px}aside{font-size:14px}.toggle span{font-size:14px;padding:8px 11px}.chart{--left:91px;--right:65px}}
+@media(max-width:410px){main{padding-inline:14px}body{font-size:15px}.chart{--left:74px;--right:54px}.position{font-size:12px}.scale{font-size:11px}.event time{font-size:14px}.event{padding:10px 5px;gap:7px;grid-template-columns:21px minmax(0,1fr) auto}.event small{font-size:12px}.event b{font-size:14px}.status h2{font-size:26px}.toggle span{font-size:13px;padding:9px}.picker .title{gap:8px}}
+@media print{main{padding:0;font-size:10pt}nav,button{display:none}.status,.status[data-certain="false"]{color:#102e3a;border:1px solid #777;background:white}.status h2{font-size:20px}figure,.uiblock{break-inside:avoid}.event{min-height:55px}.chart{-webkit-print-color-adjust:exact;print-color-adjust:exact}.toggle :checked+span{color:black;background:white;border:2px solid black}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Observing packet</a><a href="chords.html">Try a station loss</a></nav>
+<header>
+<div class="stamp">(396) Aeolia · December 2026 · Geometry</div>
+<h1>Which follow-up helps?</h1>
+<p class="lede">If a moon hides inside the primary’s shadow, another date may expose it. For every allowed orbit, will the moon extend beyond the primary for at least one whole window?</p>
+</header>
+<aside><b>Field decision &nbsp;·&nbsp; ABSTAIN</b> &nbsp; Even an exposed moon can miss every telescope. These predictions cannot turn a clean recording into a family exclusion.</aside>
+<noscript><p>At nominal periods, adding December 23 suffices for the geometry test. With period ranges and no extra timing shift, all four are required. The <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/cadence">proof and schedule table</a> work without these controls.</p></noscript>
+<section id="calendar" hidden>
+<div class="tools">
+<fieldset><legend>Period assumption</legend><div class="toggle">
+<label><input type="radio" name="model" value="nominal" checked><span>Listed periods</span></label>
+<label><input type="radio" name="model" value="expanded"><span>Include quoted errors</span></label>
+</div></fieldset>
+<div class="slide"><label for="padding"><span class="small">Extra shift per event</span> <output id="slip" for="padding"></output></label>
+<input type="range" id="padding" min="0" max="180" step="1" value="0"></div>
+</div>
+<p class="hint">Start with ten minutes on each side of each reference. The slider allows the event time to shift independently. Every event shares one orbit and initial phase. The camera still needs verified UTC within 5 ms.</p>
+<div class="uiblock">
+<div class="picker">
+<div class="title"><h3>Reference times · UTC</h3><button id="all" type="button">Select all four</button></div>
+<div class="epochs">
+<label class="event"><input type="checkbox" checked disabled aria-label="December 21 fixed"><span><b>Dec 21</b> · First event<small>GaiaMoons 111926</small></span><time datetime="2026-12-21T00:38:16.2Z">00:38:16.2</time></label>
+<label class="event"><input type="checkbox" value="1" checked><span><b>Dec 23</b><small>GaiaMoons 111927</small></span><time datetime="2026-12-23T07:15:29Z">07:15:29</time></label>
+<label class="event"><input type="checkbox" value="2"><span><b>Dec 30</b> · Earlier<small>GaiaMoons 111934</small></span><time datetime="2026-12-30T15:57:13Z">15:57:13</time></label>
+<label class="event"><input type="checkbox" value="3"><span><b>Dec 30</b> · Later<small>IOTA India midpoint</small></span><time datetime="2026-12-30T20:37:30Z">20:37:30</time></label>
+</div>
+</div>
+<section class="status" aria-live="polite" aria-atomic="true" id="verdict">
+<div class="small" id="count"></div>
+<h2 id="finding"></h2>
+<p id="reason"></p>
+<p id="detail"></p>
+</section>
+</div>
+<figure>
+<div class="title"><h2>How far does the orbit turn?</h2>
+<label>Example <select id="period" aria-label="Illustrative nominal orbital period">
+<option value="14293">DR4 · 14.293 h</option><option value="7088">DR4 · 7.088 h</option>
+<option value="14270">GaiaMoons · 14.27 h</option><option value="14540">GaiaMoons · 14.54 h</option>
+</select></label></div>
+<div class="legend">Phase advance from Dec 21, folded every half turn · Shading shows the window</div>
+<div class="chart" id="chart"></div>
+<figcaption>The two ends represent the same alignment. Only relative motion is shown. No position angle is predicted. The example does not change the all-model calculation above.</figcaption>
+</figure>
+</section>
+<details><summary>What the geometry test leaves open</summary>
+<p>Protrusion means the projected distance between centers exceeds the difference of the radii. It does not imply two disjoint disks. The date that works can differ between orbits. No selected set guarantees disjoint disks across the whole family.</p>
+<p>Allowing each period to vary over its reported error is a separate stress test. It has no confidence level. An isolated instant of complete overlap refutes the guarantee for a whole window. A probability bound needs more evidence, such as continuous overlap for a verified range of starting phases.</p>
+<p>These are geocentric times or an explicit chart midpoint. The two December 30 predictions involve different stars. On December 23, GaiaMoons lists a 99% illuminated Moon 19.3° from the target. Recheck the live ephemeris, observing conditions, site access and actual equipment independently. Only the December 21 prediction has a field sheet.</p>
+</details>
+<footer><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/cadence">Read the proof</a>
+<a href="https://gaiamoons.imcce.fr/occ.php?p=111926">Dec 21</a>
+<a href="https://gaiamoons.imcce.fr/occ.php?p=111927">Dec 23</a>
+<a href="https://gaiamoons.imcce.fr/occ.php?p=111934">Dec 30 · Earlier</a>
+<a href="https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/">Dec 30 · Later</a>
+</footer>
+</main>
+<script src="calendar-data.js"></script>
+<script src="calendar.js"></script>
+</body>
+</html>

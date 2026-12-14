@@ -23,6 +23,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/guide-test/node_modules"
           export GUIDE_CHROME="$(command -v google-chrome)"
           node comparison/view-test.cjs
+          node cadence/view-test.cjs
           node comparison/render-test.cjs
           if [[ '${{ inputs.live }}' == 'true' ]]; then node comparison/render-test.cjs --live; fi
           sha256sum .work/guide/*.png

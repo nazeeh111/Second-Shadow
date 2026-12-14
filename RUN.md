@@ -96,3 +96,5 @@ For TeX builds with an existing local Tectonic resource bundle, set `SECOND_SHAD
 ## Additional December events
 
 [Compare the four predictions](cadence/README.md). This addition has no station list and never changes the field decision. Run `python3 -m cadence.compare --check` and `python3 -m cadence.check` for the continuous period analysis. Use `python3 -m unittest cadence.test_schedule -v` to check boundary and corrupted-evidence cases.
+
+Open [the interactive calendar](docs/calendar.html) directly in a browser. The assets work offline. Run `python3 -m cadence.export --check` and `node cadence/view-test.cjs` to check the browser data against the proof and exercise all 2,896 combinations of integer shifts and schedule settings.

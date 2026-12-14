@@ -48,7 +48,7 @@ The [Arrokoth campaign replay](comparison/README.md) recovers the published roun
 
 The [Gaia DR4 analysis](gaia/README.md) retains both wobble periods and both size branches. The [decision protocol](protocol.md) keeps shared errors common across stations. Missing, cloudy or uncalibrated recordings provide no negative evidence.
 
-**[Which follow-up is most informative?](cadence/README.md)** At the listed periods, December 23 is the only single follow-up in this set that guarantees the moon protrudes for a full analysis window on at least one date. Allowing period uncertainty changes the result. This is a projection test with no guaranteed detection.
+**[Compare the December dates](https://nazeeh111.github.io/Second-Shadow/calendar.html)** · [Verified bounds](cadence/README.md). At the listed periods, December 23 is the only single follow-up in this set that guarantees the moon protrudes for a full analysis window on at least one date. Allowing period uncertainty changes the result. This is a projection test with no guaranteed detection.
 
 ## Reuse and review
 
