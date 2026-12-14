@@ -19,6 +19,14 @@ CONTROL = (0, 1, 26, 27, 28)
 CTIO = "u14_ctio_400cm_880nm_counts-v-time_occult"
 SCHEDULE = "098931a559c0e3e31d7bc1d7a7ea8ee92d2a4265d810b5848d5358aa77899bdf"
 SURVEY = "ea7e95dbe6b1ac87e43169e09150ac5ec8cd435588c2c634a434ab701ba3e996"
+RESULT = "4c8e68ad57b6929af7e9b31a20ee7244ae678da9b9b37f0dec38a7fc5941058d"
+
+
+def published(data):
+    check(sha256(data).hexdigest() == RESULT, "different published masks or alarms")
+    return json.loads(data)
+
+
 N = 1024
 
 
@@ -242,9 +250,11 @@ def replay(records, masks, alarms):
 
     build()
     table = (ct.c_double * 8001)(*read(2)[1][1.0].data)
+    answers = []
     for b, x, f, j in schedule():
         v = scan(windows[b], table, -1 if x is None else x, f or 0)
         check(math.isfinite(v), "failed scan")
+        answers.append(v if v >= 0 else None)
         if x is None:
             check((v >= 0) == (b in alarms), "changed control")
         else:
@@ -253,8 +263,9 @@ def replay(records, masks, alarms):
                 "discrepancy on trial " + str(j),
             )
     print(
-        "Eight disjoint file inventories, five controls and all 2048 classifications recounted"
+        "Eight file inventories, five controls and all 2048 classifications recounted"
     )
+    return answers
 
 
 if __name__ == "__main__":
@@ -264,7 +275,7 @@ if __name__ == "__main__":
     opts = cli.parse_args()
     rec = controls()
     f = (WORK if opts.fresh else ROOT) / "result.json"
-    result = json.loads(f.read_bytes())
+    result = published(f.read_bytes())
     masks = verify(result)
     if opts.raw:
         replay(rec, masks, result["alarms"])

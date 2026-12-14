@@ -1,0 +1,7 @@
+# Did the largest peak move?
+
+This diagnostic follows the first blind run. The block IDs, trigger flags, localization masks and paired counts are now known. The earlier result stores no estimated peak times. Keep the original trigger criterion and placements unchanged. No further threshold, selection rule or operational decision will use these data.
+
+1. Repeat the same list with the unmodified isolated Python detector. Compare every returned time or absence with the independent C scan, which shares the fine diffraction integral. Require agreement to 1 ns of numerical representation. Use the original 100 ms inclusive threshold to classify hits.
+2. By file block and light fraction, report how many injected outcomes localized within 100 ms of the intended center, returned a different center or returned no peak. For each count separately, when the untouched block triggered, report how often the answer was exactly that control center within 1 ns or within 100 ms of the control center. Also report how often the control center itself was within 100 ms of the injected time, even when the returned peak changed.
+3. Repeat the summary treating potential coincidences with the original control as ambiguous. Count only the hits for which the control was either silent or would not match the injection time. This is a sensitivity count. Two peaks at the same time need not share a physical cause. Retain both alarm blocks, avoid conditioning on them being quiet and do not change any field claim.

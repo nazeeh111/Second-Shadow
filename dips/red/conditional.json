@@ -1,0 +1,99 @@
+{
+  "blocks": [
+    {
+      "control_trigger": true,
+      "draws": 202,
+      "fraction": 1,
+      "hits": 202,
+      "lower_ppm": 970774,
+      "upper_ppm": 1000000,
+      "window": 0
+    },
+    {
+      "control_trigger": true,
+      "draws": 203,
+      "fraction": 1,
+      "hits": 203,
+      "lower_ppm": 970916,
+      "upper_ppm": 1000000,
+      "window": 1
+    },
+    {
+      "control_trigger": false,
+      "draws": 187,
+      "fraction": 1,
+      "hits": 187,
+      "lower_ppm": 968467,
+      "upper_ppm": 1000000,
+      "window": 26
+    },
+    {
+      "control_trigger": false,
+      "draws": 216,
+      "fraction": 1,
+      "hits": 216,
+      "lower_ppm": 972642,
+      "upper_ppm": 1000000,
+      "window": 27
+    },
+    {
+      "control_trigger": false,
+      "draws": 216,
+      "fraction": 1,
+      "hits": 216,
+      "lower_ppm": 972642,
+      "upper_ppm": 1000000,
+      "window": 28
+    },
+    {
+      "control_trigger": true,
+      "draws": 202,
+      "fraction": 0.5,
+      "hits": 35,
+      "lower_ppm": 105930,
+      "upper_ppm": 259218,
+      "window": 0
+    },
+    {
+      "control_trigger": true,
+      "draws": 203,
+      "fraction": 0.5,
+      "hits": 195,
+      "lower_ppm": 905674,
+      "upper_ppm": 988603,
+      "window": 1
+    },
+    {
+      "control_trigger": false,
+      "draws": 187,
+      "fraction": 0.5,
+      "hits": 187,
+      "lower_ppm": 968467,
+      "upper_ppm": 1000000,
+      "window": 26
+    },
+    {
+      "control_trigger": false,
+      "draws": 216,
+      "fraction": 0.5,
+      "hits": 216,
+      "lower_ppm": 972642,
+      "upper_ppm": 1000000,
+      "window": 27
+    },
+    {
+      "control_trigger": false,
+      "draws": 216,
+      "fraction": 0.5,
+      "hits": 216,
+      "lower_ppm": 972642,
+      "upper_ppm": 1000000,
+      "window": 28
+    }
+  ],
+  "description": "Exploratory conditional on placement counts within five disclosed blocks",
+  "field_credit": false,
+  "masks_sha256": "4c8e68ad57b6929af7e9b31a20ee7244ae678da9b9b37f0dec38a7fc5941058d",
+  "simultaneous_confidence": 0.95,
+  "tails": 20
+}

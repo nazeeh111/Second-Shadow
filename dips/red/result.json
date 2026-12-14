@@ -1,0 +1,96 @@
+{
+  "action": "ABSTAIN",
+  "alarms": [
+    0,
+    1
+  ],
+  "cells": [
+    {
+      "by_window": [
+        [
+          0,
+          202,
+          202
+        ],
+        [
+          1,
+          203,
+          203
+        ],
+        [
+          26,
+          187,
+          187
+        ],
+        [
+          27,
+          216,
+          216
+        ],
+        [
+          28,
+          216,
+          216
+        ]
+      ],
+      "draws": 1024,
+      "fraction": 1,
+      "hits": 1024,
+      "lower_ppm": 994382,
+      "mask": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "by_window": [
+        [
+          0,
+          35,
+          202
+        ],
+        [
+          1,
+          195,
+          203
+        ],
+        [
+          26,
+          187,
+          187
+        ],
+        [
+          27,
+          216,
+          216
+        ],
+        [
+          28,
+          216,
+          216
+        ]
+      ],
+      "draws": 1024,
+      "fraction": 0.5,
+      "hits": 849,
+      "lower_ppm": 794751,
+      "mask": "bcfffffff7f6fb3e77faff8fffabbffffdfbf179f6f3dbff7ffd9fd7fbbffa3bcf9db96aedd79ffbdffdfbffe6ff7ff7fffff5fe7bb9f75ffdbfeffbfefbeef7fffffebff77ecfffff7fefdbdcff6ffbfffbfeefffffffaff7ff7bef9fffff7ffdbbdffffffbd7a5ffcdcf9b37edff77dbefb9acfdbfe5fff3ff6bfffefffeec"
+    }
+  ],
+  "clock": "7213338e05ee058c0bf42f3436fffc753867017a80fc663f02940f9bc0cd7877",
+  "controls": [
+    0,
+    1,
+    26,
+    27,
+    28
+  ],
+  "detector": "fcbddd851d9581dae7544d1e57c842828f6fd42b2952fcb1e2f1b978f4406d88",
+  "field_credit": false,
+  "paired": {
+    "both": 849,
+    "full_only": 175,
+    "half_only": 0,
+    "neither": 0
+  },
+  "product": "u14_ctio_400cm_880nm_counts-v-time_occult",
+  "schedule_sha256": "098931a559c0e3e31d7bc1d7a7ea8ee92d2a4265d810b5848d5358aa77899bdf",
+  "survey": "ea7e95dbe6b1ac87e43169e09150ac5ec8cd435588c2c634a434ab701ba3e996"
+}

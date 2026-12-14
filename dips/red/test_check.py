@@ -70,6 +70,24 @@ class Check(unittest.TestCase):
             with self.subTest(issue=issue), self.assertRaises(ValueError):
                 verify(d)
 
+    def test_checksum_rejects_same_counts(self):
+        from check import published
+        from survey import encode
+
+        data = published((ROOT / "result.json").read_bytes())
+        for change in ("bits", "alarms"):
+            changed = deepcopy(data)
+            if change == "bits":
+                cell = changed["cells"][1]
+                self.assertEqual(cell["mask"][-1], "c")
+                cell["mask"] = cell["mask"][:-1] + "5"
+            else:
+                changed["alarms"] = []
+            # Both deliberately incorrect results satisfy count-only tests.
+            verify(changed)
+            with self.assertRaisesRegex(ValueError, "published"):
+                published(encode(changed))
+
     def test_endpoints(self):
         for k in (0, 1, 120, 539, 802, 1011, 1023, 1024):
             q = lower(k, 1024, 16)
