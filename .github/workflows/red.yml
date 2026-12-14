@@ -1,0 +1,25 @@
+name: Audit near-infrared PDS windows independently of brightness
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  records:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Check records at all six prespecified observatory and event combinations
+        run: |
+          python3 dips/red/test_survey.py -v
+          python3 -u dips/red/survey.py --fetch
+          if test -f dips/red/survey.json; then
+            cmp dips/red/survey.json .work/red/survey.json
+          fi
+          sha256sum -c SHA256SUMS
+          git diff --exit-code

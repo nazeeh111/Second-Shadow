@@ -1,0 +1,34 @@
+{
+  "u149_lowell_180cm_890nm_counts-v-time_occult": {
+    "tab": "bb5b78f636c68e6b50c37da60ab78a4f",
+    "xml": "23789cbd270d7767e514303afe631875"
+  },
+  "u14_ctio_400cm_880nm_counts-v-time_occult": {
+    "tab": "7fc14689d7e35dd7751f9d0af6918b05",
+    "xml": "b75bba8418386a79a407809b5c4f9fb5"
+  },
+  "u14_lco_100cm_880nm_counts-v-time_occult_egress": {
+    "tab": "d85dbfd330716226bab71aa4495b9e01",
+    "xml": "5d61d10debafd8eb49807a6f3cd59297"
+  },
+  "u14_lco_100cm_880nm_counts-v-time_occult_ingress": {
+    "tab": "c06003f39746f12c5e85d1ec5df6986d",
+    "xml": "8654989b8968ff8f7c80cc2776cee659"
+  },
+  "u14_opmt_106cm_880nm_counts-v-time_occult": {
+    "tab": "b9840b8b0a1c83597bfec9e20ed0fe64",
+    "xml": "4dcfb6bbfea319b711850d936f43bec5"
+  },
+  "u14_teide_155cm_880nm_counts-v-time_occult_egress": {
+    "tab": "74ff6cac986fcb8778f0f8aec476e55e",
+    "xml": "a06726af5c2a58c8710cedcd3d0ea03b"
+  },
+  "u14_teide_155cm_880nm_counts-v-time_occult_ingress": {
+    "tab": "d13ae96016d1395f68ba2297bc47736a",
+    "xml": "6734507c177e65fcaec9352a6e4ae49b"
+  },
+  "u2_teide_155cm_880nm_counts-v-time_occult": {
+    "tab": "024de73d2d59464db7f20cdf21143436",
+    "xml": "c3472dbf2974444c1141b4930b203d8d"
+  }
+}
