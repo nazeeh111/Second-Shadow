@@ -73,6 +73,18 @@ class Field(unittest.TestCase):
                     cat.collect("dr3_neighbourhood", online=True, base=Path(tmp))
                 self.assertEqual(list(Path(tmp).iterdir()), [])
 
+    def test_tabledata(self):
+        raw = b'<VOTABLE><RESOURCE><INFO name="QUERY_STATUS" value="OK"/><TABLE><FIELD name="Source_ID"/><DATA><TABLEDATA><TR><TD>3378935816413954176</TD></TR></TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>'
+        self.assertEqual(cat.decode(raw, ["source_id"]), [{"source_id": cat.DR3}])
+        for fault in [
+            b"<html></html>",
+            raw.replace(b"OK", b"OVERFLOW"),
+            raw.replace(b"OK", b"ERROR"),
+            raw.replace(b"TABLEDATA", b"BINARY2"),
+        ]:
+            with self.assertRaises(ValueError):
+                cat.decode(fault, ["source_id"])
+
     def test_all_matches(self):
         s = fixture()
         b = dict(

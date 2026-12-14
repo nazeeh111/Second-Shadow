@@ -3,6 +3,8 @@
 import csv
 from hashlib import sha256
 import io
+import gzip
+from xml.etree import ElementTree as ET
 import json
 import math
 from pathlib import Path
@@ -20,6 +22,7 @@ DEC = 21.517733055555556
 SERVICES = {
     "ari": "https://gaia.ari.uni-heidelberg.de/tap/sync",
     "esa": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "aip": "https://gaia.aip.de/tap/sync",
 }
 COMMON = (
     "source_id ref_epoch ra dec pmra pmdec parallax ruwe ipd_frac_multi_peak "
@@ -119,10 +122,101 @@ def query(name, ids=()):
     return columns, sql, count
 
 
+def classify_response(raw):
+    # Allow only known status descriptions, never service text or raw values.
+    preface = raw[:25000].decode("utf-8", errors="ignore").lower()
+    keywords = [
+        "error",
+        "unsupported",
+        "invalid",
+        "query_status",
+        "not found",
+        "unauthorized",
+        "not available",
+        "not supported",
+        "unknown column",
+        "column",
+        "table",
+        "not exist",
+        "database",
+        "incorrect",
+        "failed",
+        "syntax",
+        "timeout",
+        "adql",
+        "busy",
+        "forbidden",
+        "unavailable",
+        "too many",
+        "overload",
+        "captcha",
+        "votable",
+        "html",
+        "maintenance",
+        "login",
+        "authenticated",
+        "gateway",
+        "archive",
+        "redirect",
+        "moved",
+        "temporary",
+        "read-only",
+        "access denied",
+        "cloudflare",
+        "deprecated",
+        "disabled",
+        "processing",
+        "format",
+    ]
+    print(
+        "Service indicators",
+        len(raw),
+        [k for k in keywords if k in preface],
+        flush=True,
+    )
+
+
 def decode(raw, columns):
+    if raw.lstrip().startswith(b"<"):
+        classify_response(raw)
+        try:
+            root = ET.fromstring(raw)
+        except ET.ParseError:
+            raise ValueError("invalid TAP document") from None
+        require(root.tag.split("}")[-1] == "VOTABLE", "not a table")
+        status = [
+            v.get("value")
+            for v in root.findall(".//{*}INFO")
+            if v.get("name") == "QUERY_STATUS"
+        ]
+        require(status and all(v == "OK" for v in status), "TAP failure or overflow")
+        tables = root.findall(".//{*}TABLE")
+        require(len(tables) == 1, "expected one table")
+        fields = [v.get("name", "").lower() for v in tables[0].findall("{*}FIELD")]
+        require(fields == columns, "different fields")
+        block = tables[0].find("{*}DATA/{*}TABLEDATA")
+        require(block is not None, "unsupported encoding")
+        result = []
+        for row in block.findall("{*}TR"):
+            items = [(cell.text or "").strip() for cell in row.findall("{*}TD")]
+            require(len(items) == len(columns), "truncated data row")
+            result.append(dict(zip(columns, items, strict=True)))
+        require(len(result) < CAP, "incomplete field")
+        return result
+
     rd = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     header = next(rd, [])
-    require([x.lower().strip() for x in header] == columns, "different fields")
+    keys = [x.lower().strip() for x in header]
+    if keys != columns:
+        print(
+            "Column count",
+            len(keys),
+            "absent required fields",
+            sorted(set(columns) - set(keys)),
+            flush=True,
+        )
+        classify_response(raw)
+    require(keys == columns, "different fields")
     result = []
     for row in rd:
         if not row:
@@ -134,20 +228,43 @@ def decode(raw, columns):
 
 
 def fetch(host, sql):
-    data = urlencode(
-        dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", MAXREC=CAP, QUERY=sql)
-    ).encode()
+    params = urlencode(
+        dict(
+            REQUEST="doQuery",
+            LANG="ADQL",
+            FORMAT="votable/td" if host == "ari" else "csv",
+            QUERY=sql,
+            MAXREC=CAP,
+        )
+    )
+    dest = SERVICES[host]
+    # Small, indexed read-only queries. No TAP authentication or async job.
     req = Request(
-        SERVICES[host],
-        data=data,
+        dest + "?" + params if host == "esa" else dest,
+        data=None if host == "esa" else params.encode(),
         headers={
             "User-Agent": "Second-Shadow/1.0 (https://github.com/nazeeh111/Second-Shadow)"
         },
     )
-    with urlopen(req, timeout=110) as stream:
-        require(stream.status == 200, "unavailable service")
-        raw = stream.read(5_000_001)
+    try:
+        with urlopen(req, timeout=110) as stream:
+            require(stream.status == 200, "unavailable service")
+            raw = stream.read(5_000_001)
+            print(
+                "Response type",
+                host,
+                stream.headers.get_content_type(),
+                len(raw),
+                flush=True,
+            )
+    except HTTPError as failed:
+        classify_response(failed.read(25000))
+        raise
     require(0 < len(raw) <= 5_000_000, "out-of-range response")
+    if raw.startswith(b"\x1f\x8b"):
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as g:
+            raw = g.read(5_000_001)
+        require(len(raw) <= 5_000_000, "oversized table")
     return raw
 
 
@@ -155,8 +272,10 @@ def collect(name, ids=(), *, online=False, base=WORK):
     columns, sql, count = query(name, ids)
     errors = {}
     for host in SERVICES:
+        if name == "dr3" and host == "ari":
+            continue
         files = [
-            base / (host + "-" + name + suffix + ".csv") for suffix in ("", "-count")
+            base / (host + "-" + name + suffix + ".tap") for suffix in ("", "-count")
         ]
         try:
             if all(p.is_file() for p in files):

@@ -1,0 +1,5 @@
+# Catalog access log
+
+The [first collection attempt](https://github.com/nazeeh111/Second-Shadow/actions/runs/49268402430) failed before any verified row. Heidelberg returned a server error and the ESA response failed the required CSV header check. The apparent count discrepancy near the top of the log is an intentionally incomplete fixture from the separate unit test. The [Heidelberg service notice](https://gaia.ari.uni-heidelberg.de/news.html) directs users to separate TAP services for DR3 and DR4.
+
+Retry with the [documented table-data format](https://gaia.ari.uni-heidelberg.de/help.html) at Heidelberg for DR4, GET on ESA and the [AIP release mirror](https://gaia.aip.de/metadata/gaiadr4/) as an additional fallback. Only public synchronous access is used. Preserve the query population and all column and count checks. This transport change preceded a successful numerical response. Catalog access is optional for the original certificate. An unavailable source is no evidence on stellar multiplicity.
