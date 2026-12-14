@@ -1,0 +1,38 @@
+{
+  "scope": "Added December comparisons. No change to the frozen field packet.",
+  "accessed_utc": "2026-12-14",
+  "half_window_s": 600,
+  "extra_shift_s": 180,
+  "target_miss_percent": 5,
+  "dr4_period_error_h": ["0.030", "0.392"],
+  "gm23": {
+    "url": "https://gaiamoons.imcce.fr/occ.php?p=111927",
+    "star": "3379109745411574528",
+    "reference": "2026-12-23T07:15:29Z",
+    "astrometric": "06 36 57.4055 +21 31 33.491",
+    "ephemeris": "JPL79",
+    "primary_km": "39.4",
+    "distance_au": "2.1970",
+    "velocity_kms": "-14.71",
+    "G": "12.9",
+    "drop_mag": "1.9",
+    "ruwe": "1.22",
+    "moon_fraction": "0.990",
+    "moon_distance_deg": "19.3"
+  },
+  "gm30": {
+    "url": "https://gaiamoons.imcce.fr/occ.php?p=111934",
+    "star": "3376075917951396096",
+    "reference": "2026-12-30T15:57:13Z",
+    "astrometric": "06 29 50.6175 +21 33 00.019",
+    "ephemeris": "JPL79",
+    "primary_km": "39.4",
+    "distance_au": "2.1905",
+    "velocity_kms": "-14.95",
+    "G": "13.2",
+    "drop_mag": "1.6",
+    "ruwe": "1.02",
+    "moon_fraction": "0.515",
+    "moon_distance_deg": "90.0"
+  }
+}
