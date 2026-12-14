@@ -36,6 +36,13 @@ class Regional(unittest.TestCase):
                 f.write("# synthetic sample\n")
                 writer = csv.DictWriter(f, keys)
                 writer.writeheader()
+                writer.writerow(
+                    dict(
+                        source_id=str(int(cat.DR3) + 4),
+                        ra=(cat.RA + 160) % 360,
+                        dec=cat.DEC,
+                    )
+                )
                 for i in range(3):
                     writer.writerow(
                         dict(
@@ -48,7 +55,7 @@ class Regional(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.identify(raw, "0" * 32)
             n, rows = r.dr3(raw)
-            self.assertEqual((n, len(rows)), (3, 2))
+            self.assertEqual((n, len(rows)), (4, 2))
             links = p / "matches.parquet"
             with duckdb.connect(":memory:", config={"threads": "2"}) as db:
                 db.execute(

@@ -34,8 +34,16 @@ def plane(ra, dec, u=cat.RA, v=cat.DEC):
 
 
 def separation(a, b):
-    e, n = plane(*a, *b)
-    return math.atan(math.hypot(e, n) * MAS) / (1000 * MAS)
+    """Great-circle distance (arcsec), valid before the local projection cut."""
+    for ra, dec in (a, b):
+        require(0 <= ra < 360 and -90 <= dec <= 90, "invalid direction")
+    x, y = map(math.radians, (a[1], b[1]))
+    da = math.radians(math.remainder(a[0] - b[0], 360))
+    sd = math.sin(da / 2)
+    east = math.cos(x) * math.sin(da)
+    north = math.sin(x - y) + 2 * math.cos(x) * math.sin(y) * sd**2
+    dot = math.sin(x) * math.sin(y) + math.cos(x) * math.cos(y) * math.cos(da)
+    return math.degrees(math.atan2(math.hypot(east, north), dot)) * 3600
 
 
 def covariance(row):

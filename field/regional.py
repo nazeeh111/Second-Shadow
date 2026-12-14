@@ -113,6 +113,8 @@ def acquire(online=False):
             print("Verified", f.name, info["bytes"], info["sha256"], flush=True)
             files[f.name] = info
     require(len(files) == 5, "incomplete regional evidence")
+    frozen = json.loads(Path(__file__).with_name("files.json").read_bytes())
+    require(files == frozen, "regional products differ from first verified fetch")
     return paths, files
 
 

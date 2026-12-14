@@ -1,0 +1,22 @@
+{
+  "Dr3Neighbourhood_5313_001_001.parquet": {
+    "bytes": 20376476,
+    "sha256": "f98399579b27994b8478bd86368654b48ae570f9ccc24a7d4626e024dcfdca73"
+  },
+  "GaiaSource_383946-384257.csv.gz": {
+    "bytes": 228108137,
+    "sha256": "029344cc1853828799702b8d2ce78db87c0aa8ce5cd7a4751c29a2d29bfc1c12"
+  },
+  "GaiaSource_5313_001_001.parquet": {
+    "bytes": 312257147,
+    "sha256": "8a305a2f28e9bbd58c30fb3d67d254bf56a7bb69a7cdf023d1b317d515e5a1d2"
+  },
+  "GaiaSource_5313_001_002.parquet": {
+    "bytes": 195257222,
+    "sha256": "d81083fd6f29a78070e405ea6eab21fadef55176128ae6463da98dc577274884"
+  },
+  "NssMultiplicity_5313_001_001.parquet": {
+    "bytes": 874592,
+    "sha256": "2edd75feac0d3b5c750fd6c805533e9dd69ebfbe5b045b02fb337c47ed6f7d89"
+  }
+}

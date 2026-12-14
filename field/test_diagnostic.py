@@ -29,6 +29,16 @@ def fixture():
 
 
 class Field(unittest.TestCase):
+    def test_distance(self):
+        self.assertAlmostEqual(d.separation((359.99, 0), (0.01, 0)), 72)
+        self.assertAlmostEqual(d.separation((1, 20), (181, -20)), 648000)
+        self.assertAlmostEqual(d.separation((2, 80), (182, 80)), 72000)
+        self.assertAlmostEqual(d.separation((120, 12), (120, 12)), 0)
+        with self.assertRaises(ValueError):
+            d.separation((120, 12), (120, -91))
+        with self.assertRaises(ValueError):
+            d.plane(1, 20, 181, -20)
+
     def test_covariance(self):
         row = fixture()
         row["dec_pmdec_corr"] = "-0.5"
