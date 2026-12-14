@@ -64,6 +64,8 @@ jobs:
           python3 dips/red/check.py
           python3 dips/red/conditional.py
           python3 dips/red/centers.py
+          python3 dips/red/test_blends.py -v
+          python3 dips/red/blends.py
       - name: Compare circular diffraction, full-window injection and clock gates
         run: |
           python3 dips/disc/recovery.py --check

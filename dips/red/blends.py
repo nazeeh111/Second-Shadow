@@ -26,6 +26,7 @@ from check import (
 )
 
 SEED = 39620261221
+OUTCOME = "253da1cd0e4dfaa6aa861e5beaa05898115829b6f15644a8dc9fcddb73b159bb"
 PLAN = "5dd98d69eaaa9af67cc68ec518b907d87f3776b84aa8f1d267c4b26723b1a405"
 REGION = "6f77c6c4e3a680206188f26f6a319bb570a297e94098ae04e40c037f4cdfda3f"
 PAIR = "32321e131e74f8041bea04cbe818c87bf803fc2393e6f028cc436e0abddd9fa0"
@@ -233,6 +234,7 @@ def result(raw):
 
 def verify(raw):
     d = result(raw)
+    check(sha256(centers.encode(d)).hexdigest() == OUTCOME, "outcome drift")
     check(
         (ROOT / "blends.json").read_bytes() == centers.encode(d)
         and (ROOT / "blends.b64").read_bytes() == base64.b64encode(raw) + b"\n",

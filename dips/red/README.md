@@ -75,3 +75,30 @@ git diff --exit-code
 ```
 
 The [first raw check](https://github.com/nazeeh111/Second-Shadow/actions/runs/49259880548) verified classifications before adding peak locations. The [time replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/49262207605) reproduces the numerical comparison. Do not publish raw photometry, identify observers or infer the cause of an unmodified trigger from a localization statistic. These data grant no sensitivity or coverage to an Aeolia observing station.
+
+## Which star disappeared?
+
+The [regional stellar check](../../field/) motivates a new stress test on the same five known blocks. We [specified the eight fractions](https://github.com/nazeeh111/Second-Shadow/commit/051ff88bbce8ca24b768b14fe8bc9629679e423c) before the new placements. The [blind replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/49278424167) passed only normalized flux and sample times to the detector. A C implementation reread the source rows and reproduced every center or absence within 1 ns on the 5 ms grid, including the five controls. That agreement checks the algorithms. It gives no sub-frame timing accuracy.
+
+Each row uses the **same new 1,024 placements**. The eight rows are dependent. The right column is a one-sided 95% lower bound simultaneous over the eight match and eight control-discounted counts. It conditions on the five recorded windows and the stated placement and injection law. No unchanged control would have matched these new placements. These are separate draws from the first test above.
+
+| Disappearing light | Fraction of nominal depth | Located | Other peak | Silent | Lower bound |
+|---|---:|---:|---:|---:|---:|
+| All | 1.000000 | 1,024 | 0 | 0 | 99.4382% |
+| Probable source, 1″ | 0.972667 | 1,024 | 0 | 0 | 99.4382% |
+| Probable source, 3″ | 0.950174 | 1,024 | 0 | 0 | 99.4382% |
+| Probable source, 10″ | 0.929169 | 1,024 | 0 | 0 | 99.4382% |
+| Extra light added at 1″ | 0.980763 | 1,024 | 0 | 0 | 99.4382% |
+| Half | 0.500000 | 857 | 167 | 0 | 80.3115% |
+| Faint candidate, 1″ | 0.027333 | 0 | 411 | 613 | 0% |
+| Faint candidate, 3″ | 0.026701 | 0 | 411 | 613 | 0% |
+
+The faint-only average nominal deficit is below the detector's minimum box depth. For each faint case every off-center peak reproduced the untouched peak exactly. At half light 160 of 167 misses did so. A silent or displaced result does not establish absence. A G-band catalog ratio is a scenario parameter. The secondary photometry and motion are flagged, atmospheric seeing changes the effective aperture and the actual passband, optical response, clock, impact and primary overlap remain unmeasured. These trials do not certify a site or turn the five blocks into independent nights.
+
+```sh
+python3 dips/red/test_blends.py -v
+python3 dips/red/blends.py
+python3 dips/red/blends.py --fetch
+```
+
+The first two commands check the draw list, [8,197 reported centers or absences](blends.b64), [block counts and confidence endpoints](blends.json) offline. Only the last command downloads the original CTIO label and time series and runs both detectors. It requires Python 3.14 and a C99 compiler.

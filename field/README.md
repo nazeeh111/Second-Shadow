@@ -35,7 +35,7 @@ The close pair's catalog vector projects onto scales of 243 km across and 43 s a
 | 3″ | 2 | 0.052439 |
 | 10″ | 3 | 0.076230 |
 
-If the nominal 1.3 mag drop represented all the stellar light in a 1″ aperture, and G ratios applied to the recording, obscuring the faint candidate alone would remove about 1.9% of the combined baseline. This is well below the detector's 18% average-depth cut in the absence of noise. The ratios have no calibration in the actual passband. Compare a fresh high-resolution image and light curves from multiple apertures. Any possible blend, double step, alternative source or unresolved timing is reason to abstain. See the [injection design](../dips/red/blends.md).
+If the nominal 1.3 mag drop represented all the stellar light in a 1″ aperture, and G ratios applied to the recording, obscuring the faint candidate alone would remove about 1.9% of the combined baseline. This is well below the detector's 18% average-depth cut in the absence of noise. The ratios have no calibration in the actual passband. Compare a fresh high-resolution image and light curves from multiple apertures. Any possible blend, double step, alternative source or unresolved timing is reason to abstain. The [blinded follow-up](../dips/red/README.md#which-star-disappeared) localized every bright-source trial and no faint-only trial at the tested apertures on previously studied noise blocks. This gives no performance guarantee for December.
 
 ## Replay and local acquisition
 
