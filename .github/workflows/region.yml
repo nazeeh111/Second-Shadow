@@ -1,0 +1,21 @@
+name: Locate Gaia partitions from published file manifests
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  records:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Verify the source index and identify public product names
+        run: |
+          python3 -m unittest field.test_manifest -v
+          python3 -u -m field.manifest
+          git diff --exit-code
