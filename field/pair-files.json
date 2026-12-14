@@ -1,0 +1,23 @@
+{
+  "gdr4/Non-single_stars/NssResolvedPair/": {
+    "files": {
+      "./data/region=5313/sector_001/NssResolvedPair_5313_001_001.parquet": "353985afb69f1155aea05594ceca0af2"
+    },
+    "rows": 1788,
+    "sha256": "9c03d9151d350253416e8456a80116a00f527f52d79010245b505d0a3d20710b"
+  },
+  "gdr4/Non-single_stars/NssResolvedPairSupp/": {
+    "files": {
+      "./data/region=5313/sector_001/NssResolvedPairSupp_5313_001_001.parquet": "51f582a88e7a19025e566b74a1a923fd"
+    },
+    "rows": 1406,
+    "sha256": "ccc316e529d758b8524437ba932201a8a9bea8e7b4f631c8363b81c6265460ce"
+  },
+  "gdr4/Non-single_stars/OpticalPair/": {
+    "files": {
+      "./data/region=5313/sector_001/OpticalPair_5313_001_001.parquet": "67f8662be99dc00104c1dda420c7ffea"
+    },
+    "rows": 1788,
+    "sha256": "b13879f2ef283cf934bf084c86c06beef6d5a73737699d4b3d22d9b92c43d890"
+  }
+}
