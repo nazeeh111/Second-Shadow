@@ -34,5 +34,7 @@ jobs:
       - name: Recompute all quality masks, classifications and confidence bounds independently
         run: |
           python3 dips/red/test_check.py -v
-          python3 -u dips/red/check.py --raw --fresh
+          python3 dips/red/test_centers.py -v
+          python3 dips/red/conditional.py
+          python3 -u dips/red/centers.py --raw
           git diff --exit-code
