@@ -21,6 +21,9 @@ jobs:
           python3 -m epochs.geometry --check
           python3 -m epochs.check
           python3 -m unittest epochs.test_joint -v
+          python3 -m cadence.compare --check
+          python3 -m cadence.check
+          python3 -m unittest cadence.test_schedule -v
           python3 replay_event.py
           python3 catalog/test_scope.py -v
           python3 tests.py

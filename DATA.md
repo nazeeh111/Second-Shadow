@@ -14,3 +14,7 @@ The [MIT license](LICENSE) covers original Second Shadow software. Third-party c
 | Photometry | G. Margoti et al., [Quaoar occultation data v1](https://zenodo.org/records/21185812) and [paper](https://doi.org/10.3847/1538-4357/ae907e). | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The two 20230824 text files are unchanged. The additional [baseline clips](dips/transfer/clips.json) are selected, time-shifted and median-normalized. [Processing and tests](dips/README.md). |
 
 For a reproducible citation, include the commit ID, event ID, the [frozen protocol](protocol.md), and the versions of the data products actually used. Independent observers retain control of their own recordings. Do not post personal coordinates, names, timing logs or unpublished video in a public issue.
+
+## Additional predictions checked December 14
+
+[GaiaMoons JPL79 on December 23](https://gaiamoons.imcce.fr/occ.php?p=111927) and [December 30 at 15:57 UTC](https://gaiamoons.imcce.fr/occ.php?p=111934) supply the reference times, inertial star directions and screening metadata in [the new inputs](cadence/targets.json). Event 111934 uses a different star from the later IOTA India event. No third-party finder charts, camera files or station information are redistributed. The two added Gaia error magnitudes come from the same acknowledged ESA DR4 detection rows as [the earlier analysis](gaia/README.md).

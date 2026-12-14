@@ -1,0 +1,2488 @@
+{
+  "counterexamples": {
+    "0": [
+      "GM2.1",
+      {
+        "angle_upper": 0,
+        "phase": "0",
+        "samples_s": [
+          0
+        ]
+      }
+    ],
+    "0123": [
+      "GM1.2",
+      {
+        "angle_upper": 261521523574,
+        "phase": "11/40",
+        "samples_s": [
+          -400,
+          0,
+          0,
+          400
+        ]
+      }
+    ],
+    "02": [
+      "GM1.1",
+      {
+        "angle_upper": 89945407317,
+        "phase": "4/45",
+        "samples_s": [
+          0,
+          400
+        ]
+      }
+    ],
+    "03": [
+      "GM2.1",
+      {
+        "angle_upper": 47909590719,
+        "phase": "-7/180",
+        "samples_s": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "extended": {
+    "largest_proved_integer_half_window_s": 745,
+    "minimum_events_at_600s": 4,
+    "minimum_events_at_780s": null,
+    "model": "GM1.1",
+    "origin": "first ray, positive tangent west",
+    "witness_0123": {
+      "hours": "12.49951",
+      "phase_deg": "23.685",
+      "seconds": [
+        -746,
+        746,
+        -746,
+        746
+      ]
+    },
+    "witness_023": {
+      "hours": "12.4164",
+      "phase_deg": "-22.29",
+      "seconds": [
+        590,
+        -590,
+        590
+      ]
+    }
+  },
+  "forecast_changed": false,
+  "frozen_field_verdict": "ABSTAIN",
+  "inputs": {
+    "cadence/plan.md": "fbc53b1c4e0bd3fe31c8e235aa93894564161577df3764f3b0121938a9eb7aa9",
+    "cadence/targets.json": "6a0e6501ddd0e86906a9cf4f4c826b6ffeb6d3a2c764458e98eb4fd4ac89944b",
+    "dr4-protocol.json": "a384697eb15b3a41a39a2d642c4d8b98e1ddb30d9b94ba215a2c4bf53d00c4c4",
+    "epochs/chart.json": "e9abfa38fff6a9a456c9f69d5d87c476212ba8438a0efca04c45369ca7084531",
+    "event.json": "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8",
+    "forecast.json": "80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7",
+    "protocol.md": "f6961f76b275beedd5f5feb3a3df44201f6d5195733bbc60f7b04540f1d066fa"
+  },
+  "labels": [
+    "gm21",
+    "gm23",
+    "gm30",
+    "india"
+  ],
+  "models": {
+    "DR4.1.area_equivalent.1": {
+      "containment_radius": [
+        63184533868,
+        63184533869
+      ],
+      "pair_projections": {
+        "01": [
+          475122300095,
+          435668039491
+        ],
+        "02": [
+          254260872343,
+          211159139141
+        ],
+        "03": [
+          462270583981,
+          422526800842
+        ],
+        "12": [
+          61366166044,
+          17081220790
+        ],
+        "13": [
+          113299801277,
+          69165653030
+        ],
+        "23": [
+          344365900121,
+          302429604228
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7118000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20090976,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20090976,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20090976,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20090976,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 1176133,
+          "possible_periods_h": [
+            [
+              7088987883084,
+              7118000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18983829,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18983829,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7071955925358
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "DR4.1.area_equivalent.2": {
+      "containment_radius": [
+        63184533868,
+        63184533869
+      ],
+      "pair_projections": {
+        "01": [
+          464657886899,
+          445084193989
+        ],
+        "02": [
+          466665419077,
+          447114457914
+        ],
+        "03": [
+          0,
+          0
+        ],
+        "12": [
+          337848844783,
+          317081376611
+        ],
+        "13": [
+          484987553100,
+          465650033238
+        ],
+        "23": [
+          453223185277,
+          433522434034
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 32866662648,
+            "period_hours": "14293/1000",
+            "start": -32866662648,
+            "width": 65733325296
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              14685000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20884286,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13989223220580
+            ]
+          ],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21055336,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 22616955,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 22616955,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13964004767174
+            ]
+          ],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21055336,
+          "possible_periods_h": [
+            [
+              13934461309629,
+              14104527713379
+            ],
+            [
+              14368038842623,
+              14547207938865
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21055336,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13964004767174
+            ],
+            [
+              14216289165556,
+              14388940929072
+            ],
+            [
+              14658632548669,
+              14685000000000
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "DR4.1.primary.1": {
+      "containment_radius": [
+        63184533868,
+        63184533869
+      ],
+      "pair_projections": {
+        "01": [
+          475122300095,
+          435668039491
+        ],
+        "02": [
+          254260872343,
+          211159139141
+        ],
+        "03": [
+          462270583981,
+          422526800842
+        ],
+        "12": [
+          61366166044,
+          17081220790
+        ],
+        "13": [
+          113299801277,
+          69165653030
+        ],
+        "23": [
+          344365900121,
+          302429604228
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7118000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20310115,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20310115,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20310115,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 20310115,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 1188961,
+          "possible_periods_h": [
+            [
+              7088987883084,
+              7118000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 19190892,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 19190892,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7071955925358
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "DR4.1.primary.2": {
+      "containment_radius": [
+        63184533868,
+        63184533869
+      ],
+      "pair_projections": {
+        "01": [
+          464657886899,
+          445084193989
+        ],
+        "02": [
+          466665419077,
+          447114457914
+        ],
+        "03": [
+          0,
+          0
+        ],
+        "12": [
+          337848844783,
+          317081376611
+        ],
+        "13": [
+          484987553100,
+          465650033238
+        ],
+        "23": [
+          453223185277,
+          433522434034
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 32866662648,
+            "period_hours": "14293/1000",
+            "start": -32866662648,
+            "width": 65733325296
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              14685000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21112078,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13989223220580
+            ]
+          ],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21284993,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 22863646,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 22863646,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13964004767174
+            ]
+          ],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21284993,
+          "possible_periods_h": [
+            [
+              13934461309629,
+              14104527713379
+            ],
+            [
+              14368038842623,
+              14547207938865
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 21284993,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13964004767174
+            ],
+            [
+              14216289165556,
+              14388940929072
+            ],
+            [
+              14658632548669,
+              14685000000000
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "DR4.2.area_equivalent.1": {
+      "containment_radius": [
+        5033522891,
+        5033522892
+      ],
+      "pair_projections": {
+        "01": [
+          475122300095,
+          435668039491
+        ],
+        "02": [
+          254260872343,
+          211159139141
+        ],
+        "03": [
+          462270583981,
+          422526800842
+        ],
+        "12": [
+          61366166044,
+          17081220790
+        ],
+        "13": [
+          113299801277,
+          69165653030
+        ],
+        "23": [
+          344365900121,
+          302429604228
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7118000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 31902119,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 31902119,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 31902119,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 31902119,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 14843128,
+          "possible_periods_h": [
+            [
+              7101667640213,
+              7118000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 30903600,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 30903600,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7059675979503
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "DR4.2.area_equivalent.2": {
+      "containment_radius": [
+        5033522891,
+        5033522892
+      ],
+      "pair_projections": {
+        "01": [
+          464657886899,
+          445084193989
+        ],
+        "02": [
+          466665419077,
+          447114457914
+        ],
+        "03": [
+          0,
+          0
+        ],
+        "12": [
+          337848844783,
+          317081376611
+        ],
+        "13": [
+          484987553100,
+          465650033238
+        ],
+        "23": [
+          453223185277,
+          433522434034
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              14685000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 32617592,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 32771858,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 34180258,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 34180258,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 32771858,
+          "possible_periods_h": [
+            [
+              13983537811928,
+              14054785858749
+            ],
+            [
+              14420222656590,
+              14494300577517
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 32771858,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13916207504848
+            ],
+            [
+              14266357881805,
+              14338195670414
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "DR4.2.primary.1": {
+      "containment_radius": [
+        5033522891,
+        5033522892
+      ],
+      "pair_projections": {
+        "01": [
+          475122300095,
+          435668039491
+        ],
+        "02": [
+          254260872343,
+          211159139141
+        ],
+        "03": [
+          462270583981,
+          422526800842
+        ],
+        "12": [
+          61366166044,
+          17081220790
+        ],
+        "13": [
+          113299801277,
+          69165653030
+        ],
+        "23": [
+          344365900121,
+          302429604228
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7118000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 43291061,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 43291061,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 43291061,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 43291061,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 20142072,
+          "possible_periods_h": [
+            [
+              7101667640213,
+              7118000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 41936075,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 41936075,
+          "possible_periods_h": [
+            [
+              7058000000000,
+              7059675979503
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "DR4.2.primary.2": {
+      "containment_radius": [
+        5033522891,
+        5033522892
+      ],
+      "pair_projections": {
+        "01": [
+          464657886899,
+          445084193989
+        ],
+        "02": [
+          466665419077,
+          447114457914
+        ],
+        "03": [
+          0,
+          0
+        ],
+        "12": [
+          337848844783,
+          317081376611
+        ],
+        "13": [
+          484987553100,
+          465650033238
+        ],
+        "23": [
+          453223185277,
+          433522434034
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              14685000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 44261955,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 44471295,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 46382488,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 46382488,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 44471295,
+          "possible_periods_h": [
+            [
+              13983537811928,
+              14054785858749
+            ],
+            [
+              14420222656590,
+              14494300577517
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 44471295,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              13901000000000,
+              13916207504848
+            ],
+            [
+              14266357881805,
+              14338195670414
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "GM1.1": {
+      "containment_radius": [
+        98479423017,
+        98479423018
+      ],
+      "pair_projections": {
+        "01": [
+          635331388549,
+          618498957089
+        ],
+        "02": [
+          194057063142,
+          172817600311
+        ],
+        "03": [
+          590760576426,
+          573190862193
+        ],
+        "12": [
+          382265735871,
+          362212476719
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "23": [
+          469800599470,
+          450618754961
+        ]
+      },
+      "possible_four_at_745s_h": [
+        [
+          12499520220066,
+          12507379267791
+        ]
+      ],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 68676580284,
+            "period_hours": "727/50",
+            "start": -68676580284,
+            "width": 137353160568
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              16830000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 69766763768,
+            "period_hours": "312197/20000",
+            "start": -66114511433,
+            "width": 135881275201
+          },
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              12511798327832
+            ],
+            [
+              13216737650473,
+              14115821030684
+            ],
+            [
+              15052462615097,
+              16191596897466
+            ]
+          ],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 33326430498,
+            "period_hours": "13603161/1000000",
+            "start": -63776661729,
+            "width": 97103092227
+          },
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              12264754480797
+            ],
+            [
+              12498141482100,
+              12511798327832
+            ],
+            [
+              13216737650473,
+              13221607508458
+            ],
+            [
+              13498373632875,
+              13716588196467
+            ],
+            [
+              13985652486679,
+              14115821030684
+            ],
+            [
+              15285709314132,
+              15541813545512
+            ],
+            [
+              15875082163082,
+              16098678744606
+            ]
+          ],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12498141482100,
+              12511798327832
+            ]
+          ],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 70960055627,
+            "period_hours": "7873243/500000",
+            "start": -5630576417,
+            "width": 76590632044
+          },
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12390000253869,
+              12511798327832
+            ],
+            [
+              13380254081440,
+              13570422288450
+            ],
+            [
+              13808356459077,
+              13993175878315
+            ],
+            [
+              15095167133740,
+              15281439354087
+            ],
+            [
+              15594855346297,
+              15872032800866
+            ]
+          ],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 60681373425,
+            "period_hours": "1652279/100000",
+            "start": -59886780690,
+            "width": 120568154115
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              12264754480797
+            ],
+            [
+              12410056304108,
+              12598116727235
+            ],
+            [
+              12752791012413,
+              12950107208361
+            ],
+            [
+              13114994345854,
+              13322332218564
+            ],
+            [
+              13498373632875,
+              13716588196467
+            ],
+            [
+              13904841848839,
+              14134890718221
+            ],
+            [
+              14336549539934,
+              14579508962765
+            ],
+            [
+              14795922884524,
+              15053006893052
+            ],
+            [
+              15285709314132,
+              15558292731269
+            ],
+            [
+              15809032505728,
+              16098678744606
+            ],
+            [
+              16369459070801,
+              16677953938558
+            ]
+          ],
+          "protrusion": false
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 15268704,
+          "possible_periods_h": [
+            [
+              12410056304108,
+              12512057141334
+            ]
+          ],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 60020441705,
+            "period_hours": "1627519/100000",
+            "start": -59261413187,
+            "width": 119281854892
+          },
+          "positive_excess_mm": 15268704,
+          "possible_periods_h": [
+            [
+              12329701028405,
+              12512057141334
+            ],
+            [
+              12661062904598,
+              12852143456429
+            ],
+            [
+              13010727429450,
+              13211233875848
+            ],
+            [
+              13380254081440,
+              13590967116352
+            ],
+            [
+              13771384685292,
+              13993175878315
+            ],
+            [
+              14186070866167,
+              14419916424675
+            ],
+            [
+              14626506618098,
+              14873503742415
+            ],
+            [
+              15095167133740,
+              15356553555739
+            ],
+            [
+              15594855346297,
+              15872032800866
+            ],
+            [
+              16128758031860,
+              16423320619765
+            ],
+            [
+              16700513844521,
+              16830000000000
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "GM1.2": {
+      "containment_radius": [
+        4314109234,
+        4314109235
+      ],
+      "pair_projections": {
+        "01": [
+          635331388549,
+          618498957089
+        ],
+        "02": [
+          194057063142,
+          172817600311
+        ],
+        "03": [
+          590760576426,
+          573190862193
+        ],
+        "12": [
+          382265735871,
+          362212476719
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "23": [
+          469800599470,
+          450618754961
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              16830000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [
+            [
+              13527434207576,
+              13783041359530
+            ],
+            [
+              15456780868208,
+              15755261071679
+            ]
+          ],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [
+            [
+              13573097693868,
+              13634643416720
+            ]
+          ],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [
+            [
+              15721011149452,
+              15755261071679
+            ]
+          ],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 8226029,
+          "possible_periods_h": [
+            [
+              12473188556720,
+              12533956382628
+            ],
+            [
+              12819467895191,
+              12882321152305
+            ],
+            [
+              13185522986592,
+              13250604201965
+            ],
+            [
+              13573097693868,
+              13640564092234
+            ],
+            [
+              13984147125443,
+              14054172675731
+            ],
+            [
+              14420870621090,
+              14493648445403
+            ],
+            [
+              14885751117929,
+              14961496341677
+            ],
+            [
+              15381602384225,
+              15460555526502
+            ],
+            [
+              15911626018754,
+              15994057048709
+            ],
+            [
+              16479480655346,
+              16565693875325
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 28905308,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 28905308,
+          "possible_periods_h": [
+            [
+              12390774383221,
+              12450012492229
+            ],
+            [
+              12725471649440,
+              12786688959107
+            ],
+            [
+              13078752449744,
+              13142080508785
+            ],
+            [
+              13452208710544,
+              13517792247004
+            ],
+            [
+              13847619528980,
+              13915618231298
+            ],
+            [
+              14266979514222,
+              14337570118144
+            ],
+            [
+              14712532439308,
+              14785911184962
+            ],
+            [
+              15186811401866,
+              15263196941431
+            ],
+            [
+              15692687011399,
+              15772323868733
+            ],
+            [
+              16233425539201,
+              16316588250020
+            ],
+            [
+              16812759519695,
+              16830000000000
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "GM2.1": {
+      "containment_radius": [
+        80395515997,
+        80395515998
+      ],
+      "pair_projections": {
+        "01": [
+          447332007810,
+          427535359226
+        ],
+        "02": [
+          537395831618,
+          518700883907
+        ],
+        "03": [
+          24587110766,
+          2574220378
+        ],
+        "12": [
+          278195534168,
+          256983530530
+        ],
+        "13": [
+          540038721809,
+          521380335847
+        ],
+        "23": [
+          451642020963,
+          431892069565
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 50028779253,
+            "period_hours": "1427/100",
+            "start": -50028779253,
+            "width": 100057558506
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14110000000000,
+              14430000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 12475808,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18878363,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 19066540,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 19066540,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18878363,
+          "possible_periods_h": [
+            [
+              14110000000000,
+              14119317429129
+            ],
+            [
+              14352666331223,
+              14430000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18878363,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 37998414819,
+            "period_hours": "7151151/500000",
+            "start": -37770106583,
+            "width": 75768521402
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14201537634596,
+              14404028986852
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "GM2.2": {
+      "containment_radius": [
+        3215306053,
+        3215306054
+      ],
+      "pair_projections": {
+        "01": [
+          447332007810,
+          427535359226
+        ],
+        "02": [
+          537395831618,
+          518700883907
+        ],
+        "03": [
+          24587110766,
+          2574220378
+        ],
+        "12": [
+          278195534168,
+          256983530530
+        ],
+        "13": [
+          540038721809,
+          521380335847
+        ],
+        "23": [
+          451642020963,
+          431892069565
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14110000000000,
+              14430000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 26861900,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32728401,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32900824,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32900824,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32728401,
+          "possible_periods_h": [
+            [
+              14421860408133,
+              14430000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32728401,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14267929074877,
+              14336614780376
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "GM3.1": {
+      "containment_radius": [
+        98479423017,
+        98479423018
+      ],
+      "pair_projections": {
+        "01": [
+          635331388549,
+          618498957089
+        ],
+        "02": [
+          194057063142,
+          172817600311
+        ],
+        "03": [
+          590760576426,
+          573190862193
+        ],
+        "12": [
+          382265735871,
+          362212476719
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "23": [
+          469800599470,
+          450618754961
+        ]
+      },
+      "possible_four_at_745s_h": [
+        [
+          12499520220066,
+          12507379267791
+        ]
+      ],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 68676580284,
+            "period_hours": "727/50",
+            "start": -68676580284,
+            "width": 137353160568
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              16830000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 69766763768,
+            "period_hours": "312197/20000",
+            "start": -66114511433,
+            "width": 135881275201
+          },
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              12511798327832
+            ],
+            [
+              13216737650473,
+              14115821030684
+            ],
+            [
+              15052462615097,
+              16191596897466
+            ]
+          ],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 33326430498,
+            "period_hours": "13603161/1000000",
+            "start": -63776661729,
+            "width": 97103092227
+          },
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              12264754480797
+            ],
+            [
+              12498141482100,
+              12511798327832
+            ],
+            [
+              13216737650473,
+              13221607508458
+            ],
+            [
+              13498373632875,
+              13716588196467
+            ],
+            [
+              13985652486679,
+              14115821030684
+            ],
+            [
+              15285709314132,
+              15541813545512
+            ],
+            [
+              15875082163082,
+              16098678744606
+            ]
+          ],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12498141482100,
+              12511798327832
+            ]
+          ],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 70960055627,
+            "period_hours": "7873243/500000",
+            "start": -5630576417,
+            "width": 76590632044
+          },
+          "positive_excess_mm": 17843110,
+          "possible_periods_h": [
+            [
+              12390000253869,
+              12511798327832
+            ],
+            [
+              13380254081440,
+              13570422288450
+            ],
+            [
+              13808356459077,
+              13993175878315
+            ],
+            [
+              15095167133740,
+              15281439354087
+            ],
+            [
+              15594855346297,
+              15872032800866
+            ]
+          ],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 60681373425,
+            "period_hours": "1652279/100000",
+            "start": -59886780690,
+            "width": 120568154115
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              12264754480797
+            ],
+            [
+              12410056304108,
+              12598116727235
+            ],
+            [
+              12752791012413,
+              12950107208361
+            ],
+            [
+              13114994345854,
+              13322332218564
+            ],
+            [
+              13498373632875,
+              13716588196467
+            ],
+            [
+              13904841848839,
+              14134890718221
+            ],
+            [
+              14336549539934,
+              14579508962765
+            ],
+            [
+              14795922884524,
+              15053006893052
+            ],
+            [
+              15285709314132,
+              15558292731269
+            ],
+            [
+              15809032505728,
+              16098678744606
+            ],
+            [
+              16369459070801,
+              16677953938558
+            ]
+          ],
+          "protrusion": false
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 15268704,
+          "possible_periods_h": [
+            [
+              12410056304108,
+              12512057141334
+            ]
+          ],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": true,
+          "hidden_interval": {
+            "end": 60020441705,
+            "period_hours": "1627519/100000",
+            "start": -59261413187,
+            "width": 119281854892
+          },
+          "positive_excess_mm": 15268704,
+          "possible_periods_h": [
+            [
+              12329701028405,
+              12512057141334
+            ],
+            [
+              12661062904598,
+              12852143456429
+            ],
+            [
+              13010727429450,
+              13211233875848
+            ],
+            [
+              13380254081440,
+              13590967116352
+            ],
+            [
+              13771384685292,
+              13993175878315
+            ],
+            [
+              14186070866167,
+              14419916424675
+            ],
+            [
+              14626506618098,
+              14873503742415
+            ],
+            [
+              15095167133740,
+              15356553555739
+            ],
+            [
+              15594855346297,
+              15872032800866
+            ],
+            [
+              16128758031860,
+              16423320619765
+            ],
+            [
+              16700513844521,
+              16830000000000
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "GM3.2": {
+      "containment_radius": [
+        4314109234,
+        4314109235
+      ],
+      "pair_projections": {
+        "01": [
+          635331388549,
+          618498957089
+        ],
+        "02": [
+          194057063142,
+          172817600311
+        ],
+        "03": [
+          590760576426,
+          573190862193
+        ],
+        "12": [
+          382265735871,
+          362212476719
+        ],
+        "13": [
+          0,
+          0
+        ],
+        "23": [
+          469800599470,
+          450618754961
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              12250000000000,
+              16830000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [
+            [
+              13527434207576,
+              13783041359530
+            ],
+            [
+              15456780868208,
+              15755261071679
+            ]
+          ],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [
+            [
+              13573097693868,
+              13634643416720
+            ]
+          ],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 31245471,
+          "possible_periods_h": [
+            [
+              15721011149452,
+              15755261071679
+            ]
+          ],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 8226029,
+          "possible_periods_h": [
+            [
+              12473188556720,
+              12533956382628
+            ],
+            [
+              12819467895191,
+              12882321152305
+            ],
+            [
+              13185522986592,
+              13250604201965
+            ],
+            [
+              13573097693868,
+              13640564092234
+            ],
+            [
+              13984147125443,
+              14054172675731
+            ],
+            [
+              14420870621090,
+              14493648445403
+            ],
+            [
+              14885751117929,
+              14961496341677
+            ],
+            [
+              15381602384225,
+              15460555526502
+            ],
+            [
+              15911626018754,
+              15994057048709
+            ],
+            [
+              16479480655346,
+              16565693875325
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 28905308,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 28905308,
+          "possible_periods_h": [
+            [
+              12390774383221,
+              12450012492229
+            ],
+            [
+              12725471649440,
+              12786688959107
+            ],
+            [
+              13078752449744,
+              13142080508785
+            ],
+            [
+              13452208710544,
+              13517792247004
+            ],
+            [
+              13847619528980,
+              13915618231298
+            ],
+            [
+              14266979514222,
+              14337570118144
+            ],
+            [
+              14712532439308,
+              14785911184962
+            ],
+            [
+              15186811401866,
+              15263196941431
+            ],
+            [
+              15692687011399,
+              15772323868733
+            ],
+            [
+              16233425539201,
+              16316588250020
+            ],
+            [
+              16812759519695,
+              16830000000000
+            ]
+          ],
+          "protrusion": true
+        }
+      }
+    },
+    "GM4.1": {
+      "containment_radius": [
+        80395515997,
+        80395515998
+      ],
+      "pair_projections": {
+        "01": [
+          447332007810,
+          427535359226
+        ],
+        "02": [
+          537395831618,
+          518700883907
+        ],
+        "03": [
+          24587110766,
+          2574220378
+        ],
+        "12": [
+          278195534168,
+          256983530530
+        ],
+        "13": [
+          540038721809,
+          521380335847
+        ],
+        "23": [
+          451642020963,
+          431892069565
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 50028779253,
+            "period_hours": "1427/100",
+            "start": -50028779253,
+            "width": 100057558506
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14110000000000,
+              14430000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 12475808,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18878363,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 19066540,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 19066540,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18878363,
+          "possible_periods_h": [
+            [
+              14110000000000,
+              14119317429129
+            ],
+            [
+              14352666331223,
+              14430000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": true,
+          "hidden_interval": null,
+          "positive_excess_mm": 18878363,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": {
+            "end": 37998414819,
+            "period_hours": "7151151/500000",
+            "start": -37770106583,
+            "width": 75768521402
+          },
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14201537634596,
+              14404028986852
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    },
+    "GM4.2": {
+      "containment_radius": [
+        3215306053,
+        3215306054
+      ],
+      "pair_projections": {
+        "01": [
+          447332007810,
+          427535359226
+        ],
+        "02": [
+          537395831618,
+          518700883907
+        ],
+        "03": [
+          24587110766,
+          2574220378
+        ],
+        "12": [
+          278195534168,
+          256983530530
+        ],
+        "13": [
+          540038721809,
+          521380335847
+        ],
+        "23": [
+          451642020963,
+          431892069565
+        ]
+      },
+      "possible_four_at_745s_h": [],
+      "schedules": {
+        "0": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14110000000000,
+              14430000000000
+            ]
+          ],
+          "protrusion": false
+        },
+        "01": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 26861900,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "012": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32728401,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "0123": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32900824,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "013": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32900824,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "02": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32728401,
+          "possible_periods_h": [
+            [
+              14421860408133,
+              14430000000000
+            ]
+          ],
+          "protrusion": true
+        },
+        "023": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 32728401,
+          "possible_periods_h": [],
+          "protrusion": true
+        },
+        "03": {
+          "disjoint": false,
+          "hidden_interval": null,
+          "positive_excess_mm": 0,
+          "possible_periods_h": [
+            [
+              14267929074877,
+              14336614780376
+            ]
+          ],
+          "protrusion": false
+        }
+      }
+    }
+  },
+  "new_exclusion": false,
+  "pair_angle_degrees": {
+    "01": [
+      500136434068,
+      500136434069
+    ],
+    "02": [
+      2154409905739,
+      2154409905740
+    ],
+    "03": [
+      2198358424711,
+      2198358424712
+    ],
+    "12": [
+      1654279233338,
+      1654279233339
+    ],
+    "13": [
+      1698228163110,
+      1698228163111
+    ],
+    "23": [
+      43949906604,
+      43949906605
+    ]
+  },
+  "scale": 1000000000000,
+  "time_tenths_s": [
+    0,
+    1966328,
+    8327368,
+    8495538
+  ]
+}

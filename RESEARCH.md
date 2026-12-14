@@ -32,6 +32,10 @@ The first example implies about 8.04 g/cm³ for equal-density spheres by Kepler'
 
 A [second forecast](https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/) supplies a useful check on the value of another night. Under a constant circular motion, the same starting phase and pole apply to both events. The [joint calculation](epochs/) uses the two astrometric directions and a 20-minute interval containing each search. For the smaller DR4 ratio and 14.293 h period, the maximum over fixed orbit poles of the fraction fully hidden on both nights is 7.0577%. The worst conditional miss is still one. The chart midpoint convention, sensitivity to phase drift, reverse sense and zero rows are explicit. Timing and survey limits still apply. The result cannot establish a field exclusion or an actual ephemeris.
 
+## Which follow-up addresses this failure?
+
+The [December 23 prediction](https://gaiamoons.imcce.fr/occ.php?p=111927) is the only single addition among [three other events](cadence/README.md) that guarantees some protrusion for a complete analysis window for every frozen nominal-period model. The successful event can vary with the orbit. At a wider range of periods even this geometric guarantee requires all four events at ±600 s, and fails at ±746 s. The two December 30 predictions use different stars. This supplementary result leaves the December 21 exclusion test unchanged.
+
 ## What measurement could change the decision
 
 Obtain resolved relative astrometry at multiple epochs, sufficient to break period aliases and exclude conjunction through the event. Independently refine the primary path and star multiplicity. A second observing epoch at a different phase can also break the degeneracy, with a joint orbital analysis. The following **invented future measurement** illustrates the required precision. It has no standing as an Aeolia prediction.

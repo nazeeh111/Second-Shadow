@@ -92,3 +92,7 @@ python3 -m unittest epochs.test_joint -v
 The independent reading packet `20c3c865d6e9b83486465bca170494f6d17f1ecfc97b2735b92c7989b4727081` flagged ambiguity about depth ordering and sensitivity beyond the timing assumption. The revision `f91048ed46b75ea5eeb89c5efd96e8b2c9286bd6ca22fecebd3981067358cad9` clarifies projected overlap and tests a 530 s perturbation. The local packet identifiers describe review history. The public replays take only files in this checkout. Empirical propagation errors are unknown.
 
 For TeX builds with an existing local Tectonic resource bundle, set `SECOND_SHADOW_TEX_BUNDLE` to its absolute path and run `python3 paper/build.py --engine tectonic --offline`.
+
+## Additional December events
+
+[Compare the four predictions](cadence/README.md). This addition has no station list and never changes the field decision. Run `python3 -m cadence.compare --check` and `python3 -m cadence.check` for the continuous period analysis. Use `python3 -m unittest cadence.test_schedule -v` to check boundary and corrupted-evidence cases.
