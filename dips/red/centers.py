@@ -22,6 +22,8 @@ from check import (
 )
 
 PROTOCOL = "94ff963cca6b73cef093d1c33c3e61f0164358d60c9a4962bfb7d852377bca65"
+SCANS = "6532a91b1388284087fab363a30e91a537144dd3626fc5acbf548f7a7b7ebdde"
+SUMMARY = "de2741a574a7faba17606f02cc0dbabe4a75afea429a6432133cee009b77a1cf"
 SILENT = 65535
 STEP = 0.005
 TOL = 1.0e-9
@@ -138,6 +140,13 @@ def recover(r):
     return pack(rows, replies, reference)
 
 
+def verify_published(r, data):
+    check(sha256(data).hexdigest() == SCANS, "different centers or order")
+    summary = encode(summarize(r, data))
+    check(sha256(summary).hexdigest() == SUMMARY, "different coincidences")
+    return summary
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--raw", action="store_true")
@@ -150,17 +159,12 @@ def main():
         data = recover(r)
     else:
         data = base64.b64decode(file.read_bytes().rstrip(b"\n"), validate=True)
-    summary = encode(summarize(r, data))
-    b64 = base64.b64encode(data)
-    if opts.raw:
-        print("CTIO_PEAKS", b64.decode("ascii"))
-        print("CTIO_CENTERS", json.dumps(json.loads(summary), separators=(",", ":")))
-        print("CENTER_SHA256", sha256(summary).hexdigest())
-    if file.exists() or not opts.raw:
-        check(file.read_bytes() == b64 + b"\n", "changed relative peak times")
-        check(
-            (ROOT / "centers.json").read_bytes() == summary, "changed coincidence table"
-        )
+    summary = verify_published(r, data)
+    check(
+        file.read_bytes() == base64.b64encode(data) + b"\n",
+        "changed relative peak times",
+    )
+    check((ROOT / "centers.json").read_bytes() == summary, "changed coincidence table")
     print("PASS all control and injection centers, field ABSTAIN")
 
 

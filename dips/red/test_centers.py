@@ -1,3 +1,4 @@
+import base64
 import unittest
 from centers import SILENT, pack, classify, tick, summarize, ROOT, published
 
@@ -29,6 +30,26 @@ class Times(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 pack([0], trial, [0.015])
+
+    def test_changed_times_preserving_all_counts(self):
+        from centers import verify_published
+        from check import schedule
+
+        raw = bytearray(base64.b64decode((ROOT / "peaks.b64").read_bytes()))
+        r = published((ROOT / "result.json").read_bytes())
+        self.assertEqual(verify_published(r, raw), (ROOT / "centers.json").read_bytes())
+        # Shift a hit on a quiet control by one half-sample towards the injection.
+        i, x = next(
+            (i, x) for i, (b, x, f, j) in enumerate(schedule()) if b == 26 and f == 1
+        )
+        pos = slice(2 * i, 2 * i + 2)
+        steps = int.from_bytes(raw[pos], "big")
+        steps += 1 if steps * 0.005 < x else -1
+        raw[pos] = steps.to_bytes(2, "big")
+        original = summarize(r, base64.b64decode((ROOT / "peaks.b64").read_bytes()))
+        self.assertEqual(summarize(r, raw)["blocks"], original["blocks"])
+        with self.assertRaisesRegex(ValueError, "centers or order"):
+            verify_published(r, raw)
 
     def test_incomplete_or_changed(self):
         r = published((ROOT / "result.json").read_bytes())

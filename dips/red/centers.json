@@ -1,0 +1,239 @@
+{
+  "action": "ABSTAIN",
+  "blocks": [
+    {
+      "control_would_hit": 1,
+      "fraction": 1,
+      "hits_outside_control": 201,
+      "outcomes": {
+        "hit": {
+          "count": 202,
+          "same": 0,
+          "within100ms": 1
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 0
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 1,
+      "hits_outside_control": 203,
+      "outcomes": {
+        "hit": {
+          "count": 203,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 1
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 1,
+      "hits_outside_control": 187,
+      "outcomes": {
+        "hit": {
+          "count": 187,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 26
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 1,
+      "hits_outside_control": 216,
+      "outcomes": {
+        "hit": {
+          "count": 216,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 27
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 1,
+      "hits_outside_control": 216,
+      "outcomes": {
+        "hit": {
+          "count": 216,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 28
+    },
+    {
+      "control_would_hit": 1,
+      "fraction": 0.5,
+      "hits_outside_control": 34,
+      "outcomes": {
+        "hit": {
+          "count": 35,
+          "same": 0,
+          "within100ms": 1
+        },
+        "off_center": {
+          "count": 167,
+          "same": 160,
+          "within100ms": 160
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 0
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 0.5,
+      "hits_outside_control": 195,
+      "outcomes": {
+        "hit": {
+          "count": 195,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 8,
+          "same": 6,
+          "within100ms": 6
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 1
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 0.5,
+      "hits_outside_control": 187,
+      "outcomes": {
+        "hit": {
+          "count": 187,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 26
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 0.5,
+      "hits_outside_control": 216,
+      "outcomes": {
+        "hit": {
+          "count": 216,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 27
+    },
+    {
+      "control_would_hit": 0,
+      "fraction": 0.5,
+      "hits_outside_control": 216,
+      "outcomes": {
+        "hit": {
+          "count": 216,
+          "same": 0,
+          "within100ms": 0
+        },
+        "off_center": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        },
+        "silent": {
+          "count": 0,
+          "same": 0,
+          "within100ms": 0
+        }
+      },
+      "window": 28
+    }
+  ],
+  "field_credit": false,
+  "mask_sha256": "4c8e68ad57b6929af7e9b31a20ee7244ae678da9b9b37f0dec38a7fc5941058d",
+  "peaks_sha256": "6532a91b1388284087fab363a30e91a537144dd3626fc5acbf548f7a7b7ebdde",
+  "protocol_sha256": "94ff963cca6b73cef093d1c33c3e61f0164358d60c9a4962bfb7d852377bca65"
+}
