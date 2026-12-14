@@ -1,0 +1,31 @@
+{
+  "gdr3/gaia_source/": {
+    "sha256": "9ec782f9c83b29885924c7d47bba18d70c86b8cbefbc408b19090b6a76e8e369",
+    "rows": 3387,
+    "files": {
+      "GaiaSource_383946-384257.csv.gz": "5700f14057286893e4ab72623fdbf938"
+    }
+  },
+  "gdr4/Cross_match/Dr3Neighbourhood/": {
+    "sha256": "7a3c00f048ba00c362ff36faf4734907c69f69dfee9ffd68815bb2fe6cdc46f2",
+    "rows": 1788,
+    "files": {
+      "./data/region=5313/sector_001/Dr3Neighbourhood_5313_001_001.parquet": "84c3ab8b2f29aad3cff5de136f482404"
+    }
+  },
+  "gdr4/GaiaSource/": {
+    "sha256": "e11269a14d9a318470d04a06c09e20aebbb2288561639a87021fe81f1ce26011",
+    "rows": 2813,
+    "files": {
+      "./data/region=5313/sector_001/GaiaSource_5313_001_001.parquet": "64004dbf91e3a67b2406b003c097fe28",
+      "./data/region=5313/sector_001/GaiaSource_5313_001_002.parquet": "04e057f597bb1d637a7c362138aff343"
+    }
+  },
+  "gdr4/Non-single_stars/NssMultiplicity/": {
+    "sha256": "2b7e60bb3fcd4b35499b20504d084947a15fe68d1426d72af9c600756ac4873e",
+    "rows": 1788,
+    "files": {
+      "./data/region=5313/sector_001/NssMultiplicity_5313_001_001.parquet": "3657524693ec962cec0b96bd848224db"
+    }
+  }
+}
