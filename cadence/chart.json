@@ -1,0 +1,34 @@
+{
+  "status": "Supplementary sensitivity only. No change to the frozen December 21 forecast.",
+  "read": "2026-12-14",
+  "source": "GaiaMoons JPL79, 6 August 2026",
+  "gm23": {
+    "page": "https://gaiamoons.imcce.fr/occ.php?p=111927",
+    "chart": "https://gaiamoons.imcce.fr/data/predictions/2026/Aeolia/2026-12-23_07h15m30s_Aeolia_GaiaDR3pmGaiaDR3_JPL79.png",
+    "table": "2026-12-23T07:15:29Z",
+    "printed": "2026-12-23T07:15:29.8Z",
+    "apparent": "06 38 36.5928 +21 30 09.398",
+    "pa_deg": "1.10",
+    "ca_arcsec": "1.504"
+  },
+  "gm30": {
+    "page": "https://gaiamoons.imcce.fr/occ.php?p=111934",
+    "chart": "https://gaiamoons.imcce.fr/data/predictions/2026/Aeolia/2026-12-30_15h57m13s_Aeolia_GaiaDR3pmGaiaDR3_JPL79.png",
+    "table": "2026-12-30T15:57:13Z",
+    "printed": "2026-12-30T15:57:13.0Z",
+    "apparent": "06 31 30.0125 +21 31 52.948",
+    "pa_deg": "1.08",
+    "ca_arcsec": "0.152"
+  },
+  "witness": {
+    "orbit": "GM1.1",
+    "hours": "12.49951",
+    "phase_deg": "23.684",
+    "seconds": [
+      -745,
+      745,
+      -745,
+      745
+    ]
+  }
+}
