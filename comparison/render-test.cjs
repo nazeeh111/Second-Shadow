@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","field-sheet.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -24,6 +24,8 @@ async function main() {
     }
     await page.goto(live ? base : pathToFileURL(resolve("docs/index.html")).href);
     assert.equal(await page.locator("svg circle").count(),9);
+    assert.equal(await page.getByRole("link",{name:"Print map and run log"}).getAttribute("href"),"field-sheet.pdf");
+    assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
     await page.getByRole("link",{name:"Try a station loss"}).click();
     await page.getByRole("button",{name:"A−89"}).waitFor();
     const check = async (id,expected) => assert.equal((await page.locator("#"+id).innerText()).trim(),expected,id);
