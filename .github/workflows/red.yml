@@ -31,3 +31,8 @@ jobs:
             cmp dips/red/result.json .work/red/result.json
           fi
           git diff --exit-code
+      - name: Recompute all quality masks, classifications and confidence bounds independently
+        run: |
+          python3 dips/red/test_check.py -v
+          python3 -u dips/red/check.py --raw --fresh
+          git diff --exit-code
