@@ -23,3 +23,11 @@ jobs:
           fi
           sha256sum -c SHA256SUMS
           git diff --exit-code
+      - name: Integrate and score the frozen CTIO trial in a separate process
+        run: |
+          python3 dips/red/test_trial.py -v
+          python3 -u dips/red/trial.py
+          if test -f dips/red/result.json; then
+            cmp dips/red/result.json .work/red/result.json
+          fi
+          git diff --exit-code
