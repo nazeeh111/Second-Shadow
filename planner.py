@@ -225,8 +225,12 @@ def return_cli(parser, fn, *args):
 
 
 def _number(row, key, line):
+    token = row[key]
+    # Decimal removes underscores anywhere, even in malformed cells like 1__0.
+    if "_" in token:
+        raise ReturnError(f"Enter a number without underscores in {key} on line {line}.")
     try:
-        value = Decimal(row[key])
+        value = Decimal(token)
     except InvalidOperation:
         value = Decimal("NaN")
     if not value.is_finite() or not math.isfinite(float(value)):
