@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","field-sheet.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","field-sheet.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -143,6 +143,53 @@ async function main() {
     await page.getByRole("button",{name:"Keep first only"}).click();
     await check("finding","Protrusion uncertain");
     await calendarShot("calendar-single",390,800);
+    await page.getByRole("link",{name:/Observing packet/}).click();
+    assert.equal(await page.locator("svg circle").count(),9);
+    await page.getByRole("link",{name:"Test paired backups",exact:true}).click();
+    await page.getByText("What does a backup protect?",{exact:true}).waitFor();
+    await check("minimum","22 cameras");
+    await check("oneValue","8.8%");
+    await check("twoValue","4.24%");
+    await check("status","All positions");
+    assert.match(await page.locator("aside").innerText(),/ABSTAIN/);
+    const take=async (name,width)=>{
+      await page.setViewportSize({width,height:800});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name);
+      assert.equal(await page.locator(".point input").count(),22);
+      assert.ok(await page.locator(".point span").evaluateAll(nodes=>nodes.every(n=>
+        n.scrollWidth<=n.clientWidth && n.getBoundingClientRect().right<=innerWidth
+      )));
+      await page.screenshot({path:resolve(dir,(live?"live-":"offline-")+name+".png"),fullPage:true});
+    };
+    await take("moving",1200);
+    await page.locator("#boundary").click();
+    await check("rhovalue","1/6");
+    await check("twoValue","5%");
+    await check("minimum","22 cameras");
+    await page.locator("#rho").press("ArrowRight");
+    await check("minimum","No layout");
+    await page.locator("#linked").click();
+    await check("twoValue","8.8%");
+    await page.locator("#loss").press("Home");
+    await check("minimum","11 cameras");
+    await page.locator("#independent").click();
+    await page.locator("summary").click();
+    assert.match(await page.locator("#whole").innerText(),/2\.75%/);
+    await page.getByRole("checkbox",{name:"AS1 at witness -92 km"}).uncheck();
+    await check("status","Coverage lost");
+    assert.match(await page.locator("#message").innerText(),/−92 km/);
+    await take("gap",320);
+    await page.getByRole("checkbox",{name:"BS1 at witness -92 km"}).check();
+    await check("status","All positions");
+    await page.locator("#both").click();
+    await check("received","22 recorded · 11 of 11 positions");
+    await page.locator("#alternate").click();
+    await check("received","11 recorded · 11 of 11 positions");
+    await page.locator("#empty").click();
+    await check("received","0 recorded · 0 of 11 positions");
+    await take("empty",390);
+    await page.locator("#primary").click();
+    await check("status","All positions");
     await page.getByRole("link",{name:/Observing packet/}).click();
     assert.equal(await page.locator("svg circle").count(),9);
     assert.deepEqual(errors,[]);

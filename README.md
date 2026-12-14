@@ -35,6 +35,8 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 
 **[What if the moon moves between crossings?](transit/README.md)** With the same invented astrometry, credit a telescope only within 1 km at its actual along-track crossing. Allow 50 m of uncertainty on each projected site coordinate. Continuous placement then needs exactly 11 stations, or 22 to withstand one fixed loss. All 2,048 ways of picking one site per pair pass the geometric check. These are simulations. The observer packet and the real no-exclusion decision are unchanged.
 
+**[When does a backup help?](https://nazeeh111.github.io/Second-Shadow/moving.html)** In that moving simulation, if cameras each lose 5% of recordings, two per pair meet the 5% miss requirement only for within-pair loss correlations no greater than 1/6. [The exact calculation](transit/reliability.md) requires an unverified conditional error budget. After the event, one empty pair breaks full coverage.
+
 ## Inspect the evidence
 
 | Question | Result |

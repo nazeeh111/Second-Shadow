@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simulate correlated telescope failures and test the eleven pairs of a hypothetical moving occultation network.">
+<title>What does a backup protect? · Second Shadow</title>
+<link rel="stylesheet" href="moving.css">
+<script defer src="moving-data.js"></script>
+<script defer src="moving.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Observing packet</a><a href="chords.html">Fixed spacing study</a></nav>
+<p class="overline">(396) Aeolia · Hypothetical network</p>
+<h1>What does a backup protect?</h1>
+<p class="intro">Suppose new measurements narrowed the possible moon tracks to two bands. Eleven positions could cover every allowed orbit while the shadow moves. A second telescope at each position can protect against a loss.</p>
+<aside><b>Field decision · ABSTAIN</b> The required measurements and sensitivity are unverified. Every station on this page is simulated.</aside>
+<section aria-labelledby="before">
+<h2 id="before">Before the event</h2>
+<p>For a fixed moon, how often might every camera miss the dip? Change the chance that a camera fails to record, then make the failures within each pair more or less correlated.</p>
+<div class="sliders">
+<label>Recording loss per camera <output for="loss" id="lossvalue">5%</output>
+<input id="loss" type="range" min="0" max="20" step="1" value="5">
+<span><small>0%</small><small>20%</small></span></label>
+<label>Correlation within a pair <output for="rho" id="rhovalue">0</output>
+<input id="rho" type="range" min="0" max="120" step="1" value="0">
+<span><small>Independent</small><small>Perfectly linked</small></span></label>
+</div>
+<div class="risks">
+<div>
+<div class="option">11 cameras <strong id="oneValue"></strong></div>
+<div class="track"><div id="one"></div></div>
+<div class="option">22 cameras <strong id="twoValue"></strong></div>
+<div class="track"><div id="two"></div></div>
+<div class="axis"><span>0</span><span>5% limit</span><span>25%</span></div>
+</div>
+<div class="answer" aria-live="polite"><small>Minimum under these assumptions</small><b id="minimum"></b><span id="verdict"></span></div>
+</div>
+<div class="presets"><button id="independent">Independent cameras at 5%</button><button id="boundary">At the 5% limit</button><button id="linked">Shared outage at 5%</button></div>
+<details><summary>Why a fixed moon differs from the full survey</summary>
+<p>For any fixed orbit, both members of at least one pair would cross within the 1 km core. The calculation allows a further 4% miss rate after any covered return. It assumes each dropout rate still holds at each orbit, and that loss is independent of the readout decision.</p>
+<p id="whole"></p>
+<p>At marginal loss <i>p</i> and correlation <i>r</i>, both cameras fail with probability <i>u</i> = <i>p</i>² + <i>rp</i>(1 − <i>p</i>). The upper bound on missing one moon is 0.04 + 0.96<i>u</i>. Every pair is necessary for some orbit. Extra cameras at just some indices cannot improve the worst case. The minimum applies to this roster.</p>
+</details>
+</section>
+<section aria-labelledby="after">
+<h2 id="after">Once the recordings come back</h2>
+<p>Try a separate, simulated return. Select only cameras with a usable recording. Each column shows a circular orbit that needs one of those two cameras. The two rows are different meridians.</p>
+<div class="presets"><button id="primary">A only</button><button id="both">All 22</button><button id="alternate">B only</button><button id="empty">Clear</button></div>
+<div id="pairs"></div>
+<div class="report" aria-live="polite"><div><small id="received"></small><b id="status"></b></div><p id="message"></p></div>
+<p class="fine">The labels above the cameras are witness offsets in kilometres, never estimated moon positions. A recordings come from 8° E and B recordings from 8.25° E. Missing, cloudy and uncalibrated recordings carry no negative evidence. The display assumes the loss was fixed before inspecting the signal.</p>
+</section>
+<footer><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/transit">Proof and simulated coordinates</a><a href="https://github.com/nazeeh111/Second-Shadow/blob/main/transit/reliability.md">Probability model</a><a href="calendar.html">Compare dates</a></footer>
+<noscript>Use the proof and simulated coordinates link for the full table. No field exclusion is supported.</noscript>
+</main>
+</body>
+</html>

@@ -111,7 +111,9 @@ Run the [moving crossing comparison](transit/README.md) separately. It tests the
 ~~~sh
 python3 -m transit.layout
 python3 -m transit.check
-python3 -m unittest transit.test_transit -v
+python3 -m unittest transit.test_transit transit.test_risk -v
+python3 -m transit.risk
+node transit/test-risk.cjs
 ~~~
 
 ## Rebuild the note
