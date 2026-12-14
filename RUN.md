@@ -104,6 +104,16 @@ Run `python3 -m field.handout` to verify the source and [printable checklist](do
 
 The first Linux replay agreed on the decision but differed at the last bit of two reported fractions. For the archived decimal inputs the planner now sums the first 14 nonnegative terms of the inverse sine series in rational arithmetic. For `x ≤ 1/4` the omitted tail is at most `x^29/(1−x²)`, since each coefficient is at most one. The calculation uses 3.141592653589793239 as an upper bound on π and rounds each nonnegative phase fraction down to 14 decimal places. The checker independently bounds the sine of each positive endpoint from above through degree 13. The original forecast, independent 10% witness and site decisions are unchanged.
 
+## Moving projection under hypothetical improved astrometry
+
+Run the [moving crossing comparison](transit/README.md) separately. It tests the station error allowances at the actual alignment and checks all single losses under fixed masks. It never reads real observer returns or changes the packet.
+
+~~~sh
+python3 -m transit.layout
+python3 -m transit.check
+python3 -m unittest transit.test_transit -v
+~~~
+
 ## Rebuild the note
 
 Run `python3 paper/build.py` from this directory with Tectonic or pdfLaTeX available. The script builds a stable gzip tar archive containing just `main.tex`, checks the archived source and compiles that extracted copy. Use `--engine tectonic --offline` if the required TeX files are cached. The manuscript deliberately leaves author attribution blank for the submitting researchers.

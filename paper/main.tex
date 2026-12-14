@@ -31,7 +31,7 @@ For the predicted 21 December 2026 occultation by (396) Aeolia, we require a
 miss probability of at most 5\% for every allowed orbit. In one edge-on case
 the secondary silhouette stays inside the primary for the full search window
 over 11.00\% of uniformly distributed starting phases. Even perfect spatial
-coverage fails this requirement. The later 30 December event leaves 7.06\% hidden in a different case. Pairing 21 and 23 December prevents persistent nesting at the nominal periods. In a paired test on ground
+coverage fails this requirement. The later 30 December event leaves 7.06\% hidden in a different case. After hypothetical new astrometry, a moving-shadow test needs exactly 11 simulated sites, or 22 to survive one fixed loss. In a paired test on ground
 photometry near 40 Hz, recovered dips at $1\km$ impact fell from 1,024
 to 681 out of 1,024 when only half the target light was occulted.
 The available evidence supports an exploratory search only.
@@ -323,6 +323,69 @@ shared shifts of $-10,0,10$ km weighted $1:2:1$, the nine targeted offsets
 miss 85.08\% and 68.28\% of cases in the two branches. The corresponding
 regular array for the weaker mode misses 76.06\% and 11.15\%. These estimates
 assume perfect detection outside the primary stripe and none inside it.
+
+\newpage
+\section{A moving target at each telescope}
+Can eleven stations still suffice if the $1\km$ core applies only at the
+instant of matching the satellite along track? Keep the hypothetical bands,
+a point source, a circular relative radius of 100--126 km, a period of
+14--15 h, arbitrary orientation, and a diameter of 4.30--4.80 km. Write
+$X_i(t),Y_i(t)$ for the nominal station relative to the primary, and
+$p(t),q(t)$ for one projected orbit shared by all sites. Use a common
+shift $|a|\le10$, $|b|\le1$ and independent site errors
+$|e_i|,|f_i|\le0.05$ in km. Define $\tau_i$ by $X_i(\tau_i)=0$ and let
+\[
+ X_i(t_i)+e_i=p(t_i)+a,\quad
+ d_i=Y_i(t_i)+f_i-q(t_i)-b,\quad t_i=\tau_i+u_i .
+\]
+At least one $|d_i|\le1$ is required in each allowed state.
+
+\paragraph{Construction.}
+Simulate zero-height WGS84 meridians at $8^\circ$ and $8.25^\circ$ east.
+Use the chart direction $06^{\rm h}40^{\rm m}45.5151^{\rm s}$,
+$+21^\circ29'34.824''$ \cite{event}. For east and north tangent coordinates
+$E,N$ rotate by $\alpha=1.10^\circ$ to get
+\[
+ X=E\cos\alpha-N\sin\alpha+14.50t,\qquad
+ Y=E\sin\alpha+N\cos\alpha-D,
+\]
+with $D$ the linear scale of $1.906''$ at 2.2023 au. Use UTC for UT1 and
+sidereal angle $280.46061837+360.98564736629d$ degrees, with $d$ days
+from J2000. Target equally spaced values of $Y_i(\tau_i)$ from
+$-91.52048$ to $-84.30960$ (five) and $64.47574$ to $73.74458$ (six).
+Round latitude to $10^{-6}$ degree. Either meridian may be used at each index.
+On $[-42,-18]\secs$, interval arithmetic gives $14.79<X'_i<14.81$ and
+$0.0182<Y'_i<0.0199$ in km/s. Set $\omega=2\pi/(14\times3600)$ and
+$V=126\omega$. Since $|q|\ge|q(0)|-42V$, perpendicular radius and
+velocity imply $|p|,|q'|/\omega\le\sqrt{126^2-q^2}\le P$, with
+$P=94,109$ km respectively. Taking $U$ just above $(P+10.05)/14.79$
+brackets each root within $|u_i|\le U$. Put $m=P\omega$.
+
+It suffices that $d_1\le1$, $d_n\ge-1$ and $d_j-d_i\le2$ for
+successive indices. For an initial band $[l,h]$, bound
+$q(t_i)+b-Y_i(t_i)+Y_i(\tau_i)$ between
+$l-1-m|\tau_i|-(w-m)U$ and $h+1+m|\tau_i|+(w+m)U$, using
+$w=\sup Y'_i$. For adjacent sites let $D_x,D_y$ bound differences of
+their derivative values at arbitrary times and $\Delta=|\tau_i-\tau_j|$.
+Subtracting the two crossing equations gives
+\[
+ |u_j-u_i|\le H=\frac{0.10+V\Delta+D_xU}{14.79-V},\qquad
+ d_j-d_i\le Y_j(\tau_j)-Y_i(\tau_i)+0.10+D_yU+wH+m(\Delta+H).
+\]
+The endpoint and step tests retain over 16 m and 24 m respectively after
+rounding. A missed band would require a jump from below $-1$ to above
+$1$. Thus all $2^{11}$ assignments cover both bands.
+
+\paragraph{Necessity.}
+Take the eleven points at 2 km spacing in the two components of $S$.
+For each, take the nearest unshifted value $q_0$ and assign the difference
+to $b$. Use $p=100\sin\omega t$, $q=q_0\cos\omega t$ and $a=e_i=0$.
+All witnesses cross any given station at the same time, with normal spacing
+above $1.99\km$. Independent $f_i$ require a robust hit within $0.95\km$
+before error. No site supplies two witnesses. Thus 11 are necessary, or
+22 for one fixed loss. At a hit the central 250 ms lies within the disk,
+allowing eight full 25 ms exposures with at most 26 ms between logged
+centres and 5 ms timing error. Optical recovery remains unverified.
 
 \newpage
 \section{What the observations establish}

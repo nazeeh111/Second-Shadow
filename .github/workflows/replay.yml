@@ -24,6 +24,9 @@ jobs:
           python3 -m cadence.compare --check
           python3 -m cadence.check
           python3 -m cadence.precision
+          python3 -m transit.layout
+          python3 -m transit.check
+          python3 -m unittest transit.test_transit -v
           python3 -m cadence.visibility
           python3 -m unittest cadence.test_schedule cadence.test_precision -v
           python3 -m cadence.export --check

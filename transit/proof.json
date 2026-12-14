@@ -1,0 +1,343 @@
+{
+  "cost": {
+    "after_any_one_loss": 22,
+    "gap": 0,
+    "minimum": 11
+  },
+  "deletions": {
+    "AN1": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          64
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          64
+        ]
+      },
+      "with_BN1": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AN2": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          66
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          66
+        ]
+      },
+      "with_BN2": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AN3": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          68
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          68
+        ]
+      },
+      "with_BN3": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AN4": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          70
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          70
+        ]
+      },
+      "with_BN4": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AN5": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          72
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          72
+        ]
+      },
+      "with_BN5": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AN6": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          74
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          74
+        ]
+      },
+      "with_BN6": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AS1": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -92
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -92
+        ]
+      },
+      "with_BS1": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AS2": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -90
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -90
+        ]
+      },
+      "with_BS2": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AS3": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -88
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -88
+        ]
+      },
+      "with_BS3": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AS4": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -86
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -86
+        ]
+      },
+      "with_BS4": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    },
+    "AS5": {
+      "both_out": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -84
+        ]
+      },
+      "removed": {
+        "conditional_upper": "1",
+        "uncovered_witnesses_km": [
+          -84
+        ]
+      },
+      "with_BS5": {
+        "conditional_upper": "1/25",
+        "uncovered_witnesses_km": []
+      }
+    }
+  },
+  "exposure": {
+    "full_exposures": 8,
+    "guaranteed_geometric_ms": 250,
+    "sensitivity_earned": false
+  },
+  "field": "ABSTAIN",
+  "full_transect_losses": {
+    "A": {
+      "conditional_upper": "1/25",
+      "uncovered_witnesses_km": []
+    },
+    "B": {
+      "conditional_upper": "1/25",
+      "uncovered_witnesses_km": []
+    }
+  },
+  "geometry": {
+    "north": {
+      "crossings_within_s": [
+        -39,
+        -21
+      ],
+      "end_slack_mm": {
+        "AN1": 36548,
+        "AN6": 39458,
+        "BN1": 16505,
+        "BN6": 19475
+      },
+      "step_slack_mm": {
+        "AN1-AN2": 44188,
+        "AN1-BN2": 24697,
+        "AN2-AN3": 44244,
+        "AN2-BN3": 24699,
+        "AN3-AN4": 44203,
+        "AN3-BN4": 24702,
+        "AN4-AN5": 44163,
+        "AN4-BN5": 24706,
+        "AN5-AN6": 44221,
+        "AN5-BN6": 24807,
+        "BN1-AN2": 24201,
+        "BN1-BN2": 44212,
+        "BN2-AN3": 24230,
+        "BN2-BN3": 44171,
+        "BN3-AN4": 24259,
+        "BN3-BN4": 44228,
+        "BN4-AN5": 24192,
+        "BN4-BN5": 44188,
+        "BN5-AN6": 24222,
+        "BN5-BN6": 44245
+      }
+    },
+    "south": {
+      "crossings_within_s": [
+        -39,
+        -23
+      ],
+      "end_slack_mm": {
+        "AS1": 59694,
+        "AS5": 65636,
+        "BS1": 41796,
+        "BS5": 47778
+      },
+      "step_slack_mm": {
+        "AS1-AS2": 95391,
+        "AS1-BS2": 78023,
+        "AS2-AS3": 95496,
+        "AS2-BS3": 78054,
+        "AS3-AS4": 95503,
+        "AS3-BS4": 78087,
+        "AS4-AS5": 95412,
+        "AS4-BS5": 78022,
+        "BS1-AS2": 77539,
+        "BS1-BS2": 95498,
+        "BS2-AS3": 77534,
+        "BS2-BS3": 95407,
+        "BS3-AS4": 77627,
+        "BS3-BS4": 95512,
+        "BS4-AS5": 77524,
+        "BS4-BS5": 95422
+      }
+    }
+  },
+  "observations": 0,
+  "one_per_pair_masks": 2048,
+  "primary": {
+    "conditional_upper": "1/25",
+    "uncovered_witnesses_km": []
+  },
+  "scope": "simulated_moving_projection",
+  "single_loss_checks": 22,
+  "witnesses": {
+    "-84": [
+      "AS5",
+      "BS5"
+    ],
+    "-86": [
+      "AS4",
+      "BS4"
+    ],
+    "-88": [
+      "AS3",
+      "BS3"
+    ],
+    "-90": [
+      "AS2",
+      "BS2"
+    ],
+    "-92": [
+      "AS1",
+      "BS1"
+    ],
+    "64": [
+      "AN1",
+      "BN1"
+    ],
+    "66": [
+      "AN2",
+      "BN2"
+    ],
+    "68": [
+      "AN3",
+      "BN3"
+    ],
+    "70": [
+      "AN4",
+      "BN4"
+    ],
+    "72": [
+      "AN5",
+      "BN5"
+    ],
+    "74": [
+      "AN6",
+      "BN6"
+    ]
+  }
+}
