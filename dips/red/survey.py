@@ -30,14 +30,18 @@ def need(ok, why):
         raise ValueError(why)
 
 
-def raw(key, kind, pin, fetch):
+def raw(key, kind, pin, fetch, length=None):
     match = re.fullmatch(
         r"(u\d+_[a-z]+_\d+cm)_(880|890)nm_counts-v-time_occult(?:_(?:ingress|egress))?",
         key,
     )
     need(match and kind in ("tab", "xml"), "invalid public product")
     f = WORK / (key + "." + kind)
-    size = 125_000_000 if kind == "tab" else 120_000
+    size = length if kind == "tab" else 120_000
+    need(
+        type(size) is int and 0 < size <= 2_000_000_000,
+        "unsupported length " + str(size),
+    )
     if f.is_file():
         data = f.read_bytes()
     else:
@@ -48,12 +52,14 @@ def raw(key, kind, pin, fetch):
                 "User-Agent": "Second-Shadow/1.0 (https://github.com/nazeeh111/Second-Shadow)"
             },
         )
-        with urlopen(request, timeout=150) as stream:
+        with urlopen(request, timeout=300) as stream:
             data = stream.read(size + 1)
     need(
-        0 < len(data) <= size and md5(data, usedforsecurity=False).hexdigest() == pin,
-        "wrong PDS checksum or length " + f.name,
+        0 < len(data) <= size and (kind == "xml" or len(data) == size),
+        f"wrong PDS length {f.name} received {len(data)} expected {size}",
     )
+    actual = md5(data, usedforsecurity=False).hexdigest()
+    need(actual == pin, f"wrong PDS checksum {f.name} received {actual} expected {pin}")
     if not f.is_file():
         f.parent.mkdir(parents=True, exist_ok=True)
         with f.open("xb") as out:
@@ -176,7 +182,9 @@ def survey(fetch):
         print("Checking", key, flush=True)
         xml = raw(key, "xml", pins["xml"], fetch)
         info, cols = describe(xml, key)
-        data = raw(key, "tab", pins["tab"], fetch)
+        length = info["offset"] + info["rows"] * info["size"]
+        print("Label records", info["rows"], "bytes", length, flush=True)
+        data = raw(key, "tab", pins["tab"], fetch, length)
         rec = dict(
             **info,
             xml_sha256=sha256(xml).hexdigest(),
