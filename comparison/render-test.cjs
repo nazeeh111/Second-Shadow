@@ -54,7 +54,10 @@ async function main() {
     await page.setViewportSize({width:1260,height:1000});
     await page.getByRole("link",{name:"Try a station loss"}).click();
     await page.getByRole("button",{name:"A−89"}).waitFor();
-    const check = async (id,expected) => assert.equal((await page.locator("#"+id).innerText()).trim(),expected,id);
+    const check = async (id,expected) => {
+      const value=(await page.locator("#"+id).innerText()).trim();
+      assert.equal(value,expected,id+": expected "+expected+" / displayed "+value);
+    };
     async function capture(name) {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name);
       assert.equal(await page.locator(".segment").count(),18);
@@ -198,4 +201,13 @@ async function main() {
     await browser.close();
   }
 }
-main().catch(e=>{console.error(e);process.exitCode=1});
+main().catch(e=>{
+  // Preserve a short failure in the commit check even after log expiration.
+  const detail=String(e.message).split("\n")[0].slice(0,240).replaceAll("%","%25");
+  const source=String(e.stack).match(/render-test\.cjs:(\d+):/);
+  if(process.env.GITHUB_ACTIONS==="true") {
+    console.error("::error file=comparison/render-test.cjs,line="+(source?.[1]||1)+"::"+detail);
+  }
+  console.error(e);
+  process.exitCode=1;
+});

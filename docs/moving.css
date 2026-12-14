@@ -27,6 +27,7 @@ input[type=range]{width:100%;height:27px;margin:7px 0 0;display:block;accent-col
 .answer small,.report small{color:#baebdb;display:block}
 .answer.bad,.report.bad{background:#663119}
 .bad small{color:#ffe1be}
+#received{text-transform:none;letter-spacing:.4px;font-size:14px;line-height:1.3}
 .option{font-size:15px;font-weight:680}
 .option strong{font-size:25px;font-variant-numeric:tabular-nums}
 .track{position:relative;height:17px;margin:6px 0 11px;background:#dce4de}
