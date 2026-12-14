@@ -183,6 +183,51 @@ class Tests(unittest.TestCase):
             self.assertNotIn(value, result.stderr)
         self.assertEqual(self.path.read_text(), invalid)
 
+    def test_malformed_numeric_cell_cannot_complete_the_simulated_grid(self):
+        import subprocess
+        import sys
+        from planner import NUMBERS, ReturnError
+
+        self.trial(grid)
+        lines = self.path.read_text().splitlines()
+        header = lines[0].split(",")
+        i = next(i for i, line in enumerate(lines) if line.startswith("A-89,"))
+        row = lines[i].split(",")
+
+        def replace(key, value):
+            edit = row.copy()
+            edit[header.index(key)] = value
+            changed = lines[:i] + [",".join(edit)] + lines[i + 1 :]
+            self.path.write_text("\n".join(changed) + "\n")
+
+        for value in ("10", "+1.0e+1"):
+            replace("snr", value)
+            result = replay(self.path)
+            self.assertEqual(result["conditional_bound"], 0.04)
+            self.assertEqual(result["field"], "ABSTAIN")
+        for key in NUMBERS:
+            replace(key, row[header.index(key)] + "_")
+            with self.subTest(field=key), self.assertRaisesRegex(ReturnError, key):
+                replay(self.path)
+        for token in ("1__0", "__10__", "1_0_", "1_0", "1_.0e+1", "1e_1"):
+            replace("snr", token)
+            with self.subTest(token=token), self.assertRaisesRegex(ReturnError, "snr"):
+                replay(self.path)
+        replace("snr", "1__0")
+        before = self.path.read_bytes()
+        for args in (["planner.py"], ["-m", "comparison.selective", "--coverage"]):
+            result = subprocess.run(
+                [sys.executable, "-B", *args, self.path],
+                cwd=base, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("snr", result.stderr)
+            self.assertIn(f"line {i + 1}", result.stderr)
+            for value in ("A-89", "1__0", str(self.path), "Traceback"):
+                self.assertNotIn(value, result.stderr)
+            self.assertEqual(self.path.read_bytes(), before)
+
     def test_report_schema(self):
         header = (base / "coverage.csv").read_text().strip()
         for text in [

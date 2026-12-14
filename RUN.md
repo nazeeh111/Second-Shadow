@@ -79,6 +79,10 @@ including two distinct station IDs for the same assigned offset.
 The [CSV reader](https://docs.python.org/3.14/library/csv.html#csv.DictReader)
 accepts a UTF-8 byte-order mark. Invalid rows exit with code 2 and identify
 the affected field or line where available, without echoing cell contents.
+Write numbers without underscores. Both readers reject a cell such as `1__0`
+or `1_0` before decimal conversion. Check the original record before
+correcting a flagged field. Ordinary signed decimals and scientific notation
+are accepted.
 The checker compares the [reported decimal values](https://docs.python.org/3.14/library/decimal.html)
 directly with the original limits. In the synthetic fixture, exactly
 0.025 s meets the frame criterion. A value of 0.025000000000000001 s
