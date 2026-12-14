@@ -1,0 +1,151 @@
+{
+  "branches": [
+    {
+      "barycentric_m_max": 98856,
+      "branch": 1,
+      "hours": [
+        "7.058",
+        "7.118"
+      ],
+      "limb_clearance_m_min": 24472,
+      "normal_m_max": 98168,
+      "radius": "primary",
+      "speed_mm_s_max": 24446
+    },
+    {
+      "barycentric_m_max": 98856,
+      "branch": 1,
+      "hours": [
+        "13.901",
+        "14.685"
+      ],
+      "limb_clearance_m_min": 24472,
+      "normal_m_max": 98168,
+      "radius": "primary",
+      "speed_mm_s_max": 12412
+    },
+    {
+      "barycentric_m_max": 98377,
+      "branch": 1,
+      "hours": [
+        "7.058",
+        "7.118"
+      ],
+      "limb_clearance_m_min": 24009,
+      "normal_m_max": 97692,
+      "radius": "area",
+      "speed_mm_s_max": 24327
+    },
+    {
+      "barycentric_m_max": 98377,
+      "branch": 1,
+      "hours": [
+        "13.901",
+        "14.685"
+      ],
+      "limb_clearance_m_min": 24009,
+      "normal_m_max": 97692,
+      "radius": "area",
+      "speed_mm_s_max": 12352
+    },
+    {
+      "barycentric_m_max": 72402,
+      "branch": 2,
+      "hours": [
+        "7.058",
+        "7.118"
+      ],
+      "limb_clearance_m_min": 19188,
+      "normal_m_max": 71898,
+      "radius": "primary",
+      "speed_mm_s_max": 17904
+    },
+    {
+      "barycentric_m_max": 72402,
+      "branch": 2,
+      "hours": [
+        "13.901",
+        "14.685"
+      ],
+      "limb_clearance_m_min": 19188,
+      "normal_m_max": 71898,
+      "radius": "primary",
+      "speed_mm_s_max": 9091
+    },
+    {
+      "barycentric_m_max": 54548,
+      "branch": 2,
+      "hours": [
+        "7.058",
+        "7.118"
+      ],
+      "limb_clearance_m_min": 13830,
+      "normal_m_max": 54168,
+      "radius": "area",
+      "speed_mm_s_max": 13489
+    },
+    {
+      "barycentric_m_max": 54548,
+      "branch": 2,
+      "hours": [
+        "13.901",
+        "14.685"
+      ],
+      "limb_clearance_m_min": 13830,
+      "normal_m_max": 54168,
+      "radius": "area",
+      "speed_mm_s_max": 6849
+    }
+  ],
+  "crossing_UTC_enclosure": [
+    "2026-12-21T00:37:34.2Z",
+    "2026-12-21T00:37:58.2Z"
+  ],
+  "deletions": {
+    "paired_failed": 114,
+    "primary_failed_single": 114,
+    "survive_full_row": 2,
+    "survive_full_single": 228
+  },
+  "exposures": {
+    "calibrated_sensitivity": false,
+    "chord_ms_min": 200,
+    "max_center_gap_ms": 26,
+    "whole_exposures_min": 6
+  },
+  "field": "ABSTAIN",
+  "gaps": [
+    0,
+    0
+  ],
+  "minimum": 114,
+  "observations": 0,
+  "one_empty_witness_slot_upper": "1",
+  "one_fixed_loss": 228,
+  "status": "conditional_core",
+  "surviving_full_row_conditional_upper": "1/25",
+  "upper": {
+    "CA": {
+      "end_slack_mm": 9646,
+      "min_residual_step_mm": 1797529,
+      "sites": 114,
+      "spacing_slack_mm": 725,
+      "spacing_slack_um": 725279
+    },
+    "CB": {
+      "end_slack_mm": 9617,
+      "min_residual_step_mm": 1797511,
+      "sites": 114,
+      "spacing_slack_mm": 702,
+      "spacing_slack_um": 702434
+    }
+  },
+  "witness": {
+    "density_mg_cm3_at_nominal_G": [
+      6462,
+      6463
+    ],
+    "incompatible": 114,
+    "min_extra_mm": 3129
+  }
+}

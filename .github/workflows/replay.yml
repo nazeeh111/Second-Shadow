@@ -28,6 +28,9 @@ jobs:
           python3 -m transit.check
           python3 -m unittest transit.test_transit transit.test_risk -v
           python3 -m transit.risk
+          python3 -m cone.solve
+          python3 -m cone.check
+          python3 -m unittest cone.test_cone -v
           node transit/test-risk.cjs
           python3 -m cadence.visibility
           python3 -m unittest cadence.test_schedule cadence.test_precision -v
