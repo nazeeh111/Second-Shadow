@@ -4,6 +4,7 @@ import csv
 import json
 import math
 from decimal import Decimal, InvalidOperation
+from datetime import datetime, timedelta
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
@@ -172,7 +173,16 @@ def uncovered(centers, r):
     return gaps
 
 
-NUMBERS = ("lat", "lon", "height_m", "start_s_CA", "end_s_CA", "max_frame_s", "max_clock_s", "snr")
+NUMBERS = (
+    "lat",
+    "lon",
+    "height_m",
+    "start_s_CA",
+    "end_s_CA",
+    "max_frame_s",
+    "max_clock_s",
+    "snr",
+)
 ATTESTATIONS = ("continuous", "injection_audited", "blend_cleared", "clock_audited")
 FIELDS = ["ID", "outcome", *NUMBERS, *ATTESTATIONS]
 LOSSES = {"lost", "cloud", "missing"}
@@ -180,6 +190,38 @@ LOSSES = {"lost", "cloud", "missing"}
 
 class ReturnError(ValueError):
     """A correction prompt safe to print without echoing submitted data."""
+
+
+def recording_offsets():
+    """Use the frozen UTC boundaries, including the geocenter's fractional second."""
+    doc = json.loads((base / "forecast.json").read_bytes())
+    closest = datetime.fromisoformat(doc["event_utc"])
+    start, end = [datetime.fromisoformat(v) for v in doc["record_utc"]]
+    if closest != datetime.fromisoformat(event["ca_utc"]) or end - start != timedelta(
+        seconds=241
+    ):
+        raise ValueError("Inconsistent prediction times")
+    return tuple(
+        Decimal((v - closest) // timedelta(microseconds=1)) / 10**6
+        for v in (start, end)
+    )
+
+
+START, END = recording_offsets()
+
+
+def return_cli(parser, fn, *args):
+    """Supply the same private error handling to both aggregate entry points."""
+    try:
+        return fn(*args)
+    except ReturnError as exc:
+        parser.error(str(exc))
+    except (UnicodeError, csv.Error):
+        parser.error(
+            "Invalid CSV. Use UTF-8 and check the header, quoting and field lengths."
+        )
+    except OSError:
+        parser.error("Cannot read reports. Check the local path and file permissions.")
 
 
 def _number(row, key, line):
@@ -204,19 +246,23 @@ def _review(row, offset, line):
 
     # Compare written decimal cutoffs before converting coordinates to the
     # existing floating-point projection. Do not round a shortfall into a pass.
-    lat, lon, h, t0, t1, frame, clock, snr = (_number(row, key, line) for key in NUMBERS)
+    lat, lon, h, t0, t1, frame, clock, snr = (
+        _number(row, key, line) for key in NUMBERS
+    )
     reasons = [key + " unconfirmed" for key in ATTESTATIONS if row[key] != "yes"]
-    if t0 > -136:
-        reasons.append("start later than −136 s")
-    if t1 < 104:
-        reasons.append("end earlier than +104 s")
+    if t0 > START:
+        reasons.append(f"start later than {START} s")
+    if t1 < END:
+        reasons.append(f"end earlier than +{END} s")
     if not 0 < frame <= Decimal("0.025"):
         reasons.append("frame interval outside (0, 0.025] s")
     if not 0 <= clock <= Decimal("0.005"):
         reasons.append("clock error outside [0, 0.005] s")
     if snr < 10:
         reasons.append("S/N below 10")
-    if not (47 < lat < 53 and Decimal("7.95") <= lon <= Decimal("8.3") and -50 < h < 1500):
+    if not (
+        47 < lat < 53 and Decimal("7.95") <= lon <= Decimal("8.3") and -50 < h < 1500
+    ):
         reasons.append("outside projection region")
     else:
         t, z, _ = local(float(lat), float(lon), float(h))
@@ -238,7 +284,11 @@ def replay(path):
             raise ReturnError("Expected exactly the coverage.csv header in order.")
         for row in rows:
             line = rows.line_num
-            if None in row or not row["outcome"] or (row["outcome"] == "null" and None in row.values()):
+            if (
+                None in row
+                or not row["outcome"]
+                or (row["outcome"] == "null" and None in row.values())
+            ):
                 raise ReturnError(f"Check column count and outcome on line {line}.")
             if row["outcome"] not in LOSSES | {"null", "candidate", "ambiguous"}:
                 raise ReturnError(f"Unknown outcome on line {line}.")
@@ -252,7 +302,10 @@ def replay(path):
     usable = [r for r in decisions if r["status"] == "credited"]
     vetoes = [r["id"] for r in decisions if r["status"] == "veto"]
     actual = [r["projected_km"] for r in usable]
-    gaps = uncovered(actual, 0.95)
+    # Match the independently computed depth in comparison/selective.py.
+    # The projection itself remains an approximate local model.
+    exact_gaps = uncovered([Fraction(str(x)) for x in actual], Fraction(19, 20))
+    gaps = [[float(l), float(r)] for l, r in exact_gaps]
     return dict(
         action="REFER FOR INDEPENDENT REDUCTION" if vetoes else "ABSTAIN",
         usable_offsets=[r["offset_km"] for r in usable],
@@ -289,7 +342,11 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reports", nargs="?", help="Local coverage CSV. Omit to regenerate the simulation.")
+    parser.add_argument(
+        "reports",
+        nargs="?",
+        help="Local coverage CSV. Omit to regenerate the simulation.",
+    )
     parser.add_argument(
         "--private-detail",
         action="store_true",
@@ -301,14 +358,7 @@ if __name__ == "__main__":
     if not args.reports:
         print(json.dumps(run(), indent=2))
     else:
-        try:
-            result = replay(args.reports)
-        except ReturnError as exc:
-            parser.error(str(exc))
-        except (UnicodeError, csv.Error):
-            parser.error("Invalid CSV. Use UTF-8 and check the header, quoting and field lengths.")
-        except OSError:
-            parser.error("Cannot read reports. Check the local path and file permissions.")
+        result = return_cli(parser, replay, args.reports)
         if not args.private_detail:
             result = {
                 k: result[k] for k in ("action", "field", "conditional_bound", "reason")

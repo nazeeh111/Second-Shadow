@@ -94,17 +94,21 @@ class Tests(unittest.TestCase):
 
     def test_private_detail_stays_paired_across_row_and_transect_order(self):
         station = self.sites["B-89"]
-        backup = f"B-89,null,{station['lat_N']},{station['lon_E']},0,-136,104,.025,.005,10,yes,yes,yes,yes"
+        backup = f"B-89,null,{station['lat_N']},{station['lon_E']},0,-136.2,104.8,.025,.005,10,yes,yes,yes,yes"
         first = self.trial(grid, backup)
         reverse = self.trial(reversed(grid), backup)
         self.assertEqual(first, reverse)
-        checks = [item for item in reverse["station_checks"] if item["status"] == "credited"]
+        checks = [
+            item for item in reverse["station_checks"] if item["status"] == "credited"
+        ]
         self.assertEqual(len(checks), len(grid) + 1)
-        for detail, offset, actual in zip(checks, reverse["usable_offsets"], reverse["projected_km"], strict=True):
+        for detail, offset, actual in zip(
+            checks, reverse["usable_offsets"], reverse["projected_km"], strict=True
+        ):
             row = self.sites[detail["id"]]
             self.assertEqual(offset, int(row["offset_km"]))
             self.assertEqual(actual, local(float(row["lat_N"]), float(row["lon_E"]))[1])
-            self.assertLessEqual(abs(actual - offset), .05)
+            self.assertLessEqual(abs(actual - offset), 0.05)
 
     def test_decimal_cutoffs_do_not_round_a_shortfall_into_coverage(self):
         self.trial(grid)
@@ -112,31 +116,54 @@ class Tests(unittest.TestCase):
         fields = lines[0].split(",")
         i = next(i for i, line in enumerate(lines) if line.startswith("A-89,"))
         for key, value in {
-            "max_frame_s":"0.025000000000000001",
-            "max_clock_s":"0.0050000000000000001",
-            "snr":"9.9999999999999999",
-            "start_s_CA":"-135.9999999999999999",
-            "end_s_CA":"103.9999999999999999",
+            "max_frame_s": "0.025000000000000001",
+            "max_clock_s": "0.0050000000000000001",
+            "snr": "9.9999999999999999",
+            "start_s_CA": "-136.19999999999999999",
+            "end_s_CA": "104.79999999999999999",
         }.items():
             with self.subTest(field=key):
                 row = lines[i].split(",")
                 row[fields.index(key)] = value
-                changed = lines[:i] + [",".join(row)] + lines[i+1:]
+                changed = lines[:i] + [",".join(row)] + lines[i + 1 :]
                 self.path.write_text("\ufeff" + "\n".join(changed) + "\n")
                 result = replay(self.path)
                 self.assertEqual(result["conditional_bound"], 1)
                 self.assertEqual(result["field"], "ABSTAIN")
-                affected = next(r for r in result["station_checks"] if r["id"] == "A-89")
+                affected = next(
+                    r for r in result["station_checks"] if r["id"] == "A-89"
+                )
                 self.assertEqual(affected["status"], "discarded")
                 self.assertEqual(len(affected["reasons"]), 1)
+
+    def test_frozen_utc_bracket(self):
+        from planner import START, END
+        from decimal import Decimal
+
+        self.assertEqual((START, END), (Decimal("-136.2"), Decimal("104.8")))
+        self.trial(grid)
+        text = self.path.read_text()
+        for start, end, expected in [
+            ("-136.2", "104.8", 0.04),
+            ("-136", "104", 1),
+            ("-136", "105", 1),
+            ("-137", "104", 1),
+        ]:
+            self.path.write_text(text.replace(",-137,105,", f",{start},{end},"))
+            result = replay(self.path)
+            self.assertEqual(result["conditional_bound"], expected)
+            self.assertEqual(result["field"], "ABSTAIN")
 
     def test_default_output_and_errors_protect_local_returns(self):
         import subprocess
         import sys
 
         def command():
-            return subprocess.run([sys.executable, base/"planner.py", self.path],
-                                  capture_output=True, text=True)
+            return subprocess.run(
+                [sys.executable, base / "planner.py", self.path],
+                capture_output=True,
+                text=True,
+            )
 
         self.trial([-89])
         original = self.path.read_text()

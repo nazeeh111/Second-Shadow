@@ -1,5 +1,7 @@
 import csv
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from fractions import Fraction as F
@@ -28,6 +30,40 @@ class Robustness(unittest.TestCase):
             [v["stations"] for v in d["minima_with_reserves"]],
             [18, 40, 18, 40, 29, None, 40, None],
         )
+
+    def test_private_diagnostics(self):
+        with tempfile.NamedTemporaryFile(dir=ROOT, suffix=".csv") as temp:
+            path = Path(temp.name)
+            header = (ROOT / "coverage.csv").read_bytes()
+            for data in [
+                None,
+                header
+                + b"A-89,null,private-test-value,8,0,-137,105,.025,.005,10,yes,yes,yes,yes\n",
+                b"private-test-value\x80",
+                header + b'"private-test-value',
+            ]:
+                dest = path if data else path.with_suffix(".absent")
+                if data:
+                    path.write_bytes(data)
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-m",
+                        "comparison.selective",
+                        "--coverage",
+                        dest,
+                        "--mask-audited",
+                    ],
+                    capture_output=True,
+                    text=True,
+                    cwd=ROOT,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                for forbidden in (str(dest), "A-89", "private-test-value", "Traceback"):
+                    self.assertNotIn(forbidden, result.stderr)
+                if data:
+                    self.assertEqual(path.read_bytes(), data)
 
     def test_anonymous_mask_and_missing_data(self):
         original = ROOT / "coverage.csv"

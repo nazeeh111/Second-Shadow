@@ -161,7 +161,10 @@ if __name__ == "__main__":
     )
     opts = p.parse_args()
     if opts.coverage:
-        print(json.dumps(returns(opts.coverage, opts.mask_audited), indent=2))
+        from planner import return_cli
+
+        result = return_cli(p, returns, opts.coverage, opts.mask_audited)
+        print(json.dumps(result, indent=2))
     else:
         if opts.mask_audited:
             p.error("mask attestation applies only to --coverage")

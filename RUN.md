@@ -45,9 +45,11 @@ The common 241 s capture bracket covers nominal local times, ±1,091 km of along
 Copy coverage.csv to a new path in an ignored private/ directory. Preserve the exact column order. Extra or duplicated headers and surplus fields are invalid. The default output reports counts only. Use `python3 planner.py --private-detail private/returns.csv` to see projected coordinates, veto IDs and gap bounds locally. Never publish this output. Supply a single line per station. Retain the unmodified video, location, timing residuals, gap list, weather and blinded recovery report separately. Record timestamps relative to 2026-12-21 00:38:16.2 UTC. Use WGS84 decimal latitude and longitude and ellipsoidal height in metres. Run `python3 planner.py returns.csv`. No upload is performed.
 
 * Use a listed ID. Mark lost, missing or cloud for unusable recordings. Mark candidate or ambiguous if anything remains unresolved. Use null only after independent inspection. Partial valid intervals are conservatively discarded by this version. Flag any unresolved dip before recording other losses.
-* For a null, require continuous data from at least −136 to +104 s, maximum frame interval ≤0.025 s, absolute clock error ≤0.005 s and S/N ≥10. Supply yes only for audited continuous coverage, matched injection sensitivity, cleared blends and timing. An ambiguous candidate or unresolved blend vetoes inference. This code trusts attestations. It cannot audit video from a CSV.
+* For a null, require continuous data spanning the full −136.2 to +104.8 s interval, maximum frame interval ≤0.025 s, absolute clock error ≤0.005 s and S/N ≥10. Supply yes only for audited continuous coverage, matched injection sensitivity, cleared blends and timing. An ambiguous candidate or unresolved blend vetoes inference. This code trusts attestations. It cannot audit video from a CSV.
 * Replay projects actual sites, rejects deviations over 50 m from their assigned cross coordinate, erodes both edges by 50 m for residual local error and recomputes the union. Detailed gaps are in km. This margin itself needs survey validation. A backup counts only when it recorded. No gap bridging, imputed weather or product of independent station probabilities is allowed.
 * The conditional bound concerns the hypothetical narrowed model only. The field decision remains ABSTAIN even if the conditional coverage is complete. Any updated ephemeris, measured orbit or different statistic requires a new protocol, validated uncertainty envelope and separate forecast. Preserve the original when reporting independent outcomes.
+
+The start and end are conservative UTC limits on usable data relative to the frozen geocentric time. Include clock uncertainty when reporting both limits. The earlier whole-second cutoffs of −136 and +104 s would admit just 240 s. Both readers now take the exact 241 s bracket from [the original forecast](forecast.json). The position model retains its documented geometric limitations.
 
 ### Rehearse the return check offline
 
@@ -81,8 +83,8 @@ The checker compares the [reported decimal values](https://docs.python.org/3.14/
 directly with the original limits. In the synthetic fixture, exactly
 0.025 s meets the frame criterion. A value of 0.025000000000000001 s
 does not. The projection retains the existing floating-point geometry
-and its documented limitations. This distinction changes no observation
-criteria, estimates no measurement precision and never licenses exclusion.
+and its documented limitations. Extra decimal places give no assurance of instrumental precision.
+Neither reader licenses a field exclusion.
 
 ## Private rehearsal
 
