@@ -4,6 +4,8 @@
 
 Index the December 21, 23 and 30 GaiaMoons events by 0, 1 and 2 and the IOTA India December 30 event by 3. The centers measured from the first are 0, 196632.8, 832736.8 and 849553.8 seconds. Write W for a common window half-width in seconds. A nominal ±600 s window shifted by up to S seconds independently per event sweeps exactly ±W with W=600+S. This convention checks every instant in the enlarged interval. If each enlarged interval has a bad instant, the shifts can put one such instant inside each shifted interval. These extremes are a sensitivity analysis, with no inferred timing distribution. The extra term represents uncertainty in the event-to-orbit time relation. It does not relax the [5 ms UTC screening target](../OBSERVE.md) for the camera.
 
+**Scope of the 745 s result.** All constants below use the whole-second table time for event 1. The [supplementary calculation](sky.md) includes its published chart at +0.8 s and proves a common integer limit of 744 s. The original table computation is preserved here.
+
 ## Quantifier order
 
 Test whether for **every** allowed orbit, phase and pole there **exists** a listed event such that **all** times in that window have separation greater than R−r. Here R is the primary and r the companion radius. This guarantees that some companion area extends beyond the primary silhouette. Replace the threshold by R+r to ask for disjoint disks. Either threshold concerns only projected geometry. Failure needs just one admissible orbit with one offending instant per event. This is weaker than an orbit hidden for the whole duration. A lower bound on null probability requires the latter or some other sufficient cause of a miss.

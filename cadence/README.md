@@ -4,12 +4,14 @@
 
 [Pre-analysis plan](plan.md) · [Inputs](targets.json) · [Derivation](proof.md) · [All cases](results.json) · [Separate verifier](check.py)
 
+**Update from the published chart.** The table and chart differ by 0.8 s on December 23. The greatest integer half-width certified for both is **744 s**. The [replay and visibility calculation](sky.md) also shows why the German geometry cannot be reused for that follow-up. See the [1,139 intersections](meridians.csv).
+
 ## The four predictions
 
 | Key | UTC reference in December 2026 | Star | Source |
 |---|---|---|---|
 | 0 | 21st, 00:38:16.2 | DR3 3378935816413954176 | [GaiaMoons 111926](https://gaiamoons.imcce.fr/occ.php?p=111926) |
-| 1 | 23rd, 07:15:29 | DR3 3379109745411574528 | [GaiaMoons 111927](https://gaiamoons.imcce.fr/occ.php?p=111927) |
+| 1 | 23rd, 07:15:29 table, 07:15:29.8 chart | DR3 3379109745411574528 | [GaiaMoons 111927](https://gaiamoons.imcce.fr/occ.php?p=111927) |
 | 2 | 30th, 15:57:13 | DR3 3376075917951396096 | [GaiaMoons 111934](https://gaiamoons.imcce.fr/occ.php?p=111934) |
 | 3 | 30th, 20:37:30 | TYC 1340-02064-1 | [IOTA India chart midpoint](../epochs/chart.json) |
 
@@ -21,7 +23,7 @@ For each orbit we ask whether there must be **at least one event** during whose 
 
 * **Frozen family.** With the nominal periods and the complete radius intervals, events 0 and 1 guarantee an excess over the nesting threshold of at least 12.47 km in one window. This holds with the ±600 s analysis span enlarged by 180 s independently at each event. No other single addition suffices. A large companion example allows overlap at all four events, so wholly disjoint disks are a different question.
 * **Period stress test.** Let each period vary continuously over its reported value plus or minus its quoted error. Keep that same period and initial orbit across all events. At 15.60985 h the first small GaiaMoons branch at 56.82 km admits a fully hidden initial phase interval of at least 13.58% across 0 and 1, even with the enlarged windows. These stress cases have no posterior weights or assigned confidence.
-* **How many events?** Under that expanded period model all four are necessary among the listed schedules at ±600 s. A refined proof after the interval search establishes sufficiency up to a half-width of 745 s. An orbit at 12.49951 h supplies a nested instant at each of the four events with half-width 746 s. Thus at ±780 s even this weaker geometric goal cannot be guaranteed. This last example says nothing about the duration of nesting. The cutoff concerns fixed mathematical inputs. The [5 ms requirement](../OBSERVE.md) is a separate camera check.
+* **How many events?** Under that expanded period model all four are necessary among the listed schedules at ±600 s. At the original table time the refined proof establishes sufficiency up to a half-width of 745 s. At the chart time a new counterexample breaks that last second. An orbit at 12.49951 h supplies a nested instant at each of the four events with half-width 746 s. Thus at ±780 s even this weaker geometric goal cannot be guaranteed. This last example says nothing about the duration of nesting. The cutoff concerns fixed mathematical inputs. The [5 ms requirement](../OBSERVE.md) is a separate camera check.
 
 For the independent check, a fresh reader recomputed the period intervals and independently located a second obstruction between 745 and 746 seconds. That is a computational review. No independent field data have arrived. All times and frequencies use a common elapsed-time convention. Real differential light time, evolving orbital elements, star binarity or ephemeris revisions require new bounds.
 
@@ -32,7 +34,9 @@ From the root, run the search and then the independent checker. The latter works
 ```sh
 python3 -m cadence.compare --check
 python3 -m cadence.check
-python3 -m unittest cadence.test_schedule -v
+python3 -m cadence.precision
+python3 -m cadence.visibility
+python3 -m unittest cadence.test_schedule cadence.test_precision -v
 ```
 
 In the machine record, angular separations in degrees, phase fractions, orbital projections divided by separation and possible period endpoints in hours use the integer scale of 10¹². Sample phases for the nominal counterexamples are explicit fractions of a half turn. Excess lengths are floored in millimetres to make reproduction exact. The printed inputs do not have millimetre accuracy. The outer period lists are necessary-condition intervals. Only explicit inner phase witnesses certify a miss-probability floor, and a missing witness carries no positive credit.

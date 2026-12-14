@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Compile the independent ERFA check on all meridians
+        run: bash cadence/erfa.sh
       - name: Exercise public controls and verify release images
         run: |
           npm install --prefix "$RUNNER_TEMP/guide-test" --ignore-scripts --no-package-lock --no-save playwright@1.56.1

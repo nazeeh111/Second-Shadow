@@ -34,7 +34,7 @@ A [second forecast](https://iota-india.in/predictions/2026/december/2026-12-30-3
 
 ## Which follow-up addresses this failure?
 
-The [December 23 prediction](https://gaiamoons.imcce.fr/occ.php?p=111927) is the only single addition among [three other events](cadence/README.md) that guarantees some protrusion for a complete analysis window for every frozen nominal-period model. The successful event can vary with the orbit. At a wider range of periods even this geometric guarantee requires all four events at ±600 s, and fails at ±746 s. The two December 30 predictions use different stars. This supplementary result leaves the December 21 exclusion test unchanged.
+The [December 23 prediction](https://gaiamoons.imcce.fr/occ.php?p=111927) is the only single addition among [three other events](cadence/README.md) that guarantees some protrusion for a complete analysis window for every frozen nominal-period model. The successful event can vary with the orbit. At a wider range of periods even this geometric guarantee requires all four events at ±600 s. The [table and chart recheck](cadence/sky.md) proves the largest common whole-second half-width is 744 s. At 745 s a counterexample works with the chart time but the table time alone would still pass. The two December 30 predictions use different stars. This supplementary result leaves the December 21 exclusion test unchanged.
 
 ## What measurement could change the decision
 

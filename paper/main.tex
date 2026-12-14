@@ -204,12 +204,11 @@ Longer windows and pole constraints require fresh analysis.
 
 \newpage
 \section{Which follow-up changes the geometry?}
-The calendar \cite{other} also includes 23 December at 07:15:29 UTC and
-30 December at 15:57:13 UTC. The latter star differs from the IOTA India
-target. Label the four events in time order by 0 to 3. Fix the initial
-event and test every subset of the others. These are predictions.
-The following question is weaker than detection. For each orbit, must
-the companion protrude from the primary throughout at least one window?
+The calendar \cite{other} adds 23 December at 07:15:29 UTC (the chart
+prints 29.8 seconds) and 30 December at 15:57:13 UTC, before the
+separate India event. Label the predictions 0 to 3 in time order.
+For each orbit, must the companion protrude throughout at least one
+window? Keep the first event and test all eight schedules.
 
 \paragraph{A sufficient condition.}
 For events $j,k$ with fixed star lines separated by $q$, let $d$ be the distance of
@@ -224,16 +223,14 @@ unoriented radius vectors are at least $d-4W/P$ apart. Apply the triangle
 inequality through the two star lines. At least one radius vector must
 make at least half the residual angle with its own line.
 
-Allow an extra 180 s of timing displacement per event, so $W=780\secs$.
-For events 0 and 1 the star lines differ by $0.50014^\circ$. Even at the
-minimum allowed orbital radii the lower bound on the larger minimum
-exceeds $R-r$ by at least $12.47\km$ across the nominal-period family.
-This is the only successful single addition in this menu. For events
-0 and 2 take the first small case at $a=56.82\km$ with phase $16^\circ$
-from the first ray, in any plane through it. The offsets 0 and $400\secs$
-admit nesting. The preceding section supplies a counterexample for 0 and 3.
-Protrusion need not give disjoint disks, a chord at a telescope or a
-distinct dip.
+Allow independent timing shifts of up to $180\secs$ ($W=780\secs$).
+For pair 01 the sight lines differ by $0.50014^\circ$. Even charging
+a further $0.8\secs$ against the gap for the differing timestamps, the
+lower bound exceeds $R-r$ by at least $12.47\km$ at all nominal
+periods and radii. This is the only successful single addition. For
+02 the first small branch at $a=56.82\km$ with phase $16^\circ$
+from ray 0 admits nesting at offsets 0 and $400\secs$. The preceding
+section covers 03. Protrusion alone cannot guarantee a separate dip.
 
 \paragraph{Period uncertainty.}
 In a separate stress test vary each period by its listed error. With
@@ -249,11 +246,17 @@ event 0 suffices. In the small first case at $56.82\km$, periods
 5\% of uniform starting phases on triples 012 and 013, respectively.
 For 023 take $P=12.4164\hours$ and phase $-22.29^\circ$ from the first
 ray towards celestial west, at offsets $(590,-590,590)\secs$.
-At $W=780\secs$, even the four-event guarantee fails.
-The same plane with $P=12.49951\hours$ and phase $23.685^\circ$ admits
-nesting at offsets $(-746,746,-746,746)\secs$. These last examples
-supply isolated instants only. No period range carries a confidence
-assignment. These calculations do not establish ephemeris accuracy.
+
+\paragraph{Sensitivity to the printed epoch.}
+At $W=745\secs$, a common orbital plane rules out the residual
+period band for the integer-second table time (derivation in the
+supplementary code). Thus $744\secs$ works throughout the $0.8\secs$
+discrepancy by interval inclusion. At the chart time, $745\secs$
+fails. Use the same westward plane with $P=12.49951\hours$ and
+phase $23.684^\circ$. At offsets $(-745,745,-745,745)\secs$ the
+four margins $R-r-\rho_i$ exceed $2.38$, $0.88$, $0.73$ and
+$1774$ m. These isolated instants refute a geometric guarantee.
+They imply neither metre-scale accuracy nor a miss probability.
 
 \newpage
 \section{A network after hypothetical new astrometry}
@@ -584,7 +587,7 @@ institutions including those participating in the Gaia Multilateral Agreement.\p
 \bibitem{palomar} R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA PDS, Uranus occultation U0201, Palomar 508 cm, global time series v1.0. \doi{10.17189/1518621}.
 \bibitem{ctio} R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA PDS, Uranus occultation U14, CTIO 400 cm, global time series v1.0. \doi{10.17189/1518622}.
 \bibitem{india} IOTA India, \href{https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/}{396 Aeolia and TYC 1340-02064-1}, 30 December 2026, chart dated 13 October 2026.
-\bibitem{other} GaiaMoons, (396) Aeolia, \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{23 December, event 111927} and \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{30 December, event 111934}, JPL79, 2026.
+\bibitem{other} GaiaMoons, (396) Aeolia, \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{23 December, event 111927} (\href{https://gaiamoons.imcce.fr/data/predictions/2026/Aeolia/2026-12-23_07h15m30s_Aeolia_GaiaDR3pmGaiaDR3_JPL79.png}{chart}) and \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{30 December, event 111934}, JPL79, 2026.
 \bibitem{field} ESA, Gaia DR4, \href{https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/}{DR3 neighbourhood}, \href{https://gaia.aip.de/metadata/gaiadr4/gaia_source_environment/}{source environment} and \href{https://gaia.aip.de/metadata/gaiadr4/optical_pair/}{optical pair}, accessed 14 Dec 2026.
 \bibitem{sea} D.~L. Harrison et al. (2026), \emph{Gaia Data Release 4: Source environment analysis}, \href{https://arxiv.org/abs/2612.03779}{arXiv:2612.03779}.
 \end{thebibliography}

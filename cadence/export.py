@@ -2,31 +2,20 @@
 
 import argparse
 import json
-from fractions import Fraction as Q
 from pathlib import Path
 
-from .check import verify
+from .precision import checked
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def render():
     result = json.loads((ROOT / "cadence/results.json").read_bytes())
-    verify(result)
-    cases = result["models"]
-    model = cases["GM1.1"]["schedules"]
-    modes = {}
-    for code in model:
-        rows = [entry["schedules"][code] for entry in cases.values()]
-        proven = all(row["protrusion"] for row in rows)
-        if proven != (("1" in code) or ("2" in code and "3" in code)):
+    joint = checked()
+    modes = joint["calendar"]
+    for code, entry in modes.items():
+        if (entry["floor"] > 0) != (("1" in code) or ("2" in code and "3" in code)):
             raise ValueError("revise the schedule display")
-        modes[code] = {"floor": min(r["positive_excess_mm"] for r in rows) // 10000}
-        if mode := model[code]["hidden_interval"]:
-            modes[code]["hidden"] = [
-                int(Q(mode["period_hours"]) * 10**6),
-                mode["width"] // 10**8,
-            ]
     if {k for k, x in modes.items() if "hidden" in x} != {
         "0",
         "01",
@@ -39,7 +28,7 @@ def render():
     curves = {
         "tt": result["time_tenths_s"],
         "models": modes,
-        "threshold": result["extended"]["largest_proved_integer_half_window_s"],
+        "threshold": joint["joint_limit_s"],
         "periods": [7088, 14293, 14270, 14540],
     }
     return (

@@ -134,6 +134,10 @@ async function main() {
     await calendarShot("calendar-stress",320,660);
     await page.keyboard.press("ArrowLeft");
     await check("slip","±145 s");
+    await check("finding","Protrusion uncertain");
+    assert.ok((await page.locator("#detail").innerText()).includes("0.8 s later"));
+    await page.keyboard.press("ArrowLeft");
+    await check("slip","±144 s");
     await check("finding","Protrusion guaranteed");
     await page.locator("#period").selectOption("7088");
     await page.getByRole("button",{name:"Keep first only"}).click();

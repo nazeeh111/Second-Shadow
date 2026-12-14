@@ -58,6 +58,8 @@ The [Gaia DR4 analysis](gaia/README.md) retains both wobble periods and both siz
 
 **[Compare the December dates](https://nazeeh111.github.io/Second-Shadow/calendar.html)** · [Verified bounds](cadence/README.md). At the listed periods, December 23 is the only single follow-up in this set that guarantees the moon protrudes for a full analysis window on at least one date. Allowing period uncertainty changes the result. This is a projection test with no guaranteed detection.
 
+[Where the later dates could be visible](cadence/sky.md). The 56 simulated German points fail the December 23 screen. On that date the simulated reference near 100° W has a much higher target in dark skies. The chart's extra 0.8 s also changes the four-event sensitivity limit from 745 to **744 seconds**. No station is authorized by this calculation.
+
 ## Reuse and review
 
 [MIT](LICENSE) covers the original software. [Data terms and citations](DATA.md) apply separately. For a correction, [open an issue](https://github.com/nazeeh111/second-shadow/issues) with the revision, command and a minimal anonymized example. Keep personal station locations and unpublished recordings private.

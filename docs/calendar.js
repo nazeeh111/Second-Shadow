@@ -25,16 +25,16 @@ function finding(inputs, code, stress, shift) {
   } else if (cell.hidden) {
     reason = "At " + String(cell.hidden[0] / 1000000) + " h, one allowed orbit stays hidden in every selected window for at least " +
       (cell.hidden[1] / 100).toFixed(2) + "% of uniformly distributed starting phases.";
-    detail = "This example uses the 4.80 km companion at 56.82 km separation. Even all four dates need a shift allowance of 145 s or less for the guarantee.";
+    detail = "This example uses the 4.80 km companion at 56.82 km separation. Even all four dates need a shift allowance of 144 s or less for the guarantee.";
   } else if (code === "023") {
     reason = "A 12.4164 h orbit can nest at one instant on each of the three dates, even with no extra shift.";
-    detail = "Both December 30 events are included. Add December 23 and keep the extra shift at 145 s or less to pass this geometric test.";
+    detail = "Both December 30 events are included. Add December 23 and keep the extra shift at 144 s or less to pass this geometric test.";
   } else if (!certain) {
-    reason = "At 12.49951 h, an allowed orbit can nest at one instant in every window once the half-width reaches 746 s.";
-    detail = "An instant of nesting is enough to break a whole-window guarantee. No probability of a missed detection follows from this example.";
+    reason = "At 12.49951 h and the December 23 chart time, an allowed orbit can nest in every window once the half-width reaches 745 s.";
+    detail = "At ±745 s, the whole-second table time alone would still pass. The chart puts December 23 0.8 s later. A single nested instant gives no detection probability.";
   } else {
     reason = "All four events are necessary for the wider period ranges. At least one whole window must expose some of the moon.";
-    detail = "This holds through ±745 s for the printed inputs. At ±746 s an explicit counterexample breaks the guarantee. This boundary is specific to the model.";
+    detail = "This holds through ±744 s for both December 23 times. At ±745 s it holds for the table time but fails for the chart time, 0.8 s later.";
   }
   return {certain, title, reason, detail, header};
 }
