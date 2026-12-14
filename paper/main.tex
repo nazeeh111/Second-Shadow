@@ -454,6 +454,74 @@ Review candidates and blends. Even a clean null leaves the family unrejected.
 
 
 \newpage
+\section{Which source disappears?}
+A post-forecast check of the stellar field found an additional ambiguity.
+The public DR3 to DR4 neighbourhood \cite{field} contains two links to the
+forecast star in the retrieved partition. Only one is marked probable.
+The two DR4 entries are separated by $0.416''$ at catalog epoch. Both
+appear under the same parent in the source-environment analysis. The
+fainter entry carries warnings on astrometry and G photometry. Formal
+errors for secondary components can be unreliable \cite{sea}.
+
+The multiplicity table names a third identifier. It matches the optical
+pair record by exact integer ID. The optical and main tables give
+separations near $2.59''$, differing by $0.84$ mas.
+We found no resolved-pair fit for either candidate in the selected
+partitions. That search is incomplete. Source identifiers can encode a
+historical position. Independent calculations agree on the 279 DR3 and
+307 DR4 entries within $180''$ in these files.
+
+\paragraph{Scale of the ambiguity.}
+At the asteroid distance, one mas spans $1.597\km$. Projecting the
+proper motions of the probable DR4 association and original DR3 entry
+linearly to the event gives a $3.84\km$ cross-track difference. The
+unconsolidated DR4 fit, flagged unreliable, differs from the adopted
+DR4 fit by $0.63\km$ across track. No parallax, acceleration, orbital
+or apparent-place correction enters this diagnostic. The fits share
+observations. Under the same linear approximation the close pair projects
+onto scales of $80\km$ across and $36\secs$ along the track at the event.
+The flagged proper motion precludes using those scales as a predicted
+offset or time. We apply no position update.
+
+\paragraph{Aperture sensitivity.}
+Let $D=1-10^{-0.4(1.3)}$ represent the nominal fractional loss of all
+stellar light, and let $q_j$ be the other G flux within $j$ arcseconds
+relative to the probable match. The nominal deficits when only the
+bright or the close faint component disappears are respectively
+\[
+ D_{\rm bright}=\frac{D}{1+q_j},\qquad
+ D_{\rm faint}=\frac{Dq_1}{1+q_j}.
+\]
+For $j=1,3,10$, we obtain $q_j=0.0281,0.0524,0.0762$.
+Using a fresh draw schedule on the same five Cerro Tololo blocks, we
+tested eight \href{https://github.com/nazeeh111/Second-Shadow/commit/051ff88bbce8ca24b768b14fe8bc9629679e423c}{prespecified scalings}
+of the $1\km$ diffraction profile.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Disappearing light & Located & Other peak & Silent\\
+\midrule
+Bright, each of three apertures & 1,024 & 0 & 0\\
+All, or extra light added at $1''$, each & 1,024 & 0 & 0\\
+Half & 857 & 167 & 0\\
+Faint, each of $1''$ and $3''$ & 0 & 411 & 613\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extra-light case uses $D/(1+Dq_1)$. Every displaced faint-case peak
+repeats the corresponding untouched peak. The nominal faint-only loss
+near 1.9\% falls below the 18\% box cut. These stress tests do not measure
+the true light distribution in any observer's passband.
+
+The independent detector replay reproduced the 8,197 peak locations or
+absences, including five controls. No control would have localized a new
+placement. Simultaneous 95\% lower bounds over eight raw and eight
+control-discounted counts were 99.4382\% for the bright trials,
+80.3115\% at half light and zero for the faint trials. These bounds apply
+only to random placement in the five retained blocks.
+
+\newpage
 \section{When is one chord enough?}
 For the 3 June 2017 Arrokoth event we reconstructed a published
 planning calculation \cite{buie} using the 24 rounded mobile offsets
@@ -497,8 +565,8 @@ so fourfold coverage and all 40 ideal sites are necessary.
 Data from ESA's \emph{Gaia} mission were processed by DPAC, funded by national
 institutions including those participating in the Gaia Multilateral Agreement.\par}
 \begingroup
-\fontsize{9.5}{11.2}\selectfont
-\begin{thebibliography}{16}
+\fontsize{9.3}{10.9}\selectfont
+\begin{thebibliography}{18}
 \setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
 \bibitem{event} GaiaMoons, \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{(396) Aeolia, event 111926}, JPL79, updated 6 August 2026.
@@ -517,6 +585,8 @@ institutions including those participating in the Gaia Multilateral Agreement.\p
 \bibitem{ctio} R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA PDS, Uranus occultation U14, CTIO 400 cm, global time series v1.0. \doi{10.17189/1518622}.
 \bibitem{india} IOTA India, \href{https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/}{396 Aeolia and TYC 1340-02064-1}, 30 December 2026, chart dated 13 October 2026.
 \bibitem{other} GaiaMoons, (396) Aeolia, \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{23 December, event 111927} and \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{30 December, event 111934}, JPL79, 2026.
+\bibitem{field} ESA, Gaia DR4, \href{https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/}{DR3 neighbourhood}, \href{https://gaia.aip.de/metadata/gaiadr4/gaia_source_environment/}{source environment} and \href{https://gaia.aip.de/metadata/gaiadr4/optical_pair/}{optical pair}, accessed 14 Dec 2026.
+\bibitem{sea} D.~L. Harrison et al. (2026), \emph{Gaia Data Release 4: Source environment analysis}, \href{https://arxiv.org/abs/2612.03779}{arXiv:2612.03779}.
 \end{thebibliography}
 \endgroup
 \end{document}
