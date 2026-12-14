@@ -1,0 +1,24 @@
+{
+  "gdr4/All-source/AllSourceAstrometry/": {
+    "files": {
+      "./data/region=5313/sector_001/AllSourceAstrometry_5313_001_001.parquet": "44ec1d1e3452741518caad2f5e6d2260",
+      "./data/region=5313/sector_001/AllSourceAstrometry_5313_001_002.parquet": "a8ea7514bb20b4d04f69f058daf1c9b7"
+    },
+    "rows": 2817,
+    "sha256": "37018bced232e085ac63b3eb1f25c9bc164affefd3e42b3b8a4950cd71b5b638"
+  },
+  "gdr4/All-source/AllSourceMatch/": {
+    "files": {
+      "./data/region=5313/sector_001/AllSourceMatch_5313_001_001.parquet": "3af3d77a6b2fbff22b198a94869db09b"
+    },
+    "rows": 1788,
+    "sha256": "71593939b905fae1e11dae36b06e9c8d6eb8f39f9c396660a820ca4d8927bc37"
+  },
+  "gdr4/Source_environment/GaiaSourceEnvironment/": {
+    "files": {
+      "./data/region=5313/sector_001/GaiaSourceEnvironment_5313_001_001.parquet": "cf07c02d7cbec6775482c1e937c1533c"
+    },
+    "rows": 1788,
+    "sha256": "c0313bc03df381a130eafb9e17bfd9ba490527741717504da3141386fb66a484"
+  }
+}
