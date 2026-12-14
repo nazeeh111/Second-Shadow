@@ -11,12 +11,12 @@ plan = json.loads((base / "certificate.json").read_text())["hypothetical"]["layo
 rows = []
 layers = []
 for y in reversed(plan):
-    row = f"<tr><th>{y:+d} km</th>"
+    row = f'<tr role="row"><th scope="row" role="rowheader">{y:+d} km</th>'
     for letter in "AB":
         s = sites[f"{letter}{y:+d}"]
         lat, lon = s["lat_N"], s["lon_E"]
         title = s["ID"] + " · " + s["nominal_UTC"] + " UTC · SIMULATED"
-        row += f'<td><a href="https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=15/{lat}/{lon}">{float(lat):.5f}°</a></td><td>{s["nominal_UTC"]}</td>'
+        row += f'<td role="cell"><a href="https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=15/{lat}/{lon}">{float(lat):.5f}°</a></td><td role="cell">{s["nominal_UTC"]}</td>'
         layers.append(
             f"<Placemark><name>{title}</name><Point><coordinates>{lon},{lat},0</coordinates></Point></Placemark>"
         )
@@ -53,6 +53,7 @@ def chart(lo, hi):
     return s + "</svg>"
 
 
+# Keep table roles explicit when narrow screens stack each time under its latitude.
 html = (
     """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Second Shadow • Aeolia field sheet</title>
 <style>
@@ -62,6 +63,21 @@ h1{font:clamp(34px,5vw,58px)/1.06 Georgia;margin:16px 0}h2{font-size:22px;margin
 aside{background:#fae8d9;border-left:5px solid #ad4b17;padding:12px 18px;margin:18px 0}
 a{color:#006269;text-underline-offset:3px}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:6px 8px;border-bottom:1px solid #cbd3d1}th:first-child{text-align:left}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}img,svg{width:100%;background:white}svg{font:12px system-ui;fill:#123849;padding:7px}small{font-size:13px}li{margin:8px 0}div.scroll{overflow:auto}
 @media(max-width:650px){section{grid-template-columns:1fr}main{padding:15px}td,th{padding:5px}}
+@media screen and (max-width:520px){
+  table,thead,tbody{display:block}
+  tr{display:grid;grid-template-columns:23% 1fr 1fr;align-items:center;border-bottom:1px solid #becac7}
+  td,th{border:0;padding:4px 0;text-align:center;white-space:nowrap}
+  tr>*:first-child{grid-area:1/1/3/2;text-align:left}
+  tr>*:nth-child(2){grid-area:1/2}
+  tr>*:nth-child(3){grid-area:2/2}
+  tr>*:nth-child(4){grid-area:1/3}
+  tr>*:nth-child(5){grid-area:2/3}
+  tr>*:nth-child(2n){padding:8px 0 2px}
+  tr>*:nth-child(3),tr>*:nth-child(5){padding:0 0 8px}
+  tbody tr:nth-child(odd){background:#edf1ec}
+  tbody a{font-weight:600;display:block}
+  thead th:nth-child(3),thead th:nth-child(5){font-size:12px;letter-spacing:.1em}
+}
 @media print{main{padding:0}body{background:white;font-size:11pt}article{break-before:page}td,th{padding:3px}img{max-width:450px}a{color:inherit}}
 </style><main><header class="k">Second Shadow &nbsp; / &nbsp; Field sheet 01 &nbsp; · &nbsp; 21 December 2026 UTC</header>
 <h1>(396) Aeolia &nbsp; / &nbsp; Germany</h1>
@@ -74,7 +90,7 @@ a{color:#006269;text-underline-offset:3px}table{width:100%;font-variant-numeric:
     + """</div><div class="k">South · °N"""
     + chart(49.09, 49.21)
     + """</div></section>
-<div class="scroll"><table><thead><tr><th>Offset</th><th>A · 8° E</th><th>UTC</th><th>B · 8.25° E</th><th>UTC</th></tr></thead><tbody>"""
+<div class="scroll"><table role="table" aria-label="Simulated latitudes and nominal UTC crossings"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Offset</th><th scope="col" role="columnheader">A · 8° E</th><th scope="col" role="columnheader">UTC</th><th scope="col" role="columnheader">B · 8.25° E</th><th scope="col" role="columnheader">UTC</th></tr></thead><tbody role="rowgroup">"""
     + "".join(rows)
     + """</tbody></table></div>
 <small>Click latitude for surrounding terrain. Times are nominal along-track crossings, even where the primary misses. Digits support replay only. Neither coordinates nor UTC residuals have field precision.</small>
