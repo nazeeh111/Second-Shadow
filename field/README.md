@@ -19,6 +19,10 @@ This is an ID partition and can omit sources. The numbers do not establish compl
 
 The [multiplicity list](https://gaia.aip.de/metadata/gaiadr4/nss_multiplicity/) names a different source from the close candidate. The [optical-pair table](https://gaia.aip.de/metadata/gaiadr4/optical_pair/) is for apparent alignments and links the probable match to a source about **2.588″** away. Neither result identifies a bound stellar binary. Nothing in these stellar checks places a moon on the sky. See [aggregate results](associations.json) and [the comparison rules](pair-plan.md).
 
+The [identifier replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/49278724258) verified four further products. The multiplicity and optical tables name **the same third source**. Its GaiaSource separation differs from the optical table by 0.837 mas. We kept both values. The [source-environment table](https://gaia.aip.de/metadata/gaiadr4/gaia_source_environment/) places the two close candidates under the same parent. The [cross-match](https://gaia.aip.de/metadata/gaiadr4/all_source_match/) ties one component to the original parent. Their environment and consolidated linear positions agree at the displayed precision, as expected for estimates from the same analysis. Neither is an independent confirmation.
+
+The [unconsolidated astrometry](https://gaia.aip.de/metadata/gaiadr4/all_source_astrometry/) for the probable source is marked unreliable. The corresponding linear projection differs from its consolidated fit by 1.493 mas in two dimensions and +0.630 km across track. The other close component has no independent solution in the selected original astrometry rows. See [all retained alternatives](environment.json). The twelve regional files contain no local, passband-specific determination of which light will disappear.
+
 ## How much could it matter?
 
 At 2.2023 au, one mas corresponds to about 1.597 km or 0.110 s of along-track motion at 14.50 km/s. Linear propagation of the probable match gives a cross-track projection of +3.52 km relative to the rounded reference direction. The corresponding DR3 projection is −0.32 km. The calculations share observations and omit parallax, acceleration, binary motion, apparent-place corrections, observer displacement and correlated systematics. **Do not apply the difference as a correction.**
@@ -40,11 +44,13 @@ Use Python 3.14. The first commands are offline. The later ones require DuckDB 1
 ```sh
 python3 -m field.handout
 python3 -m field.recheck
-python3 -m unittest field.test_manifest field.test_diagnostic field.test_pairs.Geometry field.test_finder
+python3 -m field.check
+python3 -m unittest field.test_manifest field.test_diagnostic field.test_pairs.Geometry field.test_finder field.test_check
 python3 -m pip install duckdb==1.4.3
 python3 -m unittest field.test_pairs field.test_regional field.test_environment
 python3 -m field.regional --fetch --check
 python3 -m field.pairs --fetch
+python3 -m field.environment --fetch
 python3 -m field.finder
 ```
 

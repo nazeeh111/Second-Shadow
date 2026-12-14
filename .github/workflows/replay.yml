@@ -34,7 +34,8 @@ jobs:
           python3 audit_packet.py
           python3 -m field.handout
           python3 -m field.recheck
-          python3 -m unittest field.test_manifest field.test_diagnostic field.test_finder field.test_pairs.Geometry -v
+          python3 -m field.check
+          python3 -m unittest field.test_manifest field.test_diagnostic field.test_finder field.test_check field.test_pairs.Geometry -v
           python3 public_packet.py --check
           python3 planner.py coverage.csv > actual.json
           git diff --exit-code -- sites.csv map.kml observe.html actual.json certificate.json
