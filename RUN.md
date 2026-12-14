@@ -21,13 +21,16 @@ python3 dips/forty/audit.py
 python3 dips/forty/test_audit.py -v
 python3 dips/palomar/check.py
 python3 dips/palomar/test_transfer.py -v
+python3 dips/red/check.py
+python3 dips/red/conditional.py
+python3 dips/red/centers.py
 python3 planner.py coverage.csv
 shasum -a 256 -c SHA256SUMS
 ```
 
 For the optional Kalliope reconstruction, download [the PDS bundle](https://sbnarchive.psi.edu/pds4/non_mission/smallbodiesoccultations_V4_0.zip) to `data/pds.zip` and run `python3 archive.py`. The script checks its SHA-256 before parsing. For optional raw Gaia extraction, follow [the Gaia instructions](gaia/README.md) to obtain the two tables and DuckDB 1.5.6. Run `python3 gaia/extract.py --check` with it installed. [Gaia](gaia/README.md), [PDS](archive.md) and [photometry](dips/README.md) give acquisition details. Platform math and random library differences can affect byte hashes. Investigate differences without overwriting the original. The manifest covers the frozen science inputs and outputs. Git history separately records the public release. The local freeze predates publication.
 
-For independent source checks, use the [additional light-curve catalog replay](catalog/README.md), [40 Hz FITS replay](dips/forty/README.md) and [ground cadence comparison](dips/palomar/README.md). Their offline tests verify the committed statistics without requiring third-party raw files.
+For independent source checks, use the [additional light-curve catalog replay](catalog/README.md), [40 Hz FITS replay](dips/forty/README.md), [ground cadence comparison](dips/palomar/README.md) and [100 Hz control peaks](dips/red/README.md). Their offline tests verify the committed statistics without requiring third-party raw files.
 
 ## Scope of the software
 

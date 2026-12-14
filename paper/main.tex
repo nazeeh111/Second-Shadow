@@ -266,19 +266,17 @@ the reference track, is within $\pm1\km$. The set to cover is then
   S\subseteq\bigcup_{i\in Q}[y_i-h,y_i+h].
   \label{eq:cover}
 \end{equation}
-Here $Q$ contains qualified recordings at offsets $y_i$. The assumed
-half-width $h$ must hold through motion, exposure, timing and chord
-constraints. We have no empirical guarantee of this width.
+Each qualified recording $i\in Q$ at offset $y_i$ covers half-width $h$.
+This unverified width must allow for motion, integration, timing and chord length.
 
-At $h=1\km$, the total length of $18\km$ requires at least nine stations.
-Use 2 km steps from $-91$ to $-85$ km and from 65 to 73 km to attain this minimum.
-To survive one fixed loss every point needs double coverage. Integrating
-multiplicity gives a minimum of 18, attained by duplicating these nine sites
-at the same offsets. With full coverage, suppose the probabilities of model
-tails, regional outage and missed signal under valid conditions are bounded
-by 1\%, 2\% and 1\%, respectively. The union bound then gives
-$p_0\le0.04$ without assuming independent sites. A gap leaves only $p_0\le1$
-at the least favourable position.
+At $h=1\km$ the $18\km$ total length needs nine stations.
+Use 2 km steps from $-91$ to $-85$ km and 65 to 73 km.
+Surviving one fixed loss needs double coverage. Integrating multiplicity
+gives a minimum of 18, attained by duplicating each station.
+Suppose model tails, regional outage and detector failure under valid
+conditions have probabilities at most 1\%, 2\% and 1\%.
+With full coverage a union bound gives $p_0\le0.04$ even under dependence.
+A gap leaves only $p_0\le1$ in the worst case.
 
 \begin{table}[h]
 \centering
@@ -289,7 +287,7 @@ the integers from $-92$ to $-83$ and 64 to 74, plus $-71$ to 49 in steps of
 \medskip
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Layout criterion & Mean, 6 & Mean, 9 & Miss bound, 9 \\
+Layout criterion & Mean hit, 6 & Mean hit, 9 & Miss bound, 9 \\
 \midrule
 Maximize weaker mode, unrestricted & 83.33\% & 100\% & 4\% \\
 Maximize mean, unrestricted & 83.33\% & 100\% & 4\% \\
@@ -300,13 +298,12 @@ Regular or half-step stagger, mean & 83.33\% & 98.44\% & 100\% \\
 \end{tabular}
 \end{table}
 
-For each layout we integrate the covered union over equally weighted
-modes, uniform displacement within a mode and an independent uniform
-$\pm1\km$ shift shared by all stations. Optimizing the weaker mode may
-reduce the mean. The stagger adapts an Arrokoth strategy \cite{buie}.
-Balanced subteams share a pitch with starts offset by a half-integer number
-of pitches. Requiring exactly half a pitch limits the best mean to 50\%
-at either budget. Unrestricted mean optimization ties full coverage at nine.
+Means integrate the covered union over equally weighted modes,
+uniform displacement within each mode and a common, independent
+uniform $\pm1\km$ shift. Favouring the weaker mode can reduce the mean.
+Adapting Arrokoth \cite{buie}, two balanced subteams share a pitch
+and start a half-integer number of pitches apart. Requiring exactly
+half a pitch caps the mean at 50\% for both budgets.
 
 \paragraph{Station loss.}
 Reserving 50 m for position error gives $h=0.95\km$, requiring at least
@@ -390,36 +387,28 @@ $(0.05/m)^{1/n}$. At $m=24$, a 99\% lower endpoint requires at least
 615 flawless placements per condition, even before considering transfer.
 
 \newpage
-\section{What temporal averaging changes}
-\paragraph{Recording lengths.}
-We checked a second archive for sampling information. In the asteroid
-index of B/occ \cite{bocc}, 104 of 12,558 entries list durations of at
-least 241 s. No entry contains the 9,640 points needed to document that
-window at 40 samples per second. The largest count, 6,137, was known
-from the catalog description. A match by date and numbered asteroid
-returns possible counterparts for 662 of the 1,227 PDS events, including
-all seven flagged cases. These matches identify neither a station nor
-necessarily the same event. A longer original video may exist.
+\section{Cadence, dilution and the recording window}
+\paragraph{Duration alone is insufficient.}
+In B/occ \cite{bocc}, 104 of 12,558 asteroid entries list at least
+241 s. None has the 9,640 samples needed at 40 Hz. The known maximum
+is 6,137. Date and asteroid number give possible counterparts for
+662 of 1,227 PDS events, including all seven flagged cases. These keys
+cannot identify a station or a complete original recording.
 
-\paragraph{A test on ground photometry.}
-We used the global 29 July 2002 Palomar time series of an occultation by
-the Uranus system \cite{palomar}. Its 695,552 bins have recorded spacings
-of 5.0 or 5.1 ms. The original $1\,\mu\mathrm{s}$ tolerance rejected all
-14 complete 48,200-bin blocks, giving no estimate. Before inspecting
-brightness we specified a separate test preserving the recorded midpoints.
-We accepted both spacings and required a positive sample count, flags
-0 or 1, sky-plane distance above 30,000 km and ring-plane radius above
-55,000 km throughout. Eight blocks qualified.
+\paragraph{Averaging.}
+For the 29 July 2002 Uranus occultation at Palomar \cite{palomar},
+the 695,552 native bins have 5.0 or 5.1 ms spacing. Requiring uniformity
+within $1\,\mu\mathrm{s}$ rejected all 14 complete 48,200-bin blocks.
+Before inspecting flux we specified a separate test using actual midpoints
+and both spacings. Eight blocks had populated samples, flags 0 or 1,
+sky-plane distance above 30,000 km and ring-plane radius above 55,000 km.
 
-We injected the same visible-light disk model into the normalized
-$2.2\,\mu\mathrm{m}$ fluctuations, assuming a 5 ms integration per native
-bin. This tests sensitivity to sampling on real noise. It does not
-simulate an infrared occultation. Each column averages disjoint groups
-of $g$ native samples after injection, using the mean of the bin times.
-For each impact $b$, the block and center were drawn uniformly with
-replacement, with a 3 s buffer at both ends. A reported peak within
-0.100 s counted as a match. Each table entry is a count out of 1,024,
-paired across light fraction $f$ and grouping.
+We added the same visible-light model to the $2.2\,\mu\mathrm{m}$ noise,
+assuming a 5 ms shutter. We averaged groups of $g$ adjacent times and
+perturbed samples. Each entry counts matches within 100 ms in 1,024
+placements paired across light fraction $f$ and grouping. For each
+impact $b$ we drew blocks and centres uniformly with replacement,
+leaving 3 s at each end.
 
 \begin{center}
 \begin{tabular}{@{}rr rrr@{}}
@@ -435,20 +424,34 @@ paired across light fraction $f$ and grouping.
 \bottomrule
 \end{tabular}
 \end{center}
-Rates are approximate. At $b=1\km$ with half the light, five-bin
-averaging lost 289 matches and gained one. For $g=5$ at that impact
-the simultaneous 95\% lower limits across 18 cells were 99.4268\%
-at full light and 62.2843\% at half light. All eight unmodified native
-blocks triggered an alarm, versus none at either coarser grouping.
-Their origin is unknown. Reuse of one night and one large telescope
-precludes a field calibration.
+Rates are approximate. At $b=1\km$, $f=0.5$, five-bin averaging lost
+289 matches and gained one. At this impact and $g=5$, simultaneous
+95\% lower limits over 18 cells were 99.4268\% and 62.2843\% for full
+and half light. All eight native controls triggered, versus none after averaging.
+
+\paragraph{Transfer to a different night.}
+Of eight PDS tables at 880--890 nm from three Uranus events, only
+Cerro Tololo on 22 April 1982 \cite{ctio} supplied complete 241 s
+blocks with one sample per bin, zero flags, the same distance cuts and
+spacing at most 25 ms. We injected the same $b=1\km$ profile into
+five such blocks at 100 Hz, assuming 10 ms exposures. Full and half
+light gave 1,024 and 849 matches per 1,024 draws. The simultaneous
+lower limits across 16 planned cells were 99.4382\% and 79.4751\%.
+These bounds condition on placement in fixed noise.
+
+Two unmodified blocks triggered. They account for all 175 half-light
+misses, split 167 and 8. In a subsequent check 166 misses returned
+the exact peak of the corresponding untouched block. One injected
+time was within 100 ms of an original peak. Discounting that match
+leaves 1,023 full and 848 half-light localizations. The trigger
+origins are unknown.
 
 \paragraph{Field decision.}
-No stations are confirmed. For 00:36:00--00:40:01 UTC, target 40 Hz
-or faster, at least 90\% duty cycle, 5 ms clock accuracy and per-frame
-signal-to-noise of ten. Freeze quality cuts independently of dips.
-Missing or clouded runs earn no credit. Candidates and unresolved
-blends require review. Even clean nulls leave the family unrejected.
+No station is confirmed. Record 00:36:00--00:40:01 UTC at 40 Hz or
+faster, at least 90\% duty, 5 ms timing accuracy and per-frame signal-to-noise
+of ten. Fix quality cuts independently. Missing or clouded runs earn no credit.
+Review candidates and blends. Even a clean null leaves the family unrejected.
+
 
 \newpage
 \section{When is one chord enough?}
@@ -468,19 +471,19 @@ probability at fixed inputs. The published outcomes were known.
 \paragraph{Matched comparison.}
 On the hypothetical Aeolia grid with a $1\km$ core, optimizing for
 two hits gives 39.58\% at six sites and 52.08\% at nine. The latter has
-a 77.08\% chance of at least one hit. The complete nine-site cover
-has zero two-hit mass. Independent enumeration confirms both optima.
+a 77.08\% chance of at least one hit. The full nine-site cover
+has zero two-hit probability. Enumeration verifies both optima.
 
 \paragraph{Selection after a loss.}
-Requiring two hits after one fixed outage needs threefold coverage,
-or 29 ideal instruments with two sites per offset available. In each
-open unit cell the two endpoint counts must sum to at least three.
-Pair adjacent points in the chains of nine and eleven points and
-require one at each remaining end. Alternating one and two attains
-this bound. If a loss can instead remove a success, a point with $n>2$ covering instruments
-can lose confirmation whenever at least $n-2$ miss. With at most 1\%
-miss per instrument conditional on avoiding shared loss, the sharp
-worst case is
+Two hits after one fixed outage require threefold coverage.
+Each adjacent pair of points must supply at least three instruments.
+The chains have nine and eleven points, with capacity two at each point.
+Pair disjoint neighbours and require one at each unpaired end.
+Alternating one and two attains the lower bound of 29.
+If one success can be removed among $n>2$ instruments, at least
+$n-2$ misses can prevent confirmation. At most 1\% miss probability
+per instrument given no shared loss implies the sharp bound
+
 \[
  P_{\rm inconclusive}\le 0.03 + 0.97\,\frac{0.01n}{n-2}.
 \]
@@ -495,7 +498,7 @@ Data from ESA's \emph{Gaia} mission were processed by DPAC, funded by national
 institutions including those participating in the Gaia Multilateral Agreement.\par}
 \begingroup
 \fontsize{9.5}{11.2}\selectfont
-\begin{thebibliography}{15}
+\begin{thebibliography}{16}
 \setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
 \bibitem{event} GaiaMoons, \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{(396) Aeolia, event 111926}, JPL79, updated 6 August 2026.
@@ -511,6 +514,7 @@ institutions including those participating in the Gaia Multilateral Agreement.\p
 \bibitem{telemetry} STScI, \emph{Fine Guidance Sensor Data Handbook}, \href{https://hst-docs.stsci.edu/fgsdhb/chapter-2-fgs-data-products/2-1-engineering-telemetry-data}{Sec.~2.1, Engineering telemetry data}.
 \bibitem{bocc} D. Herald et al. (2016), \href{https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/B/occ}{CDS B/occ, Occultation light curves}, asteroid index, updated 8 July 2026.
 \bibitem{palomar} R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA PDS, Uranus occultation U0201, Palomar 508 cm, global time series v1.0. \doi{10.17189/1518621}.
+\bibitem{ctio} R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA PDS, Uranus occultation U14, CTIO 400 cm, global time series v1.0. \doi{10.17189/1518622}.
 \bibitem{india} IOTA India, \href{https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/}{396 Aeolia and TYC 1340-02064-1}, 30 December 2026, chart dated 13 October 2026.
 \bibitem{other} GaiaMoons, (396) Aeolia, \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{23 December, event 111927} and \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{30 December, event 111934}, JPL79, 2026.
 \end{thebibliography}
