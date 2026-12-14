@@ -1,0 +1,69 @@
+{
+  "actual_observers": 0,
+  "evidence": "synthetic UTC, telemetry and returns only",
+  "frames": 202461,
+  "log_commitment": "ee357af9845fd2fbff5cbd29a3a3d4ce7f4eabba7675842020e3ad6329c0ec2e",
+  "plan": "158d821407d751a00bf87d853c4c3a31511496561a7ea854ff19d96b7537a5f1",
+  "scenarios": {
+    "all_reports": {
+      "action": "ABSTAIN",
+      "field": "ABSTAIN",
+      "field_credit": false,
+      "hypothetical_upper_percent": {
+        "1": 4,
+        "2": 100
+      },
+      "logged": 21,
+      "minimum_simultaneous_coverage": 1,
+      "review_required": false,
+      "review_sha256": "c09aef5d2c67107276dbc65d34a917e6a9b497070bbceae14148a3b0b5e10ccd",
+      "survivor_bounds_attested": true,
+      "timing_failures": {
+        "flagged": 1
+      },
+      "timing_pass": 20,
+      "usable_count": 20,
+      "without_supporting_frames": 1
+    },
+    "no_backup": {
+      "action": "ABSTAIN",
+      "field": "ABSTAIN",
+      "field_credit": false,
+      "hypothetical_upper_percent": {
+        "1": 100,
+        "2": 100
+      },
+      "logged": 21,
+      "minimum_simultaneous_coverage": 0,
+      "review_required": false,
+      "review_sha256": "f8fc04a4e82c3141dd3b1906df5d865252f21713930e0f5c192d48db15463159",
+      "survivor_bounds_attested": true,
+      "timing_failures": {
+        "flagged": 1
+      },
+      "timing_pass": 20,
+      "usable_count": 19,
+      "without_supporting_frames": 1
+    },
+    "without_attestation": {
+      "action": "ABSTAIN",
+      "field": "ABSTAIN",
+      "field_credit": false,
+      "hypothetical_upper_percent": {
+        "1": 100,
+        "2": 100
+      },
+      "logged": 21,
+      "minimum_simultaneous_coverage": 1,
+      "review_required": false,
+      "review_sha256": "c09aef5d2c67107276dbc65d34a917e6a9b497070bbceae14148a3b0b5e10ccd",
+      "survivor_bounds_attested": false,
+      "timing_failures": {
+        "flagged": 1
+      },
+      "timing_pass": 20,
+      "usable_count": 20,
+      "without_supporting_frames": 1
+    }
+  }
+}

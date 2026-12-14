@@ -278,29 +278,44 @@ def _review(row, offset, line):
     return dict(detail, status="discarded" if reasons else "credited", reasons=reasons)
 
 
-def replay(path):
+def replay(path, *, frame_gate=None):
+    """An optional independent timing gate may discard a null, never promote one."""
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return review_stream(f, frame_gate=frame_gate)
+
+
+def review_stream(f, *, frame_gate=None):
+    """Check the exact report bytes read by either the ordinary or the blinded reader."""
     with (base / "sites.csv").open() as stream:
         offsets = {r["ID"]: int(r["offset_km"]) for r in csv.DictReader(stream)}
     reports = {}
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        rows = csv.DictReader(f, strict=True)
-        if rows.fieldnames != FIELDS:
-            raise ReturnError("Expected exactly the coverage.csv header in order.")
-        for row in rows:
-            line = rows.line_num
-            if (
-                None in row
-                or not row["outcome"]
-                or (row["outcome"] == "null" and None in row.values())
+    rows = csv.DictReader(f, strict=True)
+    if rows.fieldnames != FIELDS:
+        raise ReturnError("Expected exactly the coverage.csv header in order.")
+    for row in rows:
+        line = rows.line_num
+        if (
+            None in row
+            or not row["outcome"]
+            or (row["outcome"] == "null" and None in row.values())
+        ):
+            raise ReturnError(f"Check column count and outcome on line {line}.")
+        if row["outcome"] not in LOSSES | {"null", "candidate", "ambiguous"}:
+            raise ReturnError(f"Unknown outcome on line {line}.")
+        name = row["ID"]
+        if name not in offsets or name in reports:
+            raise ReturnError(f"Unknown or repeated ID on line {line}.")
+        report = _review(row, offsets[name], line)
+        if frame_gate is not None and report["status"] == "credited":
+            if not frame_gate(
+                name,
+                _number(row, "max_frame_s", line),
+                _number(row, "max_clock_s", line),
             ):
-                raise ReturnError(f"Check column count and outcome on line {line}.")
-            if row["outcome"] not in LOSSES | {"null", "candidate", "ambiguous"}:
-                raise ReturnError(f"Unknown outcome on line {line}.")
-            name = row["ID"]
-            if name not in offsets or name in reports:
-                raise ReturnError(f"Unknown or repeated ID on line {line}.")
-            reports[name] = _review(row, offsets[name], line)
-
+                report.update(
+                    status="discarded", reasons=["independent frame check"]
+                )
+        reports[name] = report
     # Sort the whole decision, keeping each projection attached to its ID.
     decisions = sorted(reports.values(), key=lambda r: (r["offset_km"], r["id"]))
     usable = [r for r in decisions if r["status"] == "credited"]

@@ -21,4 +21,6 @@
 3. Save original frames, timing logs, finder image, calibration data and every interruption. Preserve ambiguous dips for independent review. Never convert cloud, missing frames or an unresolved blend into a clean negative.
 4. Make a private copy of [coverage.csv](coverage.csv). Follow the [return contract](RUN.md#observer-returns) and run `python3 planner.py returns.csv`. No data are uploaded. The family verdict remains **ABSTAIN**.
 
+[Check the frame log offline](field/frames.md) before opening the target photometry. Save the time codes and commitment privately, then compare them with the return after independent reduction.
+
 Set quality and recording criteria before looking for dips. Preserve the quality mask and all flagged frames. If a station was discarded because of its signal, or the reason for a loss is unclear, abstain and request independent review. Any candidate or ambiguity vetoes a null. The [aggregate return check](RUN.md#quality-mask-and-attrition) suppresses individual coordinates and gives no conditional credit by default.

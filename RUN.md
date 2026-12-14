@@ -42,6 +42,8 @@ The common 241 s capture bracket covers nominal local times, ±1,091 km of along
 
 ## Observer returns
 
+For an optional frame-level audit, [seal a private time and shutter log](field/frames.md) before inspecting the target. Its checks can only remove unsupported nulls. Replay 202,461 synthetic frames with `python3 -m field.replay_frames`.
+
 Copy coverage.csv to a new path in an ignored private/ directory. Preserve the exact column order. Extra or duplicated headers and surplus fields are invalid. The default output reports counts only. Use `python3 planner.py --private-detail private/returns.csv` to see projected coordinates, veto IDs and gap bounds locally. Never publish this output. Supply a single line per station. Retain the unmodified video, location, timing residuals, gap list, weather and blinded recovery report separately. Record timestamps relative to 2026-12-21 00:38:16.2 UTC. Use WGS84 decimal latitude and longitude and ellipsoidal height in metres. Run `python3 planner.py returns.csv`. No upload is performed.
 
 * Use a listed ID. Mark lost, missing or cloud for unusable recordings. Mark candidate or ambiguous if anything remains unresolved. Use null only after independent inspection. Partial valid intervals are conservatively discarded by this version. Flag any unresolved dip before recording other losses.
