@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=16mm,bottom=17mm,footskip=11mm]{geometry}
+\usepackage{booktabs,amssymb,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aeolia observing packet, 21 December 2026 UTC},pdfauthor={}}
+\definecolor{sea}{HTML}{005D5C}
+\definecolor{ink}{HTML}{102F3D}
+\definecolor{alert}{HTML}{913F13}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{line}{HTML}{9EB6B6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\marker}[1]{\makebox[0pt][c]{\scriptsize #1}}
+\newcommand{\tick}{\makebox[14pt][l]{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{7pt}\hspace{7pt}}}}
+\newcommand{\test}[2]{\par\hangindent=14pt\tick\textbf{#1}\enspace #2}
+\newcommand{\fillin}[1]{\textcolor{line}{\rule{#1}{0.45pt}}}
+\newcommand{\band}[1]{\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\kicker}[1]{{\small\bfseries\color{sea}21 DECEMBER 2026\quad / \quad UTC\hfill #1}\par
+\vspace{-4pt}\textcolor{sea}{\rule{\linewidth}{1pt}}\par}
+\makeatletter
+\def\ps@slip{\def\@oddhead{}\def\@evenhead{}\def\@oddfoot{\small\color{sea}Exploratory only\hfill (396) Aeolia\enspace / \enspace\thepage\ of 2}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{slip}
+\begin{document}\color{ink}\raggedright
+\kicker{01 \enspace / \enspace SIMULATED SITES}
+{\LARGE\bfseries (396) Aeolia \quad Germany}\par
+\band{\Large\bfseries Record 00:36:00 to 00:40:01 UTC\par
+\normalsize\mdseries Rehearse by 00:16. Keep all 241 seconds, including the time outside the main event.}
+{\color{alert}\bfseries A null cannot reject the full family at the 5\% limit.} The moon can hide behind the primary. These are simulated points for a hypothetical constraint. Neither band predicts a moon location. Access, crews, equipment and weather are unconfirmed. Do not travel on this sheet alone.
+
+\topic{Identify the target}
+Gaia DR3 3378935816413954176\quad $G=13.8$\quad Altitude about $60$--$62^\circ$\\
+ICRF\quad $06^{\rm h}\,39^{\rm m}\,06.4170^{\rm s}$\quad $+21^\circ\,31'\,03.839''$\qquad Geocentre 00:38:16.2 UTC
+
+A close DR4 candidate lies about $0.42''$ from the probable match at the catalog epoch. Its position and brightness are flagged. A separate optical source is listed near $2.59''$. Compare a fresh image and multiple apertures. Treat unresolved steps or a blend as ambiguous.
+\topic{Two test bands and alternate points}
+North up. A is at $8.00^\circ$ E and its alternate B at $8.25^\circ$ E. The intervening area is omitted. Labels give signed offsets in the shadow plane in km. Horizontal and vertical scales differ.
+\par\smallskip
+\begin{center}
+%%CHARTS%%
+\end{center}
+\vspace{-5pt}
+\begin{center}\small
+\begin{tabular*}{0.98\linewidth}{@{\extracolsep{\fill}}r r r r r@{}}
+\toprule
+Offset (km) & \textbf{A} latitude N & A crossing UTC & \textbf{B} latitude N & B crossing UTC\\
+\midrule
+%%ROWS%%
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small WGS84. Click a latitude for a map. The nominal times follow the system reference track even where the primary misses. Displayed precision supports replay only. A 50 m residual allowance already breaks this nine-point cover. Recalculate for every move and every forecast change.}
+\newpage
+\kicker{02 \enspace / \enspace INDEPENDENT RECORD}
+{\LARGE\bfseries Field checks and return log}\par
+\band{\textbf{Keep this completed copy private.}\enspace 21 December 2026 UTC\\
+Use a local run code. Retain the full raw video and clock logs. Never put private observer coordinates in a public repository.}
+
+\topic{Before setting up}
+\test{Confirm the prediction.}{Check the live \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{GaiaMoons event 111926} and the IOTA feed in OccultWatcher. Resolve the star, updated track, local circumstances and timing. Keep the original forecast unchanged.}
+\test{Scout the site.}{Obtain permission, verify road access and inspect the horizon. Record the measured WGS84 position and height in the private station log. Recompute site times. The alternate at the same offset can share cloud cover.}
+\test{Verify the field.}{Save a finder image with stable comparison stars. Check the passband, point spread, aperture, sky and saturation. An ambiguous source identity precludes a clean negative.}
+
+\topic{By 00:16 UTC}
+\test{Rehearse at full cadence.}{Use tracked video at 40 Hz or faster and 20--25 ms integrations. Require at least 90\% duty, linear counts and combined-light signal-to-noise of at least 10 per frame. At 40 Hz use 22.5--25 ms. A 20 ms exposure needs at least 45 Hz.}
+\test{Check the clock.}{Verify UTC mid-exposure timing to 5 ms or better with GPS/PPS. Include shutter and latency. Repeat the check after the sequence. Keep frame counters and evidence of dropped frames.}
+\test{Record 00:36:00--00:40:01 UTC.}{Log every gap, cloud and interruption. Preserve the primary and possible double steps. Avoid changing gain, cadence or framing. Save flats and darks.}
+
+\topic{Private run record}
+\vspace{4pt}\parskip=10pt Run code \fillin{40mm}\hfill Equipment and passband \fillin{61mm}\par
+Frame rate \fillin{16mm} Hz\quad Exposure \fillin{15mm} ms\quad Duty \fillin{12mm}\%\quad S/N \fillin{12mm}\par
+Usable UTC start \fillin{38mm}\quad End \fillin{34mm}\quad Error \fillin{13mm} ms\par
+Clock checks, interruptions and file identifiers\quad \fillin{70mm}\par
+\vspace{9pt}\fillin{\linewidth}\par\vspace{7pt}\fillin{\linewidth}\par\parskip=5pt
+
+\topic{Before reporting a null}
+Set quality cuts independently of the signal. Compare stars for transparency changes and inject blinded trials into the actual baseline. Preserve even the rejected intervals. Work on a private copy of \texttt{coverage.csv}. Exchange hashes and reports after independent reductions.
+
+{\bfseries\color{alert}Abstain on any candidate, ambiguous dip, unresolved blend or unverified coverage.} Clouded, missing or uncalibrated records contribute no negative evidence. Even a complete null cannot reject the frozen family.
+
+{\small\href{https://nazeeh111.github.io/Second-Shadow/}{Online map and UTC sheet}\quad / \quad\href{https://github.com/nazeeh111/Second-Shadow/blob/main/OBSERVE.md}{Observer guide}\quad / \quad\href{https://github.com/nazeeh111/Second-Shadow/blob/main/RUN.md}{Private replay instructions}}
+\end{document}

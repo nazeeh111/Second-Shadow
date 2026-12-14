@@ -78,7 +78,8 @@ a{color:#006269;text-underline-offset:3px}table{width:100%;font-variant-numeric:
     + "".join(rows)
     + """</tbody></table></div>
 <small>Click latitude for surrounding terrain. Times are nominal along-track crossings, even where the primary misses. Digits support replay only. Neither coordinates nor UTC residuals have field precision.</small>
-<article><h2>Before travel</h2><ol>
+<article><h2>Before travel</h2>
+<p><b>Check the star.</b> At catalog epoch a flagged DR4 candidate lies about 0.42″ from the probable match. A separate optical source is listed near 2.59″. Compare a fresh image and several apertures. Treat an unresolved blend or double step as ambiguous.</p><ol>
 <li>Check the <a href="https://gaiamoons.imcce.fr/occ.php?p=111926">latest map, finding chart and target identifier</a> and OccultWatcher. A newer solution, timing discrepancy, field mismatch or unbounded error requires a fresh plan. Do not move a frozen prediction.</li>
 <li>Scout legal, accessible ground and a clear horizon. Record GPS coordinates and height at the telescope. If moving to B, recalculate the offset and interval. A and B may share clouds. Coordinate independently, keep raw data private until the first reduction is locked.</li>
 <li>Use a tracked video system tested on this field. Aim for 40 Hz or faster, 20–25 ms integrations with ≥90% duty cycle, linear unsaturated counts, S/N ≥10 per frame on combined light and stable comparison stars. At exactly 40 Hz, use 22.5–25 ms. A 20 ms exposure needs at least 45 Hz. Verify actual shutter duty. Verify UTC mid-exposure to 5 ms or better with GPS/PPS, before and after, including shutter and latency. Save original frames, frame counters, UTC log, finder image, darks, flats, passband, aperture, gain and sky conditions. Validate on the actual system. No aperture alone qualifies.</li>

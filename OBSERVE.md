@@ -2,6 +2,8 @@
 
 **21 December 2026 UTC · Exploratory observations only.** Every proposed point is simulated. No access, team, instrument or weather clearance has been confirmed. A null result cannot reject the frozen family. The nominal GaiaMoons track follows the system barycentre. The frozen primary forecast assumes negligible reflex motion. Preserve it for scoring and check for an updated ephemeris before travelling.
 
+[Print the two-page sheet and private run log](docs/field-sheet.pdf) · [Generate a private finder](field/README.md#replay-and-local-acquisition)
+
 [Download the project](https://github.com/nazeeh111/second-shadow/archive/refs/heads/main.zip), extract it and open **observe.html** in a browser. It includes both transects, alternative sites and nominal local UTC times. Import [map.kml](map.kml) in a GIS for terrain. The [site list](sites.csv) also includes comparator locations.
 
 | Field | Frozen prediction |
@@ -11,6 +13,8 @@
 | German transects | Rehearse by 00:16, record from **00:36:00 to 00:40:01 UTC** |
 | Nominal local crossing | Around 00:37:46 UTC, depending on site |
 | Geocentric closest approach | 00:38:16.2 UTC |
+
+**Stellar identification warning.** The regional DR4 check found a flagged candidate about 0.42″ from the probable match at catalog epoch. A separate optical source is listed near 2.59″. Verify the field, sky orientation and relative flux with fresh images and multiple apertures. An ambiguous step cannot be counted as a negative. [Inspect the catalog evidence and limitations](field/README.md).
 
 1. Recheck [GaiaMoons](https://gaiamoons.imcce.fr/occ.php?p=111926), the star field, the [IOTA planning feed](https://occultations.org/observing/software/ow/) and actual ground access. Recalculate for any site change or prediction update. B is an alternate for A at the same nominal offset. Clouds can affect both.
 2. Test tracked video in the actual field. Target at least 40 Hz, 20–25 ms exposures, ≥90% duty cycle, S/N ≥10 per frame and verified UTC mid-exposures accurate to 5 ms or better. At exactly 40 Hz, expose for 22.5–25 ms. A 20 ms exposure requires at least 45 Hz. Verify actual shutter duty and check latency before and after. Run a [private full-window rehearsal](dips/disc/README.md#private-camera-rehearsal). These are screening targets. Measure recovery on actual recordings.
