@@ -1,0 +1,213 @@
+{
+  "action": "ABSTAIN",
+  "blend_cleared": false,
+  "catalog_coverage_verified": false,
+  "catalog_layers": {
+    "dr3": [
+      {
+        "aperture": [
+          {
+            "arcsec": 1,
+            "count": 0,
+            "missing_g": 0,
+            "other_over_target": 0.0
+          },
+          {
+            "arcsec": 2,
+            "count": 0,
+            "missing_g": 0,
+            "other_over_target": 0.0
+          },
+          {
+            "arcsec": 3,
+            "count": 1,
+            "missing_g": 0,
+            "other_over_target": 0.024346
+          },
+          {
+            "arcsec": 5,
+            "count": 1,
+            "missing_g": 0,
+            "other_over_target": 0.024346
+          },
+          {
+            "arcsec": 10,
+            "count": 2,
+            "missing_g": 0,
+            "other_over_target": 0.048072
+          }
+        ],
+        "duplicate": false,
+        "linear_projection": {
+          "cross_scale_km": -0.3177,
+          "delta_east_mas": -0.8097,
+          "delta_north_mas": -0.1834,
+          "formal_cross_sigma_km": 0.83267,
+          "formal_cross_sigma_mas": 0.52131
+        },
+        "listed_nss": false,
+        "multiple_peak_percent_nonzero": true,
+        "ruwe_above_two": true,
+        "ruwe_matches_forecast": true,
+        "source_digest": "19abbafe650b3ac59efc1f2711416d1ceadadb5ae3f1e8057a97a7a887688e7d"
+      }
+    ],
+    "dr4": [
+      {
+        "aperture": [
+          {
+            "arcsec": 1,
+            "count": 1,
+            "missing_g": 0,
+            "other_over_target": 0.028101
+          },
+          {
+            "arcsec": 2,
+            "count": 1,
+            "missing_g": 0,
+            "other_over_target": 0.028101
+          },
+          {
+            "arcsec": 3,
+            "count": 2,
+            "missing_g": 0,
+            "other_over_target": 0.052439
+          },
+          {
+            "arcsec": 5,
+            "count": 2,
+            "missing_g": 0,
+            "other_over_target": 0.052439
+          },
+          {
+            "arcsec": 10,
+            "count": 3,
+            "missing_g": 0,
+            "other_over_target": 0.07623
+          }
+        ],
+        "has_blend_flag": false,
+        "linear_projection": {
+          "cross_scale_km": 3.5207,
+          "delta_east_mas": -4.5034,
+          "delta_north_mas": 2.2911,
+          "formal_cross_sigma_km": 0.15322,
+          "formal_cross_sigma_mas": 0.09593
+        },
+        "multiple_peak_percent_nonzero": false,
+        "multiplicity_entry": true,
+        "nss_pairs": 1,
+        "probable_association": true,
+        "ruwe_above_two": null,
+        "source_digest": "7454bf245ca528eb5957c2b27d35f54e97fa7f26a49c57b932d5d795038ceed3",
+        "unreliable_astrometry": null,
+        "unreliable_g_photometry": false
+      },
+      {
+        "aperture": [
+          {
+            "arcsec": 1,
+            "count": 1,
+            "missing_g": 0,
+            "other_over_target": 35.586116
+          },
+          {
+            "arcsec": 2,
+            "count": 1,
+            "missing_g": 0,
+            "other_over_target": 35.586116
+          },
+          {
+            "arcsec": 3,
+            "count": 2,
+            "missing_g": 0,
+            "other_over_target": 36.452222
+          },
+          {
+            "arcsec": 5,
+            "count": 2,
+            "missing_g": 0,
+            "other_over_target": 36.452222
+          },
+          {
+            "arcsec": 10,
+            "count": 3,
+            "missing_g": 0,
+            "other_over_target": 37.298862
+          }
+        ],
+        "has_blend_flag": false,
+        "linear_projection": {
+          "cross_scale_km": -76.4923,
+          "delta_east_mas": -331.7248,
+          "delta_north_mas": -41.5289,
+          "formal_cross_sigma_km": 0.15366,
+          "formal_cross_sigma_mas": 0.0962
+        },
+        "multiple_peak_percent_nonzero": false,
+        "multiplicity_entry": false,
+        "nss_pairs": null,
+        "probable_association": false,
+        "ruwe_above_two": null,
+        "source_digest": "42230065c4cd48c6554a63c313cc641e82680733534fb3379539cced36f520fd",
+        "unreliable_astrometry": true,
+        "unreliable_g_photometry": true
+      }
+    ]
+  },
+  "complete_cone": false,
+  "event": "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8",
+  "files": {
+    "Dr3Neighbourhood_5313_001_001.parquet": {
+      "bytes": 20376476,
+      "sha256": "f98399579b27994b8478bd86368654b48ae570f9ccc24a7d4626e024dcfdca73"
+    },
+    "GaiaSource_383946-384257.csv.gz": {
+      "bytes": 228108137,
+      "sha256": "029344cc1853828799702b8d2ce78db87c0aa8ce5cd7a4751c29a2d29bfc1c12"
+    },
+    "GaiaSource_5313_001_001.parquet": {
+      "bytes": 312257147,
+      "sha256": "8a305a2f28e9bbd58c30fb3d67d254bf56a7bb69a7cdf023d1b317d515e5a1d2"
+    },
+    "GaiaSource_5313_001_002.parquet": {
+      "bytes": 195257222,
+      "sha256": "d81083fd6f29a78070e405ea6eab21fadef55176128ae6463da98dc577274884"
+    },
+    "NssMultiplicity_5313_001_001.parquet": {
+      "bytes": 874592,
+      "sha256": "2edd75feac0d3b5c750fd6c805533e9dd69ebfbe5b045b02fb337c47ed6f7d89"
+    }
+  },
+  "inputs": {
+    "dr3": {
+      "digest": "afaf5adac47dfb39788df4968724351fe1358c95e8dd88e489198d246f7ed98e",
+      "selected": 279,
+      "total": 515894
+    },
+    "dr3_neighbourhood": {
+      "digest": "de24e91540928d404ff8d746fe19d4130f23f7d9a4c8118df2ce31244e01d240",
+      "selected": 2,
+      "total": 1618128
+    },
+    "dr4": {
+      "digest": "adbeeef541dcda22ec57e8f5c4dc447fee8023ad8d8216b45e80079cf6f3be51",
+      "selected": 307,
+      "total": 1653455
+    },
+    "nss": {
+      "digest": "be0ba2b1729362612e53272d8276517b4cf3ded1f169eeb7464278b5b32bad5b",
+      "selected": 1,
+      "total": 92915
+    }
+  },
+  "km_per_mas": 1.5972642,
+  "manifest": "98501f970e3ef3b9648ba6b93704fa278a1f9db9396a6de6a67e8c8190ecf9a5",
+  "method": "regional_source_id_only",
+  "multiplicity_records": 1,
+  "path_update": false,
+  "plan": "74a934c79dbdc0721f837390b85b5c347a26679ea152d498101088c88c2e7144",
+  "region": "5313",
+  "scope": "0ea085c535f2c329e64a255f6296d93c1b50a61802a0958cec72c5c5a2cd4945",
+  "seconds_per_mas": 0.1101562
+}
