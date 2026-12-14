@@ -69,7 +69,7 @@ The witnesses are deliberately extreme. The two-body density $3\pi s^3/(G P^2(1+
 
 ## Interpretation and checks
 
-Under the three conditional allowances an intact row gives a miss probability at most $0.01+0.02+0.01=0.04$ for each fixed model, so averaging over phase cannot increase that upper bound. An empty required slot restores the trivial bound 1. Neither number measures the performance of any actual camera. The root packet has no such orbital constraint, calibration, or observer returns.
+For every realized geometry and surviving mask, select a credited camera using coverage alone before inspecting the signals. Its conditional probability of missing the signal must be at most 1%, including when it is the only usable hit. An average over other geometries or cameras cannot supply this guarantee. Apply the common loss and tail allowances under the same mask. Under these three conditional allowances an intact row gives a miss probability at most $0.01+0.02+0.01=0.04$ for each fixed model, so averaging over phase cannot increase that upper bound. An empty required slot restores the trivial bound 1. Neither number measures the performance of any actual camera. The root packet has no such orbital constraint, calibration, or observer returns.
 
 From the project root run the following. The solver uses floating point to propose positions. The checker uses exact fractions, outward-rounded alternating series and integer square roots on the printed table. It imports no placement code.
 

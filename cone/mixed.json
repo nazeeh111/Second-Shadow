@@ -1,0 +1,28 @@
+{
+  "actual_observations": 0,
+  "critical_pairs": 340,
+  "field": "ABSTAIN",
+  "gap_sha256": "778792e7f7f09a1bc599e2d79ebe24cebce75113816398ca7822c6dc4d8a62be",
+  "outcomes": {
+    "14.685": {
+      "certified": 226,
+      "density_mg_cm3_at_nominal_G": [
+        6122,
+        6123
+      ],
+      "minimum_margin_um": 558455
+    },
+    "7.058": {
+      "certified": 226,
+      "density_mg_cm3_at_nominal_G": [
+        26502,
+        26503
+      ],
+      "minimum_margin_um": 1914402
+    }
+  },
+  "plan_sha256": "7b681df2a9991d088a69d089b821c17aaacc61a0036e7c148adb29f7351a2539",
+  "row_step_min_mm": 1797511,
+  "table_sha256": "0e821b14868e6c4bbb51dfa27e74d4abd83caf66fdf74973e00b411a2f2956fd",
+  "vertical_max_mm": 818548
+}
