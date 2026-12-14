@@ -40,6 +40,26 @@ def public_files():
         raise ValueError("forecast mismatch")
     # The observer view must stay useful with scripting disabled and without cookies.
     field = field.replace('href="RUN.md"', f'href="{PROJECT}/blob/{SNAPSHOT}/RUN.md"')
+    # Retain the column associations after the narrow CSS layout groups each
+    # station latitude with its own time. Explicit roles preserve table semantics.
+    for tag, role in (
+        ("table", "table"),
+        ("thead", "rowgroup"),
+        ("tbody", "rowgroup"),
+        ("tr", "row"),
+        ("td", "cell"),
+    ):
+        field = field.replace(f"<{tag}>", f'<{tag} role="{role}">')
+    top, rows = field.split("</thead>")
+    field = (
+        top.replace("<th>", '<th scope="col" role="columnheader">')
+        + "</thead>"
+        + rows.replace("<th>", '<th scope="row" role="rowheader">')
+    )
+    field = field.replace(
+        '<table role="table">',
+        '<table role="table" aria-label="Simulated latitudes and nominal UTC crossings">',
+    )
     body = f"""
 <nav aria-label="Observing packet">
 <a href="field-sheet.pdf">Print map and run log</a>
@@ -58,6 +78,21 @@ def public_files():
         "</style>",
         """nav{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin:15px 0}
 nav a{font-weight:600}a:focus-visible{outline:3px solid #b65412;outline-offset:4px}
+@media screen and (max-width:520px){
+  table,thead,tbody{display:block}
+  tr{display:grid;grid-template-columns:23% 1fr 1fr;align-items:center;border-bottom:1px solid #becac7}
+  td,th{border:0;padding:4px 0;text-align:center;white-space:nowrap}
+  tr>*:first-child{grid-area:1/1/3/2;text-align:left}
+  tr>*:nth-child(2){grid-area:1/2}
+  tr>*:nth-child(3){grid-area:2/2}
+  tr>*:nth-child(4){grid-area:1/3}
+  tr>*:nth-child(5){grid-area:2/3}
+  tr>*:nth-child(2n){padding:8px 0 2px}
+  tr>*:nth-child(3),tr>*:nth-child(5){padding:0 0 8px}
+  tbody tr:nth-child(odd){background:#edf1ec}
+  tbody a{font-weight:600;display:block}
+  thead th:nth-child(3),thead th:nth-child(5){font-size:12px;letter-spacing:.1em}
+}
 @media print{nav{display:none}h1{font-size:26pt}section{grid-template-columns:1fr 1fr}svg{max-height:170px}}
 </style>""",
     )

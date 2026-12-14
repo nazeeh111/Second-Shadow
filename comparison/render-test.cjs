@@ -26,6 +26,31 @@ async function main() {
     assert.equal(await page.locator("svg circle").count(),9);
     assert.equal(await page.getByRole("link",{name:"Print map and run log"}).getAttribute("href"),"field-sheet.pdf");
     assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
+    const table = page.getByRole("table",{name:"Simulated latitudes and nominal UTC crossings"});
+    assert.equal(await table.getByRole("row").count(),10);
+    assert.equal(await table.getByRole("link").count(),18);
+    const stationText = await table.locator("tbody tr").allTextContents();
+    for (const width of [320,360,390,520,521,800,1260]) {
+      await page.setViewportSize({width,height:900});
+      assert.deepEqual(await table.locator("tbody tr").allTextContents(),stationText);
+      const ok = await table.evaluate(t=>{
+        const wrap=t.parentElement;
+        if (wrap.scrollWidth>wrap.clientWidth || document.documentElement.scrollWidth>innerWidth) return false;
+        return [...t.querySelectorAll("tr")].every(row=>{
+          const cells=[...row.cells];
+          if (cells.length!==5 || cells.some(x=>x.scrollWidth>x.clientWidth+1)) return false;
+          const boxes=cells.map(x=>x.getBoundingClientRect());
+          if (!boxes.every(b=>b.left>=0 && b.right<=innerWidth+.5 && b.width>0 && b.height>0)) return false;
+          if (innerWidth>520) return true;
+          const [offset,primary,utc,reserve,backup]=boxes;
+          const pair=(a,b)=>Math.abs(a.left-b.left)<.5 && a.bottom<=b.top+.5;
+          return pair(primary,utc) && pair(reserve,backup) && offset.right<=primary.left+.5 && primary.right<=reserve.left+.5;
+        });
+      });
+      assert.ok(ok,"all latitudes and the associated times visible at "+width);
+      if(width===320 || width===390) await table.screenshot({path:resolve(dir,"sites-"+width+".png")});
+    }
+    await page.setViewportSize({width:1260,height:1000});
     await page.getByRole("link",{name:"Try a station loss"}).click();
     await page.getByRole("button",{name:"A−89"}).waitFor();
     const check = async (id,expected) => assert.equal((await page.locator("#"+id).innerText()).trim(),expected,id);
