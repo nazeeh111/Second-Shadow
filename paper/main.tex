@@ -388,6 +388,67 @@ allowing eight full 25 ms exposures with at most 26 ms between logged
 centres and 5 ms timing error. Optical recovery remains unverified.
 
 \newpage
+\section{An orbital plane without an observed phase}
+Consider a different hypothetical measurement. Suppose independent data
+confined the orbital pole, up to reversal, to $10^\circ$ of the DR4 spin pole
+$h$ at ecliptic $(133^\circ,17^\circ)$ \cite{dr4data}. Retain every phase.
+Use both period intervals in Section~2 and vary $J=19.715\pm0.275\km$,
+$R=J$ or $J/\sqrt{1+k^2}$. For the two alternatives, vary $(k,s=a/R)$ in
+$(0.1481\pm0.0493,4.32\pm0.63)$ or $(0.9173\pm0.0445,5.23\pm0.80)$.
+The rectangles are kinematic stress tests without assigned probabilities.
+Allow a common $\pm10\km$ on each barycentric track coordinate.
+
+For the line of sight $\ell$ and track normal $n$ set
+\[
+ c(v)=(v\cdot h)\cos10^\circ-\sqrt{1-(v\cdot h)^2}\sin10^\circ.
+\]
+Rotating the pole away from $v$ attains this minimum. The guaranteed limb
+clearance $sR\,c(\ell)-R(1+k)$ exceeds $13.8\km$. For equal densities,
+the moon orbits the barycentre at radius $B=sR/(1+k^3)<98.856\km$ with
+normal amplitude at most $A=B\sqrt{1-c(n)^2}<98.168\km$. The
+\href{https://github.com/nazeeh111/Second-Shadow/tree/a9c784a15556aef2cd851da29816f03670826c53/cone}{printed construction}
+uses 114 equally spaced nominal offsets from $-107.260$ to $107.260\km$
+on each of the same two meridians. Applying the crossing test to each
+row separately gives $0<d_{i+1}-d_i<1.99930\km$ with 50 m site errors.
+The limiting chord supports six whole exposures geometrically.
+
+\paragraph{A lower bound that allows unequal crossing times.}
+Use the first branch, $R=19.99\km$, $s=4.95$, $k=0.0988$, $P=14.293$ h
+and the pole attaining $c(n)$. The implied density is $6.46$~g/cm$^3$.
+At $t_*=-30\secs$ choose normal position $q_0$ and normal velocity
+$\omega w$, with $w=\sqrt{A^2-q_0^2}$. A witness height is $y=q_0+b$.
+Two witnesses stay at distance at most $D=B(|\Delta q_0|+|\Delta w|)/A$
+in their common circular plane. With zero station and path shift along
+track, their crossings at any one site differ by at most
+$D/(14.76-B\omega)$. Since $|t_i-t_*|\le12\secs$ and $|Y_i'|<0.022$,
+the change in the required normal displacement is bounded below by
+\[
+ \Delta y-\tfrac12(12\omega)^2|\Delta q_0|-12\omega|\Delta w|
+ -\frac{(0.022+B\omega)D}{14.76-B\omega}.
+\]
+All 113 consecutive differences exceed $1.903\km$. A telescope cannot
+robustly serve two witnesses. The minima are 114, or 228 for one fixed loss.
+
+\paragraph{Mixed rows.}
+Each nominal offset has a slot on each meridian. A surviving mask suffices
+exactly when each two neighboring offsets share a surviving meridian.
+Within an offset the residual difference stays below a row step. For every
+opposite-row break, \href{https://github.com/nazeeh111/Second-Shadow/tree/9785ea80706b18c4bfaa4c6b63d3539476f81a3d/cone/backup.md}{explicit circular witnesses}
+put all remaining sites outside the core. Thus 340 of the 25,878 two-camera
+losses break coverage. Every fixed state has both ends of some such pair
+as hits, or removing its hits would leave a sufficient mask.
+At independent camera loss $p=0.05$, this gives at most
+$0.04+0.96p^2=4.24\%$ miss for each fixed state. The 4\% allowance must
+hold for that geometry and surviving cameras.
+
+Let $a_i$ count sufficient prefixes of $i$ offsets ending with only the
+first camera missing, $b_i$ those ending with neither missing. Mark losses
+by $x$ and use symmetry for the other camera. From $(0,1)$ iterate
+$(a,b)\mapsto(x(a+b),2a+b)$. At $x=p/(1-p)$ the chance that \emph{some}
+state loses coverage is $1-(1-p)^{228}(2a_{114}+b_{114})=54.06\%$
+to rounding. Neither calculation permits a field exclusion.
+
+\newpage
 \section{What the observations establish}
 \paragraph{Archived contacts.}
 We projected the 7 November 2006 Kalliope event from the NASA PDS archive

@@ -100,7 +100,7 @@ def compile_texlive(source):
     for i, page in enumerate(pages, 1):
         print(i, len(page), page.strip().splitlines()[0][:100])
     require(
-        len(pages) == 10 and all(len(p) > 2000 for p in pages), "unexpected pagination"
+        len(pages) == 11 and all(len(p) > 2000 for p in pages), "unexpected pagination"
     )
     require("??" not in content and "[18]" in pages[-1], "broken reference")
     print("Extracted-archive compile passed", doc)
