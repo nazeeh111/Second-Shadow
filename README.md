@@ -31,6 +31,8 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 
 **[Try losing a station](https://nazeeh111.github.io/Second-Shadow/chords.html)** In the separate simulation, removing A−89 opens a 2 km gap and the 4% conditional guarantee becomes vacuous. After a 50 m allowance, even the nine-station layout fails. The printed grid needs 20 stations, or 40 for any one loss. [Every deletion and replacement](attrition.json) is replayable. The field decision stays ABSTAIN.
 
+[Check an actual frame log in private](field/frames.md). Seal the UTC times, frame counters, shutter bounds and quality flags before opening the target photometry. A later audit must match the exact surviving cameras. The [202,461-frame example](field/frame-replay.json) uses only simulated timestamps and reports.
+
 ## Inspect the evidence
 
 | Question | Result |

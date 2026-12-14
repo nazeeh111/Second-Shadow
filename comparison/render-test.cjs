@@ -26,6 +26,7 @@ async function main() {
     assert.equal(await page.locator("svg circle").count(),9);
     assert.equal(await page.getByRole("link",{name:"Print map and run log"}).getAttribute("href"),"field-sheet.pdf");
     assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
+    assert.match(await page.getByRole("link",{name:"Verify frame timing"}).getAttribute("href"),/\/blob\/[0-9a-f]{40}\/field\/frames\.md$/);
     const table = page.getByRole("table",{name:"Simulated latitudes and nominal UTC crossings"});
     assert.equal(await table.getByRole("row").count(),10);
     assert.equal(await table.getByRole("link").count(),18);
