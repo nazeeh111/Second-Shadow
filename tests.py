@@ -92,6 +92,70 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(self.path)
 
+    def test_private_detail_stays_paired_across_row_and_transect_order(self):
+        station = self.sites["B-89"]
+        backup = f"B-89,null,{station['lat_N']},{station['lon_E']},0,-136,104,.025,.005,10,yes,yes,yes,yes"
+        first = self.trial(grid, backup)
+        reverse = self.trial(reversed(grid), backup)
+        self.assertEqual(first, reverse)
+        checks = [item for item in reverse["station_checks"] if item["status"] == "credited"]
+        self.assertEqual(len(checks), len(grid) + 1)
+        for detail, offset, actual in zip(checks, reverse["usable_offsets"], reverse["projected_km"], strict=True):
+            row = self.sites[detail["id"]]
+            self.assertEqual(offset, int(row["offset_km"]))
+            self.assertEqual(actual, local(float(row["lat_N"]), float(row["lon_E"]))[1])
+            self.assertLessEqual(abs(actual - offset), .05)
+
+    def test_decimal_cutoffs_do_not_round_a_shortfall_into_coverage(self):
+        self.trial(grid)
+        lines = self.path.read_text().splitlines()
+        fields = lines[0].split(",")
+        i = next(i for i, line in enumerate(lines) if line.startswith("A-89,"))
+        for key, value in {
+            "max_frame_s":"0.025000000000000001",
+            "max_clock_s":"0.0050000000000000001",
+            "snr":"9.9999999999999999",
+            "start_s_CA":"-135.9999999999999999",
+            "end_s_CA":"103.9999999999999999",
+        }.items():
+            with self.subTest(field=key):
+                row = lines[i].split(",")
+                row[fields.index(key)] = value
+                changed = lines[:i] + [",".join(row)] + lines[i+1:]
+                self.path.write_text("\ufeff" + "\n".join(changed) + "\n")
+                result = replay(self.path)
+                self.assertEqual(result["conditional_bound"], 1)
+                self.assertEqual(result["field"], "ABSTAIN")
+                affected = next(r for r in result["station_checks"] if r["id"] == "A-89")
+                self.assertEqual(affected["status"], "discarded")
+                self.assertEqual(len(affected["reasons"]), 1)
+
+    def test_default_output_and_errors_protect_local_returns(self):
+        import subprocess
+        import sys
+
+        def command():
+            return subprocess.run([sys.executable, base/"planner.py", self.path],
+                                  capture_output=True, text=True)
+
+        self.trial([-89])
+        original = self.path.read_text()
+        result = command()
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout)["usable_count"], 1)
+        self.assertNotIn("A-89", result.stdout)
+        self.assertNotIn("station_checks", result.stdout)
+        invalid = original.replace(".025", "private-test-marker")
+        self.path.write_text(invalid)
+        result = command()
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("max_frame_s", result.stderr)
+        self.assertIn("line 2", result.stderr)
+        for value in ("A-89", "private-test-marker", str(self.path), "Traceback"):
+            self.assertNotIn(value, result.stderr)
+        self.assertEqual(self.path.read_text(), invalid)
+
     def test_report_schema(self):
         header = (base / "coverage.csv").read_text().strip()
         for text in [

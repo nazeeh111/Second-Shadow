@@ -46,6 +46,41 @@ Copy coverage.csv to a new path in an ignored private/ directory. Preserve the e
 * Replay projects actual sites, rejects deviations over 50 m from their assigned cross coordinate, erodes both edges by 50 m for residual local error and recomputes the union. Detailed gaps are in km. This margin itself needs survey validation. A backup counts only when it recorded. No gap bridging, imputed weather or product of independent station probabilities is allowed.
 * The conditional bound concerns the hypothetical narrowed model only. The field decision remains ABSTAIN even if the conditional coverage is complete. Any updated ephemeris, measured orbit or different statistic requires a new protocol, validated uncertainty envelope and separate forecast. Preserve the original when reporting independent outcomes.
 
+### Rehearse the return check offline
+
+Start with the header-only fixture. This invocation reads the packet without
+regenerating the simulations or changing a report.
+
+```sh
+python3 planner.py coverage.csv
+```
+
+Expect `usable_count: 0`, `gap_count: 2` and `field: ABSTAIN`.
+For a separate private copy, inspect the count-only result first.
+If a null did not qualify, run the second command **only on a private terminal**.
+
+```sh
+python3 planner.py private/returns.csv
+python3 planner.py --private-detail private/returns.csv
+```
+
+Read `station_checks` by ID. A **credited** row contributes to the
+hypothetical union. A **discarded** row gives a reason such as a timing
+shortfall. A **veto** requires independent reduction. A discarded row never
+cancels a veto elsewhere. Keep the file and the detailed output private.
+The offset and projection arrays share the same order as the credited rows,
+including two distinct station IDs for the same assigned offset.
+
+The [CSV reader](https://docs.python.org/3.14/library/csv.html#csv.DictReader)
+accepts a UTF-8 byte-order mark. Invalid rows exit with code 2 and identify
+the affected field or line where available, without echoing cell contents.
+The checker compares the [reported decimal values](https://docs.python.org/3.14/library/decimal.html)
+directly with the original limits. In the synthetic fixture, exactly
+0.025 s meets the frame criterion. A value of 0.025000000000000001 s
+does not. The projection retains the existing floating-point geometry
+and its documented limitations. This distinction changes no observation
+criteria, estimates no measurement precision and never licenses exclusion.
+
 ## Private rehearsal
 
 Use the [full-window rehearsal](dips/disc/README.md#private-camera-rehearsal) before the event. Its sampling checker reports withheld data, including gaps and clouds. Its optional blind injection run uses the recorded exposure times. Keep its input, output and original video private. A rehearsal supplies no automatic negative evidence.

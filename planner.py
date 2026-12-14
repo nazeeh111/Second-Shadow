@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
@@ -171,93 +172,92 @@ def uncovered(centers, r):
     return gaps
 
 
+NUMBERS = ("lat", "lon", "height_m", "start_s_CA", "end_s_CA", "max_frame_s", "max_clock_s", "snr")
+ATTESTATIONS = ("continuous", "injection_audited", "blend_cleared", "clock_audited")
+FIELDS = ["ID", "outcome", *NUMBERS, *ATTESTATIONS]
+LOSSES = {"lost", "cloud", "missing"}
+
+
+class ReturnError(ValueError):
+    """A correction prompt safe to print without echoing submitted data."""
+
+
+def _number(row, key, line):
+    try:
+        value = Decimal(row[key])
+    except InvalidOperation:
+        value = Decimal("NaN")
+    if not value.is_finite() or not math.isfinite(float(value)):
+        raise ReturnError(f"Enter a finite number in {key} on line {line}.")
+    return value
+
+
+def _review(row, offset, line):
+    """Classify an attestation, without interpreting any video or signal."""
+    outcome = row["outcome"]
+    detail = {"id": row["ID"], "offset_km": offset, "outcome": outcome}
+    if outcome in LOSSES:
+        return dict(detail, status="discarded", reasons=[outcome])
+    if outcome != "null" or row["blend_cleared"] != "yes":
+        reason = outcome if outcome != "null" else "unresolved blend"
+        return dict(detail, status="veto", reasons=[reason])
+
+    # Compare written decimal cutoffs before converting coordinates to the
+    # existing floating-point projection. Do not round a shortfall into a pass.
+    lat, lon, h, t0, t1, frame, clock, snr = (_number(row, key, line) for key in NUMBERS)
+    reasons = [key + " unconfirmed" for key in ATTESTATIONS if row[key] != "yes"]
+    if t0 > -136:
+        reasons.append("start later than −136 s")
+    if t1 < 104:
+        reasons.append("end earlier than +104 s")
+    if not 0 < frame <= Decimal("0.025"):
+        reasons.append("frame interval outside (0, 0.025] s")
+    if not 0 <= clock <= Decimal("0.005"):
+        reasons.append("clock error outside [0, 0.005] s")
+    if snr < 10:
+        reasons.append("S/N below 10")
+    if not (47 < lat < 53 and Decimal("7.95") <= lon <= Decimal("8.3") and -50 < h < 1500):
+        reasons.append("outside projection region")
+    else:
+        t, z, _ = local(float(lat), float(lon), float(h))
+        if abs(z - offset) > 0.05:
+            reasons.append("cross-track offset exceeds 50 m")
+        if abs(t) >= 35:
+            reasons.append("local crossing outside ±35 s")
+        detail["projected_km"] = z
+    return dict(detail, status="discarded" if reasons else "credited", reasons=reasons)
+
+
 def replay(path):
-    # A report is an externally audited statement, not inferred from a D/R pair.
     with (base / "sites.csv").open() as stream:
-        sites = {r["ID"]: r for r in csv.DictReader(stream)}
-    seen = set()
-    ys = []
-    actual = []
-    vetoes = []
-    fields = (
-        "ID,outcome,lat,lon,height_m,start_s_CA,end_s_CA,max_frame_s,"
-        "max_clock_s,snr,continuous,injection_audited,blend_cleared,clock_audited"
-    ).split(",")
+        offsets = {r["ID"]: int(r["offset_km"]) for r in csv.DictReader(stream)}
+    reports = {}
     with open(path, newline="", encoding="utf-8-sig") as f:
         rows = csv.DictReader(f, strict=True)
-        if rows.fieldnames != fields:
-            raise ValueError("expected exactly the coverage.csv header in order")
-        for r in rows:
-            if (
-                None in r
-                or not r["outcome"]
-                or (r["outcome"] == "null" and any(v is None for v in r.values()))
-            ):
-                raise ValueError("malformed coverage row")
-            if r["outcome"] not in {
-                "null",
-                "missing",
-                "lost",
-                "cloud",
-                "candidate",
-                "ambiguous",
-            }:
-                raise ValueError("unknown outcome")
-            name = r["ID"]
-            if name not in sites or name in seen:
-                raise ValueError("unknown or repeated ID")
-            seen.add(name)
-            if r["outcome"] in ("lost", "cloud", "missing"):
-                continue
-            if r["outcome"] != "null" or r["blend_cleared"] != "yes":
-                vetoes.append(name)
-                continue
-            y = int(sites[name]["offset_km"])
-            vals = [
-                float(r[k])
-                for k in (
-                    "lat",
-                    "lon",
-                    "height_m",
-                    "start_s_CA",
-                    "end_s_CA",
-                    "max_frame_s",
-                    "max_clock_s",
-                    "snr",
-                )
-            ]
-            if not all(map(math.isfinite, vals)):
-                raise ValueError("nonfinite")
-            lat, lon, h, t0, t1, frame, clock, snr = vals
-            if not (47 < lat < 53 and 7.95 <= lon <= 8.3 and -50 < h < 1500):
-                continue
-            t, z, _ = local(lat, lon, h)
-            if (
-                abs(z - y) <= 0.05
-                and abs(t) < 35
-                and t0 <= -136
-                and t1 >= 104
-                and 0 < frame <= 0.025
-                and 0 <= clock <= 0.005
-                and snr >= 10
-                and all(
-                    r[k] == "yes"
-                    for k in (
-                        "continuous",
-                        "injection_audited",
-                        "blend_cleared",
-                        "clock_audited",
-                    )
-                )
-            ):
-                ys.append(y)
-                actual.append(z)
-    # Erode each interval by 50 m to require a separately validated local error allowance.
+        if rows.fieldnames != FIELDS:
+            raise ReturnError("Expected exactly the coverage.csv header in order.")
+        for row in rows:
+            line = rows.line_num
+            if None in row or not row["outcome"] or (row["outcome"] == "null" and None in row.values()):
+                raise ReturnError(f"Check column count and outcome on line {line}.")
+            if row["outcome"] not in LOSSES | {"null", "candidate", "ambiguous"}:
+                raise ReturnError(f"Unknown outcome on line {line}.")
+            name = row["ID"]
+            if name not in offsets or name in reports:
+                raise ReturnError(f"Unknown or repeated ID on line {line}.")
+            reports[name] = _review(row, offsets[name], line)
+
+    # Sort the whole decision, keeping each projection attached to its ID.
+    decisions = sorted(reports.values(), key=lambda r: (r["offset_km"], r["id"]))
+    usable = [r for r in decisions if r["status"] == "credited"]
+    vetoes = [r["id"] for r in decisions if r["status"] == "veto"]
+    actual = [r["projected_km"] for r in usable]
     gaps = uncovered(actual, 0.95)
     return dict(
         action="REFER FOR INDEPENDENT REDUCTION" if vetoes else "ABSTAIN",
-        usable_offsets=sorted(ys),
+        usable_offsets=[r["offset_km"] for r in usable],
         projected_km=actual,
+        station_checks=decisions,
         vetoes=vetoes,
         conditional_uncovered=gaps,
         conditional_bound=0.04 if not gaps and not vetoes else 1,
@@ -289,17 +289,26 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reports", nargs="?")
+    parser.add_argument("reports", nargs="?", help="Local coverage CSV. Omit to regenerate the simulation.")
     parser.add_argument(
         "--private-detail",
         action="store_true",
-        help="include local gap endpoints and site IDs",
+        help="include local station checks, IDs, projections and gap endpoints. Keep this output private",
     )
     args = parser.parse_args()
+    if args.private_detail and not args.reports:
+        parser.error("--private-detail requires a local coverage CSV.")
     if not args.reports:
         print(json.dumps(run(), indent=2))
     else:
-        result = replay(args.reports)
+        try:
+            result = replay(args.reports)
+        except ReturnError as exc:
+            parser.error(str(exc))
+        except (UnicodeError, csv.Error):
+            parser.error("Invalid CSV. Use UTF-8 and check the header, quoting and field lengths.")
+        except OSError:
+            parser.error("Cannot read reports. Check the local path and file permissions.")
         if not args.private_detail:
             result = {
                 k: result[k] for k in ("action", "field", "conditional_bound", "reason")
