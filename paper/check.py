@@ -5,6 +5,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import unicodedata
 from hashlib import sha256
 from pathlib import Path
 
@@ -90,26 +91,47 @@ def compile_texlive(source):
         )
     ]
     require(not issues, "\n".join(issues))
-    doc = dest / "main.pdf"
+    inspect_pdf(source, dest / "main.pdf")
+    print("Extracted-archive compile passed", dest / "main.pdf")
+
+
+def inspect_pdf(source, doc):
+    """The manuscript assigns one numbered question to each page."""
     subprocess.run(["pdfinfo", doc], check=True)
     fonts = subprocess.check_output(["pdffonts", doc], text=True)
     print(fonts)
     require("Type 3" not in fonts, "bitmap glyphs")
     content = subprocess.check_output(["pdftotext", "-layout", doc, "-"], text=True)
     pages = content.strip().split("\f")
-    for i, page in enumerate(pages, 1):
-        print(i, len(page), page.strip().splitlines()[0][:100])
+    check_pages(source, pages)
+
+
+def check_pages(source, pages):
+    def normalize(value):
+        return " ".join(unicodedata.normalize("NFKC", value).split())
+
+    sections = re.findall(r"^\\section\{([^{}]+)\}", source.decode(), re.M)
+    sizes = [len(p.strip()) for p in pages]
     require(
-        len(pages) == 11 and all(len(p) > 2000 for p in pages), "unexpected pagination"
+        len(sections) == 1 + len(re.findall(rb"^\\newpage$", source, re.M))
+        and len(pages) == len(sections)
+        and min(sizes) > 2000,
+        f"expected one page per section ({len(sections)}), got lengths {sizes}",
     )
-    require("??" not in content and "[18]" in pages[-1], "broken reference")
-    print("Extracted-archive compile passed", doc)
+    for i, (section, page) in enumerate(zip(sections, pages), 1):
+        title = normalize(section.replace(r"\%", "%"))
+        require(f"{i} {title}" in normalize(page), f"missing section {i} on page {i}")
+        print(i, len(page), title)
+    require(all("??" not in page for page in pages) and "[18]" in pages[-1], "broken reference")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--texlive", action="store_true")
+    p.add_argument("--inspect-pdf", action="store_true")
     a = p.parse_args()
     content = verify()
+    if a.inspect_pdf:
+        inspect_pdf(content, HERE / "aeolia.pdf")
     if a.texlive:
         compile_texlive(content)

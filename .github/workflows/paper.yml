@@ -17,5 +17,5 @@ jobs:
           sudo apt-get install --no-install-recommends -y texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
       - name: Build the archived root and check references, page flow and fonts
         run: |
-          python3 paper/check.py --texlive
+          python3 paper/check.py --inspect-pdf --texlive
           git diff --exit-code
