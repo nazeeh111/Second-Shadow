@@ -55,6 +55,8 @@ async function main() {
     await page.getByRole("link",{name:"Try a station loss"}).click();
     await page.getByRole("button",{name:"A−89"}).waitFor();
     const check = async (id,expected) => {
+      // A visible static heading can precede execution of deferred page scripts.
+      await page.waitForLoadState("load");
       const value=(await page.locator("#"+id).innerText()).trim();
       assert.equal(value,expected,id+": expected "+expected+" / displayed "+value);
     };
@@ -106,6 +108,7 @@ async function main() {
     await page.getByRole("link",{name:/Observing packet/}).click();
     assert.equal(await page.locator("svg circle").count(),9);
     await page.getByRole("link",{name:"Compare dates",exact:true}).click();
+    await page.waitForLoadState("load");
     await page.getByRole("button",{name:"Select all four"}).waitFor();
     async function calendarShot(name,width,height) {
       await page.setViewportSize({width,height});
@@ -150,6 +153,7 @@ async function main() {
     assert.equal(await page.locator("svg circle").count(),9);
     await page.getByRole("link",{name:"Test paired backups",exact:true}).click();
     await page.getByText("What does a backup protect?",{exact:true}).waitFor();
+    await page.locator("#minimum").waitFor({state:"visible"});
     await check("minimum","22 cameras");
     await check("oneValue","8.8%");
     await check("twoValue","4.24%");
@@ -194,6 +198,7 @@ async function main() {
     await page.locator("#primary").click();
     await check("status","All positions");
     await page.getByRole("link",{name:"Try all-phase backups",exact:true}).click();
+    await page.locator("#window button").first().waitFor();
     await check("quantity","226 of 228 usable");
     await check("verdict","1 unprotected pair");
     assert.match(await page.locator("#summary").innerText(),/A57 and B58/);
