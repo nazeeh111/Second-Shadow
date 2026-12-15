@@ -26,3 +26,19 @@ button[aria-pressed="true"]{background:var(--deep);color:white;border-color:var(
 @media(max-width:359px){.window button{font-size:12px}.labels{font-size:14px}}
 #repair h3,#why~h3{margin-top:22px}
 .legend{margin-bottom:16px}
+.compareLoss{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);gap:30px;align-items:stretch;margin-top:18px}
+.lossSlider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center;margin-top:22px}
+.lossSlider label{font-weight:640}
+.lossSlider output{float:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green)}
+.lossSlider input{grid-column:1}
+.lossSlider button{grid-column:2;grid-row:1/3;min-height:42px;justify-self:start}
+.lossPlot h3{margin-top:0}
+.lossPlot .option{font-size:14px;margin-top:13px}
+.lossPlot strong{font-size:23px}
+.lossTrack{height:13px;background:#dfe6df;margin-top:6px}
+.lossTrack i{display:block;background:var(--green);height:100%;width:0}
+#originalBar{background:#a85125}
+#densityBar{background:#455d75}
+.lossScale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
+.compareLoss .answer p{font-size:14px;margin-top:12px}
+@media(max-width:750px){.compareLoss{grid-template-columns:1fr;gap:20px}.lossSlider{display:block}.lossPlot .option{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.lossSlider button{margin-top:6px}.lossSlider output{float:none;margin-left:8px}}

@@ -60,6 +60,35 @@
 </div>
 <p class="fine">The 340 critical pairs include both same-position and diagonal losses. Actual loss correlations are unknown. Cloud, timing problems and uncertain sensitivity preclude credit.</p>
 </section>
+<section aria-labelledby="interchange">
+<h2 id="interchange">What can four extra cameras buy?</h2>
+<p>Reposition the two rows and increase the number of pairs from 114 to 116. Now any one camera at each position suffices, even if the survivors alternate between rows. The positions in this new calculation differ from those in the controls above.</p>
+<div class="lossSlider">
+<label for="dropout">Independent loss per camera <output id="rate" for="dropout">5.0%</output></label>
+<input type="range" id="dropout" min="0" max="200" step="1" value="50" aria-describedby="hypothesis">
+<button type="button" id="resetLoss">Reset to 5%</button>
+</div>
+<div class="compareLoss">
+<div class="lossPlot">
+<h3>Chance of losing any part of the coverage</h3>
+<div class="option"><span>Original · 114 pairs</span><strong id="originalChance">54.06%</strong></div>
+<div class="lossTrack" aria-hidden="true"><i id="originalBar"></i></div>
+<div class="option"><span>Interchangeable · 116 pairs</span><strong id="fullChance">25.20%</strong></div>
+<div class="lossTrack" aria-hidden="true"><i id="fullBar"></i></div>
+<div class="option"><span>Restricted density · 112 pairs</span><strong id="densityChance">24.45%</strong></div>
+<div class="lossTrack" aria-hidden="true"><i id="densityBar"></i></div>
+<div class="lossScale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+</div>
+<div class="answer" aria-live="polite">
+<small>Miss bound for one fixed state</small>
+<b id="oneState">4.24%</b>
+<span id="passRate">Within 5% under the assumptions</span>
+<p>All three designs share this upper bound. It includes the hypothetical 4% allowance after a surviving hit.</p>
+</div>
+</div>
+<p class="fine" id="hypothesis">The 112-pair result additionally assumes a bulk density between 0.8 and 5.5 g/cm³ and circular two-body motion. The three bars use independent losses for illustration. Real weather can affect both rows together. Recheck the surviving cameras and their sensitivity before drawing an inference. The field decision remains <b>ABSTAIN</b>.</p>
+<p class="fine"><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/cone/slots">Read the minimum-count proof and download the three simulated grids</a></p>
+</section>
 <footer>
 <a href="https://github.com/nazeeh111/Second-Shadow/blob/9785ea80706b18c4bfaa4c6b63d3539476f81a3d/cone/backup.md">Proof and exact counts</a>
 <a href="https://github.com/nazeeh111/Second-Shadow/blob/9785ea80706b18c4bfaa4c6b63d3539476f81a3d/cone/simulated.csv">Simulated crossings</a>

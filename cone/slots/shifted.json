@@ -1,0 +1,18 @@
+{
+  "bound": {
+    "endpoint_um": 4314124,
+    "failed_steps": 0,
+    "passes": true,
+    "smallest_step_mm": 1730267,
+    "spacing_um": 393433,
+    "tested_steps": 460,
+    "unique_pair_margin_mm": 360907
+  },
+  "field": "ABSTAIN",
+  "largest_rounding_um_upper": 48714,
+  "observations": 0,
+  "pairs": 116,
+  "row_shift_mm": 400,
+  "step_km": "21451/11500",
+  "table_sha256": "a598acafd427c0edf63c44db84ddc1cb133140b521cc84bd95ca56fa16bce0e3"
+}

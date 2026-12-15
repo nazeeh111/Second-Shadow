@@ -1,0 +1,78 @@
+{
+  "certificate": "0e189455ec5a439a83ef69128af0095fef2893635857f9be33c6ec4f810c53f0",
+  "domains": {
+    "density": {
+      "cameras": 224,
+      "coverage": {
+        "endpoint_um": 15256385,
+        "failed_steps": 0,
+        "passes": true,
+        "smallest_step_mm": 1751642,
+        "spacing_um": 10371352,
+        "tested_steps": 444
+      },
+      "critical_pairs": 112,
+      "cutoff_excess_um": 2267,
+      "cutoffs": 448,
+      "gap_pairs": 0,
+      "incompatibilities": 6216,
+      "pairs_required": 112,
+      "pairs_sufficient": 112,
+      "period_h": "2937/200",
+      "s": "23881/5000",
+      "separation_ndeg": 93,
+      "two_camera_losses": 24976,
+      "unique_pair_margin_mm": 515012,
+      "witness_density_g_m3": [
+        5499729,
+        5499730
+      ]
+    },
+    "full": {
+      "cameras": 232,
+      "coverage": {
+        "endpoint_um": 4642454,
+        "failed_steps": 0,
+        "passes": true,
+        "smallest_step_mm": 1729874,
+        "spacing_um": 656357,
+        "tested_steps": 460
+      },
+      "critical_pairs": 116,
+      "cutoff_excess_um": 2264,
+      "cutoffs": 464,
+      "gap_pairs": 0,
+      "incompatibilities": 6670,
+      "pairs_required": 116,
+      "pairs_sufficient": 116,
+      "period_h": "3529/500",
+      "s": "99/20",
+      "separation_ndeg": 92,
+      "two_camera_losses": 26796,
+      "unique_pair_margin_mm": 360362,
+      "witness_density_g_m3": [
+        26502939,
+        26502940
+      ]
+    }
+  },
+  "exposure": {
+    "calibrated_sensitivity": false,
+    "chord_ms_min": 200,
+    "max_center_gap_ms": 26,
+    "whole_exposures_min": 6
+  },
+  "field": "ABSTAIN",
+  "latitude_derivative_per_M_ppm_floor": 550391,
+  "observations": 0,
+  "physical_rectangles": 8,
+  "plan": "bca31b426053e677a390d816e1f18a3a5fe3a306c1b370df1eabbbfdbd2409dc",
+  "uniform_attempt": {
+    "endpoint_um": 4642454,
+    "failed_steps": 1,
+    "passes": false,
+    "smallest_step_mm": 1730660,
+    "spacing_um": -3200,
+    "tested_steps": 460
+  }
+}

@@ -35,3 +35,25 @@ assert.throws(()=>rowsPlan([null,3]));
 assert.throws(()=>rowsPlan([]));
 assert.throws(()=>rowsPlan(Array(115).fill(1)));
 console.log(total,"two-camera losses",failed,"gaps",valid.size,"sufficient small sets and 4096 repair minima");
+const {rowRisks}=require("../docs/rows.js");
+const coefficients=truth.sufficient_by_losses;
+const networks=require("./slots/returns.json");
+for(let d=0;d<=200;d++){
+  const p=d/1000,r=rowRisks(p);
+  let complete=0;
+  for(let j=0;j<coefficients.length;j++)complete+=Number(coefficients[j])*p**j*(1-p)**(228-j);
+  assert.ok(Math.abs(r.original-(1-complete))<8e-14);
+  for(const [key,n] of [["full",116],["density",112]]){
+    assert.ok(Math.abs(r[key]-(1-(1-p*p)**n))<1e-13);
+    if(d===50){
+      const [x,y]=networks[key].any_hole_probability.split("/").map(BigInt);
+      const trunc=Number((x*100000000000000n)/y)/1e14;
+      assert.ok(Math.abs(trunc-r[key])<2e-14);
+    }
+  }
+  assert.equal(r.fixed<=.05,d<=102);
+}
+assert.equal(rowRisks(0).full,0);
+assert.equal(rowRisks(1).original,1);
+for(const p of [-1,1.01,null,undefined,NaN])assert.throws(()=>rowRisks(p));
+console.log("201 marginal rates checked across three grids, joint threshold and field limits");

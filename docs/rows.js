@@ -27,7 +27,21 @@ function rowsPlan(states) {
   const repairs=[...options.values()].sort((a,b)=>a.length-b.length)[0];
   return {gaps,lost,repairs,complete:gaps.length===0};
 }
-if (typeof module!=="undefined") module.exports={rowsPlan};
+// Independent loss is only an illustration. p is a number in [0,1].
+// single is the probability of a good prefix with a specific one of the
+// two cameras lost in the last slot. both is the probability both remain.
+function rowRisks(p) {
+  if (typeof p!=="number" || !Number.isFinite(p) || p<0 || p>1) throw RangeError("Invalid loss rate");
+  let single=0,both=1;
+  const q=1-p;
+  for(let j=0;j<114;j++){
+    [single,both]=[(single+both)*p*q,(2*single+both)*q*q];
+  }
+  const revised=n=>p===1?1:Math.max(0,-Math.expm1(n*Math.log1p(-p*p)));
+  return {fixed:0.04+0.96*p*p,original:Math.min(1,Math.max(0,1-both-2*single)),
+    full:revised(116),density:revised(112)};
+}
+if (typeof module!=="undefined") module.exports={rowsPlan,rowRisks};
 if (typeof document!=="undefined") {
   const get=id=>document.getElementById(id);
   const inputs=Array(114).fill(3);
@@ -96,5 +110,21 @@ if (typeof document!=="undefined") {
     preset="";update();get("focus").focus({preventScroll:true});
   };
   phone.addEventListener("change",()=>update());
+function riskChart(){
+    const p=Number(get("dropout").value)/1000, values=rowRisks(p);
+    const format=n=>(100*n).toFixed(2)+"%";
+    get("rate").textContent=(100*p).toFixed(1)+"%";
+    get("dropout").setAttribute("aria-valuetext",(100*p).toFixed(1)+" percent");
+    get("oneState").textContent=format(values.fixed);
+    get("passRate").textContent=values.fixed<=0.05?"Within 5% under the assumptions":"Above the 5% threshold";
+    get("oneState").closest(".answer").classList.toggle("bad",values.fixed>0.05);
+    for(const key of ["original","full","density"]){
+      get(key+"Chance").textContent=format(values[key]);
+      get(key+"Bar").style.width=(100*values[key])+"%";
+    }
+  }
+  get("dropout").addEventListener("input",riskChart);
+  get("resetLoss").addEventListener("click",()=>{get("dropout").value=50;riskChart();});
+  riskChart();
   setExample("near");
 }

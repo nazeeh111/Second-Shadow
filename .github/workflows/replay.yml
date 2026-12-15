@@ -37,6 +37,12 @@ jobs:
           python3 -m cone.density.place
           python3 -m cone.density.check
           python3 -m cone.density.numerical
+          python3 -m cone.slots.propose
+          python3 -m cone.slots.check
+          python3 -m cone.slots.crosscheck
+          python3 -m cone.slots.uniform
+          python3 -m cone.slots.returns
+          python3 -m unittest cone.slots.test_slots -v
           python3 -m unittest cone.density.test_density -v
           python3 -m unittest cone.test_mixed -v
           node transit/test-risk.cjs

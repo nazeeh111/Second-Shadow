@@ -41,6 +41,8 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 
 [How much do high-density examples matter?](cone/density/) Adding the 0.8–5.5 g/cm³ range used in the DR4 analysis lowers the conditional minimum from 114 to 111 sites. The short periods have no intersection with these particular two-body parameter ranges. They remain in the real forecast. The 222-site redundancy calculation covers any fixed single loss. The mixed-row rule above has only been proved for the 228-site construction.
 
+[What if observers need fully interchangeable backups?](cone/slots/) With **116 pairs**, either camera can cover its position regardless of which other backups survive. A separate density restriction gives 112 pairs. A uniform layout also meets the 116-pair minimum with a 40 cm difference in the two row origins. These revised grids are simulations. [Compare the loss probabilities](https://nazeeh111.github.io/Second-Shadow/rows.html#interchange).
+
 ## Inspect the evidence
 
 | Question | Result |

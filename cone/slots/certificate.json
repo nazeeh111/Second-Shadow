@@ -1,0 +1,29 @@
+{
+  "families": {
+    "density": {
+      "packing_counts": [
+        112,
+        112
+      ],
+      "pairs": 112
+    },
+    "full": {
+      "packing_counts": [
+        116,
+        116
+      ],
+      "pairs": 116
+    }
+  },
+  "field": "ABSTAIN",
+  "observations": 0,
+  "plan": "bca31b426053e677a390d816e1f18a3a5fe3a306c1b370df1eabbbfdbd2409dc",
+  "simulated": true,
+  "tables": {
+    "density-rectangles.csv": "3b6f45a233c8c22e397c1cbd1bce496fecc66660692373b16961e5f84aac000c",
+    "density.csv": "3540bdf8e1db5661588767e07e19a872a6d3d5e22def7d4c13f7bbd09990f748",
+    "full-rectangles.csv": "a16261399ab094e64947c49f30208f3c9b44be66bc4484cce42982f893366c68",
+    "full.csv": "a75ffffdd7990d2a1e1ab94513f55395378673a4564fa6fe6306ec58ac856347",
+    "uniform.csv": "3ad389d03ce354e986859c56bde623ba2234147fa3445c54592bd3fb925ef19b"
+  }
+}

@@ -180,3 +180,20 @@ node cone/test-rows.cjs
 ~~~
 
 The first pair checks 114 and 228 under the plane restriction. The missing-camera example returns only the trivial bound. The density test adds a physical prior and checks 111 and 222 separately. All three studies must report ABSTAIN for field use.
+
+### Interchangeable backups
+
+The [stronger requirement](cone/slots/) tests every possible choice of one surviving camera per position on **new** coordinates. Use the exact two-meridian assumptions in its plan. It gives no field authority.
+
+~~~sh
+python3 -m cone.slots.propose
+python3 -m cone.slots.check
+python3 -m cone.slots.crosscheck
+python3 -m cone.slots.uniform
+python3 -m cone.slots.returns
+python3 -m unittest cone.slots.test_slots -v
+python3 -m cone.slots.returns --family full --missing KA057 KB058
+python3 -m cone.slots.returns --family full --missing KA057 KB057
+~~~
+
+Check the 116-pair and 112-pair bounds. Both count gaps must be zero. The unshifted uniform inequality misses one step. The independent row-origin adjustment succeeds. Only the second deletion above loses the guarantee. Both field results must remain ABSTAIN.
