@@ -37,7 +37,7 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 
 **[When does a backup help?](https://nazeeh111.github.io/Second-Shadow/moving.html)** In that moving simulation, if cameras each lose 5% of recordings, two per pair meet the 5% miss requirement only for within-pair loss correlations no greater than 1/6. [The exact calculation](transit/reliability.md) requires an unverified conditional error budget. After the event, one empty pair breaks full coverage.
 
-**[What if we knew only the orbital plane?](cone/README.md)** Suppose new data confined the pole to within 10° of the DR4 rotation axis and bounded the path error to ±10 km. Keeping both size branches and every phase takes 114 simulated sites, or 228 to withstand any fixed loss. [The backup test](cone/backup.md) shows that losing two cameras at adjacent offsets on opposite meridians can break coverage, even with a recording at every offset. The required measurements are missing.
+**[Test a backup when every phase is possible](https://nazeeh111.github.io/Second-Shadow/rows.html)** Suppose new data confined the pole to within 10° of the DR4 rotation axis and bounded the path error to ±10 km. [Keeping both size branches and every phase](cone/README.md) takes 114 simulated sites, or 228 to withstand any fixed loss. [The backup test](cone/backup.md) shows that losing two cameras at adjacent offsets on opposite meridians can break coverage, even with a recording at every offset. The required measurements are missing.
 
 ## Inspect the evidence
 

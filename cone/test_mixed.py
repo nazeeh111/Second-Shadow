@@ -83,6 +83,17 @@ class Return(unittest.TestCase):
     def test_all_sizes(self):
         masks.confirm()
         d = json.loads((check.HERE / "masks.json").read_bytes())
+        # Classify j losses by runs of consecutive missing positions.
+        for j, count in enumerate(d["sufficient_by_losses"]):
+            expected = (
+                1
+                if not j
+                else sum(
+                    2**r * comb(j - 1, r - 1) * comb(115 - j, r)
+                    for r in range(1, min(j, 115 - j) + 1)
+                )
+            )
+            self.assertEqual(count, expected)
         self.assertEqual(d["two_losses_tested"], comb(228, 2))
         self.assertEqual(d["two_losses_insufficient"], 340)
         self.assertEqual(d["two_losses_sufficient"], 25538)

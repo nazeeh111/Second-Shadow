@@ -27,6 +27,7 @@ jobs:
           node comparison/view-test.cjs
           node cadence/view-test.cjs
           node transit/test-risk.cjs
+          node cone/test-rows.cjs
           node comparison/render-test.cjs
           if [[ '${{ inputs.live }}' == 'true' ]]; then node comparison/render-test.cjs --live; fi
           sha256sum .work/guide/*.png

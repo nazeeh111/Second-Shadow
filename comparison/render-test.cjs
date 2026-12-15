@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","field-sheet.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","field-sheet.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -193,6 +193,36 @@ async function main() {
     await take("empty",390);
     await page.locator("#primary").click();
     await check("status","All positions");
+    await page.getByRole("link",{name:"Try all-phase backups",exact:true}).click();
+    await check("quantity","226 of 228 usable");
+    await check("verdict","1 unprotected pair");
+    assert.match(await page.locator("#summary").innerText(),/A57 and B58/);
+    const imageRows=async width=>{
+      await page.setViewportSize({width,height:800});
+      await page.locator("#window button").first().waitFor();
+      await page.waitForFunction(()=>document.querySelectorAll("#window button").length===(innerWidth<=660?10:18));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+        [...document.querySelectorAll("#window button")].every(b=>b.scrollWidth<=b.clientWidth&&b.getBoundingClientRect().right<=innerWidth)));
+      await page.screenshot({path:resolve(dir,(live?"live-":"offline-")+"rows-"+width+".png"),fullPage:true});
+    };
+    await imageRows(320);
+    await imageRows(1100);
+    await page.locator("#restore").click();
+    await check("verdict","Full coverage");
+    await page.getByRole("button",{name:"Spaced losses",exact:true}).click();
+    await check("verdict","Full coverage");
+    await page.getByRole("button",{name:"Same offset",exact:true}).click();
+    await check("verdict","1 unprotected pair");
+    await page.locator("#cameraA57").press("Space");
+    await check("verdict","Full coverage");
+    await page.getByRole("button",{name:"A only",exact:true}).click();
+    await check("quantity","114 of 228 usable");
+    await page.locator("#focus").press("End");
+    await page.locator("#cameraA114").click();
+    await check("verdict","2 unprotected pairs");
+    await imageRows(320);
+    await page.getByRole("button",{name:"All 228",exact:true}).click();
+    await check("verdict","Full coverage");
     await page.getByRole("link",{name:/Observing packet/}).click();
     assert.equal(await page.locator("svg circle").count(),9);
     assert.deepEqual(errors,[]);

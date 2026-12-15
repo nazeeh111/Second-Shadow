@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Test gaps and minimum repairs for an all-phase orbital-plane simulation. All telescope positions are hypothetical.">
+<title>Can a backup miss the crossing? · Second Shadow</title>
+<link rel="stylesheet" href="moving.css">
+<link rel="stylesheet" href="rows.css">
+<script defer src="rows.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Observing packet</a><a href="moving.html">11-pair experiment</a></nav>
+<p class="overline">(396) Aeolia · Simulated cameras</p>
+<h1>Can a backup miss the crossing?</h1>
+<p class="intro">Yes. In this simulation, two rows of telescopes see a moving shadow about 1.2 seconds apart. Even if every position has a recording, switching rows can leave a gap.</p>
+<aside><b>Field decision · ABSTAIN</b> This example assumes a new orbital-plane measurement, a bounded path error and verified sensitivity. None is available.</aside>
+<noscript>Enable JavaScript for the simulation or read the linked proof.</noscript>
+<section aria-labelledby="scenario">
+<h2 id="scenario">Try losing two recordings</h2>
+<p>Each column is a nominal offset. Select cameras to mark them usable or missing. The calculation checks all 114 columns, including those outside this view.</p>
+<div class="presets" id="examples">
+<button type="button" data-example="near">Adjacent losses</button>
+<button type="button" data-example="apart">Spaced losses</button>
+<button type="button" data-example="same">Same offset</button>
+<button type="button" data-example="row">A only</button>
+<button type="button" data-example="none">All 228</button>
+</div>
+<div class="ruler" role="group" aria-label="Choose a part of the network">
+<button type="button" id="prev" aria-label="Previous positions">←</button>
+<label for="focus">Position <output for="focus" id="number">57</output> of 114</label>
+<button type="button" id="next" aria-label="Next positions">→</button>
+<input id="focus" type="range" min="1" max="114" step="1" value="57" aria-label="Center position">
+</div>
+<div class="labels"><small>South</small><small>Position number</small><small>North</small></div>
+<div class="window" id="window" role="group" aria-label="Simulated recording status"></div>
+<p class="legend"><span>● Usable</span><span>× Missing</span><span>Outlined in orange when a gap is possible</span></p>
+<div class="report" role="status" aria-live="polite">
+<div><small id="quantity">Simulated return</small><b id="verdict">Checking…</b></div>
+<p id="summary"></p>
+</div>
+<div id="repair">
+<h3>Before the event</h3>
+<p id="cost"></p>
+<div class="presets">
+<button type="button" id="reveal">Find first gap</button>
+<button type="button" id="restore">Simulate minimum repair</button>
+</div>
+</div>
+<p class="fine" id="explain">A simulated repair shows which cameras would have needed to record. A substitute earns no evidence after the event. Rows A and B follow 8° E and 8.25° E.</p>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">Why neighboring positions matter</h2>
+<p>Any two neighboring columns must have a working camera on the same row. With A57 and B58 missing, position 57 has only B and position 58 has only A. An allowed orbit passes between their credited regions. Moving the second loss to B59 leaves both rows at 58 and restores the connection.</p>
+<h3>At 5% independent loss per camera</h3>
+<div class="figures">
+<div><strong>4.24%</strong>Conditional upper bound on missing one fixed moon state, including the assumed 4% signal-loss allowance.</div>
+<div><strong>54.06%</strong>Chance the network loses coverage of at least one possible state. This includes states that may differ from the true one.</div>
+</div>
+<p class="fine">The 340 critical pairs include both same-position and diagonal losses. Actual loss correlations are unknown. Cloud, timing problems and uncertain sensitivity preclude credit.</p>
+</section>
+<footer>
+<a href="https://github.com/nazeeh111/Second-Shadow/blob/9785ea80706b18c4bfaa4c6b63d3539476f81a3d/cone/backup.md">Proof and exact counts</a>
+<a href="https://github.com/nazeeh111/Second-Shadow/blob/9785ea80706b18c4bfaa4c6b63d3539476f81a3d/cone/simulated.csv">Simulated crossings</a>
+<a href="moving.html">Compare the smaller layout</a>
+</footer>
+</main>
+</body>
+</html>
