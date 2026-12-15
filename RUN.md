@@ -160,3 +160,23 @@ For TeX builds with an existing local Tectonic resource bundle, set `SECOND_SHAD
 [Compare the four predictions](cadence/README.md). This addition has no station list and never changes the field decision. Run `python3 -m cadence.compare --check` and `python3 -m cadence.check` for the continuous period analysis. Use `python3 -m unittest cadence.test_schedule -v` to check boundary and corrupted-evidence cases.
 
 Open [the interactive calendar](docs/calendar.html) directly in a browser. The assets work offline. Run `python3 -m cadence.export --check` and `node cadence/view-test.cjs` to check the browser data against the proof and exercise all 2,896 combinations of integer shifts and schedule settings.
+
+## Supplemental simulations with uncertain phase
+
+Run these from the repository root. The pole and density restrictions are separate conditional studies. Their camera IDs must never appear in an actual return.
+
+~~~sh
+python3 -m cone.solve
+python3 -m cone.check
+python3 -m cone.gaps
+python3 -m cone.mixed
+python3 -m cone.masks
+python3 -m cone.masks --missing CA057 CB058
+python3 -m cone.density.place
+python3 -m cone.density.check
+python3 -m cone.density.numerical
+python3 -m unittest cone.test_cone cone.test_mixed cone.density.test_density -v
+node cone/test-rows.cjs
+~~~
+
+The first pair checks 114 and 228 under the plane restriction. The missing-camera example returns only the trivial bound. The density test adds a physical prior and checks 111 and 222 separately. All three studies must report ABSTAIN for field use.

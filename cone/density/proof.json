@@ -1,0 +1,103 @@
+{
+  "density_support": [
+    {
+      "branch": 1,
+      "hours": [
+        "7.058",
+        "7.118"
+      ],
+      "minimum_density_kg_m3_floor": 10722,
+      "radius_conventions": [
+        "area",
+        "primary"
+      ],
+      "support": "empty"
+    },
+    {
+      "branch": 1,
+      "example": [
+        "3.69",
+        "0.1974",
+        "14.685"
+      ],
+      "hours": [
+        "13.901",
+        "14.685"
+      ],
+      "minimum_density_kg_m3_floor": 2519,
+      "radius_conventions": [
+        "area",
+        "primary"
+      ],
+      "support": "nonempty"
+    },
+    {
+      "branch": 2,
+      "hours": [
+        "7.058",
+        "7.118"
+      ],
+      "minimum_density_kg_m3_floor": 9893,
+      "radius_conventions": [
+        "area",
+        "primary"
+      ],
+      "support": "empty"
+    },
+    {
+      "branch": 2,
+      "example": [
+        "4.43",
+        "0.9618",
+        "14.685"
+      ],
+      "hours": [
+        "13.901",
+        "14.685"
+      ],
+      "minimum_density_kg_m3_floor": 2324,
+      "radius_conventions": [
+        "area",
+        "primary"
+      ],
+      "support": "nonempty"
+    }
+  ],
+  "exposure": {
+    "calibrated_sensitivity": false,
+    "chord_ms_min": 200,
+    "max_center_gap_ms": 26,
+    "whole_exposures_min": 6
+  },
+  "field": "ABSTAIN",
+  "gap": 0,
+  "minimum": 111,
+  "mixed_substitution": "not certified",
+  "observations": 0,
+  "orbits": {
+    "count": 111,
+    "density_g_m3": [
+      5499729,
+      5499730
+    ],
+    "excess_um": 726999,
+    "k": "0.0988",
+    "period_h": "14.685",
+    "s": "4.7762"
+  },
+  "single_loss_minimum": 222,
+  "single_row_failures": 111,
+  "spacing": [
+    {
+      "endpoint_mm": 295246,
+      "meridian": "DA",
+      "spacing_mm": 6402
+    },
+    {
+      "endpoint_mm": 295249,
+      "meridian": "DB",
+      "spacing_mm": 6373
+    }
+  ],
+  "tested_single_deletions": 222
+}

@@ -39,6 +39,8 @@ The checker should print `PASS`. It verifies the geometric obstruction and indep
 
 **[Test a backup when every phase is possible](https://nazeeh111.github.io/Second-Shadow/rows.html)** Suppose new data confined the pole to within 10° of the DR4 rotation axis and bounded the path error to ±10 km. [Keeping both size branches and every phase](cone/README.md) takes 114 simulated sites, or 228 to withstand any fixed loss. [The backup test](cone/backup.md) shows that losing two cameras at adjacent offsets on opposite meridians can break coverage, even with a recording at every offset. The required measurements are missing.
 
+[How much do high-density examples matter?](cone/density/) Adding the 0.8–5.5 g/cm³ range used in the DR4 analysis lowers the conditional minimum from 114 to 111 sites. The short periods have no intersection with these particular two-body parameter ranges. They remain in the real forecast. The 222-site redundancy calculation covers any fixed single loss. The mixed-row rule above has only been proved for the 228-site construction.
+
 ## Inspect the evidence
 
 | Question | Result |
