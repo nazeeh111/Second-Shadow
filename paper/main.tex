@@ -449,6 +449,65 @@ state loses coverage is $1-(1-p)^{228}(2a_{114}+b_{114})=54.06\%$
 to rounding. Neither calculation permits a field exclusion.
 
 \newpage
+\section{How many interchangeable backups?}
+A surviving row need not follow one meridian. Require one working
+camera per pair, with \emph{either} member acceptable independently
+of the choices in all other pairs. Allow any latitudes from $48^\circ$
+to $52^\circ$ on the same two meridians. We
+\href{https://github.com/nazeeh111/Second-Shadow/commit/48bd08f1c6d7dd13d0bc8a124cb6ab0e56f617f7}{specified this objective}
+after observing the failures in Section~7. The new positions are simulated.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Support & Single row & One fixed loss & Interchangeable\\
+\midrule
+Kinematic rectangles &114&228&116 pairs\\
+Additional density cut &111&222&112 pairs\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the second row only, intersect each rectangle with
+$800\le3\pi s^3/[G P^2(1+k^3)]\le5500$ in SI units for circular,
+equal-density components, using the density range in \cite{gaia}.
+Both short-period intersections are empty under these extra assumptions.
+Neither family supplies new evidence about the pole or the phase.
+
+\paragraph{Packing in two dimensions.}
+Fix one orbit and translation. Some pair must have \emph{both}
+members individually robust. Otherwise choose a vulnerable member
+of each pair and apply its adverse station error. Set along-track site
+errors to zero. For a valid camera the aligned normal residual before
+the remaining error must lie in $[-0.95,0.95]\km$. This necessary
+condition defines an interval of latitudes. The residual derivative,
+divided by the meridional radius of curvature, is at least
+\[
+ \cos\alpha\cos\phi\cos\delta-|\sin\alpha|-
+ \frac{0.022+0.0245}{14.76-0.0245}>0.550,
+\]
+where $\alpha,\phi,\delta$ are position angle, latitude and declination.
+The last term accounts for motion of the crossing time.
+Each orbit therefore requires a pair in a rectangle of latitude pairs.
+
+With $R=19.99\km$ and $k=0.0988$, take $(s,P/\mathrm{h})=(4.95,7.058)$
+or $(4.7762,14.685)$, respectively. These imply 26.503 and
+5.500~g/cm$^3$ to rounding. Alternating the separating meridian gives
+\href{https://github.com/nazeeh111/Second-Shadow/tree/fb2e384face0ee5fa479be7d6b9984f9488507a9/cone/slots}{116 and 112 disjoint rectangles}.
+Outward bounds verify all 912 cutoffs and 12,886 pairwise separations.
+
+\paragraph{Attainment.}
+Check the two ends and all four steps between consecutive pairs
+at their own moving crossings. The 460 and 444 steps have spare margins
+of at least 0.656 and 10.37 m, respectively. Uniform nominal spacing also
+attains 116 pairs with a 0.4 m shift of the second row origin.
+On each new grid some state hits just the two members of each given
+pair. The only minimal losses are entire pairs. For independent losses
+$p=0.05$, the probability of \emph{some} hole is $1-(1-p^2)^n$ for $n$
+pairs, or 25.20\% and 24.45\%. For any fixed state the hypothetical
+bound remains 4.24\%. Actual losses need not be independent.
+
+\newpage
 \section{What the observations establish}
 \paragraph{Archived contacts.}
 We projected the 7 November 2006 Kalliope event from the NASA PDS archive
