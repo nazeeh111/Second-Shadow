@@ -94,7 +94,7 @@ Neither reader licenses a field exclusion.
 
 ## Private rehearsal
 
-Use the [full-window rehearsal](dips/disc/README.md#private-camera-rehearsal) before the event. Its sampling checker reports withheld data, including gaps and clouds. Its optional blind injection run uses the recorded exposure times. Keep its input, output and original video private. A rehearsal supplies no automatic negative evidence.
+Use the [full-window rehearsal](dips/disc/README.md#private-camera-rehearsal) before the event. Its sampling checker withholds clouds, gaps and timing uncertainty that permits overlap, slow cadence or insufficient duty. Keep the default zero shared offset unless an independent calibration bounds both the constant and variable components. Its optional blind injection run uses the recorded exposure times. Keep its input, output and original video private. A rehearsal supplies no automatic negative evidence.
 
 ## Stellar field and print packet
 
