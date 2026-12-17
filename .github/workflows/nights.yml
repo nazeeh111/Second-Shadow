@@ -30,13 +30,14 @@ jobs:
       - name: Inspect only public checksums and XML labels for the ten new observations
         if: inputs.stage == 'labels' || inputs.stage == 'opus'
         run: |
-          python3 -m unittest dips.nights.test_labels dips.nights.test_opus -v
+          python3 -m unittest dips.nights.test_labels dips.nights.test_opus dips.nights.test_ranges -v
           if test "${{ inputs.stage }}" = opus; then
             python3 -u -m dips.nights.labels --fetch --opus
           else
             python3 -u -m dips.nights.labels --fetch
           fi
           python3 -m dips.nights.match --rms
+          python3 -m dips.nights.ranges
           sha256sum --check --quiet SHA256SUMS
           git diff --exit-code
           test -z "$(git status --porcelain)"
@@ -49,6 +50,7 @@ jobs:
           python3 -m unittest dips.nights.test_screen dips.nights.test_match -v
           python3 -u -m dips.nights.labels --fetch --opus
           python3 -m dips.nights.match --rms
+          python3 -m dips.nights.ranges
           python3 -u -m dips.nights.screen --fetch --opus
           python3 -u -m dips.nights.maskcheck --raw
           git diff --exit-code
