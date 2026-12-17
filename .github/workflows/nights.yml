@@ -5,7 +5,7 @@ on:
       stage:
         description: Query metadata in the NASA registry or read the archive manifests and labels
         type: choice
-        options: [registry, labels, locate]
+        options: [registry, labels, locate, opus]
         default: registry
 permissions:
   contents: read
@@ -28,10 +28,14 @@ jobs:
           python3 -u -m dips.nights.registry --fetch
           git diff --exit-code
       - name: Inspect only public checksums and XML labels for the ten new observations
-        if: inputs.stage == 'labels'
+        if: inputs.stage == 'labels' || inputs.stage == 'opus'
         run: |
-          python3 -m unittest dips.nights.test_labels -v
-          python3 -u -m dips.nights.labels --fetch
+          python3 -m unittest dips.nights.test_labels dips.nights.test_opus -v
+          if test "${{ inputs.stage }}" = opus; then
+            python3 -u -m dips.nights.labels --fetch --opus
+          else
+            python3 -u -m dips.nights.labels --fetch
+          fi
           python3 -m dips.nights.match --rms
           sha256sum --check --quiet SHA256SUMS
           git diff --exit-code
