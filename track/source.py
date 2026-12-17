@@ -114,7 +114,13 @@ def read(raw):
     )
     signature = doc["signature"]
     require(
-        signature == {"source": "NASA/JPL Horizons API", "version": "1.3"},
+        # The service can return 1.2. The 1.3 documentation change lists TIME_TYPE.
+        # Require an explicit UT column in either version, even for the default.
+        signature
+        in (
+            {"source": "NASA/JPL Horizons API", "version": "1.2"},
+            {"source": "NASA/JPL Horizons API", "version": "1.3"},
+        ),
         "check API version " + str(signature)[:100],
     )
     text = doc["result"]
@@ -199,5 +205,22 @@ if __name__ == "__main__":
     args = cmd.parse_args()
     if args.fetch:
         fetch(args.path)
-    doc = read(args.path.read_bytes())
+    blob = args.path.read_bytes()
+    try:
+        doc = read(blob)
+    except ValueError:
+        if args.fetch:
+            for line in (
+                json.loads(blob).get("result", "").split("$$SOE")[0].splitlines()
+            ):
+                if line.strip().startswith(
+                    (
+                        "Target body name:",
+                        "Center body name:",
+                        "Center-site name:",
+                        "Date__(",
+                    )
+                ):
+                    print("Check header", ascii(line[:280]))
+        raise
     print("AEO-CHECK", json.dumps(doc, separators=(",", ":"), sort_keys=True))

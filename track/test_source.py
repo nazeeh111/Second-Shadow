@@ -40,6 +40,9 @@ class Input(unittest.TestCase):
     def test_ephemeris(self):
         doc = read(wrap(response()))
         self.assertEqual(doc["orbit"], "JPL111")
+        prior = read(wrap(response()).replace(b'"1.3"', b'"1.2"'))
+        self.assertEqual(prior["signature"]["version"], "1.2")
+        self.assertEqual(doc["samples"], prior["samples"])
         self.assertEqual(len(doc["samples"]), 11)
         self.assertEqual(doc["samples"][0][1], "99.750000")
         self.assertEqual(doc["samples"][-1][0], "2026-Dec-21 00:44:00")
