@@ -161,7 +161,7 @@ def extract(con, key, paths, where, params):
             print("Absent columns", key, sorted(missing), flush=True)
         require(not missing, "different catalog schema")
         rel.create_view("regional", replace=True)
-        n = con.execute("select count(*) from regional").fetchone()[0]
+        ((n,),) = con.execute("select count(*) from regional").fetchall()
         total += n
         q = "select " + fields + " from regional " + where
         records = con.execute(q, params).fetchall()

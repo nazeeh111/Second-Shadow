@@ -103,7 +103,8 @@ def query(db, paths, table, keys, ids, fields=None):
             print("Absent", table, sorted(absent), flush=True)
         require(not absent, "source schema")
         view.create_view("current_table", replace=True)
-        counts += db.execute("SELECT COUNT(*) FROM current_table").fetchone()[0]
+        ((count,),) = db.execute("SELECT COUNT(*) FROM current_table").fetchall()
+        counts += count
         rows = db.execute(
             "SELECT " + text + " FROM current_table WHERE " + clause,
             list(ids) * len(keys),

@@ -202,7 +202,8 @@ def matches(db, file, key, ids):
         + " FROM pairs WHERE source_id IN (?,?) OR source_id_secondary IN (?,?) ORDER BY source_id,source_id_secondary"
     )
     rows = db.execute(query, ids + ids).fetchall()
-    total = db.execute("SELECT COUNT(*) FROM pairs").fetchone()[0]
+    # Finish the scalar query before the next relation replaces this view.
+    ((total,),) = db.execute("SELECT COUNT(*) FROM pairs").fetchall()
     require(total > 0 and len(rows) < 128, "unexpected coverage")
     print(key, "total", total, "candidate matches", len(rows), flush=True)
     items = [summarize_match(dict(zip(fields, r, strict=True)), ids) for r in rows]

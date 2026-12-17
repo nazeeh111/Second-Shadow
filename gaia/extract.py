@@ -24,10 +24,12 @@ for kind, count, columns, digest in [
     source = duckdb.read_parquet(str(path))
     if source.shape != (count, columns):
         raise ValueError(source.shape)
-    xml = duckdb.execute(
+    # Drain the metadata query before the subsequent relation scan and
+    # require exactly one VOTable. A duplicate must never select a first row.
+    ((xml,),) = duckdb.execute(
         "select value from parquet_kv_metadata(?) where key='IVOA.VOTable-Parquet.content'",
         [str(path)],
-    ).fetchone()[0]
+    ).fetchall()
     units = {
         field.attrib["name"]: field.get("unit")
         for field in ET.fromstring(xml).findall(".//{*}FIELD")

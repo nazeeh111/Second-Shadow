@@ -109,7 +109,8 @@ def counts(paths, db):
     n = 0
     for file in paths["dr4"]:
         view = db.read_parquet(str(file), hive_partitioning=False)
-        n += view.count("*").fetchone()[0]
+        ((count,),) = view.count("*").fetchall()
+        n += count
         ids.extend(
             str(r[0]) for r in view.filter(where).project("source_id").fetchall()
         )
