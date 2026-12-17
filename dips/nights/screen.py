@@ -9,6 +9,7 @@ from statistics import median_low
 from xml.etree import ElementTree as ET
 
 from . import labels as src
+from .match import match
 
 WINDOW = 241_000_000
 FAST = 25_000
@@ -137,6 +138,7 @@ def screen(rows):
 def inventory():
     raw = (src.HERE / "labels.json").read_bytes()
     known = json.loads(raw)
+    match(known)
     NEED(raw == src.package(known) and known["photometry"] is False, "label structure")
     NEED(
         known["plan"] == src.seal((src.HERE / "plan.md").read_bytes()),
