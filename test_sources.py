@@ -1,0 +1,71 @@
+import copy
+import io
+import json
+import tempfile
+import unittest
+from hashlib import sha256
+from pathlib import Path
+from unittest.mock import patch
+
+import verify_sources as reader
+
+
+class Inputs(unittest.TestCase):
+    def test_copy_existing_inputs_without_refresh(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(reader, "urlopen") as fetch,
+        ):
+            root = Path(tmp)
+            with patch.object(reader, "ROOT", root):
+                src = root / "old"
+                src.write_bytes(b"local")
+                dest = root / "out"
+                reader.obtain(
+                    dest,
+                    "old",
+                    sha256(b"local").hexdigest(),
+                    "https://example.invalid/a",
+                )
+                self.assertEqual((dest / "old").read_bytes(), src.read_bytes())
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    reader.obtain(dest, "old", "1" * 64, "https://example.invalid/new")
+                self.assertEqual(src.read_bytes(), b"local")
+                with self.assertRaises(FileNotFoundError):
+                    reader.obtain(dest, "missing", "2" * 64, None)
+                fetch.assert_not_called()
+
+    def test_bad_remote_never_becomes_local(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(reader, "urlopen") as fetch,
+        ):
+            root = Path(tmp)
+            with patch.object(reader, "ROOT", root):
+                value = io.BytesIO(b"incomplete")
+                value.url = "https://example.invalid/file"
+                value.status = 200
+                fetch.return_value = value
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    reader.obtain(root / "temp", "input", "0" * 64, value.url)
+                self.assertFalse((root / "temp/input").exists())
+                self.assertFalse((root / "input").exists())
+
+    def test_deletion(self):
+        base = json.loads((reader.ROOT / "attrition.json").read_bytes())
+        reader.check_removal(base)
+        for k, v in (
+            ("replace_with", "A-89"),
+            ("conditional_bound", 0.04),
+            ("restored_bound", 1),
+        ):
+            item = copy.deepcopy(base)
+            item["printed_after"]["A-89"][k] = v
+            with self.assertRaises(ValueError):
+                reader.check_removal(item)
+        with self.assertRaises(ValueError):
+            reader.check_removal({**base, "field": "EXCLUDE"})
+
+
+if __name__ == "__main__":
+    unittest.main()

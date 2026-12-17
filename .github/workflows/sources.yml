@@ -1,0 +1,28 @@
+name: Rebuild raw PDS and Gaia inputs and remove one simulated station
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  raw:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Install the tested reader in this fresh environment
+        run: python3 -m pip install --only-binary=:all: duckdb==1.4.3
+      - name: Confirm source hashes and compare the supported and unsupported decisions
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          python3 -m unittest test_sources field.test_manifest field.test_diagnostic field.test_finder field.test_check field.test_environment field.test_pairs field.test_regional -v
+          python3 -u verify_sources.py --fetch
+          python3 -m track.compare
+          python3 -m track.independent
+          git diff --exit-code
+          test -z "$(git status --porcelain)"

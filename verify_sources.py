@@ -1,0 +1,156 @@
+"""Rebuild the PDS and Gaia inputs in private temporary storage and test one loss."""
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parent
+PDS = "https://sbnarchive.psi.edu/pds4/non_mission/smallbodiesoccultations_V4_0.zip"
+PIN = "751e562971b7f4ba5dd90880c305eef5737c7c173bfad7d66d56d0c50bbfc169"
+ESA = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Performance_verification/"
+LIMIT = 25 * 1024**2
+
+
+def check(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def obtain(dest, location, pin, fetch):
+    target = dest / location
+    local = ROOT / location
+    check(not local.is_symlink(), "refuse a symlinked archive")
+    target.parent.mkdir(exist_ok=True, parents=True)
+    if local.exists():
+        check(
+            local.is_file() and local.stat().st_size <= LIMIT,
+            "invalid size or type " + location,
+        )
+        data = local.read_bytes()
+    elif fetch:
+        print("Reading", location, "from its public archive", flush=True)
+        with urlopen(fetch, timeout=180) as r:
+            check(r.status == 200 and r.url.startswith("https://"), "incomplete source")
+            data = r.read(LIMIT + 1)
+    else:
+        raise FileNotFoundError(
+            location
+            + " missing. Add --fetch to obtain the public bytes in temporary storage."
+        )
+    check(
+        0 < len(data) <= LIMIT and hashlib.sha256(data).hexdigest() == pin,
+        location
+        + " differs from the published digest. Keep the original and review any update separately.",
+    )
+    with target.open("xb") as f:
+        f.write(data)
+    print(location, pin, flush=True)
+
+
+def call(folder, *args):
+    return subprocess.check_output([sys.executable, *args], cwd=folder, timeout=1200)
+
+
+def source(folder, fetch):
+    # Copy the two readers. The archive reader writes files and must not
+    # overwrite evidence in a working checkout even on a failed comparison.
+    for name in (
+        "archive.py",
+        "data/archive_protocol.txt",
+        "gaia/scales.json",
+        "gaia/extract.py",
+    ):
+        out = folder / name
+        out.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(ROOT / name, out)
+    obtain(folder, "data/pds.zip", PIN, PDS if fetch else None)
+    pds = call(folder, "archive.py")
+    for name in ("archive.json", "archive_contacts.csv", "archive.svg"):
+        check(
+            (folder / "data" / name).read_bytes()
+            == (ROOT / "data" / name).read_bytes(),
+            "PDS replay differs " + name,
+        )
+    check(pds == (ROOT / "data/archive.json").read_bytes(), "PDS output mismatch")
+    summary = json.loads(pds)
+    check(
+        summary["holdout"]["decisions"] == {"ABSTAIN_NO_STRUCTURED_WINDOW": 1227},
+        "archive scope",
+    )
+    print("PDS V4.0 matches all three public products, 1,227 abstentions.", flush=True)
+    catalog = json.loads((folder / "gaia/scales.json").read_text())
+    for kind in ("PhysModel", "Detections"):
+        name = "AstrometricSatellite" + kind
+        entry = catalog["sources"][kind]
+        url = f"{ESA}{name}/data/{name}.parquet"
+        check(entry["url"] == url, "unexpected catalog")
+        obtain(folder, f"gaia/{name}.parquet", entry["sha256"], url if fetch else None)
+    print(call(folder, "gaia/extract.py", "--check").decode().strip(), flush=True)
+    check(not (folder / "gaia/aeolia.json").exists(), "unexpected catalog export")
+
+
+def check_removal(result):
+    check(
+        result["field"] == "ABSTAIN" and result["evidence"] == "SIMULATED ONLY",
+        "changed field decision",
+    )
+    check(
+        result["ideal_before"] == 0.04 and result["ideal_minimum"] == 9,
+        "unexpected hypothetical starting cover",
+    )
+    check(
+        result["ideal_after"]["A-89"] == {"conditional_bound": 1, "gap_km": [-90, -88]},
+        "missing gap",
+    )
+    lost = result["printed_after"]["A-89"]
+    check(
+        lost["conditional_bound"] == 1
+        and lost["replace_with"] == "B-89"
+        and lost["restored_bound"] == 0.04,
+        "backup did not restore the conditional result",
+    )
+    print(
+        "Ideal simulation, remove A-89, 2 km gap, conditional bound 0.04 to 1. In the printed grid B-89 restores 0.04."
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--fetch",
+        action="store_true",
+        help="download missing inputs, never replace existing data",
+    )
+    option = p.parse_args()
+    try:
+        release = version("duckdb")
+    except PackageNotFoundError:
+        p.error(
+            "Install DuckDB in the selected Python environment first. See RUN.md for the tested version."
+        )
+    print("Python", sys.version.split()[0], "DuckDB", release, flush=True)
+    work = ROOT / ".work"
+    work.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=work, prefix="source-replay-") as tmp:
+        source(Path(tmp), option.fetch)
+    print(call(ROOT, "replay_event.py").decode().strip())
+    print(call(ROOT, "checker.py").decode().strip())
+    removal = call(ROOT, "attrition.py")
+    check(removal == (ROOT / "attrition.json").read_bytes(), "loss replay drift")
+    check_removal(json.loads(removal))
+    check(
+        call(ROOT, "planner.py", "coverage.csv") == (ROOT / "actual.json").read_bytes(),
+        "empty return drift",
+    )
+    print("No observer returns, no exclusion. ABSTAIN.")
+
+
+if __name__ == "__main__":
+    main()
