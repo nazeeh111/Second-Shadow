@@ -20,6 +20,8 @@ jobs:
           python3 paper/check.py
           python3 -m unittest test_sources -v
           python3 -m dips.nights.match
+          python3 -m dips.nights.maskcheck
+          python3 -m unittest dips.nights.test_maskcheck -v
           python3 -m unittest dips.nights.test_labels dips.nights.test_opus dips.nights.test_registry dips.nights.test_match dips.nights.test_screen -v
           python3 -m track.compare
           python3 -m track.independent

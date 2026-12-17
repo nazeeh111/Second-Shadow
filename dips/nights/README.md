@@ -22,6 +22,26 @@ The [initial job](https://github.com/nazeeh111/Second-Shadow/actions/runs/500046
 
 The [archive retry](https://github.com/nazeeh111/Second-Shadow/actions/runs/50009625751) still returned HTTP 521. The [OPUS interface](https://rms-opus.readthedocs.io/en/latest/api_guide_calls.html) reported a separate distribution of the same holdings. An [initial XML check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50026561325) rejected duplicate file stems shared by the browse and data collections. The [corrected check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50027753921) identifies a product by its full data/global path and retains the duplicate check within that collection. All ten manifests and all eleven detached XML labels now match the [registry identifiers](registry.json), product checksums, lengths and file versions. The [frozen labels](labels.json) specify 12,858,324 records. No signal has been read in this step. Zero field exclusions were issued. No field false-exclusion rate is identifiable.
 
+## Which recordings qualify for a detector test?
+
+The [timing job](https://github.com/nazeeh111/Second-Shadow/actions/runs/50030985825) used [these frozen product identities](https://github.com/nazeeh111/Second-Shadow/commit/f32871433ac9614282c9a82bdfa454a21bde4bb2). Of 434 disjoint complete blocks, 87 pass all registered tests, representing 3,080,875 rows in six recordings at six events. All 87 meet the fast sampling rule. We retain every incomplete tail in the accounting. At U25 only the Palomar table contributes. A timing pass says nothing about contrast, duty cycle, time accuracy or the origin of a signal.
+
+| Telescope | Event | Complete | Eligible | Step range in eligible blocks (ms) |
+|---|---|---:|---:|---:|
+| CTIO | U11 | 29 | 0 | — |
+| CTIO | U12 | 54 | 1 | 20 |
+| CTIO | U23 | 69 | 25 | 5 |
+| CTIO | U25 ingress | 3 | 0 | — |
+| CTIO | U25 egress | 3 | 0 | — |
+| CTIO | U36 | 113 | 0 | — |
+| CTIO | U9539 | 30 | 5 | 10 |
+| Palomar | U16 | 79 | 48 | 10–10.1 |
+| Palomar | U25 | 29 | 7 | 3–3.1 |
+| Palomar | U103 | 16 | 1 | 10–10.1 |
+| Palomar | U138 | 9 | 0 | — |
+
+The [mask](masks.json) lists every eligible block, SHA-256 of every table and counts for each reason to reject a block. Failure counts overlap. For example all 113 full blocks of U36 fail the ring radius criterion, including 43 also failing the flag test. The columns for brightness are excluded from both the first pass and an [independent reader](maskcheck.py) that identifies the five fields by name and finds the lower median using an interval histogram.
+
 ## Independent replay
 
 Use Python 3.14 in a clean checkout. Run the metadata controls offline, then repeat the source requests when the two services are available.
@@ -29,6 +49,7 @@ Use Python 3.14 in a clean checkout. Run the metadata controls offline, then rep
 ~~~sh
 python3 -m unittest dips.nights.test_labels dips.nights.test_registry dips.nights.test_match dips.nights.test_screen -v
 python3 -m dips.nights.match
+python3 -m dips.nights.maskcheck
 python3 -m dips.nights.registry --fetch
 python3 -m dips.nights.labels --fetch --opus
 python3 -m dips.nights.match --rms
@@ -36,4 +57,4 @@ python3 -m dips.nights.match --rms
 
 The last two commands require the [archive manifests](https://pds-rings.seti.org/pds4/bundles/uranus_occs_earthbased/checksums_uranus_occs_earthbased/) and original table labels. All raw files remain in the ignored `.work/nights/` directory. No URL in a registry response is executed or automatically fetched. Only original product paths formed from the fixed site list are used.
 
-Use `python3 -m dips.nights.screen --fetch --opus` only with the verified labels. This reads about 2.73 GB of tables. The default without `--opus` requests the main archive. Both readers verify the same bytes. Confirm the exact source digest at each stage and publish only the metadata and masks. A table must agree with the independently recorded registry digests and dimensions. Do not skip an inconvenient observation or change this study to run on a subset. The scanner needs only the time, flags, sample counts and radii. The tests include a deliberately undecodable brightness field.
+Use `python3 -m dips.nights.screen --fetch --opus` only with the verified labels. This reads about 2.73 GB of tables. The default without `--opus` requests the main archive. Both readers verify the same bytes. Confirm the exact source digest at each stage and publish only the metadata and masks. A table must agree with the independently recorded registry digests and dimensions. Do not skip an inconvenient observation or change this study to run on a subset. The scanner needs only the time, flags, sample counts and radii. The tests include a deliberately undecodable brightness field. Run `python3 -m dips.nights.maskcheck --raw` with the original cached tables to reconstruct the entire timing screen independently.

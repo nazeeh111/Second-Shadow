@@ -50,6 +50,7 @@ jobs:
           python3 -u -m dips.nights.labels --fetch --opus
           python3 -m dips.nights.match --rms
           python3 -u -m dips.nights.screen --fetch --opus
+          python3 -u -m dips.nights.maskcheck --raw
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Distinguish the RMS server response from a missing product in the NASA registry
