@@ -9,7 +9,7 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 PDS = "https://sbnarchive.psi.edu/pds4/non_mission/smallbodiesoccultations_V4_0.zip"
@@ -36,7 +36,13 @@ def obtain(dest, location, pin, fetch):
         data = local.read_bytes()
     elif fetch:
         print("Reading", location, "from its public archive", flush=True)
-        with urlopen(fetch, timeout=180) as r:
+        req = Request(
+            fetch,
+            headers={
+                "User-Agent": "Second-Shadow/1.0 (+https://github.com/nazeeh111/Second-Shadow)"
+            },
+        )
+        with urlopen(req, timeout=180) as r:
             check(r.status == 200 and r.url.startswith("https://"), "incomplete source")
             data = r.read(LIMIT + 1)
     else:
@@ -58,7 +64,7 @@ def call(folder, *args):
     return subprocess.check_output([sys.executable, *args], cwd=folder, timeout=1200)
 
 
-def source(folder, fetch):
+def source(folder, fetch, dataset):
     # Copy the two readers. The archive reader writes files and must not
     # overwrite evidence in a working checkout even on a failed comparison.
     for name in (
@@ -70,6 +76,13 @@ def source(folder, fetch):
         out = folder / name
         out.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(ROOT / name, out)
+    if dataset in ("pds", "both"):
+        verify_pds(folder, fetch)
+    if dataset in ("gaia", "both"):
+        verify_gaia(folder, fetch)
+
+
+def verify_pds(folder, fetch):
     obtain(folder, "data/pds.zip", PIN, PDS if fetch else None)
     pds = call(folder, "archive.py")
     for name in ("archive.json", "archive_contacts.csv", "archive.svg"):
@@ -85,6 +98,9 @@ def source(folder, fetch):
         "archive scope",
     )
     print("PDS V4.0 matches all three public products, 1,227 abstentions.", flush=True)
+
+
+def verify_gaia(folder, fetch):
     catalog = json.loads((folder / "gaia/scales.json").read_text())
     for kind in ("PhysModel", "Detections"):
         name = "AstrometricSatellite" + kind
@@ -128,18 +144,32 @@ def main():
         action="store_true",
         help="download missing inputs, never replace existing data",
     )
+    p.add_argument(
+        "--dataset",
+        choices=("pds", "gaia", "both"),
+        default="both",
+        help="Which raw archive to verify before running the offline checks",
+    )
     option = p.parse_args()
-    try:
-        release = version("duckdb")
-    except PackageNotFoundError:
-        p.error(
-            "Install DuckDB in the selected Python environment first. See RUN.md for the tested version."
-        )
-    print("Python", sys.version.split()[0], "DuckDB", release, flush=True)
-    work = ROOT / ".work"
-    work.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=work, prefix="source-replay-") as tmp:
-        source(Path(tmp), option.fetch)
+    print(
+        "Verifying raw files",
+        option.dataset,
+        "with Python",
+        sys.version.split()[0],
+        flush=True,
+    )
+    if option.dataset != "pds":
+        try:
+            release = version("duckdb")
+        except PackageNotFoundError:
+            p.error(
+                "Install DuckDB for Gaia or use --dataset pds for the standard library replay. See RUN.md."
+            )
+        print("DuckDB", release, flush=True)
+    # Use the operating system's private scratch space. Synced checkouts can
+    # block removal of even an empty directory while preparing metadata.
+    with TemporaryDirectory(prefix="second-shadow-") as tmp:
+        source(Path(tmp), option.fetch, option.dataset)
     print(call(ROOT, "replay_event.py").decode().strip())
     print(call(ROOT, "checker.py").decode().strip())
     removal = call(ROOT, "attrition.py")

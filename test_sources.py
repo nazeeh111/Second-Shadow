@@ -51,6 +51,22 @@ class Inputs(unittest.TestCase):
                 self.assertFalse((root / "temp/input").exists())
                 self.assertFalse((root / "input").exists())
 
+    def test_isolation(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(reader, "verify_pds") as pds,
+            patch.object(reader, "verify_gaia") as gaia,
+        ):
+            root = Path(tmp)
+            reader.source(root, False, "pds")
+            pds.assert_called_once_with(root, False)
+            gaia.assert_not_called()
+            reader.source(root, False, "gaia")
+            pds.assert_called_once_with(root, False)
+            gaia.assert_called_once_with(root, False)
+            reader.source(root, False, "both")
+            self.assertEqual((pds.call_count, gaia.call_count), (2, 2))
+
     def test_deletion(self):
         base = json.loads((reader.ROOT / "attrition.json").read_bytes())
         reader.check_removal(base)
