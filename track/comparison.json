@@ -1,0 +1,154 @@
+{
+  "chart_print_impact_km": 0.867769,
+  "field_validation": false,
+  "frozen_impact_km": 3044.385564,
+  "frozen_speed_kms": 14.5,
+  "input_sha256": {
+    "event.json": "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8",
+    "field/regional.json": "6f77c6c4e3a680206188f26f6a319bb570a297e94098ae04e40c037f4cdfda3f"
+  },
+  "orbit": "JPL79",
+  "raw_response": "112ce349de49842df10efa7ef8bb6a7280c828137cec81af1be0499387a03eb1",
+  "same_solution_number": true,
+  "scenarios": {
+    "dr3": {
+      "coarsen_120s": {
+        "delta_impact_km": 0.00011,
+        "delta_time_s": -0.000134,
+        "max_midpoint_residual_km": 0.004614
+      },
+      "delta_impact_km": -0.588209,
+      "delta_utc_s": -0.028629,
+      "formal_projection": [
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.443994,
+          "major_km": 10.685868,
+          "minor_km": 1.054211,
+          "utc": "2026-Dec-21 00:38:00"
+        },
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.444,
+          "major_km": 10.685859,
+          "minor_km": 1.05421,
+          "utc": "2026-Dec-21 00:39:00"
+        }
+      ],
+      "impact_km": 3043.797356,
+      "published_sample_rounding": {
+        "closest_s": 0.003174,
+        "impact_km": 0.005752,
+        "speed_kms": 0.000192
+      },
+      "speed_kms": 14.496237
+    },
+    "dr4_other": {
+      "coarsen_120s": {
+        "delta_impact_km": 0.000358,
+        "delta_time_s": -0.000217,
+        "max_midpoint_residual_km": 0.004614
+      },
+      "delta_impact_km": 74.19207,
+      "delta_utc_s": 36.35334,
+      "formal_projection": [
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.443994,
+          "major_km": 10.685868,
+          "minor_km": 1.054211,
+          "utc": "2026-Dec-21 00:38:00"
+        },
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.444,
+          "major_km": 10.685859,
+          "minor_km": 1.05421,
+          "utc": "2026-Dec-21 00:39:00"
+        }
+      ],
+      "impact_km": 3118.577635,
+      "published_sample_rounding": {
+        "closest_s": 0.003242,
+        "impact_km": 0.005752,
+        "speed_kms": 0.000192
+      },
+      "speed_kms": 14.496245
+    },
+    "dr4_probable": {
+      "coarsen_120s": {
+        "delta_impact_km": 0.000113,
+        "delta_time_s": -0.000135,
+        "max_midpoint_residual_km": 0.004614
+      },
+      "delta_impact_km": -4.442507,
+      "delta_utc_s": 0.382824,
+      "formal_projection": [
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.443994,
+          "major_km": 10.685868,
+          "minor_km": 1.054211,
+          "utc": "2026-Dec-21 00:38:00"
+        },
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.444,
+          "major_km": 10.685859,
+          "minor_km": 1.05421,
+          "utc": "2026-Dec-21 00:39:00"
+        }
+      ],
+      "impact_km": 3039.943057,
+      "published_sample_rounding": {
+        "closest_s": 0.00317,
+        "impact_km": 0.005752,
+        "speed_kms": 0.000192
+      },
+      "speed_kms": 14.496237
+    },
+    "printed": {
+      "coarsen_120s": {
+        "delta_impact_km": 0.00011,
+        "delta_time_s": -0.000134,
+        "max_midpoint_residual_km": 0.004614
+      },
+      "delta_impact_km": -0.902518,
+      "delta_utc_s": -0.1175,
+      "formal_projection": [
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.443994,
+          "major_km": 10.685868,
+          "minor_km": 1.054211,
+          "utc": "2026-Dec-21 00:38:00"
+        },
+        {
+          "angle_deg": -6.273,
+          "axis_print_km": 0.011388,
+          "cross_km": 1.444,
+          "major_km": 10.685859,
+          "minor_km": 1.05421,
+          "utc": "2026-Dec-21 00:39:00"
+        }
+      ],
+      "impact_km": 3043.483046,
+      "published_sample_rounding": {
+        "closest_s": 0.003174,
+        "impact_km": 0.005752,
+        "speed_kms": 0.000192
+      },
+      "speed_kms": 14.496237
+    }
+  },
+  "star_print_impact_km": 1.99662,
+  "stations_cleared": 0,
+  "status": "ABSTAIN"
+}

@@ -43,7 +43,7 @@ def verify():
         for k in group.split(",")
     }
     require(
-        len(refs) == len(set(refs)) == 18 and set(refs) == cites, "mismatched citations"
+        len(refs) == len(set(refs)) == 19 and set(refs) == cites, "mismatched citations"
     )
     require(
         r"\begin{abstract}" in text and r"\author{}" in text,
@@ -110,10 +110,10 @@ def check_pages(source, pages):
     def normalize(value):
         return " ".join(unicodedata.normalize("NFKC", value).split())
 
-    sections = re.findall(r"^\\section\{([^{}]+)\}", source.decode(), re.M)
+    sections = re.findall(r"^\\section\{([^{}]+)\}", source.decode(), re.MULTILINE)
     sizes = [len(p.strip()) for p in pages]
     require(
-        len(sections) == 1 + len(re.findall(rb"^\\newpage$", source, re.M))
+        len(sections) == 1 + len(re.findall(rb"^\\newpage$", source, re.MULTILINE))
         and len(pages) == len(sections)
         and min(sizes) > 2000,
         f"expected one page per section ({len(sections)}), got lengths {sizes}",
@@ -122,7 +122,12 @@ def check_pages(source, pages):
         title = normalize(section.replace(r"\%", "%"))
         require(f"{i} {title}" in normalize(page), f"missing section {i} on page {i}")
         print(i, len(page), title)
-    require(all("??" not in page for page in pages) and "[18]" in pages[-1], "broken reference")
+    count = len(re.findall(rb"\\bibitem\{[^{}]+\}", source))
+    require(
+        all("??" not in page for page in pages)
+        and all(f"[{i}]" in pages[-1] for i in range(1, count + 1)),
+        "broken reference",
+    )
 
 
 if __name__ == "__main__":

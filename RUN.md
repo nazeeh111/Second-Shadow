@@ -5,6 +5,9 @@ Use a fresh copy of this directory with Python 3.14 (tested on macOS). The core 
 ```sh
 shasum -a 256 -c SHA256SUMS
 python3 replay_event.py
+python3 -m track.compare
+python3 -m track.independent
+python3 -m unittest track.test_source track.test_compare -v
 python3 catalog/test_scope.py -v
 python3 checker.py
 python3 attrition.py

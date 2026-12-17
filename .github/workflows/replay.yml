@@ -18,6 +18,9 @@ jobs:
           sha256sum --check SHA256SUMS
           python3 checker.py
           python3 paper/check.py
+          python3 -m track.compare
+          python3 -m track.independent
+          python3 -m unittest track.test_source track.test_compare -v
           python3 -m epochs.geometry --check
           python3 -m epochs.check
           python3 -m unittest epochs.test_joint -v

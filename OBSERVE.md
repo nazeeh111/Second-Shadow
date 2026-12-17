@@ -14,6 +14,8 @@
 | Nominal local crossing | Around 00:37:46 UTC, depending on site |
 | Geocentric closest approach | 00:38:16.2 UTC |
 
+**Geocentric check, December 17 UTC.** [JPL Horizons still reported JPL79](track/README.md). Across the track, the formal orbit ellipse alone projects to a 1.44 km semi-width. The DR3 and probable DR4 star fits give closest approaches 3.85 km apart under linear extrapolation. No fit clears an observing site. Keep the full UTC recording interval. Do not apply any of these numbers as a station correction.
+
 **Stellar identification warning.** The regional DR4 check found a flagged candidate about 0.42″ from the probable match at catalog epoch. A separate optical source is listed near 2.59″. Verify the field, sky orientation and relative flux with fresh images and multiple apertures. An ambiguous step cannot be counted as a negative. [Inspect the catalog evidence and limitations](field/README.md).
 
 1. Recheck [GaiaMoons](https://gaiamoons.imcce.fr/occ.php?p=111926), the star field, the [IOTA planning feed](https://occultations.org/observing/software/ow/) and actual ground access. Recalculate for any site change or prediction update. B is an alternate for A at the same nominal offset. Clouds can affect both.

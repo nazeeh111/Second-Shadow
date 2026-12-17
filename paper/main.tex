@@ -649,25 +649,26 @@ appear under the same parent in the source-environment analysis. The
 fainter entry carries warnings on astrometry and G photometry. Formal
 errors for secondary components can be unreliable \cite{sea}.
 
-The multiplicity table names a third identifier. It matches the optical
-pair record by exact integer ID. The optical and main tables give
-separations near $2.59''$, differing by $0.84$ mas.
-We found no resolved-pair fit for either candidate in the selected
-partitions. That search is incomplete. Source identifiers can encode a
-historical position. Independent calculations agree on the 279 DR3 and
-307 DR4 entries within $180''$ in these files.
+The optical and multiplicity tables agree on a third identifier about
+$2.59''$ away. The optical and main separations differ by $0.84$ mas.
+Neither candidate has a resolved-pair fit in the retrieved partitions.
+These files contain 279 DR3 and 307 DR4 entries within $180''$. Coverage
+can be incomplete because identifiers can encode historical positions.
 
 \paragraph{Scale of the ambiguity.}
-At the asteroid distance, one mas spans $1.597\km$. Projecting the
-proper motions of the probable DR4 association and original DR3 entry
-linearly to the event gives a $3.84\km$ cross-track difference. The
-unconsolidated DR4 fit, flagged unreliable, differs from the adopted
-DR4 fit by $0.63\km$ across track. No parallax, acceleration, orbital
-or apparent-place correction enters this diagnostic. The fits share
-observations. Under the same linear approximation the close pair projects
-onto scales of $80\km$ across and $36\secs$ along the track at the event.
-The flagged proper motion precludes using those scales as a predicted
-offset or time. We apply no position update.
+At the asteroid distance, one mas spans $1.597\km$. A separate geocentric
+calculation used eleven samples a minute apart from JPL Horizons \cite{horizons}
+on the same JPL79 solution. For each line of sight, we minimized the
+projected distance along successive Cartesian segments. At the printed
+ICRF direction the minimum is $0.90\km$ below the chart value. The formal
+three-sigma orbit ellipse alone projects to a $1.44\km$ semi-width across
+track, larger than the hypothetical $1\km$ core. It gives no hard bound.
+
+Changing the line of sight from the DR3 fit to the probable DR4 fit
+changes the minimum by $3.85\km$. The two DR4 fits differ by $79\km$
+and $36\secs$. The linear extrapolations share data and omit parallax,
+acceleration and orbital motion. The warnings preclude using these
+differences as corrections to a position or time.
 
 \paragraph{Aperture sensitivity.}
 Let $D=1-10^{-0.4(1.3)}$ represent the nominal fractional loss of all
@@ -709,18 +710,15 @@ only to random placement in the five retained blocks.
 
 \newpage
 \section{When is one chord enough?}
-For the 3 June 2017 Arrokoth event we reconstructed a published
-planning calculation \cite{buie} using the 24 rounded mobile offsets
-in Figs.~2--3 and the $44.614\km$ prior uncertainty in Table~8.
-For a circular body of diameter $D$, the half-diameter chord criterion
-counts a site at $y$ if $|X-y|\le\sqrt{3}D/4$, with one common normal
-centre $X$. Integrating between consecutive interval endpoints gives
-3.0394\% probability of zero chords at $D=40\km$. At $20\km$ it gives
-4.8739\% for zero and 14.1679\% for zero or one. The 3\% and 14\%
-published figures agree with the respective criteria. Allowing
-each offset to vary by 50 m places the latter in 13.95--14.39\%.
-The rational integration brackets are narrower than $10^{-10}$ in
-probability at fixed inputs. The published outcomes were known.
+For the known Arrokoth event of 3 June 2017 \cite{buie}, take 24 rounded
+mobile offsets (Figs.~2--3) and a Gaussian centre $X$ with
+$\sigma=44.614\km$ (Table~8). A chord spans at least half of diameter
+$D$ if $|X-y|\le\sqrt{3}D/4$ at site $y$. Integrating over $X$ gives
+3.0394\% for zero chords at $D=40\km$. At $20\km$ we find 4.8739\%
+for zero and 14.1679\% for at most one. These reproduce the published
+3\% and 14\%. Varying each offset by up to 50 m places the latter
+in 13.95--14.39\%. Rational integration brackets are narrower than
+$10^{-10}$ in probability at fixed inputs.
 
 \paragraph{Matched comparison.}
 On the hypothetical Aeolia grid with a $1\km$ core, optimizing for
@@ -752,7 +750,7 @@ Data from ESA's \emph{Gaia} mission were processed by DPAC, funded by national
 institutions including those participating in the Gaia Multilateral Agreement.\par}
 \begingroup
 \fontsize{9.3}{10.9}\selectfont
-\begin{thebibliography}{18}
+\begin{thebibliography}{19}
 \setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
 \bibitem{event} GaiaMoons, \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{(396) Aeolia, event 111926}, JPL79, updated 6 August 2026.
@@ -773,6 +771,7 @@ institutions including those participating in the Gaia Multilateral Agreement.\p
 \bibitem{other} GaiaMoons, (396) Aeolia, \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{23 December, event 111927} (\href{https://gaiamoons.imcce.fr/data/predictions/2026/Aeolia/2026-12-23_07h15m30s_Aeolia_GaiaDR3pmGaiaDR3_JPL79.png}{chart}) and \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{30 December, event 111934}, JPL79, 2026.
 \bibitem{field} ESA, Gaia DR4, \href{https://gaia.aip.de/metadata/gaiadr4/dr3_neighbourhood/}{DR3 neighbourhood}, \href{https://gaia.aip.de/metadata/gaiadr4/gaia_source_environment/}{source environment} and \href{https://gaia.aip.de/metadata/gaiadr4/optical_pair/}{optical pair}, accessed 14 Dec 2026.
 \bibitem{sea} D.~L. Harrison et al. (2026), \emph{Gaia Data Release 4: Source environment analysis}, \href{https://arxiv.org/abs/2612.03779}{arXiv:2612.03779}.
+\bibitem{horizons} NASA/JPL, \href{https://ssd.jpl.nasa.gov/horizons/manual.html}{Horizons manual}, observer quantities 1, 20, 36 and 37. Aeolia, geocentre, 17 Dec 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -8,6 +8,8 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 [Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
+[Check the December 17 ephemeris replay](track/). JPL Horizons supplied the same solution number as the frozen chart. Its formal uncertainty ellipse projects to a 1.44 km semi-width across the track. Changing the assumed star fit can matter more. No site or observing time has been revised.
+
 [Open the Aeolia observer map and UTC field sheet](https://nazeeh111.github.io/Second-Shadow/). The map shows simulated positions and backup transects. The sheet is printable and makes no network requests for map tiles.
 
 **[Print the two-page field sheet](docs/field-sheet.pdf)** with all 18 simulated points, nominal crossings, instrument checks and a private log. The [target-star check](field/README.md) finds a close, flagged DR4 candidate and a separate optical neighbour. Confirm the source before interpreting any recording.

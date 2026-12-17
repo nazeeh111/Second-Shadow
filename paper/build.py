@@ -40,7 +40,13 @@ def compile_bundle(bundle, dest, engine, offline):
         if extracted != (ROOT / "main.tex").read_bytes():
             raise ValueError("Source archive does not match manuscript")
         (dest / "main.tex").write_bytes(extracted)
-    env = os.environ.copy()
+    # Pin PDF metadata for byte comparison. Forecast dates come from Git.
+    env = {
+        **os.environ,
+        "SOURCE_DATE_EPOCH": "1797465600",
+        "FORCE_SOURCE_DATE": "1",
+        "TZ": "UTC",
+    }
     if engine == "pdflatex":
         cmd = [engine, "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
         for _ in range(3):
