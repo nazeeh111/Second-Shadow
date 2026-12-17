@@ -98,29 +98,66 @@ def archive_diagnostics(saved, current):
             if isinstance(value, dict):
                 for kind, expected in value.items():
                     if result[kind] != expected:
-                        print("FIT", tag, name, kind, expected, result[kind], flush=True)
+                        print(
+                            "FIT", tag, name, kind, expected, result[kind], flush=True
+                        )
             else:
                 print("FIT", tag, name, value, result, flush=True)
+
+
+def verified_summaries():
+    """Reconstruct both known byte streams with one frozen set of archive decisions."""
+    original = (ROOT / "data/archive.json").read_bytes()
+    check(
+        hashlib.sha256(original).hexdigest()
+        == "11e1ba171bcdfc2f355076785a1fd9ac80b9dad6e3303fe5ea21f99ca9c6739b",
+        "changed published archive summary",
+    )
+    saved = json.loads(original)
+    alternate = json.loads((ROOT / "data/linux-fit.json").read_bytes())
+    current = {**saved, "development": alternate}
+    linux = (json.dumps(current, indent=2, sort_keys=True) + "\n").encode()
+    check(
+        hashlib.sha256(linux).hexdigest()
+        == "e1bf28fa7c99e0c9b9bfaa98488a10b572f7bbe4fdc930da314abc71b4405901",
+        "different Linux development fit",
+    )
+    return original, linux
+
+
+def require_archive(body, stdout):
+    """Never allow an approximate fit to mask an unrecognized archive product."""
+    saved, linux = verified_summaries()
+    check(stdout == body, "PDS output mismatch")
+    if body == saved:
+        return "published"
+    if body == linux:
+        return "Linux reference"
+    archive_diagnostics(saved, body)
+    raise ValueError("unrecognized PDS archive.json")
 
 
 def verify_pds(folder, fetch):
     obtain(folder, "data/pds.zip", PIN, PDS if fetch else None)
     pds = call(folder, "archive.py")
-    saved = (ROOT / "data/archive.json").read_bytes()
-    archive_diagnostics(saved, pds)
-    for name in ("archive_contacts.csv", "archive.svg", "archive.json"):
+    marker = require_archive((folder / "data/archive.json").read_bytes(), pds)
+    for name in ("archive_contacts.csv", "archive.svg"):
         check(
             (folder / "data" / name).read_bytes()
             == (ROOT / "data" / name).read_bytes(),
             "PDS replay differs " + name,
         )
-    check(pds == (ROOT / "data/archive.json").read_bytes(), "PDS output mismatch")
     summary = json.loads(pds)
     check(
         summary["holdout"]["decisions"] == {"ABSTAIN_NO_STRUCTURED_WINDOW": 1227},
         "archive scope",
     )
-    print("PDS V4.0 matches all three public products, 1,227 abstentions.", flush=True)
+    print(
+        "PDS V4.0 matches contact CSV and SVG with the",
+        marker,
+        "fit and 1,227 abstentions.",
+        flush=True,
+    )
 
 
 def verify_gaia(folder, fetch):

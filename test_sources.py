@@ -67,6 +67,43 @@ class Inputs(unittest.TestCase):
             reader.source(root, False, "both")
             self.assertEqual((pds.call_count, gaia.call_count), (2, 2))
 
+    def test_pds_fit_only(self):
+        published, linux = reader.verified_summaries()
+        a, b = json.loads(published), json.loads(linux)
+        self.assertEqual(reader.require_archive(linux, linux), "Linux reference")
+        self.assertEqual(reader.require_archive(published, published), "published")
+        self.assertRaises(ValueError, reader.require_archive, published, linux)
+        first, second = a.pop("development"), b.pop("development")
+        self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
+
+        def changes(x, y):
+            if type(x) is dict:
+                self.assertEqual(x.keys(), y.keys())
+                for name in x:
+                    yield from changes(x[name], y[name])
+            elif x != y:
+                self.assertIs(type(x), float)
+                self.assertIs(type(y), float)
+                yield abs(x - y)
+
+        diff = list(changes(first, second))
+        self.assertEqual(len(diff), 22)
+        self.assertLess(max(diff), 2e-12)
+
+    def test_pds_fit_rejects_new_bytes(self):
+        _, linux = reader.verified_summaries()
+        with patch("builtins.print"):
+            for proposal in ("label", "other_fit", "digest"):
+                x = json.loads(linux)
+                if proposal == "label":
+                    x["holdout"]["flagged_exclusions"] = 1
+                if proposal == "other_fit":
+                    x["development"]["5"]["linus"]["major_km"] += 1e-13
+                if proposal == "digest":
+                    x["bundle"] = "a" * 64
+                blob = (json.dumps(x, indent=2, sort_keys=True) + "\n").encode()
+                self.assertRaises(ValueError, reader.require_archive, blob, blob)
+
     def test_deletion(self):
         base = json.loads((reader.ROOT / "attrition.json").read_bytes())
         reader.check_removal(base)

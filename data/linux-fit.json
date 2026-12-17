@@ -1,0 +1,42 @@
+{
+  "1": {
+    "linus": {
+      "east": 2516.2935034073867,
+      "major_km": 32.89066512981057,
+      "major_pa_deg": null,
+      "mean_abs_fractional_radial_error": 0.09389437784636945,
+      "minor_km": 32.89066512981057,
+      "north": 1196.7313995695495
+    },
+    "pa_deg": 316.7168058908221,
+    "primary": {
+      "east": 2743.579779335168,
+      "major_km": 181.77047251373602,
+      "major_pa_deg": 174.61816147892128,
+      "mean_abs_fractional_radial_error": 0.03630423317676453,
+      "minor_km": 115.90767279737287,
+      "north": 955.3992777357794
+    },
+    "separation_mas": 245.8630428245706
+  },
+  "5": {
+    "linus": {
+      "east": 2515.3984463728566,
+      "major_km": 32.620185129435605,
+      "major_pa_deg": null,
+      "mean_abs_fractional_radial_error": 0.09659505432129821,
+      "minor_km": 32.620185129435605,
+      "north": 1197.4344544623784
+    },
+    "pa_deg": 316.60713080123,
+    "primary": {
+      "east": 2742.0586744497527,
+      "major_km": 186.27276305109248,
+      "major_pa_deg": 174.13124265298867,
+      "mean_abs_fractional_radial_error": 0.038686902026347815,
+      "minor_km": 111.1356202760417,
+      "north": 957.6882217460887
+    },
+    "separation_mas": 244.68894831312946
+  }
+}
