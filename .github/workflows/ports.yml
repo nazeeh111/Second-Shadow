@@ -1,0 +1,35 @@
+name: Compare original detector runs with the ARM replay
+on: workflow_dispatch
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Retrieve the pinned public outputs during their retention period
+        if: hashFiles('dips/gaps/positions.b64') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 17099768960 17102657923; do
+            gh api "repos/nazeeh111/Second-Shadow/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
+          done
+      - name: Check the registration, compare public indices and preserve synthetic profile
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          args=()
+          if ! test -f dips/gaps/positions.b64; then args+=(--archives "$RUNNER_TEMP"); fi
+          python3 -B -u -m dips.gaps.compare_ports "${args[@]}" --profile
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
