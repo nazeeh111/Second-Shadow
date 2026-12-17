@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "docs"
 PROJECT = "https://github.com/nazeeh111/Second-Shadow"
-SNAPSHOT = "d43b14b68b7f291de197bee86bd4b6ccaf1b7536"
+SNAPSHOT = "cce4ebd9cb13fc33d9515557ffe59efa1940c6b5"
 
 
 def public_files():
@@ -56,6 +56,30 @@ def public_files():
 <a href="{PROJECT}">Code and evidence</a>
 </nav>"""
     field = field.replace("</header>", "</header>" + body)
+    track = json.loads(read("track/comparison.json"))
+    if (
+        track["orbit"] != "JPL79"
+        or track["same_solution_number"] is not True
+        or track["field_validation"] is not False
+        or track["stations_cleared"] != 0
+        or track["status"] != "ABSTAIN"
+    ):
+        raise ValueError("review the geocentric check")
+    directions = track["scenarios"]
+    width = min(row["cross_km"] for row in directions["printed"]["formal_projection"])
+    spread = abs(
+        directions["dr3"]["impact_km"] - directions["dr4_probable"]["impact_km"]
+    )
+    info = (
+        f'<p id="track-check"><a href="{PROJECT}/tree/{SNAPSHOT}/track">'
+        "17 December geocentric check</a> · Horizons returned the same JPL79 solution as the chart. "
+        f"The formal three-sigma orbit ellipse extends {width:.2f} km to each side across the track. "
+        f"The DR3 and probable DR4 star fits give closest approaches {spread:.2f} km apart. "
+        "Do not move a station or change the recording time from these differences.</p>"
+    )
+    field = field.replace("<p><b>Check the star.", info + "<p><b>Check the star.")
+    if field.count('id="track-check"') != 1:
+        raise ValueError("missing ephemeris caution")
     field = field.replace(
         "</style>",
         """nav{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin:15px 0}

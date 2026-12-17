@@ -27,6 +27,12 @@ async function main() {
     assert.equal(await page.getByRole("link",{name:"Print map and run log"}).getAttribute("href"),"field-sheet.pdf");
     assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
     assert.match(await page.getByRole("link",{name:"Verify frame timing"}).getAttribute("href"),/\/blob\/[0-9a-f]{40}\/field\/frames\.md$/);
+    const track = page.locator("#track-check");
+    assert.match(await track.innerText(),/JPL79.+1\.44 km.+3\.85 km.+Do not move a station/);
+    const pin = (await track.locator("a").getAttribute("href")).match(/\/tree\/([0-9a-f]{40})\/track$/)[1];
+    const repo = "https://github.com/nazeeh111/Second-Shadow";
+    assert.equal(await page.getByRole("link",{name:"Research note"}).getAttribute("href"),repo+"/blob/"+pin+"/paper/aeolia.pdf");
+    assert.equal(await page.getByRole("link",{name:"Download offline packet"}).getAttribute("href"),repo+"/archive/"+pin+".zip");
     const table = page.getByRole("table",{name:"Simulated latitudes and nominal UTC crossings"});
     assert.equal(await table.getByRole("row").count(),10);
     assert.equal(await table.getByRole("link").count(),18);
