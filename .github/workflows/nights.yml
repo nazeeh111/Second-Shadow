@@ -5,15 +5,19 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times]
+        options: [registry, labels, locate, opus, times, signal, confirm]
         default: registry
+      first_seal:
+        description: Commitment from the first signal job for comparison on a fresh runner
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
   survey:
     if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -42,7 +46,7 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Read timestamps and quality metadata only from the eleven verified tables
-        if: inputs.stage == 'times'
+        if: inputs.stage == 'times' || inputs.stage == 'signal' || inputs.stage == 'confirm'
         run: |
           set -eu
           test -f dips/nights/labels.json
@@ -53,6 +57,30 @@ jobs:
           python3 -m dips.nights.ranges
           python3 -u -m dips.nights.screen --fetch --opus
           python3 -u -m dips.nights.maskcheck --raw
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Replay the registered signal test on a fresh runner
+        if: inputs.stage == 'signal' || inputs.stage == 'confirm'
+        env:
+          EXPECTED: ${{ inputs.first_seal }}
+          STAGE: ${{ inputs.stage }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest dips.nights.test_blind dips.gaps.test_model -v
+          if test "$STAGE" = confirm; then
+            [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          fi
+          if test -e dips/nights/replay.json; then
+            python3 -u -m dips.nights.blind --check
+            python3 -m dips.nights.recount --work
+            cmp .work/nights/results.json dips/nights/results.json
+          elif test "$STAGE" = confirm; then
+            python3 -u -m dips.nights.blind
+            python3 -m dips.nights.recount --work --confirm "$EXPECTED"
+          else
+            python3 -u -m dips.nights.blind
+            python3 -m dips.nights.recount --work
+          fi
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Distinguish the RMS server response from a missing product in the NASA registry

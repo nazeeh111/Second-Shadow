@@ -1,0 +1,28 @@
+{
+  "files": {
+    "dips/detector.py": "fcbddd851d9581dae7544d1e57c842828f6fd42b2952fcb1e2f1b978f4406d88",
+    "dips/disc/field.c": "c4d0a44f4bb4fda4018323f5c59850864c38d55fc8e0f18680c20a65b1b081eb",
+    "dips/disc/optics.py": "65e03178a2955f4f3788afdd6ec83d944b2999c326bf48f1b54ce95f9052b5c9",
+    "dips/forty/telemetry.py": "6a39eacddd81f60672945da56c48527501bd06c2092a248c8f779a7a0379b31a",
+    "dips/gaps/boxes.c": "a13b5dd8ad03c0a887f50271bebe4340b5e4b0fc110a4670defa0dad27b97564",
+    "dips/gaps/motion.py": "44e086a852680e46b36abfac2186a56ee7670c5a6fbc2d501b53694f1ae2f990",
+    "dips/gaps/peaks.py": "4888f81690d429b0d8d6aff9d4893fab80d6b18a48ee535e8fe51a2d66fbe132",
+    "dips/gaps/plan.md": "ddc3af8a43945a3d088c6c0d94c9be5dc9b3db2ab48364bc03b0ddd8b658d379",
+    "dips/nights/blind.py": "154478197ab7d431d1733cc9f5dc5d511d597a427acbe579ed729e953e0f97bc",
+    "dips/nights/injections.md": "2ac6afb655be4ec6854ccd825ec811cccaab70d7b4cc285449a29b4175bf3c24",
+    "dips/nights/labels.json": "31839ebd794c3e938f65ab0ab9ccdba8f00f479677b23663075015f7037ff00e",
+    "dips/nights/labels.py": "0c29ca15a5a99f0328bc874899347a428b66465bdf9c59a7c4c4b4faa299e1e7",
+    "dips/nights/maskcheck.py": "da771c71c682370e5c6110ed044f5c620066d37b047629714772e7cda12a719e",
+    "dips/nights/masks.json": "7af6ac62a0ab7b95c1b63bfdad5aab493529906a6652d395409cd8ddbcc517f0",
+    "dips/nights/match.py": "3ea0820e6464a018a5390ca40f79c1450f7e638d3aa0a030658b2bb13bafc8f9",
+    "dips/nights/opus.py": "e0137c469d5c71e9939d0e19eaac2fad2af7555c7c49fc09ac26c6ca49ec7d6b",
+    "dips/nights/plan.md": "62f40f9640d340e03a40b7fd7562ffa5ff35125d29583be3c1dfd10732e7b4c5",
+    "dips/nights/ranges.py": "e67a7bd87e5a8cd93c1c38fb8a0e3044d11ae28b82222562a9280b3b22731d86",
+    "dips/nights/recount.py": "9a52f413d8b0c6b22e68542effe7046714f902eb74b8fc63d012ad08f4c863a4",
+    "dips/nights/registry.json": "17097e61377946ba99a389d1b31cd28f847a550861ca5c3c4b7a147bb2960a58",
+    "dips/nights/screen.py": "a20cbad0ee525356441e3d33d2c613fb5df2875780652bc5fb83b6a590b80990",
+    "dips/nights/test_blind.py": "ff7fad4008918b0f19b79c35eae95b5d7ad25ec408849a6d09a32b7cd3909fcd",
+    "dips/red/survey.py": "e7c1de31cb528ad609a47791b9f9a71294aea3656ee3338ecdcf1ecc8e0745ee"
+  },
+  "protocol": "six-tables-v1"
+}
