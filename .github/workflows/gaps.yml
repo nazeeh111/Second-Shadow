@@ -1,0 +1,37 @@
+name: Replay paired primary and satellite dips on the fixed FGS windows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pairs:
+    if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Check the plan, artificial controls and original detector before handling any score
+        run: |
+          sha256sum --check --quiet SHA256SUMS
+          python3 -m unittest dips.gaps.test_model -v
+      - name: Isolate the detector and retain all placements in both time orders
+        run: |
+          set -euo pipefail
+          if test -e dips/gaps/positions.b64; then
+            python3 -u -m dips.gaps.measure --fetch mirror --check
+          else
+            python3 -u -m dips.gaps.measure --fetch mirror
+          fi
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paired-supports-${{ github.sha }}
+          path: .work/gaps/positions.b64
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 5
