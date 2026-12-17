@@ -20,7 +20,7 @@ The NASA [PDS Search API](https://nasa-pds.github.io/pds-api/guides/search/endpo
 
 The [initial job](https://github.com/nazeeh111/Second-Shadow/actions/runs/50004645126) and [second job](https://github.com/nazeeh111/Second-Shadow/actions/runs/50005085029) encountered HTTP 521 from the Ring-Moon Systems Node. An [independent source check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50006422878) found the same status at the archive index, manifest and global directory. The central registry had the bundle and data collection. The first [registry reader](https://github.com/nazeeh111/Second-Shadow/actions/runs/50008145882) rejected NASA's HTTPS redirect. The [corrected reader](https://github.com/nazeeh111/Second-Shadow/actions/runs/50008981820) followed the official API to pds.mcp.nasa.gov and enumerated the individual members of each data collection. It did not retrieve brightness or assign any observing time.
 
-The [archive retry](https://github.com/nazeeh111/Second-Shadow/actions/runs/50009625751) still returned HTTP 521. The numbers of usable windows, alarms and injections remain **unknown** until both the labels and the time series pass verification. Zero field exclusions were issued. No field false-exclusion rate is identifiable.
+The [archive retry](https://github.com/nazeeh111/Second-Shadow/actions/runs/50009625751) still returned HTTP 521. The [OPUS interface](https://rms-opus.readthedocs.io/en/latest/api_guide_calls.html) reported a separate distribution of the same holdings. An [initial XML check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50026561325) rejected duplicate file stems shared by the browse and data collections. The [corrected check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50027753921) identifies a product by its full data/global path and retains the duplicate check within that collection. All ten manifests and all eleven detached XML labels now match the [registry identifiers](registry.json), product checksums, lengths and file versions. The [frozen labels](labels.json) specify 12,858,324 records. No signal has been read in this step. Zero field exclusions were issued. No field false-exclusion rate is identifiable.
 
 ## Independent replay
 
@@ -30,10 +30,10 @@ Use Python 3.14 in a clean checkout. Run the metadata controls offline, then rep
 python3 -m unittest dips.nights.test_labels dips.nights.test_registry dips.nights.test_match dips.nights.test_screen -v
 python3 -m dips.nights.match
 python3 -m dips.nights.registry --fetch
-python3 -m dips.nights.labels --fetch
+python3 -m dips.nights.labels --fetch --opus
 python3 -m dips.nights.match --rms
 ~~~
 
 The last two commands require the [archive manifests](https://pds-rings.seti.org/pds4/bundles/uranus_occs_earthbased/checksums_uranus_occs_earthbased/) and original table labels. All raw files remain in the ignored `.work/nights/` directory. No URL in a registry response is executed or automatically fetched. Only original product paths formed from the fixed site list are used.
 
-After successful acquisition, preserve the verified label inventory as `dips/nights/labels.json` before running `python3 -m dips.nights.screen --fetch`. Confirm the exact source digest at each stage and publish only the metadata and masks. A table must agree with the independently recorded registry digests and dimensions. Do not skip an inconvenient observation or change this study to run on a subset. The scanner needs only the time, flags, sample counts and radii. The tests include a deliberately undecodable brightness field.
+Use `python3 -m dips.nights.screen --fetch --opus` only with the verified labels. This reads about 2.73 GB of tables. The default without `--opus` requests the main archive. Both readers verify the same bytes. Confirm the exact source digest at each stage and publish only the metadata and masks. A table must agree with the independently recorded registry digests and dimensions. Do not skip an inconvenient observation or change this study to run on a subset. The scanner needs only the time, flags, sample counts and radii. The tests include a deliberately undecodable brightness field.

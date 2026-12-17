@@ -11,6 +11,15 @@ def sample(t):
 
 
 class Cadence(unittest.TestCase):
+    def test_actual_inventory(self):
+        _, desc = s.inventory()
+        self.assertEqual(
+            (len(desc), sum(x["rows"] for x in desc.values())), (11, 12858324)
+        )
+        self.assertTrue(
+            all((x["size"], x["offset"]) == (212, 264) for x in desc.values())
+        )
+
     def test_endpoints_and_tail(self):
         for period in (25_000, 50_000, 100_000, 100_001):
             total = 1 + (s.WINDOW + period - 1) // period

@@ -1,0 +1,139 @@
+{
+  "manifests": {
+    "u103_palomar_508cm": "459b4136f9ac0217e06cbca89d7f033f57a75398ce5e13c94fb1ba5e9ff0ad65",
+    "u11_ctio_400cm": "00ec833effe3577925de401dbcad8ef44327bca91289ef1c78e6239f82f2760e",
+    "u12_ctio_400cm": "1be6cd69e1fea8eb972662a28b90aadbaaa413f21dca2b2a9a644e1e11a3048b",
+    "u138_palomar_508cm": "830b453f50937c4f8055930017fe43b54f47431b84faf59516967f336f4e6c92",
+    "u16_palomar_508cm": "861dc2b8acc697bd2440fcdd1a99ebdb8057e39fc1cc63f8f291ce7fe3eb1284",
+    "u23_ctio_400cm": "e7bf9ee639d346f1c9dda382ace623214c4ba357f2cb5cb8e6af91eb6df34cee",
+    "u25_ctio_400cm": "df5612da128a82a9e8dc7f2a6f3a3c992ab22e181e0870f191f698250908899a",
+    "u25_palomar_508cm": "4324da9172fcef372bbcaabe2612d9cbbe8311564fce8dbb489f76862054c20b",
+    "u36_ctio_400cm": "b1cc2c67577149966f2c6d427dbad014596ed293dcf6d66090e85e9c16173f64",
+    "u9539_ctio_400cm": "6bcb003272582a67a49294105afba1dfc65b0760ba5682904bddc81c321c41e0"
+  },
+  "photometry": false,
+  "plan": "62f40f9640d340e03a40b7fd7562ffa5ff35125d29583be3c1dfd10732e7b4c5",
+  "products": {
+    "u103_palomar_508cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u103_palomar_508cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 400640,
+      "size": 212,
+      "tab": "68a35501ac7a1ec160a9a1771efe016e",
+      "version": "1.0",
+      "xml": "14bcaf46ae106591512f4f771e384e0b",
+      "xml_sha256": "d76a77207ef993ba261909c7241056bc6388b0908c630aa23b2a62d6ed558785"
+    },
+    "u11_ctio_400cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u11_ctio_400cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 72000,
+      "size": 212,
+      "tab": "2028a5ff22fd71d7850f680238e09a7f",
+      "version": "1.0",
+      "xml": "f5485498473d9f1ce24bec4cb3d0db32",
+      "xml_sha256": "4df75bba48cdcaac7f1c39368f81786e96d4c0c39322992cb9ff43b50972ce02"
+    },
+    "u12_ctio_400cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u12_ctio_400cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 660000,
+      "size": 212,
+      "tab": "a231120c26b70ea2cbcde13eb150d3b7",
+      "version": "1.0",
+      "xml": "16a96e418030b3f6655090ddeb0cf822",
+      "xml_sha256": "ab7b040a5a9171578bfdb90ba6b8052acb07f80ab6518e88baef1d7b0a0baf4b"
+    },
+    "u138_palomar_508cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u138_palomar_508cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 452972,
+      "size": 212,
+      "tab": "48793e193e54778b91add657b5895254",
+      "version": "1.0",
+      "xml": "a46484a401d6db9c4dfcb27d0e46c77f",
+      "xml_sha256": "2ab50adb5ba45839c381d674663e5555cd4d320644b1fc0d59e17ada2c6d1064"
+    },
+    "u16_palomar_508cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u16_palomar_508cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 1918976,
+      "size": 212,
+      "tab": "1f8adc2c92d661bda1851ca2c9c39f86",
+      "version": "1.0",
+      "xml": "0dd8c099a53ba94707b96ab56c67e3e5",
+      "xml_sha256": "cc788a88747ea528ab2b6d8248155fd18be6fbe959bfcf5e807e3fde09758646"
+    },
+    "u23_ctio_400cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u23_ctio_400cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 3345600,
+      "size": 212,
+      "tab": "06dae7be57fc16094a783b4c2cfc05c5",
+      "version": "1.0",
+      "xml": "50eedf3ec89f74ff8ab9a4d99f348447",
+      "xml_sha256": "972fdee7e95550a8666007c0698f95b1351dfaffbbf1cd62076b15e20b0712d7"
+    },
+    "u25_ctio_400cm_2200nm_counts-v-time_occult_egress": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u25_ctio_400cm:data:2200nm_counts-v-time_occult_egress",
+      "offset": 264,
+      "rows": 84000,
+      "size": 212,
+      "tab": "12a405e6a633d03f26535683ae1c3c14",
+      "version": "1.0",
+      "xml": "3c93018dbd060f2a8200dc5b1ba067fc",
+      "xml_sha256": "90f6af15749b6a928a702146bfd66f2c7bdf7b85a2c5446b85aa4b024ab32a89"
+    },
+    "u25_ctio_400cm_2200nm_counts-v-time_occult_ingress": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u25_ctio_400cm:data:2200nm_counts-v-time_occult_ingress",
+      "offset": 264,
+      "rows": 84000,
+      "size": 212,
+      "tab": "76de71fafe25b7ea796299a93be3169d",
+      "version": "1.0",
+      "xml": "204263e02f254f901e535cc2c675b29d",
+      "xml_sha256": "4ba034030876af2460eb995a82b2a70d33acad11553b0abf3c8b438f7a88c110"
+    },
+    "u25_palomar_508cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u25_palomar_508cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 2367488,
+      "size": 212,
+      "tab": "f31dbb68bab831cf69d93fb1ed432372",
+      "version": "1.0",
+      "xml": "3fec9de344a21cbf1781268428c35f78",
+      "xml_sha256": "c0cca8f067c1bfd5ab0a506fa2e7b3529e49d7354164084101ce08e82e869d2a"
+    },
+    "u36_ctio_400cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u36_ctio_400cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 2729648,
+      "size": 212,
+      "tab": "b8fc7913010105f632bfbd2aafb33fe1",
+      "version": "1.0",
+      "xml": "d10d0a7c38756700c8ec7b49cd7ba573",
+      "xml_sha256": "880ef60abd2edcbfd9e864a3e5dd39b6032b55b4a9ad43f87f1d3d5222d5f7f1"
+    },
+    "u9539_ctio_400cm_2200nm_counts-v-time_occult": {
+      "band_nm": 2200,
+      "lid": "urn:nasa:pds:uranus_occ_u9539_ctio_400cm:data:2200nm_counts-v-time_occult",
+      "offset": 264,
+      "rows": 743000,
+      "size": 212,
+      "tab": "96d26751d30c2c1b9d34d80e9550cb0a",
+      "version": "1.0",
+      "xml": "3aa502f8d613e101c9b07ea105d2dbd1",
+      "xml_sha256": "cfce5c844b90aa2de5494f33c6a435d85321ff6f31061a036eba22aa7d6e59d6"
+    }
+  }
+}

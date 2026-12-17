@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: Query metadata in the NASA registry or read the archive manifests and labels
+        description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus]
+        options: [registry, labels, locate, opus, times]
         default: registry
 permissions:
   contents: read
@@ -38,6 +38,18 @@ jobs:
           fi
           python3 -m dips.nights.match --rms
           sha256sum --check --quiet SHA256SUMS
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Read timestamps and quality metadata only from the eleven verified tables
+        if: inputs.stage == 'times'
+        run: |
+          set -eu
+          test -f dips/nights/labels.json
+          sha256sum --check --quiet SHA256SUMS
+          python3 -m unittest dips.nights.test_screen dips.nights.test_match -v
+          python3 -u -m dips.nights.labels --fetch --opus
+          python3 -m dips.nights.match --rms
+          python3 -u -m dips.nights.screen --fetch --opus
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Distinguish the RMS server response from a missing product in the NASA registry
