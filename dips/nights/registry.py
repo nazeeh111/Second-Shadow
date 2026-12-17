@@ -32,7 +32,15 @@ def page(endpoint, fetch):
             },
         )
         with urlopen(req, timeout=90) as res:
-            need(urlsplit(res.geturl()).hostname == "pds.nasa.gov", "registry redirect")
+            dest_url = urlsplit(res.geturl())
+            # The published PDS API forwards requests to its serving host.
+            # Verify the scheme and namespace before accepting the response.
+            print("REGISTRY-ENDPOINT", dest_url.hostname, res.status, flush=True)
+            need(
+                dest_url.scheme == "https"
+                and (dest_url.hostname or "").endswith(".nasa.gov"),
+                "unexpected registry host",
+            )
             raw = res.read(18_000_001)
     need(0 < len(raw) <= 18_000_000, "registry reply too large")
     decoded = json.loads(raw)
@@ -41,6 +49,8 @@ def page(endpoint, fetch):
         rows = [decoded]
     need(isinstance(rows, list) and rows, "missing metadata rows")
     count = decoded.get("summary", {}).get("hits", len(rows))
+    if len(rows) > 1:
+        print("REGISTRY-COUNT", len(rows), str(count)[:48], flush=True)
     if isinstance(count, dict):
         count = count.get("value")
     need(int(count) == len(rows), "incomplete registry page")
@@ -109,6 +119,7 @@ def inventory(site, fetch):
     for row in members:
         if "counts-v-time_occult" not in str(row["id"]).lower():
             continue
+        print("REGISTRY-MATCH", str(row["id"])[:150], flush=True)
         k, v = product(site, row)
         need(k not in items, "duplicate global observation")
         items[k] = v
