@@ -4,6 +4,7 @@ Request catalogue metadata only. Never fetch a link returned by the registry.
 """
 
 import json
+import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -23,6 +24,9 @@ def report():
         + key
         + ".txt",
         "rms-global-index": NASA + key + "/data/global/",
+        "opus-catalogue": "https://opus.pds-rings.seti.org/opus/api/files.json?bundleid="
+        + key
+        + "&limit=1",
         "registry": registry,
         "registry-members": registry + "/members?limit=8",
         "registry-products": registry + "/members/members?limit=6",
@@ -48,6 +52,21 @@ def report():
                     f.headers.get_content_type(),
                     len(blob),
                     seal(blob),
+                    flush=True,
+                )
+            if name == "opus-catalogue":
+                meta = json.loads(blob)
+                print(
+                    "OPUS",
+                    meta.get("count"),
+                    meta.get("available"),
+                    sorted(
+                        {
+                            urlsplit(v).hostname
+                            for v in re.findall(r'https://[^"\s]+', json.dumps(meta))
+                            if urlsplit(v).hostname
+                        }
+                    ),
                     flush=True,
                 )
             if name.startswith("registry"):

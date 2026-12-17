@@ -17,7 +17,7 @@ jobs:
       - name: Check the plan, artificial controls and original detector before handling any score
         run: |
           sha256sum --check --quiet SHA256SUMS
-          python3 -m unittest dips.gaps.test_model -v
+          python3 -m unittest dips.gaps.test_model dips.gaps.test_audit -v
       - name: Isolate the detector and retain all placements in both time orders
         run: |
           set -euo pipefail
@@ -26,12 +26,27 @@ jobs:
           else
             python3 -u -m dips.gaps.measure --fetch mirror
           fi
+          python3 -m dips.gaps.audit --from-file .work/gaps/positions.b64 > .work/gaps/results.json
+          sha256sum .work/gaps/results.json
+          python3 - <<'PY'
+          import json
+          result=json.load(open(".work/gaps/results.json",encoding="ascii"))
+          for name in ("unaltered","primary_only","phase","cells"):
+              for row in result[name]:
+                  print("AUDIT",name,json.dumps(row,sort_keys=True,separators=(",",":")))
+          PY
+          if test -e dips/gaps/results.json; then
+            python3 -m dips.gaps.audit
+            cmp .work/gaps/results.json dips/gaps/results.json
+          fi
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@v7
         with:
           name: paired-supports-${{ github.sha }}
-          path: .work/gaps/positions.b64
+          path: |
+            .work/gaps/positions.b64
+            .work/gaps/results.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 5
