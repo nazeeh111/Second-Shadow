@@ -29,8 +29,15 @@ async function groundCases(page) {
   assert.equal(await field("station").inputValue(),"U23");
   assert.equal(await field("fraction").inputValue(),"1");
   let selected=0;
-  const keys=Object.keys(ground.tables);
+  const archive=Object.keys(ground.tables);
+  const keys=Object.keys(blocks.by_table);
+  assert.equal(archive.length,11);
+  assert.deepEqual(archive.filter(k=>ground.tables[k].blocks>0).sort(),[...keys].sort());
   assert.equal(keys.length,6);
+  for (const key of archive.filter(k=>!keys.includes(k)))
+    assert.deepEqual(ground.tables[key],{state:"no eligible block"});
+  assert.deepEqual((await field("station").locator("option").evaluateAll(items=>items.map(el=>el.value))).sort(),
+    keys.map(k=>k.split("_")[0].toUpperCase()).sort());
   for(const key of keys) {
     const site=key.split("_")[0].toUpperCase();
     await field("station").selectOption(site);

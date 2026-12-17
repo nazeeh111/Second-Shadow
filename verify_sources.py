@@ -82,10 +82,33 @@ def source(folder, fetch, dataset):
         verify_gaia(folder, fetch)
 
 
+def archive_diagnostics(saved, current):
+    """Report changes only on the public development fields, never a raw record."""
+    if current == saved:
+        return
+    print("Rebuilt PDS JSON digest", hashlib.sha256(current).hexdigest(), flush=True)
+    a, b = json.loads(saved), json.loads(current)
+    before, after = a.pop("development"), b.pop("development")
+    check(a == b, "outside the development fits")
+    for tag, row in before.items():
+        for name, value in row.items():
+            result = after[tag][name]
+            if result == value:
+                continue
+            if isinstance(value, dict):
+                for kind, expected in value.items():
+                    if result[kind] != expected:
+                        print("FIT", tag, name, kind, expected, result[kind], flush=True)
+            else:
+                print("FIT", tag, name, value, result, flush=True)
+
+
 def verify_pds(folder, fetch):
     obtain(folder, "data/pds.zip", PIN, PDS if fetch else None)
     pds = call(folder, "archive.py")
-    for name in ("archive.json", "archive_contacts.csv", "archive.svg"):
+    saved = (ROOT / "data/archive.json").read_bytes()
+    archive_diagnostics(saved, pds)
+    for name in ("archive_contacts.csv", "archive.svg", "archive.json"):
         check(
             (folder / "data" / name).read_bytes()
             == (ROOT / "data" / name).read_bytes(),
