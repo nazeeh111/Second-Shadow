@@ -21,3 +21,6 @@ jobs:
           sha256sum --check --quiet SHA256SUMS
           git diff --exit-code
           test -z "$(git status --porcelain)"
+      - name: Distinguish the RMS server response from a missing product in the NASA registry
+        if: failure()
+        run: python3 -u -m dips.nights.locate
