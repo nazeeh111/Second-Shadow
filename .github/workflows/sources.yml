@@ -15,7 +15,8 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install the tested reader in this fresh environment
-        run: python3 -m pip install --only-binary=:all: duckdb==1.4.3
+        run: |
+          python3 -m pip install --only-binary=:all: duckdb==1.4.3
       - name: Confirm source hashes and compare the supported and unsupported decisions
         run: |
           set -euo pipefail
