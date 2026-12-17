@@ -65,6 +65,8 @@ The first three outcome columns use the raw 100 ms match test. In U9539 the corr
 
 A [descriptive breakdown](blocks.json) after the registered comparison shows why averages can mislead. All 87 misses per light fraction at U16 fall in block 58. At U23 the full-light rescues are confined to blocks 9 and 10. With half light, block 9 alone missed all 181 injected times. Every raw miss in either procedure occurred in a block that already triggered without injection. We did not discard those blocks. In the saved sparse counts an absent outcome key means zero among that block's scheduled trials. A table absent from this breakdown has no eligible data.
 
+[How much do the weights matter?](weights.md) In a separate analysis of U16, shifting 4% of the block probabilities can push the worst chance of a failed localization above 5% for every cost vector in a simultaneous confidence region. This remains true with two candidates. The bound applies to placements on these particular blocks.
+
 ## Source identifiers
 
 All ten V1.0 observations are from R. G. French, C. A. McGhee-French and M. K. Gordon (2020), NASA Planetary Data System. CTIO records are [U11](https://doi.org/10.17189/1518768), [U12](https://doi.org/10.17189/1518633), [U23](https://doi.org/10.17189/1518610), [U25](https://doi.org/10.17189/1518640), [U36](https://doi.org/10.17189/1519116) and [U9539](https://doi.org/10.17189/1518642). Palomar records are [U16](https://doi.org/10.17189/1518643), [U25](https://doi.org/10.17189/1518635), [U103](https://doi.org/10.17189/1518627) and [U138](https://doi.org/10.17189/1518634). The original files are available through [OPUS](https://opus.pds-rings.seti.org/opus/). We publish checksums, masks and derived positions relative to the start of each selected block.
