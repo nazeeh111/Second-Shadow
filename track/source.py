@@ -83,7 +83,7 @@ def numbers(strings):
         len(strings) == len(LABELS)
         and all(
             isinstance(f, str)
-            and re.fullmatch(r"[+-]?\d+(?:\.\d*)?(?:[Ee][+-]?\d+)?", f)
+            and re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?", f)
             for f in strings
         ),
         "numeric columns only",
@@ -149,7 +149,7 @@ def read(raw):
     canon = [re.sub(r"[^a-z0-9]", "", s.lower()) for s in header]
     require(
         len(header) == 13
-        and canon[0] == "dateuthrmnsc"
+        and canon[0] in ("dateuthrmn", "dateuthrmnsc")
         and canon[1:3] == ["", ""]
         and canon[3:] == PATTERN,
         "verify column order, time and reference frame " + str(header)[:240],
@@ -158,7 +158,8 @@ def read(raw):
     for timestamp, line in zip(TIMES, data.strip().splitlines(), strict=True):
         row = fields(line)
         require(
-            row[:3] == [timestamp, "", ""],
+            row[:3]
+            == [timestamp[:-3] if canon[0] == "dateuthrmn" else timestamp, "", ""],
             "unexpected epoch or flags " + str(row[:3])[:90],
         )
         numbers(row[3:])

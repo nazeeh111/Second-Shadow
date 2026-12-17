@@ -51,6 +51,22 @@ class Input(unittest.TestCase):
         self.assertEqual(params["COMMAND"], ["'396;'"])
         self.assertNotIn("SITE_COORD", params)
 
+    def test_exact_minute_columns(self):
+        compact = response().replace("HR:MN:SC", "HR:MN")
+        for stamp in TIMES:
+            compact = compact.replace(stamp, stamp[:-3])
+        self.assertEqual(
+            read(wrap(compact))["samples"], read(wrap(response()))["samples"]
+        )
+        for bad in (
+            compact.replace("00:34,", "00:34:01,"),
+            compact.replace("00:34,", "00:35,"),
+            compact.replace("HR:MN", "HR:MN:SC"),
+            compact.replace("HR:MN", "HR"),
+        ):
+            with self.assertRaises(ValueError):
+                read(wrap(bad))
+
     def test_bad_tables(self):
         for first, second in (
             ("396 Aeolia", "396 Moon"),
