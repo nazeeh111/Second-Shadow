@@ -6,6 +6,10 @@ on:
         description: Also verify every deployed public asset against this revision
         type: boolean
         default: false
+      previews:
+        description: Include compact public recovery screenshots in the live test log
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -30,6 +34,10 @@ jobs:
           node cone/test-rows.cjs
           node comparison/render-test.cjs
           if [[ '${{ inputs.live }}' == 'true' ]]; then node comparison/render-test.cjs --live; fi
+          node dips/brief/browse.cjs
+          if [[ '${{ inputs.live }}' == 'true' ]]; then
+            GUIDE_PREVIEWS='${{ inputs.previews }}' node dips/brief/browse.cjs --live
+          fi
           sha256sum .work/guide/*.png
           git diff --exit-code
       - uses: actions/upload-artifact@v7

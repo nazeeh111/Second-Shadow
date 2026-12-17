@@ -18,4 +18,5 @@ jobs:
       - name: Build the archived root and check references, page flow and fonts
         run: |
           python3 paper/check.py --inspect-pdf --texlive
+          python3 -m dips.brief.publish --engine pdflatex --pdf
           git diff --exit-code

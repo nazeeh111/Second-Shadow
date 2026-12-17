@@ -58,6 +58,10 @@ A [follow-up diffraction audit](dips/disc/README.md) compares an opaque disk aga
 
 In [six new ground recordings](dips/nights/README.md#did-another-peak-help), all 49,152 injections produced an alarm, but the strongest peak missed the injected time in 980 cases. Keeping a second candidate recovered 432, all from one recording. It raised the number of candidates to review on unmodified blocks from 14 to 24. A field false-exclusion rate remains unknown.
 
+[Explore each block and vary the separation](https://nazeeh111.github.io/Second-Shadow/recovery.html) · [Four-page methods note](dips/brief/timing.pdf) · [Source](dips/brief/timing-source.tar.gz)
+
+Two fitted dips can also be misleading. In a [controlled two-body test](dips/gaps/) all 2,048 primary-only traces produced two boxes, and none had a quiet sample between them. With a 50 ms gap between a primary and a moon, every placement allowed a clear exposure. Only 680 to 744 of 1,024 placements per setting earned credit.
+
 The [40 Hz spacecraft test](dips/forty/README.md) replays 15,360 blinded injections. Recovery of every long-window trial gives a simultaneous lower limit of 97.62% on just two usable blocks. No ground camera receives credit.
 
 In the [ground cadence comparison](dips/palomar/README.md), averaging five samples on the same eight Palomar windows gave about 40 Hz. At 1 km impact, the detector matched 1,024 of 1,024 full-light dips and 681 with half the light. All eight unmodified native windows triggered an alarm. These results apply to the declared injections on this single record.

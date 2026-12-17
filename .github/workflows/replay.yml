@@ -92,7 +92,11 @@ jobs:
       - name: Verify blinded recovery counts on real recordings
         run: |
           python3 check_recovery.py
-          python3 -m unittest dips.gaps.test_model dips.gaps.test_audit -v
+          python3 -m unittest dips.gaps.test_model dips.gaps.test_audit dips.gaps.test_ports -v
+          python3 -m dips.gaps.ports
+          python3 -m dips.gaps.audit
+          python3 -m dips.brief.export
+          python3 -m dips.brief.publish
           python3 dips/forty/audit.py
           python3 dips/forty/test_audit.py -v
           python3 dips/palomar/test_transfer.py -v

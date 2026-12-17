@@ -131,6 +131,21 @@ python3 -m transit.risk
 node transit/test-risk.cjs
 ~~~
 
+## Audit the candidate times
+
+The [detector note](dips/brief/) compares the strongest candidate with a second peak and checks a return to baseline between two simulated bodies. Inspect the results offline by opening `docs/recovery.html`. Run the following checks on the published relative timings. They need no private recordings.
+
+~~~sh
+python3 -m dips.nights.recount
+python3 -m dips.nights.pairs
+python3 -m dips.nights.weights
+python3 -m dips.gaps.audit
+python3 -m dips.brief.export
+python3 -m dips.brief.publish
+~~~
+
+The [ground comparison](dips/nights/) and [two-body test](dips/gaps/) document separate raw-data replays. To compile the detector paper from its own source package, run `python3 -m dips.brief.publish --engine pdflatex --pdf` with TeX Live and Poppler.
+
 ## Rebuild the note
 
 Run `python3 paper/build.py` from this directory with Tectonic or pdfLaTeX available. The script builds a stable gzip tar archive containing just `main.tex`, checks the archived source and compiles that extracted copy. Use `--engine tectonic --offline` if the required TeX files are cached. The manuscript deliberately leaves author attribution blank for the submitting researchers.

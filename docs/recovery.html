@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore 49,152 simulated satellite dips in six ground recordings, a block sensitivity test and the effects of a nearby primary.">
+<title>Which dip did the search find? · Second Shadow</title>
+<link rel="stylesheet" href="moving.css">
+<link rel="stylesheet" href="recovery.css">
+<script defer src="recovery-data.js"></script>
+<script defer src="recovery.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Observing packet</a><a href="#risk">Worst block</a><a href="#shutter">Two close dips</a></nav>
+<header>
+<p class="overline">Archived photometry · Injected signals</p>
+<h1>Which dip did the search find?</h1>
+<p class="intro">We added 49,152 synthetic satellite dips to six ground recordings. Every trace raised an alarm. In 980, the strongest feature was at the wrong time. A second candidate recovered 432, all in one recording.</p>
+<aside><b>Aeolia · ABSTAIN</b> These tests use known injection times. An unexplained feature in a field recording requires review.</aside>
+</header>
+<noscript>Use JavaScript to explore the results or <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/nights/">read the complete tables</a>.</noscript>
+<section id="ground" aria-labelledby="groundTitle">
+<h2 id="groundTitle">Look inside a recording</h2>
+<p>Each recording has 4,096 paired trials per light fraction. Full light means the whole source dims. Half light models one disappearing component of an equally bright pair.</p>
+<div class="fields">
+<label>Ground recording<select id="station">
+<option value="U23">U23 · Cerro Tololo</option><option value="U16">U16 · Palomar</option>
+<option value="U12">U12 · Cerro Tololo</option><option value="U25">U25 · Palomar</option>
+<option value="U103">U103 · Palomar</option><option value="U9539">U9539 · Cerro Tololo</option>
+</select></label>
+<label>Light affected<select id="fraction"><option value="1">Half light</option><option value="0">Full light</option></select></label>
+</div>
+<div id="outcomes" aria-live="polite">
+<div class="split"><b id="count"></b><span id="credit"></span></div>
+<div id="mix" class="bar" aria-hidden="true"></div>
+<dl class="legend"><div><dt>First match</dt><dd id="first"></dd></div><div><dt>Second only</dt><dd id="second"></dd></div><div><dt>Wrong time</dt><dd id="wrong"></dd></div><div><dt>Silent</dt><dd id="quiet"></dd></div></dl>
+<p id="groundNote" class="fine"></p>
+</div>
+<div class="fields blocks">
+<div>
+<h3 id="blockTitle">Usable blocks</h3>
+<p class="fine">Select a block. Its stripe shows the share at each outcome. A dot marks an alarm before injection.</p>
+<div id="blocks" role="group" aria-labelledby="blockTitle"></div>
+</div>
+<div class="answer" id="blockCard" aria-live="polite">
+<small id="blockLabel"></small>
+<b id="blockStat"></b>
+<p id="blockText"></p>
+<p id="blockBlank"></p>
+</div>
+</div>
+<details><summary>How to read the counts and limits</summary>
+<p>We used all 87 eligible blocks from a screen of 11 tables at nine Uranus occultations. For each recording the block was drawn uniformly, then the dip center was drawn within that block. The numbered blocks follow the archive, starting at zero and skipping failed windows. The data were recorded at 2,200 nm. The added dips use an optical model.</p>
+<p>Match means within 100 ms of the hidden time. The second candidate cannot overlap the first and must have a center at least 300 ms away. A match earns no credit if the unmodified block also matched by chance. The conservative lower limit for either rank belongs to a simultaneous 95% family of 60 one-sided limits. A missed location and a silent trace are different outcomes.</p>
+</details>
+</section>
+<section id="risk" aria-labelledby="riskTitle">
+<h2 id="riskTitle">How much can one block matter?</h2>
+<p>At Palomar U16, every draw on block 58 missed. Every draw on the other 47 blocks matched. Suppose the same blocks recur with different probabilities. Move a fraction of the probability toward the most difficult block.</p>
+<div class="fields risk">
+<div>
+<label class="range" for="mass">Probability available to move <output id="massValue" for="mass"></output></label>
+<input id="mass" type="range" min="0" max="500" step="1" value="400">
+<div class="ends"><span>0%</span><span>5%</span></div>
+<div id="riskPlot" aria-hidden="true">
+<div id="riskBand"></div><i></i>
+<div class="ends"><span>0%</span><span>5% guide</span><span>10%</span></div>
+</div>
+</div>
+<div id="riskCard" class="answer" aria-live="polite"><small>Worst localization risk · U16</small><b id="riskRange"></b><p id="riskText"></p></div>
+</div>
+<details><summary>Why the worst risk is an interval</summary>
+<p>The true chance of missing a credited location within each block is unknown. The colored span shows the smallest and largest worst-case chance compatible with a separate 95% simultaneous confidence region. We allow any block weights within the selected total variation distance of equal weights. The injection-time distribution inside a block stays fixed.</p>
+<p>This analysis followed the registered test. The 5% line is a guide to localization on U16. It cannot be used to reject an orbit. <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/dips/nights/weights.md">See the exact bounds and attaining examples</a>.</p></details>
+</section>
+<section id="shutter" aria-labelledby="shutterTitle">
+<h2 id="shutterTitle">Can the light return between two dips?</h2>
+<p>Now switch to two known 40 Hz Hubble noise blocks. We added a primary and a satellite dip. The gap is the time between the two centers minus both geometric half-durations. A negative gap means overlap, including the case where one dip hides completely inside the other.</p>
+<div class="fields three">
+<label>Signal model<select id="profile"><option value="optical">Diffracted moon</option><option value="geometric">Geometric union</option></select></label>
+<label>Light affected<select id="light"><option value="0">Full light</option><option value="1">Half light</option></select></label>
+<label>Moon passes<select id="order"><option value="0">Before primary</option><option value="1">After primary</option></select></label>
+</div>
+<div class="gapHeader"><label for="gap">Signed gap</label><output id="gapValue" for="gap"></output></div>
+<input type="range" id="gap" min="0" max="10" step="1" value="6" aria-describedby="gapHint">
+<div class="ends" id="gapHint"><span>−300 ms</span><span>11 tested spacings</span><span>4 s</span></div>
+<div id="separation" aria-live="polite">
+<div id="detectorBars"></div>
+<div class="answer"><small>Lower limit on credit</small><b id="gapScore"></b><p id="gapText"></p></div>
+</div>
+<p class="fine" id="compare"></p>
+<p class="fine" id="portNotice" hidden>In the first run 957 draws matched both centers. Another build of the optical profile gave 956. Both earned zero credit.</p>
+<p class="fine">Flag any quiet sample between candidates for review. Here “quiet” means a normalized value at least as high as the median minus 0.10. We can check a whole exposure against the true gap only because the times were injected.</p>
+<details><summary>What earns credit in this test?</summary>
+<p>All 2,048 primary-only controls produced two boxes. None showed a quiet sample between the boxes. The separate bars count different conditions, each out of 1,024 placements. To earn credit, both centers must match. A quiet exposure between the fitted boxes must also lie entirely in the true gap. A two-center match on the paired primary-only control cancels credit.</p>
+<p>The optical diagnostic clips a diffracted satellite signal at a geometric primary. The geometric model integrates the union. The lower limit is one of 90 simultaneous one-sided bounds. Reusing two blocks gives no evidence about another camera. <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/gaps/">Inspect the full protocol</a>.</p></details>
+</section>
+<footer><a href="https://github.com/nazeeh111/Second-Shadow/blob/main/dips/brief/timing.pdf">Read the methods note</a><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/brief/">LaTeX source and checks</a><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/nights/">Ground results</a><a href="index.html">Back to the field guide</a></footer>
+</main>
+</body></html>

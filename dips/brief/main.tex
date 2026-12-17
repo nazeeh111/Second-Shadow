@@ -1,0 +1,260 @@
+% Single-file source. Authors should add their names and affiliations before submission.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=0.93in,top=0.87in,bottom=0.96in,footskip=28pt]{geometry}
+\usepackage{amsmath,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When an occultation search finds the wrong dip},pdfauthor={}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2.6pt}
+\raggedbottom
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\refcode}[3]{\href{https://github.com/nazeeh111/Second-Shadow/tree/#1/#2}{#3}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When an occultation search finds the wrong dip\par}
+\end{center}
+\begin{abstract}
+A strong feature can displace a short satellite dip in a search over an entire recording.
+We injected 49,152 single dips into six ground recordings selected before photometry.
+Every trace triggered an alarm. The strongest candidate missed the injected time in
+980 trials. Retaining a second candidate recovered 432, all on one recording. On
+another, every miss occurred in one of 48 blocks. We derive sharp bounds for
+reweighting these blocks within a confidence region. In a separate two-body test,
+all 2,048 primary-only controls produced two fitted boxes. None showed a quiet
+sample between them. These experiments measure a search procedure on archived
+noise. They cannot establish satellite absence at a future event.
+\end{abstract}
+
+\section{An alarm and a location}
+\noindent
+For ten observations of nine Uranus occultations \cite{ctio,palomar}, we published
+a selection of eleven global tables before examining brightness. Of 434 disjoint complete blocks, 87 survived a timing and
+geometry screen. Each spans at least 241\,s between midpoints. We required single
+samples, zero flags, valid times, sky-plane radius above 30,000\,km and ring radius
+above 55,000\,km. The step limit was 25\,ms. The largest retained step was
+20\,ms. We kept every control
+alarm. The six eligible records were new to this experiment. We knew earlier
+results on other dates.
+
+Each optical injection used a disk of diameter 4.30\,km passing
+1\,km from the line of sight
+at 14.5\,km\,s$^{-1}$. For each record we drew 4,096 uniform block choices with
+replacement and a uniform integer microsecond in $[3,238)$\,s per choice. We shared the draw between
+light fractions $q=1$ and $1/2$. A separate process received only relative times and
+flux. The second search used the original thresholds, disjoint support and at least
+300\,ms separation of centers. A match requires an absolute timing error of at most
+100\,ms. Table~\ref{tab:ground} separates the raw outcomes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Record & Blocks & Controls & First & Second only & Neither\\
+\midrule
+U12   & 1  & 0/0 & 4096/4096 & 0/0     & 0/0\\
+U16   & 48 & 2/2 & 4009/4009 & 0/0     & 87/87\\
+U23   & 25 & 9/6 & 3838/3548 & 254/178 & 4/370\\
+U25   & 7  & 0/0 & 4096/4096 & 0/0     & 0/0\\
+U103  & 1  & 0/0 & 4096/4096 & 0/0     & 0/0\\
+U9539 & 5  & 3/2 & 4096/4096 & 0/0     & 0/0\\
+\bottomrule
+\end{tabular}
+
+\parbox{0.93\linewidth}{\small\refstepcounter{table}\label{tab:ground}%
+\textbf{Table \thetable.} Control entries count blocks with a first/second alarm.
+The last three columns give full/half-light counts, each out of 4,096. U25 is
+the Palomar record. A control coincidence vetoed two U9539 matches per fraction.}
+\end{center}
+\noindent
+Keeping two candidates increased the number of features to review on the unmodified traces from 14 to 24. With half light
+on U23, the simultaneous lower bound on credited localization rose from 84.8745\%
+to 89.4764\%. A silent trace remained silent by construction. No field decision
+was made on any of these data.
+
+\newpage
+\section{What if a troublesome interval occurs more often?}
+\noindent
+On Palomar U16, all 87 placements on block 58 missed at both light fractions.
+The other 47 blocks had no misses. This concentration motivated a separate
+analysis after the registered test. Fix the center distribution within each
+block. Let $p_i$ be the probability of no credited match in block $i$.
+For $n$ blocks, define the worst risk under a change of block probabilities by
+\begin{equation}
+ W(t;p)=\max\left\{\sum_i w_i p_i : w_i\ge0,\quad \sum_i w_i=1,\quad
+             \tfrac12\sum_i |w_i-1/n|\le t\right\}.
+\end{equation}
+An exchange of mass from a lower cost to a higher cost cannot decrease the sum.
+Thus a maximizing allocation moves at most $t$ mass from the lowest costs in
+order to a largest one.
+
+We constructed a separate simultaneous region for each block and each pooled
+record at both light fractions. For all $2(87+6)\times2=372$ tails combined,
+we allocated $0.05/372$ to each exact binomial endpoint \cite{cp}.
+The pooled trial law is marginal over uniform block choices. Each block limit
+conditions on its allocation count. Its unconditional error is bounded too, so
+the union bound requires no independence across endpoints. We rounded outward
+to parts per million. The region has $L_i\le p_i\le U_i$ and
+$a\le n^{-1}\sum p_i\le b$.
+
+\paragraph{Sharp bounds within this region.}
+For either U16 fraction, $a=0.013972$, $b=0.030695$, $L_{58}=0.902607$ and
+all other lower endpoints are zero. Over the rounded region, for $0\le t\le0.05$,
+\begin{equation}
+ \min_p W(t;p)=0.902607(1/48+t),\qquad
+ \max_p W(t;p)=0.030695+t .
+\end{equation}
+The vector $p=L$ satisfies the pooled constraints and attains the lower envelope.
+No reweighting increases the mean by more than $t$ for costs in $[0,1]$. For equality
+set $p_{58}=1$ and distribute the remaining sum $48b-1$ within the other upper
+bounds. The published witness leaves at least three zero entries. They supply
+$3/48>0.05$ mass to transfer to block 58.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mass moved (\%) & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Minimum worst risk (\%) & 1.880 & 2.783 & 3.685 & 4.588 & 5.490 & 6.393\\
+Maximum worst risk (\%) & 3.070 & 4.070 & 5.070 & 6.070 & 7.070 & 8.070\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For an illustrative 5\% localization criterion, the upper envelope stays within
+the limit through $t=3861/200000$. The lower envelope exceeds the limit above
+$t=166377/4813904$. In other words, moving at most 1.9305 percentage points of
+probability keeps the worst case within the guide. If more than 3.4562 percentage
+points can be moved, every compatible worst case exceeds it. This concerns the
+48 blocks at U16. The data do not tell us what distribution a future telescope will encounter.
+
+\newpage
+\section{Can a return to baseline separate two events?}
+\noindent
+A different experiment used two known 241\,s blocks from one Hubble Fine
+Guidance Sensor engineering record \cite{hst}. We added a central chord of a
+primary of diameter 39.4\,km and a satellite of diameter 4.30\,km at 1\,km
+impact. They obscure the same component at 14.5\,km\,s$^{-1}$. Their geometric
+half-durations are $h_p=1{,}358{,}621$ and $h_m=131{,}261$ in $\mu$s.
+For center times $t_p,t_m$, define the signed gap
+$g=|t_m-t_p|-h_p-h_m$. It is negative even for complete nesting.
+We used both time orders.
+
+For contiguous shutters of length $T=25{,}000\,\mu$s, let $C$ be the event that a
+whole exposure fits. Its start must lie between the first exit and the next entry
+minus $T$. A uniform integer phase modulo $T$ therefore gives
+\begin{equation}
+ \Pr(C)=
+ \min\{1,\max\{0,(g-T+1)/T\}\}.
+\end{equation}
+For continuous phase omit the $+1$. Enumerating all 25,000 residues in both
+time orders reproduced the integer result. The ceiling concerns this particular
+test. It need not limit other uses of the waveform.
+
+We paired 1,024 block and center draws across 11 separations, two time orders,
+two light fractions and two signal models. We integrated the geometric union
+once. The alternative keeps the primary geometric and adds a diffracted satellite
+deficit only outside the primary. It omits coherent two-body propagation.
+We required both fitted centers to match within 100\,ms, a sample between the
+fits no more than 0.10 below the median whose entire exposure lies in the true
+gap, and no corresponding two-center match on the primary-only control.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$g$ (ms) & Complete exposure & Both centers & Credited & Lowest limit (\%)\\
+\midrule
+$-300$ & 0 & 2--13 & 0 & 0\\
+$-100$ & 0 & 503--655 & 0 & 0\\
+0 & 0 & 442--885 & 0 & 0\\
+12.5 & 0 & 822--996 & 0 & 0\\
+25 & 0 & 951--991 & 0 & 0\\
+37.5 & 486--499 & 979--1019 & 163--236 & 12.3983\\
+50 & 1024 & 1022--1024 & 680--744 & 61.4375\\
+100 & 1024 & 1024 & 932--983 & 87.7503\\
+250 & 1024 & 989--1024 & 989--1024 & 94.3229\\
+1000, 4000 & 1024 & 1024 & 1024 & 99.2706\\
+\bottomrule
+\end{tabular}
+
+\parbox{0.94\linewidth}{\small\refstepcounter{table}\label{tab:gap}%
+\textbf{Table \thetable.} Ranges over the eight settings at each gap. Counts
+are out of 1,024. The last column is the smallest simultaneous lower bound.
+At 25\,ms one integer residue admits a clear frame. Neither order sampled it.}
+\end{center}
+\noindent
+All 2,048 primary-only controls returned two boxes, none with a quiet sample
+between them. The nested geometric injections reproduced the control signals.
+At 50\,ms every phase admits a full exposure, yet only 680--744 draws earned
+credit. No control veto removed credit. This test needs the true contact times.
+
+Rebuilding the optical profile changed the fitted positions on 38 traces.
+One joint count at 25\,ms fell from 957 to 956. The credit counts and
+confidence limits stayed the same throughout. Table~\ref{tab:gap} uses the
+first run.
+
+\newpage
+\section{What observers can infer}
+\noindent
+The search scans nine box durations from 0.08 to 2.6\,s. At least two samples
+must enter a box. For $k$ samples, the deficit sum relative to the full-window
+median must exceed both $0.18k$ and $6\hat\sigma\sqrt{k}$, where
+$\hat\sigma$ is 1.4826 times the median absolute deviation with a $10^{-5}$
+floor. Rank by deficit sum divided by $\hat\sigma\sqrt{k}$. Correlated fluctuations preclude a Gaussian false-alarm interpretation.
+
+We subtracted $q(1-10^{-0.52})$ times the exposure-averaged deficit from the
+normalized measurements. The satellite model uses a disk of radius 2.15\,km at
+2.2023\,au, a projected stellar radius of 0.05\,km and a mean of 550 and 700\,nm
+profiles \cite{nihei,sora}. The real ground records are at 2,200\,nm. Centered
+rectangular shutters use the nominal interval. We did not retune noise or
+simulate changing photon statistics. Only the signal reader was blinded.
+The archived series are public. The ground and spacecraft experiments have
+different populations, primary signals and scoring rules.
+
+For the registered ground study we applied 60 one-sided limits, five per
+record and fraction. We used 90 in the two-body experiment, 88 for recovery and
+two for the absence of a quiet gap on primary-only controls. Each family uses
+a separate 5\% error budget. For $k>0$ successes in $N$ draws and $m$ tails, the
+unrounded lower endpoint solves
+\begin{equation}
+ \sum_{j=k}^N {N\choose j}p^j(1-p)^{N-j}=0.05/m .
+\end{equation}
+No ground injection was silent. The upper limit for silence is 0.1730\% per
+cell under this placement law. Mistaking every failed localization for a null
+would instead reject 548 injected traces even with two candidates. Each of those
+traces contained an alarm elsewhere. Its origin must be investigated. A cloud,
+ambiguous event or missing recording supplies no negative evidence. No field
+exclusion was attempted.
+
+\paragraph{Reproduction.}
+The \refcode{abca19afd78f58511404dcba1b143ada0caec66a}{dips/nights}{ground registration},
+\refcode{59b9e6b747b6336681d4197c14dcffc0bf9aed6f}{dips/nights}{derived centers},
+\refcode{6e10628f0c345b3c1551ccf5ec0804b82f1c829e}{dips/nights}{weight witnesses}
+and \refcode{c435922b0c993a4dd3b950e85bcb1bc8e9a51f7d}{dips/gaps}{two-body protocol}
+are versioned separately. The two source replays checked 855 and 4,866 cases
+against the original reader, respectively. Independent arithmetic checks used
+all disclosed responses.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{ctio} R.~G. French, C.~A. McGhee-French and M.~K. Gordon (2020),
+NASA PDS, Uranus occultations, CTIO 400\,cm, v1.0. U11 \doi{10.17189/1518768},
+U12 \doi{10.17189/1518633}, U23 \doi{10.17189/1518610}, U25 \doi{10.17189/1518640},
+U36 \doi{10.17189/1519116}, U9539 \doi{10.17189/1518642}.
+\bibitem{palomar} R.~G. French, C.~A. McGhee-French and M.~K. Gordon (2020),
+NASA PDS, Uranus occultations, Palomar 508\,cm, v1.0. U16 \doi{10.17189/1518643},
+U25 \doi{10.17189/1518635}, U103 \doi{10.17189/1518627}, U138 \doi{10.17189/1518634}.
+\bibitem{cp} C.~J. Clopper and E.~S. Pearson (1934), \emph{Biometrika}
+\textbf{26}, 404--413. \doi{10.1093/biomet/26.4.404}.
+\bibitem{hst} NASA, \href{https://science.data.nasa.gov/fits/sample-files}{HST FGS sample},
+F64Y0106M. STScI, \href{https://hst-docs.stsci.edu/fgsdhb/chapter-2-fgs-data-products/2-1-engineering-telemetry-data}{FGS Data Handbook, Sec.~2.1}, engineering telemetry.
+\bibitem{nihei} T.~C. Nihei et al. (2007), \emph{AJ} \textbf{134},
+1596--1612. \doi{10.1086/521396}.
+\bibitem{sora} A.~R. Gomes-J\'unior et al. (2022), \emph{MNRAS}
+\textbf{511}, 1167--1181. \doi{10.1093/mnras/stac032}.
+\end{thebibliography}
+\endgroup
+\end{document}
