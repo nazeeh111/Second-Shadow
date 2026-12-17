@@ -23,7 +23,22 @@ class Origin(unittest.TestCase):
         self.assertEqual(
             L.names(a + "\n" + b, site), {key: {"tab": "a" * 32, "xml": "b" * 32}}
         )
+        mirror = (
+            a
+            + "\n"
+            + b
+            + "\n"
+            + b.replace("data/global/", "browse/global/").replace("b" * 32, "d" * 32)
+        )
+        self.assertEqual(
+            L.names(mirror, site), {key: {"tab": "a" * 32, "xml": "b" * 32}}
+        )
         for forged in (
+            b + "\n" + a.replace("data/global/", "browse/global/"),
+            mirror + "\n" + b,
+            a.replace("data/global/", "uranus_occ_u12_ctio_400cm/data/global/")
+            + "\n"
+            + b,
             a,
             b,
             a + "\n" + a + "\n" + b,

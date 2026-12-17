@@ -111,20 +111,40 @@ def get(key, kind, pin, fetch, length=None, *, base=NASA):
 def names(text, site):
     need(site in SITE, "unknown observation")
     out = {}
+    groups = {}
     for line in text.splitlines():
         s = line.strip()
         if "counts-v-time_occult" not in s or not s.endswith((".tab", ".xml")):
             continue
-        key, kind = s.split("/")[-1].rsplit(".", 1)
-        if "/global/" not in s:
+        # File stems can recur in the browse and data collections. Only a
+        # table or detached label immediately inside data/global is a product.
+        fields = s.split(maxsplit=1)
+        need(len(fields) == 2, "checksum line")
+        parts = fields[1].lstrip("*").split("/")
+        if len(parts) < 3 or parts[-2] != "global":
             continue
+        if re.fullmatch("[A-Za-z0-9_.-]{1,40}", parts[-3]):
+            groups[parts[-3]] = groups.get(parts[-3], 0) + 1
+        if parts[-3] != "data":
+            continue
+        need(
+            ".." not in parts
+            and all(
+                not p.startswith("uranus_occ_") or p == "uranus_occ_" + site
+                for p in parts[:-3]
+            ),
+            "unexpected bundle path",
+        )
+        key, kind = parts[-1].rsplit(".", 1)
         match = KEY.fullmatch(key)
         need(match and match[1] == site, "unrecognized global table " + key)
         checksum = s.split()[0].lower()
         need(re.fullmatch("[0-9a-f]{32}", checksum), "PDS checksum spelling")
         files = out.setdefault(key, {})
-        need(kind not in files, "duplicate product")
+        need(kind not in files, "duplicate data/global product " + key + "." + kind)
         files[kind] = checksum
+    if groups:
+        print("CENSUS-FOLDERS", site, sorted(groups.items()), flush=True)
     need(
         out and all(set(k) == {"tab", "xml"} for k in out.values()),
         "incomplete manifest for " + site,

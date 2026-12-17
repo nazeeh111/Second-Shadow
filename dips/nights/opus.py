@@ -40,7 +40,7 @@ def select(meta):
         for r in src.MIRRORS
         if any(r + suffix + "." + k in entries for k in ("tab", "xml"))
     ]
-    if len(roots) != 1:
+    if len(roots) != 1 and len(entries) > 1:
         sample = [
             x
             for x in entries
@@ -57,7 +57,9 @@ def select(meta):
             [x for x in sample if "counts-v-time_occult" in x][:1],
             flush=True,
         )
-        raise ValueError("OPUS response did not establish one approved product root")
+    src.need(
+        len(roots) == 1, "OPUS response did not establish one approved product root"
+    )
     return roots[0]
 
 
