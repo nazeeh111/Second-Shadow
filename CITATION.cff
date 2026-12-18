@@ -3,10 +3,23 @@ message: "Cite Second Shadow and the source observations listed in DATA.md."
 title: "Second Shadow"
 type: software
 authors:
-  - name: "nazeeh111"
-repository-code: "https://github.com/nazeeh111/second-shadow"
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Second-Shadow"
 abstract: "A reproducible test of whether a null stellar occultation can exclude a declared asteroid moon family, with a case study of (396) Aeolia."
 keywords:
   - stellar occultations
   - binary asteroids
   - experimental design
+preferred-citation:
+  type: article
+  title: "Can a single occultation rule out a satellite of (396) Aeolia?"
+  authors:
+    - family-names: "Abdul-Hadi"
+      given-names: "Nazeeh"
+      orcid: "https://orcid.org/0009-0002-8713-2577"
+  doi: "10.5281/zenodo.25340979"
+  year: 2026
+  publisher:
+    name: "Zenodo"
