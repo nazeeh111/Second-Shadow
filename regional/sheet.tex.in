@@ -1,0 +1,75 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.76in,right=0.76in,top=0.57in,bottom=0.63in]{geometry}
+\usepackage{booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aeolia US timing supplement, 21 December 2026 UTC},pdfauthor={}}
+\definecolor{sea}{HTML}{005D5C}
+\definecolor{ink}{HTML}{102F3D}
+\definecolor{warn}{HTML}{893311}
+\definecolor{pale}{HTML}{EBF4F2}
+\definecolor{muted}{HTML}{507078}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\head}[1]{\par\vspace{3pt}\textcolor{sea}{\large\bfseries #1}\par}
+\newcommand{\blank}[1]{\textcolor{muted}{\rule{#1}{0.4pt}}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{sea}{\underline{#2}}}}
+\begin{document}
+\color{ink}\raggedright
+{\small\bfseries\color{sea}EASTERN US \quad / \quad CLOCK CHECK\hfill 21 DECEMBER 2026 UTC}\par
+\vspace{-5pt}\textcolor{sea}{\rule{\linewidth}{1pt}}\par
+{\LARGE\bfseries (396) Aeolia \enspace / \enspace Timing supplement}\par
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{
+\large\bfseries 00:41:30--00:46:45 UTC \hfill Mon 21 Dec\par
+\normalsize 7:41:30--7:46:45 pm EST \hfill Sun 20 Dec
+}}\endgroup\par
+For $33^\circ$--$40^\circ$ N, $75^\circ$--$85^\circ$ W, ellipsoid heights $-100$ to $2{,}100$ m.
+Check the latest local timing first. Rehearse by 00:21 UTC. Save extra frames at both ends.
+\par{\bfseries\color{warn}Low altitude. No deployment recommended.} The target stays within
+$15^\circ$--$27^\circ$ in this model. All points fail the $30^\circ$ screen. No US site or backup is approved.
+A null cannot exclude the declared moon family.
+\head{Where to look}
+\textbf{Gaia DR3 3378935816413954176} \hfill $G=13.8$\quad nominal drop 1.3 mag\par
+ICRF\enspace $06^{\rm h}\,39^{\rm m}\,06.4170^{\rm s}$\quad $+21^\circ\,31'\,03.839''$.
+Verify with a fresh image. Check both the flagged close candidate and the separate optical neighbour.
+\par\vspace{1pt}
+\begin{minipage}[t]{0.50\linewidth}\raggedright
+\textbf{Local crossing in this box}\par
+00:43:44--00:44:30 UTC in the printed model.
+The examples at right are reference points on a smooth Earth.
+They locate no moon. The geocentric time of 00:38:16.2 and the German observing times are too early here.\par
+\textbf{Check again before observing.}
+Use \link{https://gaiamoons.imcce.fr/occ.php?p=111926}{GaiaMoons 111926} and
+\link{https://cloud.occultwatcher.net/event/2180-396-360683-401375-U032202}{Occult Watcher}.
+Recalculate after a move or prediction change.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\centering\small
+\textbf{Illustrative reference crossings}\par
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+West & North & UTC & Star floor\\
+\midrule
+%%ROWS%%
+\bottomrule
+\end{tabular}\par
+\footnotesize Star floor covers the 241 s around each reference time. These are not observing sites.
+\end{minipage}
+\head{Camera and return checks}
+Check tracking and the horizon. Aim for at least 40 Hz, 20--25 ms linear exposures, at least 90\% duty, S/N $\geq10$ per frame and UTC midpoints accurate to 5 ms. Allow margin above 40 Hz for variable timing errors. Verify latency before and after.\par
+For example, 24 ms spacing and 22.5 ms exposure pass the timing screen with
+at most 3 ms constant offset and 0.25 ms additional jitter per frame. Verify
+both bounds independently.\par
+Keep raw frames, calibration and comparison-star logs private. Seal timing and quality before opening target photometry. Flag every interruption and possible step for review. Clouded, missing or ambiguous observations supply no negative evidence.
+\head{Private log \hfill\small Do not use German station IDs}
+UTC start \blank{78pt}\quad stop \blank{78pt}\quad frames \blank{60pt}\quad rate \blank{51pt}\par
+Exposure \blank{44pt} ms\quad clock error \blank{36pt} ms\quad S/N \blank{40pt}\quad duty \blank{35pt}\%\par
+Clock source and calibration before / after \blank{200pt}\par
+Conditions, gaps and comparison stars \blank{207pt}\par
+\blank{\linewidth}\par
+Independent log holder and UTC \blank{235pt}\par
+\vfill
+{\footnotesize\color{sea}\link{https://github.com/nazeeh111/Second-Shadow/tree/main/regional}{Timing model and private log check}\hfill
+\link{https://occultations.org/observing/reporting-observations/}{IOTA reporting}\hfill Exploratory only\enspace / \enspace ABSTAIN}
+\end{document}

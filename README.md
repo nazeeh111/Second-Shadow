@@ -8,6 +8,10 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 [Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
+**Observing from the eastern United States** · The [US timing supplement](https://nazeeh111.github.io/Second-Shadow/us-east.html) covers 33°–40° N and 75°–85° W. The German recording interval would end too early. [Print the US page](docs/us-east.pdf) for the exploratory interval of 00:41:30–00:46:45 UTC on December 21, or 7:41:30–7:46:45 pm EST on December 20. The low target fails the 30° altitude screen. No US site is selected. [Reproduce the continuous clock bounds](regional/) and use the separate private timing check.
+
+The [December 19 check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763) found the expected chart identifiers and reproduced all eleven Horizons samples. It also confirmed the [version DOI](https://doi.org/10.5281/zenodo.25340979), title and year. Recheck the prediction and field before observing.
+
 [Check the December 17 ephemeris replay](track/). JPL Horizons supplied the same solution number as the frozen chart. Its formal uncertainty ellipse projects to a 1.44 km semi-width across the track. Changing the assumed star fit can matter more. No site or observing time has been revised.
 
 [Open the Aeolia observer map and UTC field sheet](https://nazeeh111.github.io/Second-Shadow/). The map shows simulated positions and backup transects. The sheet is printable and makes no network requests for map tiles.

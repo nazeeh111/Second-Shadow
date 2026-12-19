@@ -19,4 +19,5 @@ jobs:
         run: |
           python3 paper/check.py --inspect-pdf --texlive
           python3 -m dips.brief.publish --engine pdflatex --pdf
+          python3 -m regional.guide --engine pdflatex
           git diff --exit-code

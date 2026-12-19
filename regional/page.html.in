@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>(396) Aeolia · Eastern US timing supplement</title>
+<meta name="description" content="A 21 December 2026 UTC clock check for 33–40 degrees north and 75–85 degrees west. Low altitude. No sites selected.">
+<link rel="stylesheet" href="moving.css">
+<style>
+main{max-width:965px}
+h1{font-size:clamp(35px,5.1vw,50px)}
+h2{font-size:clamp(26px,4vw,31px)}
+nav{justify-content:flex-start;gap:9px 24px}
+nav a:last-child{margin-left:auto}
+header .intro{max-width:75ch}
+.aside{color:#803510;font-weight:bold}
+.clock{margin:21px 0 16px;background:#153949;color:white;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:19px 23px;border-left:5px solid #008472}
+.clock strong{font-size:clamp(20px,2.5vw,26px);font-weight:580;display:block;font-variant-numeric:tabular-nums}
+.clock span{color:#baebdb;font-size:14px}
+.region{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:32px;margin:24px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;color:#163946;letter-spacing:.1px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 3px;border-bottom:1px solid #c0cdc9}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:630;color:#34525c;white-space:nowrap}
+tr:first-child th{border-bottom:2px solid #548781}
+figure{margin:0}
+figcaption,.fine{font-size:14px;color:var(--muted)}
+.region svg{display:block;width:100%;height:auto}
+figcaption{margin-top:8px}
+aside{margin-bottom:25px}
+li{margin-bottom:10px}
+ol{padding-left:22px}
+details{margin-top:17px}
+code{overflow-wrap:anywhere}
+footer{font-size:14px}
+@media(max-width:740px){.region,.clock{grid-template-columns:1fr;gap:16px}nav a:last-child{margin-left:0}th,td{font-size:13px}.clock{padding:16px}}
+@media print{nav,footer{display:none}body{background:#fff;font-size:10pt}main{padding:0}.clock{border:1px solid;color:inherit}.clock span{color:inherit}.region{grid-template-columns:1fr .9fr}section,aside,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Regional supplement"><a href="index.html">← German packet</a><a href="recovery.html">Dip tests</a><a href="us-east.pdf">Print US sheet and log</a></nav>
+<header>
+<p class="overline">20 December EST · 21 December UTC · Timing supplement</p>
+<h1>(396) Aeolia in the eastern US</h1>
+<p class="intro">The German recording ends before this region’s nominal crossing. For an exploratory recording, first confirm the latest prediction for your own site. This interval uses the frozen chart and includes extra time at both ends.</p>
+<div class="clock">
+<div><span>Monday, December 21 · UTC</span><strong>00:41:30 – 00:46:45</strong></div>
+<div><span>Sunday, December 20 · EST</span><strong>7:41:30 – 7:46:45 pm</strong></div>
+</div>
+<p><b>Applies only within 33°–40° N, 75°–85° W</b> and −100 to 2,100 m ellipsoidal height. Allow 315 seconds plus recording margins. Rehearse by 00:21 UTC. Check that the current local timing fits before using this interval.</p>
+<aside><b>Low altitude · ABSTAIN</b> The star stays between 15° and 27° in the geometric calculation. The whole box fails the 30° screening rule. No US site or backup is selected. A clean recording cannot rule out the declared moon family. No travel is recommended.</aside>
+</header>
+<section aria-labelledby="crossing">
+<h2 id="crossing">One shadow, different local times</h2>
+<p>Nominal along-track times span <b>00:43:44–00:44:30 UTC</b> across the box, including points far off the path. The line below follows the system reference on a smooth Earth. It gives neither a moon position nor a prediction that an observer will see a dip.</p>
+<div class="region">
+<figure>
+%%CHART%%
+<figcaption>North up. Points mark sea-level intersections at whole degrees of longitude. The coordinates are illustrative and do not identify observing sites. No terrain or weather is modeled.</figcaption>
+</figure>
+<div>
+<table aria-label="Illustrative system reference intersections">
+<thead><tr><th scope="col">West</th><th scope="col">North</th><th scope="col">UTC</th><th scope="col">Star ≥</th></tr></thead>
+<tbody>
+%%DATA%%
+</tbody>
+</table>
+<p class="fine" style="margin-top:10px">Times rounded to the nearest second. The last column is a lower bound for each reference point over its own 241-second interval, rounded down.</p>
+</div>
+</div>
+<p>The geocentric reference is 00:38:16.2 UTC. The <a href="https://iotaoccultations.groups.io/g/main/topic/trans_atlantic_gaiamoons/122822051">IOTA discussion</a> gives roughly 00:44 UTC for parts of North Carolina and Virginia. Check the asteroid number <b>396</b> and star ID, since the thread title transposes two digits.</p>
+</section>
+<section aria-labelledby="check">
+<h2 id="check">Before you record</h2>
+<ol>
+<li><b>Confirm timing and identity.</b> Compare <a href="https://gaiamoons.imcce.fr/occ.php?p=111926">GaiaMoons 111926</a> with the <a href="https://cloud.occultwatcher.net/event/2180-396-360683-401375-U032202">Occult Watcher Cloud event</a> for your location. Recalculate after a move or a prediction change. The early German window and German station IDs do not apply.</li>
+<li><b>Check Gaia DR3 3378935816413954176, G 13.8.</b> The printed ICRF direction is 06h 39m 06.4170s, +21° 31′ 03.839″. Use a fresh image and stable comparison stars. Inspect the flagged close candidate and the distinct optical neighbour. Preserve steps and aperture-dependent changes.</li>
+<li><b>Test the actual field.</b> Aim for tracked, linear video with at least 40 Hz, 20–25 ms integrations, at least 90% duty, S/N ≥10 per frame on combined light and a verified UTC midpoint error ≤5 ms. A nominal 40 Hz leaves no allowance for variable timing error. Check the horizon, focus, extinction, signal and clock at the event altitude.</li>
+<li><b>Preserve every interval.</b> Save original frames, counters, bias and jitter checks, comparison-star photometry and conditions. Flag clouds, dropped frames, saturation and unknown clock intervals. Arrange an independent time-log commitment before opening the target signal.</li>
+</ol>
+<details><summary>Private timing check and reporting</summary>
+<p>Use one file per camera with the <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/regional">regional instructions</a>. Use the anonymous label <code>LOCAL</code>. Run <code>python3 -m regional.clip private/us.csv</code> in the offline checkout. The output cannot become a German return. It supplies no field credit.</p>
+<p>Coordinate separately with the <a href="https://occultations.org/observing/reporting-observations/">IOTA reporting team</a>. Keep observer details and precise locations private. Seek independent review of any candidate, ambiguity or possible double step. A clouded or missing observation supplies no negative evidence.</p></details>
+</section>
+<footer><a href="us-east.pdf">Print a field copy</a><a href="https://github.com/nazeeh111/Second-Shadow/tree/main/regional">Derivation and checks</a><a href="aeolia.pdf">Exclusion proof</a></footer>
+</main>
+</body>
+</html>

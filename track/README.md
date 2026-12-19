@@ -4,6 +4,18 @@
 
 [Plan before acquisition](plan.md) · [Geocentric request](https://github.com/nazeeh111/Second-Shadow/actions/runs/49966877499) · [Numerical samples](horizons.json) · [Full comparison](comparison.json) · [Frozen chart inputs](../event.json)
 
+## December 19 follow-up
+
+The [single public request and independent metadata checks](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763) ran against [this revision](https://github.com/nazeeh111/Second-Shadow/commit/1e42dc9b9f2f762a30adc83c585b437e883b0c56). A local request was blocked before reaching Horizons. The subsequent public workflow read only geocentric and public metadata. It compared the complete timestamp and decimal strings in every retained row.
+
+| Service | UTC on December 19 | Result | Raw SHA-256 |
+|---|---|---|---|
+| [Horizons](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763/job/155834866592) | 15:23:29 | JPL79, DE441, eleven timestamps and all 110 numerical entries matched | `b8bcd8ec34f51aafb7965efd873f4a15a2d93aad1a374fce91a93fd164934e09` |
+| [DataCite](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763/job/155834866789) | 15:23:32 | Version DOI, article title and year matched | `c99f110acbaa2bce49814a162d9dc8656a18a8ba99ca52b0ecf6c257d8056474` |
+| [GaiaMoons](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763/job/155834866772) | 15:23:37 | Selected printed fields present, no recognized update warning | `14829d1647dc44ebf5e2649616a42902068932de20d33459182b06c4546e7764` |
+
+The [checker](freshness.py) checks presence of text on the prediction page. It cannot detect every change to a chart or certify the absence of a more recent event. Neither the original [German forecast](../forecast.json) nor the [US timing supplement](../regional/) has operational clearance. Recheck each site's own prediction before observing.
+
 ## Conditional comparisons with the chart
 
 Use the printed closest approach of 1.906″ at 2.2023 au, or 3,044.386 km in the chart calculation, and 00:38:16.2 UTC on December 21. Negative distance differences mean a smaller geocentric impact parameter. Negative time differences mean earlier. No entry gives a local correction. The regional positions are linear tangent-plane extrapolations of the [available catalog fits](../field/README.md). They omit parallax and possible orbital motion. Their shared observations rule out treating them as independent estimates.

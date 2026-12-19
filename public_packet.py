@@ -43,6 +43,8 @@ def public_files():
     body = f"""
 <nav aria-label="Observing packet">
 <a href="field-sheet.pdf">Print map and run log</a>
+<a href="us-east.html">Eastern US times</a>
+<a href="recovery.html">Test dip recovery</a>
 <a href="{PROJECT}/tree/{SNAPSHOT}/field">Check the star</a>
 <a href="{PROJECT}/archive/refs/heads/{SNAPSHOT}.zip">Download offline packet</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>
@@ -56,6 +58,14 @@ def public_files():
 <a href="{PROJECT}">Code and evidence</a>
 </nav>"""
     field = field.replace("</header>", "</header>" + body)
+    note = (
+        '<p id="regional-clock"><b>Eastern US observers</b> · The German interval ends '
+        'before the nominal US crossing. See the separate <a href="us-east.html">US clock '
+        "sheet for Sunday evening, December 20 EST</a>. Low altitude, no US sites selected.</p>"
+    )
+    field = field.replace("</aside>", "</aside>" + note, 1)
+    if field.count('id="regional-clock"') != 1:
+        raise ValueError("regional caution missing")
     track = json.loads(read("track/comparison.json"))
     if (
         track["orbit"] != "JPL79"

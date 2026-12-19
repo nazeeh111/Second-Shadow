@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nazeeh111.github.io/Second-Shadow/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://nazeeh111.github.io/Second-Shadow/calendar.html</loc>
@@ -31,5 +31,13 @@
   <url>
     <loc>https://nazeeh111.github.io/Second-Shadow/aeolia.pdf</loc>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/Second-Shadow/us-east.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://nazeeh111.github.io/Second-Shadow/us-east.pdf</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

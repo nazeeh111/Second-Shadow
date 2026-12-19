@@ -1,0 +1,54 @@
+{
+  "approved_sites": 0,
+  "duration_s": 315,
+  "event": 396,
+  "model": "printed JPL79, rotating WGS84, linear impact plane, UTC for UT1",
+  "new_prediction": false,
+  "offset_enclosures_ms": [
+    [
+      -450000,
+      450000
+    ],
+    [
+      327928,
+      374162
+    ],
+    [
+      328447,
+      372664
+    ],
+    [
+      328457,
+      372663
+    ]
+  ],
+  "outer_utc": [
+    "00:43:44",
+    "00:44:30"
+  ],
+  "passes_30_degree_screen": false,
+  "recording_utc": [
+    "2026-12-21T00:41:30+00:00",
+    "2026-12-21T00:46:45+00:00"
+  ],
+  "region": {
+    "height_m": [
+      -100,
+      2100
+    ],
+    "latitude_N": [
+      33,
+      40
+    ],
+    "longitude_E": [
+      -85,
+      -75
+    ]
+  },
+  "reserve_s_at_least": 14,
+  "star_altitude_bounds_deg": [
+    15,
+    27
+  ],
+  "status": "ABSTAIN"
+}
