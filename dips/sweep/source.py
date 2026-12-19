@@ -75,11 +75,14 @@ def public_row(site, row):
             "checksum or length",
         )
         ref = urlsplit(prior.single(p, group, "file_ref"))
-        need(
-            ref.hostname == "pds-rings.seti.org"
-            and ref.path.endswith("/uranus_occ_" + site + "/data/global/" + name),
-            "outside global time series",
-        )
+        normal = "/uranus_occ_" + site + "/data/global/" + name
+        if ref.hostname != "pds-rings.seti.org" or not ref.path.endswith(normal):
+            # Report the public archive locator only. It never supplies a URL to fetch.
+            locator = str(ref.hostname)
+            if ref.hostname in {"pds-rings.seti.org", "opus.pds-rings.seti.org"}:
+                locator += ref.path
+            ref_note = re.sub("[^a-zA-Z0-9._/-]", "?", locator)[:233]
+            raise ValueError("unexpected " + ext + " locator " + ref_note)
         info[ext] = {"md5": checksum, "bytes": length}
     need(len(keys) == 1, "stem mismatch")
     return keys.pop(), info
@@ -149,17 +152,21 @@ def expose(kind, record):
 def fail(site, e):
     tag = str(e) if type(e) is ValueError else type(e).__name__
     # Never copy provider HTML, response headers or network diagnostics.
-    tag = re.sub("[^a-zA-Z0-9.,_ -]", "?", tag)[:130]
+    tag = re.sub("[^a-zA-Z0-9.,_/ -]", "?", tag)[:290]
     print(f"::error title=Sweep data unavailable::{site} {tag}", flush=True)
 
 
 def registry(fetch):
     rows = {}
-    for site in design()["sites"]:
+    # Check the disputed reference before making unrelated requests.
+    first = "u144_caha_123cm"
+    for site in sorted(design()["sites"], key=lambda s: s != first):
         try:
             rows[site] = site_metadata(site, fetch)
         except (ValueError, OSError, KeyError, IndexError, TypeError) as e:
             fail(site, e)
+            if site == first:
+                break
     need(set(rows) == set(design()["sites"]), "partial selection")
     return {
         "archive": "NASA PDS",
