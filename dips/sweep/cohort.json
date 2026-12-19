@@ -1,0 +1,114 @@
+{
+  "approved": false,
+  "field": "ABSTAIN",
+  "masks": {
+    "a": "33b69a4fd8f1bf447bbee5bbb0a84f02b6e2653e21e77b01c1ba2a614a1494e8",
+    "b": "2f026df4a7535c90d8d2d2a0e94a7dce9c26f296be2b878a66b439d7121f92ef",
+    "c": "dafada55c2b14ea5539c8ae8c0ef3cca88d205d9cef3f4a38f4359d47bbb6778",
+    "d": "c2466bbd4ca539bfefafeb0348a5c2267db52f44e116ead5be9dc58fe51b57a1"
+  },
+  "photometry_used": false,
+  "summary": {
+    "all": {
+      "counts": {
+        "blocks": 911,
+        "fast": 72,
+        "fast_files": 15,
+        "fast_identifiers": 11,
+        "fast_observations": 14,
+        "fast_rows": 4808023,
+        "files": 46,
+        "identifiers": 23,
+        "observations": 32,
+        "rejected": 808,
+        "rows": 49953973,
+        "slow": 31,
+        "tail_rows": 1218643
+      },
+      "identifiers": [
+        "u102a",
+        "u102b",
+        "u103",
+        "u134",
+        "u137",
+        "u14",
+        "u144",
+        "u28",
+        "u36",
+        "u83",
+        "u84"
+      ],
+      "overlapping_fault_counts": {
+        "flag": 587,
+        "interval": 37,
+        "ring": 698,
+        "short": 46,
+        "sky": 173
+      }
+    },
+    "primary": {
+      "counts": {
+        "blocks": 475,
+        "fast": 29,
+        "fast_files": 8,
+        "fast_identifiers": 8,
+        "fast_observations": 8,
+        "fast_rows": 2934205,
+        "files": 22,
+        "identifiers": 16,
+        "observations": 17,
+        "rejected": 423,
+        "rows": 29566898,
+        "slow": 23,
+        "tail_rows": 731228
+      },
+      "identifiers": [
+        "u102a",
+        "u102b",
+        "u134",
+        "u137",
+        "u144",
+        "u28",
+        "u83",
+        "u84"
+      ],
+      "overlapping_fault_counts": {
+        "flag": 344,
+        "interval": 18,
+        "ring": 342,
+        "short": 39,
+        "sky": 131
+      }
+    },
+    "repeat": {
+      "counts": {
+        "blocks": 436,
+        "fast": 43,
+        "fast_files": 7,
+        "fast_identifiers": 3,
+        "fast_observations": 6,
+        "fast_rows": 1873818,
+        "files": 24,
+        "identifiers": 7,
+        "observations": 15,
+        "rejected": 385,
+        "rows": 20387075,
+        "slow": 8,
+        "tail_rows": 487415
+      },
+      "identifiers": [
+        "u103",
+        "u14",
+        "u36"
+      ],
+      "overlapping_fault_counts": {
+        "flag": 243,
+        "interval": 19,
+        "ring": 356,
+        "short": 7,
+        "sky": 42
+      }
+    }
+  },
+  "timing_revision": "4aeb57ca0869f8178088a38e7fb2ce7f79e66911"
+}

@@ -1,0 +1,499 @@
+{
+  "field_credit": false,
+  "flux_parsed": false,
+  "frame": "e61723d93705069e3955595fede34e2c529f947ff477f3d84c2be09fe7a989c7",
+  "group": "b",
+  "labels": "26dbff17748abe2fe67393992ec461c9b9605c3dca4a5c9cd126206f1c93c4f6",
+  "plan": "a0ac9653b96fd985fd0f576c9a6ab660c44420b486cbc8f96f52589eb3c5e786",
+  "registry": "4c972013359cce4be12ae3acdb085f60bd0632ea876e2a964ebc644fa0f418f7",
+  "tables": {
+    "u102b_irtf_320cm_2200nm_counts-v-time_occult": {
+      "bins": {
+        "1": 648975
+      },
+      "block_rows": 24101,
+      "cadence_us": 10000,
+      "eligible": [
+        [
+          22,
+          10000,
+          10000,
+          241000000,
+          "fast"
+        ],
+        [
+          23,
+          10000,
+          10000,
+          241000000,
+          "fast"
+        ],
+        [
+          24,
+          10000,
+          10000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 21,
+        "ring": 19,
+        "sky": 11
+      },
+      "flags": {
+        "0": 273100,
+        "16": 209500,
+        "2": 6300,
+        "20": 3100,
+        "4": 4685,
+        "64": 152275,
+        "68": 15
+      },
+      "full": 26,
+      "max_us": 10000,
+      "min_us": 10000,
+      "missing_steps": 0,
+      "rows": 648975,
+      "tab_sha256": "cff40352015efea24af061b0b6714f0d378350310b2a342c98d303386b4bc433",
+      "tail": 22349
+    },
+    "u12_lco_250cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 221748
+      },
+      "block_rows": 48201,
+      "cadence_us": 5000,
+      "eligible": [],
+      "failures": {
+        "flag": 4,
+        "ring": 4
+      },
+      "flags": {
+        "0": 5783,
+        "2": 4800,
+        "64": 211165
+      },
+      "full": 4,
+      "max_us": 5000,
+      "min_us": 5000,
+      "missing_steps": 0,
+      "rows": 221748,
+      "tab_sha256": "7fb445b6e686cc9b6f29f6f33f98ff92de59b489ad441073b435293d6b28be72",
+      "tail": 28944
+    },
+    "u13_sso_390cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 10796
+      },
+      "block_rows": 2192,
+      "cadence_us": 110000,
+      "eligible": [],
+      "failures": {
+        "flag": 4,
+        "interval": 4,
+        "ring": 4,
+        "sky": 1
+      },
+      "flags": {
+        "0": 10442,
+        "2": 227,
+        "4": 127
+      },
+      "full": 4,
+      "max_us": 110000,
+      "min_us": 110000,
+      "missing_steps": 0,
+      "rows": 10796,
+      "tab_sha256": "45138b293930316bf0801cb25dab9b9068971329a110e70ef8ed4b54a60d922a",
+      "tail": 2028
+    },
+    "u14_eso_104cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 47988
+      },
+      "block_rows": 16068,
+      "cadence_us": 15000,
+      "eligible": [],
+      "failures": {
+        "flag": 2,
+        "ring": 2
+      },
+      "flags": {
+        "0": 45855,
+        "2": 1933,
+        "64": 200
+      },
+      "full": 2,
+      "max_us": 15000,
+      "min_us": 15000,
+      "missing_steps": 0,
+      "rows": 47988,
+      "tab_sha256": "e8678ffdd73cabe960e9053dfb93139017af1096b7dae81d5ec57afcaec8e995",
+      "tail": 15852
+    },
+    "u14_lco_250cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 171550
+      },
+      "block_rows": 12051,
+      "cadence_us": 20000,
+      "eligible": [
+        [
+          0,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ],
+        [
+          1,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 8,
+        "ring": 12,
+        "sky": 6
+      },
+      "flags": {
+        "0": 108950,
+        "16": 46700,
+        "2": 1300,
+        "64": 14600
+      },
+      "full": 14,
+      "max_us": 20000,
+      "min_us": 20000,
+      "missing_steps": 0,
+      "rows": 171550,
+      "tab_sha256": "0fc5ad72b48278744ce6a1ebc9f56c9f50f1892f06277ac13edd6ba437f678b2",
+      "tail": 2836
+    },
+    "u15_mso_190cm_2200nm_counts-v-time_occult": {
+      "bins": {
+        "1": 71990
+      },
+      "block_rows": 2419,
+      "cadence_us": 99700,
+      "eligible": [
+        [
+          1,
+          99700,
+          99800,
+          241079400,
+          "slow"
+        ],
+        [
+          2,
+          99700,
+          99800,
+          241079500,
+          "slow"
+        ],
+        [
+          3,
+          99700,
+          99800,
+          241079400,
+          "slow"
+        ],
+        [
+          4,
+          99700,
+          99800,
+          241079500,
+          "slow"
+        ]
+      ],
+      "failures": {
+        "flag": 19,
+        "ring": 21,
+        "sky": 11
+      },
+      "flags": {
+        "0": 41690,
+        "16": 19000,
+        "2": 780,
+        "4": 1320,
+        "64": 9160,
+        "72": 40
+      },
+      "full": 29,
+      "max_us": 99800,
+      "min_us": 99700,
+      "missing_steps": 0,
+      "rows": 71990,
+      "tab_sha256": "e4ccfc5bdd72ebbdcd0acb597734cb7bb36e3e7d534c1b5cf13ea0666de0c5e6",
+      "tail": 1839
+    },
+    "u25_mcdonald_270cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 132000
+      },
+      "block_rows": 48201,
+      "cadence_us": 5000,
+      "eligible": [],
+      "failures": {
+        "flag": 2,
+        "ring": 2
+      },
+      "flags": {
+        "0": 117200,
+        "2": 5800,
+        "4": 3600,
+        "64": 5400
+      },
+      "full": 2,
+      "max_us": 5000,
+      "min_us": 5000,
+      "missing_steps": 0,
+      "rows": 132000,
+      "tab_sha256": "07397024fed266be983c24108636090c0d81b89c5862f9493fa4265f8a48443b",
+      "tail": 35598
+    },
+    "u36_maunakea_380cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 1637678
+      },
+      "block_rows": 30126,
+      "cadence_us": 8000,
+      "eligible": [
+        [
+          31,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          35,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          37,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          38,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          39,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          40,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          41,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          42,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          43,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          46,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ],
+        [
+          49,
+          8000,
+          8000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 33,
+        "ring": 31
+      },
+      "flags": {
+        "0": 1509986,
+        "100": 5375,
+        "2": 10625,
+        "32": 3500,
+        "4": 15875,
+        "64": 54067,
+        "72": 19125,
+        "96": 19125
+      },
+      "full": 54,
+      "max_us": 8000,
+      "min_us": 8000,
+      "missing_steps": 0,
+      "rows": 1637678,
+      "tab_sha256": "983e2a0c7f43bfa7b596954a5f0a4816e6009655f9a17c8250c5f76d334284fc",
+      "tail": 10874
+    },
+    "u36_maunakea_380cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 1641010
+      },
+      "block_rows": 30126,
+      "cadence_us": 8000,
+      "eligible": [],
+      "failures": {
+        "flag": 34,
+        "ring": 54
+      },
+      "flags": {
+        "0": 1457260,
+        "2": 18744,
+        "32": 3500,
+        "4": 26875,
+        "64": 18490,
+        "66": 6,
+        "72": 62510,
+        "96": 53625
+      },
+      "full": 54,
+      "max_us": 8000,
+      "min_us": 8000,
+      "missing_steps": 0,
+      "rows": 1641010,
+      "tab_sha256": "b127e1203517784e46f3f8d8a7ab8aba0f3c9350cf30f6ab732d00af436abdfa",
+      "tail": 14206
+    },
+    "u5_lco_250cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 105568
+      },
+      "block_rows": 48201,
+      "cadence_us": 5000,
+      "eligible": [],
+      "failures": {
+        "flag": 2,
+        "ring": 2
+      },
+      "flags": {
+        "0": 2304,
+        "2": 3145,
+        "64": 100064,
+        "66": 55
+      },
+      "full": 2,
+      "max_us": 5000,
+      "min_us": 5000,
+      "missing_steps": 0,
+      "rows": 105568,
+      "tab_sha256": "94b3f2eb0f905b9d01299b261bd66cb12c76b84df501ac19d3a80f16620cdbb8",
+      "tail": 9166
+    },
+    "u83_irtf_320cm_2200nm_counts-v-time_occult": {
+      "bins": {
+        "1": 7800000
+      },
+      "block_rows": 241001,
+      "cadence_us": 1000,
+      "eligible": [
+        [
+          4,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ],
+        [
+          7,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ],
+        [
+          25,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ],
+        [
+          26,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ],
+        [
+          27,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ],
+        [
+          28,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ],
+        [
+          30,
+          1000,
+          1000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 21,
+        "ring": 16,
+        "sky": 3
+      },
+      "flags": {
+        "0": 7447000,
+        "2": 30000,
+        "4": 34000,
+        "64": 114000,
+        "66": 13000,
+        "68": 104000,
+        "72": 58000
+      },
+      "full": 32,
+      "max_us": 1000,
+      "min_us": 1000,
+      "missing_steps": 0,
+      "rows": 7800000,
+      "tab_sha256": "302bfc0f221207139286dbccccbaa4c35417fbc9a00449e5c4ff43afaae69458",
+      "tail": 87968
+    }
+  }
+}

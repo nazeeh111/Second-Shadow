@@ -1,0 +1,489 @@
+{
+  "field_credit": false,
+  "flux_parsed": false,
+  "frame": "e61723d93705069e3955595fede34e2c529f947ff477f3d84c2be09fe7a989c7",
+  "group": "a",
+  "labels": "26dbff17748abe2fe67393992ec461c9b9605c3dca4a5c9cd126206f1c93c4f6",
+  "plan": "a0ac9653b96fd985fd0f576c9a6ab660c44420b486cbc8f96f52589eb3c5e786",
+  "registry": "4c972013359cce4be12ae3acdb085f60bd0632ea876e2a964ebc644fa0f418f7",
+  "tables": {
+    "u1052_irtf_320cm_2200nm_counts-v-time_occult": {
+      "bins": {
+        "1": 144000
+      },
+      "block_rows": 4821,
+      "cadence_us": 50000,
+      "eligible": [
+        [
+          2,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          22,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          23,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          24,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          25,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          26,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          27,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ],
+        [
+          28,
+          50000,
+          50000,
+          241000000,
+          "slow"
+        ]
+      ],
+      "failures": {
+        "flag": 16,
+        "ring": 17
+      },
+      "flags": {
+        "0": 127382,
+        "2": 1260,
+        "4": 2480,
+        "64": 8218,
+        "68": 180,
+        "72": 4480
+      },
+      "full": 29,
+      "max_us": 50000,
+      "min_us": 50000,
+      "missing_steps": 0,
+      "rows": 144000,
+      "tab_sha256": "f4bd64aa2312af88f0810f4ae945a7015eeebe3113ec954258696bef8f7586ad",
+      "tail": 4191
+    },
+    "u12_lco_250cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 227430
+      },
+      "block_rows": 48201,
+      "cadence_us": 5000,
+      "eligible": [],
+      "failures": {
+        "flag": 4,
+        "ring": 4
+      },
+      "flags": {
+        "0": 7254,
+        "2": 6800,
+        "64": 213176,
+        "66": 200
+      },
+      "full": 4,
+      "max_us": 5000,
+      "min_us": 5000,
+      "missing_steps": 0,
+      "rows": 227430,
+      "tab_sha256": "e7f0b082460ba203cb52343f60dfc39cd6ddf41afc7f9f528ba2fd7e2f2392ee",
+      "tail": 34626
+    },
+    "u134_saao_188cm_2220nm_counts-v-time_occult": {
+      "bins": {
+        "1": 979315
+      },
+      "block_rows": 24101,
+      "cadence_us": 10000,
+      "eligible": [
+        [
+          5,
+          10000,
+          10100,
+          241123300,
+          "fast"
+        ],
+        [
+          8,
+          10000,
+          10100,
+          241123200,
+          "fast"
+        ],
+        [
+          9,
+          10000,
+          10100,
+          241123300,
+          "fast"
+        ],
+        [
+          11,
+          10000,
+          10100,
+          241123300,
+          "fast"
+        ],
+        [
+          12,
+          10000,
+          10100,
+          241123200,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 28,
+        "ring": 27,
+        "sky": 16
+      },
+      "flags": {
+        "0": 623097,
+        "16": 283255,
+        "2": 5298,
+        "4": 9495,
+        "64": 57269,
+        "68": 901
+      },
+      "full": 40,
+      "max_us": 10100,
+      "min_us": 10000,
+      "missing_steps": 0,
+      "rows": 979315,
+      "tab_sha256": "f941161161a4d279dc82a52ba465b11aab96a352a1814d4df401b912cfd9fd50",
+      "tail": 15275
+    },
+    "u144_caha_123cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 16229
+      },
+      "block_rows": 2208,
+      "cadence_us": 109200,
+      "eligible": [],
+      "failures": {
+        "flag": 6,
+        "interval": 7,
+        "ring": 7
+      },
+      "flags": {
+        "0": 15928,
+        "2": 292,
+        "64": 9
+      },
+      "full": 7,
+      "max_us": 109300,
+      "min_us": 109200,
+      "missing_steps": 0,
+      "rows": 16229,
+      "tab_sha256": "6f40f3d2e8929fcb9f1956d7be7d7de69abca54c4fc60febd401d7249dd741da",
+      "tail": 773
+    },
+    "u144_saao_188cm_2220nm_counts-v-time_occult": {
+      "bins": {
+        "1": 250000
+      },
+      "block_rows": 12051,
+      "cadence_us": 20000,
+      "eligible": [
+        [
+          1,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ],
+        [
+          3,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ],
+        [
+          4,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ],
+        [
+          6,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ],
+        [
+          7,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 7,
+        "ring": 12
+      },
+      "flags": {
+        "0": 246631,
+        "2": 1049,
+        "64": 2319,
+        "66": 1
+      },
+      "full": 20,
+      "max_us": 20000,
+      "min_us": 20000,
+      "missing_steps": 0,
+      "rows": 250000,
+      "tab_sha256": "30f17e4f5d0b66c8cc3dcef979829137b2c2a8bfe1f32a930423a58a294c7706",
+      "tail": 8980
+    },
+    "u14_ctio_150cm_2200nm_counts-v-time_occult": {
+      "bins": {
+        "1": 720000
+      },
+      "block_rows": 24101,
+      "cadence_us": 10000,
+      "eligible": [
+        [
+          0,
+          10000,
+          10000,
+          241000000,
+          "fast"
+        ],
+        [
+          1,
+          10000,
+          10000,
+          241000000,
+          "fast"
+        ],
+        [
+          26,
+          10000,
+          10000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 20,
+        "ring": 24,
+        "sky": 13
+      },
+      "flags": {
+        "0": 469800,
+        "16": 230800,
+        "2": 11000,
+        "4": 500,
+        "64": 7900
+      },
+      "full": 29,
+      "max_us": 10000,
+      "min_us": 10000,
+      "missing_steps": 0,
+      "rows": 720000,
+      "tab_sha256": "b32b13c9b14b0101c189eae8af4304d145b3ca1619871f6cd953f57c0e3ac64e",
+      "tail": 21071
+    },
+    "u14_eso_104cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 47988
+      },
+      "block_rows": 16068,
+      "cadence_us": 15000,
+      "eligible": [],
+      "failures": {
+        "flag": 2,
+        "ring": 2
+      },
+      "flags": {
+        "0": 43266,
+        "2": 1734,
+        "64": 2988
+      },
+      "full": 2,
+      "max_us": 15000,
+      "min_us": 15000,
+      "missing_steps": 0,
+      "rows": 47988,
+      "tab_sha256": "e93de379eeceb3642e22297229174f6e345397a8961ef661846d2b311aef22a2",
+      "tail": 15852
+    },
+    "u14_lco_250cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 180000
+      },
+      "block_rows": 12051,
+      "cadence_us": 20000,
+      "eligible": [
+        [
+          12,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ],
+        [
+          13,
+          20000,
+          20000,
+          241000000,
+          "fast"
+        ]
+      ],
+      "failures": {
+        "flag": 8,
+        "ring": 12,
+        "sky": 6
+      },
+      "flags": {
+        "0": 134250,
+        "16": 44250,
+        "2": 1500
+      },
+      "full": 14,
+      "max_us": 20000,
+      "min_us": 20000,
+      "missing_steps": 0,
+      "rows": 180000,
+      "tab_sha256": "8185fcc1a84012847231d2987b7f7fa49612c2edd562e2bb043c2f4f4716af99",
+      "tail": 11286
+    },
+    "u14_opmt_200cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 120000
+      },
+      "block_rows": 24101,
+      "cadence_us": 10000,
+      "eligible": [],
+      "failures": {
+        "flag": 3,
+        "ring": 4
+      },
+      "flags": {
+        "0": 116999,
+        "2": 3000,
+        "64": 1
+      },
+      "full": 4,
+      "max_us": 10000,
+      "min_us": 10000,
+      "missing_steps": 0,
+      "rows": 120000,
+      "tab_sha256": "676d7cac330bdc223acb106bd09b4cc82bccda6856efcf7ce473485abc0cd107",
+      "tail": 23596
+    },
+    "u36_irtf_320cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 7800000
+      },
+      "block_rows": 120501,
+      "cadence_us": 2000,
+      "eligible": [],
+      "failures": {
+        "flag": 31,
+        "ring": 64
+      },
+      "flags": {
+        "0": 6766969,
+        "104": 500,
+        "2": 110466,
+        "32": 27407,
+        "4": 85177,
+        "64": 150531,
+        "66": 34,
+        "68": 4823,
+        "72": 197000,
+        "96": 449093,
+        "98": 8000
+      },
+      "full": 64,
+      "max_us": 2000,
+      "min_us": 2000,
+      "missing_steps": 0,
+      "rows": 7800000,
+      "tab_sha256": "40077f8bed437aecf9342229dbd06886b98d0ec35b251c6b7b5f333e44377bb7",
+      "tail": 87936
+    },
+    "u65_irtf_320cm_2200nm_counts-v-time_occult_ingress": {
+      "bins": {
+        "1": 1916000
+      },
+      "block_rows": 120501,
+      "cadence_us": 2000,
+      "eligible": [],
+      "failures": {
+        "flag": 10,
+        "ring": 12,
+        "sky": 3
+      },
+      "flags": {
+        "0": 1881000,
+        "2": 5500,
+        "64": 15000,
+        "72": 14500
+      },
+      "full": 15,
+      "max_us": 2000,
+      "min_us": 2000,
+      "missing_steps": 0,
+      "rows": 1916000,
+      "tab_sha256": "6e5fb412b44e9c13a69520b52262daa0693dcc90768819a18b5dacb28443d95d",
+      "tail": 108485
+    },
+    "u9_lco_250cm_2200nm_counts-v-time_occult_egress": {
+      "bins": {
+        "1": 81071
+      },
+      "block_rows": 48201,
+      "cadence_us": 5000,
+      "eligible": [],
+      "failures": {
+        "flag": 1,
+        "ring": 1
+      },
+      "flags": {
+        "0": 3060,
+        "2": 2600,
+        "64": 75411
+      },
+      "full": 1,
+      "max_us": 5000,
+      "min_us": 5000,
+      "missing_steps": 0,
+      "rows": 81071,
+      "tab_sha256": "5ac987ca8c43a1740ab12d88937c7149e2668fb8542c0db5913866391fb77823",
+      "tail": 32870
+    }
+  }
+}
