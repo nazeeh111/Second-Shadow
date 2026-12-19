@@ -20,5 +20,30 @@ jobs:
           python3 -m unittest track.test_source -v
           date -u +%FT%TZ
           python3 -m track.source --fetch .work/track/response.json
+          python3 -m track.freshness --horizons .work/track/response.json
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+  secondary:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [chart, citation]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Check identifiers on the public provider
+        env:
+          KIND: ${{ matrix.check }}
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest track.test_freshness -v
+          python3 -B -m track.freshness "--$KIND"
           git diff --exit-code
           test -z "$(git status --porcelain)"
