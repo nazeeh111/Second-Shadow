@@ -1,0 +1,34 @@
+# Can a camera veto a null at every possible arrival time?
+
+This is a new test on archived ground photometry. The [Aeolia decision](../../forecast.json) is frozen and remains **ABSTAIN**. No detector can rescue phases that put the entire moon behind the main silhouette in the geometric test. A missing or unqualified recording supplies no evidence against a moon.
+
+## Selection before reading any new light curves
+
+Take the 52 U-numbered observation directories in the [PDS Earth-based Uranus archive](https://pds-rings.seti.org/pds4/bundles/uranus_occs_earthbased/) as seen on December 19, 2026. Remove the airborne KAO observation and two HST FOS observations. Remove the union of the six previously inventoried [red-band entries](../red/plan.md), [Palomar U0201](../palomar/), [CTIO U14](../red/) and the [ten later ground entries](../nights/plan.md). U14 at CTIO 400 cm appears in two of those lists. The [complete selection](frame.json) has 32 remaining observations from 23 U identifiers. Preserve every separation into bands or ingress and egress tables. Select only global counts versus time occultation products. No new brightness data have been examined for this study.
+
+* **Primary stratum.** 17 observations at 16 U identifiers absent from the earlier ground inventories. U102a and U102b have separate archive IDs. A U number is an accounting unit, without an independence assumption.
+* **Repeat-event stratum.** 15 observations from U12, U14, U23, U25, U36, U103 and U149 at other instruments. Never count these as new event IDs. Keep multiple stations for a U identifier together in any event summary.
+
+First reconcile the public PDS registry, checksums and detached labels. No raw XML, files, station positions or names of observers enter the release. Resolve source or format failures before interpreting a partial census. Pin a new version of a table only after recording a change. The earlier studies and the project's detection failures on them are development data.
+
+## Timing screen before signal analysis
+
+Use the [same timing algorithm](../nights/plan.md) on every selected table. The nominal step is the lower median of valid consecutive time differences. Start at row zero with disjoint blocks of one plus the ceiling of 241 seconds divided by that step. Retain whole blocks with a span of at least 241 seconds, one sample per bin, no flags, no missing time or geometry values, positive consecutive steps at most 100 ms, sky radius above 30,000 km and ring radius above 55,000 km. Log failures and tails. Require agreement of two timing readers. Do not parse the brightness column in the timing pass.
+
+The primary analysis requires every step in a retained block to be at most 25 ms. Report slower blocks separately and give them no high-cadence credit. There is no resampling. A timing-qualified recording enters the denominator even if normalization or calibration fails later. Use all fast retained blocks, including controls with signals. Do not select a quiet subset. Resolve the clock convention for each product from its own label. No common absolute time, weather correlation or synchronized coverage is inferred from a shared U number.
+
+## Declared claim and falsification
+
+The previous peak tests used random injection times. We will additionally bound localization over **every real arrival time** from 3 through 238 seconds on each 241-second window. The hypotheses use the same 4.30 km, 1 km impact, 14.5 km/s, 1.3 magnitude, 550/700 nm disk template as the [previous test](../gaps/ports.py). Treat each of the two disclosed piecewise-linear primitives as exact. This gives a conditional test of tabulated light curves. No physical diffraction error is bounded.
+
+The primary question is whether **at least one primary-stratum recording** with fast blocks has (i) zero alarms on all of its unmodified fast blocks and (ii) a proof of localization at **every** allowed center on **every** such block at half and full disappearing light. Both are necessary. Evaluate each table separately, then summarize by observation and U identifier. A nonempty set with no successes counts against the prediction. If no new fast recording exists, the outcome is untestable. Missing products leave the census incomplete. The repeat-event stratum cannot validate the primary prediction.
+
+## Fixed detector and coverage objective
+
+At each time tag with a full neighborhood within the recorded block, compare the unweighted mean in a central interval of ±25 ms to the lesser of the two means over 2.30–2.75 s on either side. Use closed intervals, at least three central points, at least one on each flank, and a strictly positive lesser mean. Return every center where the central mean is at most 82% of that background. No injected location, template or truth flags are supplied to a detector. A localization requires an alarm within 100 ms of the injected time. On unmodified blocks report whether any alarm occurs and how much time is covered by the union of their ±100 ms match neighborhoods.
+
+Normalize the additive injected deficit to the positive lower median of the original block. Keep its correlated noise fixed. Separately score full, half and one-quarter disappearing light. The last is a stress case. For the continuous bound allow each exposure's midpoint to move by up to 5 ms and any nonnegative shutter weighting within 12.5 ms of that midpoint. These assumptions affect only the synthetic deficit. A quiet archived interval does not supply a clock or shutter certificate.
+
+At an alarm candidate, for any injection within radius $R\le100$ ms, the nearest flank is outside the truncated two-second injection support. Every central photon lies within $R+42.5$ ms of the injection. Bound the smallest possible deficit by the lowest slope of either tabulated primitive in that interval. For every candidate compute all certified radii at the 250 microsecond primitive breakpoints and take the largest. Include the full 100 ms limit. Integrate the union of guaranteed arrival intervals exactly, retaining boundary gaps and uncovered endpoints. A gap in this **lower** certificate alone does not prove a miss. Record all arithmetic conventions, input digests, blind challenge counts and control comparisons in a second lock before reading brightness.
+
+Recheck the claims with blinded, shuffled injections into the same archived blocks. Any miss on a covered draw invalidates its certificate. Include unmodified controls. Compare with the unchanged one- and two-peak procedures at the same sampling, recording lengths and injected centers. Separate silence from misplaced alarms. Report the cost in vetoed controls. No physical false-exclusion rate or operating sensitivity can be inferred here. This is a retrospective software stress test on archival noise, with a prospective split only in its declared acquisition order.
