@@ -18,6 +18,8 @@ ROOT = HERE.parents[1]
 WORK = ROOT / ".work" / "sweep"
 FIRST = "7f5769ea4ba39f358536b6bb72750db7630d4532"
 PLAN = "a0ac9653b96fd985fd0f576c9a6ab660c44420b486cbc8f96f52589eb3c5e786"
+CHUNK = 3000
+REGISTRY = "4c972013359cce4be12ae3acdb085f60bd0632ea876e2a964ebc644fa0f418f7"
 SCOPE = "e61723d93705069e3955595fede34e2c529f947ff477f3d84c2be09fe7a989c7"
 KEY = re.compile(
     r"(u[0-9]+[ab]?_[a-z]+_[0-9]+cm)_([0-9]+)nm_counts-v-time_occult(?:_(?:ingress|egress))?"
@@ -145,6 +147,8 @@ def site_metadata(site, fetch):
 def expose(kind, record):
     """Publish only the structured derivative, with length, digest and numbered pieces."""
     buf = package(record)
+    if kind == "registry":
+        need(seal(buf) == REGISTRY, "different PDS metadata than first complete job")
     save_or_check(WORK / (kind + ".json"), buf)
     locked = HERE / (kind + ".json")
     if locked.is_file():
@@ -154,9 +158,9 @@ def expose(kind, record):
         f"::notice title=Sweep {kind}::summary {len(buf)} {len(encoded)} {seal(buf)}",
         flush=True,
     )
-    for i in range(0, len(encoded), 12000):
+    for i in range(0, len(encoded), CHUNK):
         print(
-            f"::notice title=Sweep {kind}::part {i} {encoded[i : i + 12000]}",
+            f"::notice title=Sweep {kind}::part {i} {encoded[i : i + CHUNK]}",
             flush=True,
         )
 
