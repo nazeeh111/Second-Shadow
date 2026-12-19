@@ -10,7 +10,7 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **Observing from the eastern United States** · The [US timing supplement](https://nazeeh111.github.io/Second-Shadow/us-east.html) covers 33°–40° N and 75°–85° W. The German recording interval would end too early. [Print the US page](docs/us-east.pdf) for the exploratory interval of 00:41:30–00:46:45 UTC on December 21, or 7:41:30–7:46:45 pm EST on December 20. The low target fails the 30° altitude screen. No US site is selected. [Reproduce the continuous clock bounds](regional/) and use the separate private timing check.
 
-The [December 19 check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763) found the expected chart identifiers and reproduced all eleven Horizons samples. It also confirmed the [version DOI](https://doi.org/10.5281/zenodo.25340979), title and year. Recheck the prediction and field before observing.
+The [December 19 check at 22:32 UTC](https://github.com/nazeeh111/Second-Shadow/actions/runs/50548329002) reproduced all eleven Horizons samples and confirmed the [version DOI](https://doi.org/10.5281/zenodo.25340979), title and year. The [22:40 chart check](https://github.com/nazeeh111/Second-Shadow/actions/runs/50549077307) matched the entire response and checked the competing solutions row by row. [Recheck before observing](track/README.md#before-observing). An unchanged page cannot establish site clearance.
 
 [Check the December 17 ephemeris replay](track/). JPL Horizons supplied the same solution number as the frozen chart. Its formal uncertainty ellipse projects to a 1.44 km semi-width across the track. Changing the assumed star fit can matter more. No site or observing time has been revised.
 

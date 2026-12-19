@@ -2,6 +2,8 @@
 
 **21 December 2026 UTC · Exploratory observations only.** Every proposed point is simulated. No access, team, instrument or weather clearance has been confirmed. A null result cannot reject the frozen family. The nominal GaiaMoons track follows the system barycentre. The frozen primary forecast assumes negligible reflex motion. Preserve it for scoring and check for an updated ephemeris before travelling.
 
+**Before travel** compare the [current prediction](https://gaiamoons.imcce.fr/occ.php?p=111926) with the [public page check](track/README.md#before-observing). Run `python3 -B -m track.freshness --chart` at the project root. If it fails, pause and review the new prediction. A match verifies the event page only. Check the live map, local time, source identity, instrument and access independently.
+
 **Eastern US observers** can consult a [separate timing supplement](regional/) and [printable log](docs/us-east.pdf). The projected crossing for the specified US box occurs later than the German recording. The target fails the study’s 30° altitude screen throughout the US interval. Keep any exploratory US record separate. No US deployment is recommended.
 
 [Print the two-page sheet and private run log](docs/field-sheet.pdf) · [Generate a private finder](field/README.md#replay-and-local-acquisition)

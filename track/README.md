@@ -56,6 +56,29 @@ This follows from orthogonality of the nominal displacement and velocity. The sh
 
 Separately, half a printed unit in the chart's range and closest approach permits up to 0.868 km of variation in their product. The printed stellar right ascension and declination have half-steps of 0.75 and 0.5 mas, giving a conservative combined bound of 1.997 km on the projected minimum at fixed tabulated asteroid positions. The chart's printed time has a half-step of 0.05 s. These are sensitivity calculations on printed inputs. They do not bound unmodeled astrometry or apportion the differences in the table.
 
+## Before observing
+
+The [GaiaMoons prediction](https://gaiamoons.imcce.fr/occ.php?p=111926) and [frozen inputs](../event.json) should agree before the field sheet is used. Read the provider's current chart at the actual observing location. Keep the coordinates private. A script can flag changes on the public event page. It cannot validate the map tiles, a different feed, a topocentric prediction, the star identification or the instrument.
+
+Run either of these at the repository root. The first makes one request to the fixed public event URL, without any station details. The second checks the original bytes of a separately acquired HTTP response offline. A browser's re-saved page may have different markup.
+
+~~~sh
+python3 -B -m track.freshness --chart
+python3 -B -m track.freshness --chart-file private/response.html
+~~~
+
+**Stop on any change or failed check.** Exit code 2 means the reference is unconfirmed. Keep the original forecast. Check with the provider and review the prediction separately before using the packet. Never update the expected hash just to make a changed page pass. Success means only that the public page matches an earlier response. The answer to the exclusion question stays ABSTAIN in either case.
+
+The [reader](chart.py) compares values within their own table rows. It checks the prediction identifier, nominal time to the whole second printed on that page, source, stellar directions, magnitude, drop, angular geometry, signed speed, distance, RUWE, primary diameter and both alternatives for the period, separations and diameter, including their displayed uncertainties and signal-to-noise ratios. The page presents two distinct numerical sets. Each occurs twice among the four frozen entries. Repetition does not imply extra probability. The decimal 0.2 s in the chart time comes from the accompanying prediction map. The HTML check cannot independently confirm that digit. A separate digest covers the entire response including additional markup, alongside the hashes for the frozen event and forecast.
+
+| Check on December 19, 2026 UTC | Result | Public run |
+|---|---|---|
+| 15:23 | Earlier identifier screen and all 11 Horizons rows | [First receipt](https://github.com/nazeeh111/Second-Shadow/actions/runs/50504485763) |
+| 22:32 | Same HTML digest and same JPL79/DE441 samples | [Repeat](https://github.com/nazeeh111/Second-Shadow/actions/runs/50548329002) |
+| 22:40 | Complete digest and table comparisons including both diameter branches | [Chart-only run](https://github.com/nazeeh111/Second-Shadow/actions/runs/50549077307/job/155973849088) |
+
+All three chart responses had SHA-256 `14829d1647dc44ebf5e2649616a42902068932de20d33459182b06c4546e7764`. The response contents are outside this distribution. The [tests](test_chart.py) alter individual rows, including a speed sign and a column exchange, leave stale values elsewhere in the page and reject an otherwise matching reconstruction. The manual workflow's chart setting skips the Horizons request. The all setting also checks the ephemeris samples and published citation.
+
 ## Reproduce or check a newer ephemeris
 
 Run from the project root with Python 3.14. The first three commands are offline.
