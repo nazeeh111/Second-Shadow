@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "docs"
 PROJECT = "https://github.com/nazeeh111/Second-Shadow"
-SNAPSHOT = "cce4ebd9cb13fc33d9515557ffe59efa1940c6b5"
+SNAPSHOT = "main"
 
 
 def public_files():
@@ -44,7 +44,7 @@ def public_files():
 <nav aria-label="Observing packet">
 <a href="field-sheet.pdf">Print map and run log</a>
 <a href="{PROJECT}/tree/{SNAPSHOT}/field">Check the star</a>
-<a href="{PROJECT}/archive/{SNAPSHOT}.zip">Download offline packet</a>
+<a href="{PROJECT}/archive/refs/heads/{SNAPSHOT}.zip">Download offline packet</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/field/frames.md">Verify frame timing</a>
 <a href="chords.html">Try a station loss</a>
@@ -94,8 +94,16 @@ nav a{font-weight:600}a:focus-visible{outline:3px solid #b65412;outline-offset:4
     )
     if field.count("<nav ") != 1 or field.count("openstreetmap.org/") != 18:
         raise ValueError("public map lost required links")
+    header = read("publication/head.html").decode()
+    citation = read("publication/citation.html").decode().removesuffix("\n")
+    if field.count("<style>") != 1 or field.count("</main>") != 1:
+        raise ValueError("publication placement")
+    field = field.replace("<style>", header + "<style>").replace(
+        "</main>", citation + "</main>"
+    )
     return {
         "index.html": field.encode(),
+        "aeolia.pdf": read("paper/aeolia.pdf"),
         "map.kml": read("map.kml"),
         "coverage.csv": read("coverage.csv"),
         "sites.csv": points,

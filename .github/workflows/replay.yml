@@ -18,7 +18,7 @@ jobs:
           sha256sum --check SHA256SUMS
           python3 checker.py
           python3 paper/check.py
-          python3 -m unittest test_sources -v
+          python3 -m unittest test_sources test_public -v
           python3 -m dips.nights.match
           python3 -m dips.nights.maskcheck
           python3 -m dips.nights.recount
