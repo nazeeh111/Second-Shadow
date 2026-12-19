@@ -5,7 +5,7 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry]
         default: registry
       first_seal:
         description: Commitment from the first signal job for comparison on a fresh runner
@@ -25,6 +25,15 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14'
+      - name: Check PDS product metadata for the 32 remaining ground observations
+        if: inputs.stage == 'sweep-registry'
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          python3 -B -m unittest -v dips.sweep.test_source
+          python3 -Bu -m dips.sweep.source --fetch
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
       - name: Verify registry metadata across all ten observations
         if: inputs.stage == 'registry'
         run: |
