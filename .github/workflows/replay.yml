@@ -30,7 +30,7 @@ jobs:
           python3 -m unittest dips.nights.test_labels dips.nights.test_opus dips.nights.test_registry dips.nights.test_match dips.nights.test_screen -v
           python3 -m track.compare
           python3 -m track.independent
-          python3 -m unittest track.test_source track.test_compare track.test_freshness -v
+          python3 -m unittest track.test_source track.test_compare track.test_chart track.test_freshness -v
           python3 -m epochs.geometry --check
           python3 -m epochs.check
           python3 -m unittest epochs.test_joint -v

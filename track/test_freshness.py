@@ -22,7 +22,7 @@ class Fresh(unittest.TestCase):
 
     def test_event_signal(self):
         block = b"396 Aeolia <b>111926</b> 21 Dec. 2026 00:38:16 1.906 2.2023 -14.50 06 39 06.4170 +21 31 03.839 3378935816413954176 JPL79"
-        f.check_event(block)
+        self.assertRaises(ValueError, f.check_event, block)
         for changed in (
             block.replace(b"JPL79", b"JPL71"),
             block.replace(b"Aeolia", b"Unknown"),

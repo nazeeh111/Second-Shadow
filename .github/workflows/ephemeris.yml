@@ -1,10 +1,18 @@
 name: Check the Aeolia ephemeris at the geocentre
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Check all public references or only the GaiaMoons page
+        type: choice
+        options: [all, chart]
+        default: all
+        required: true
 permissions:
   contents: read
 jobs:
   query:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: inputs.scope == 'all' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -30,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [chart, citation]
+        check: ${{ fromJSON(inputs.scope == 'all' && '["chart","citation"]' || '["chart"]') }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -43,7 +51,7 @@ jobs:
           KIND: ${{ matrix.check }}
         run: |
           set -euo pipefail
-          python3 -B -m unittest track.test_freshness -v
+          python3 -B -m unittest track.test_chart track.test_freshness -v
           python3 -B -m track.freshness "--$KIND"
           git diff --exit-code
           test -z "$(git status --porcelain)"

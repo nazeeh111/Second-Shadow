@@ -7,19 +7,17 @@ A different result is a reason to pause for human review. No updates are applied
 import argparse
 import hashlib
 import json
-import re
 from datetime import UTC, datetime
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from .chart import AEO, check_event
 from .compare import inputs
 from .source import read, require
 
 VERSION = "10.5281/zenodo.25340979"
 RECORD = "https://api.datacite.org/dois/" + VERSION
 LABELS = ("orbit", "earth", "url", "columns", "samples")
-AEO = "https://gaiamoons.imcce.fr/occ.php?p=111926"
 
 
 def consistency(new):
@@ -27,56 +25,6 @@ def consistency(new):
     for key in LABELS:
         require(new[key] == saved[key], "new Horizons " + key + " requires review")
     return "JPL79 DE441 and all eleven printed Horizons samples match"
-
-
-class Visible(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.skip = False
-        self.words = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
-            self.skip = True
-
-    def handle_endtag(self, tag):
-        if tag in ("script", "style"):
-            self.skip = False
-
-    def handle_data(self, text):
-        if not self.skip:
-            self.words.append(text)
-
-
-def check_event(blob):
-    page = Visible()
-    page.feed(blob.decode("utf-8"))
-    page.close()
-    line = " ".join(" ".join(page.words).split())
-    event = inputs("event.json")
-    require(event["source"] == AEO, "event binding")
-    fields = (
-        "Aeolia",
-        "396",
-        "2026",
-        "111926",
-        event["dr3"],
-        event["ephemeris"],
-        event["ca_utc"][11:19],
-        event["icrf"],
-        "1.906",
-        "2.2023",
-        "14.50",
-    )
-    for value in fields:
-        require(value in line, "confirm chart field " + value)
-    require(
-        not re.search(
-            r"more recent update|newer prediction|superseded", line, re.IGNORECASE
-        ),
-        "the chart signals a newer version",
-    )
-    return "GaiaMoons 111926 identifiers and selected printed fields present without a known update banner"
 
 
 def check_citation(blob):
@@ -115,7 +63,14 @@ def main():
         help="check an existing response without a network call",
     )
     mx.add_argument(
-        "--chart", action="store_true", help="check public event-page fields"
+        "--chart",
+        action="store_true",
+        help="check the public event-page bytes and both solution families",
+    )
+    mx.add_argument(
+        "--chart-file",
+        type=Path,
+        help="check an unmodified local HTML response without fetching",
     )
     mx.add_argument(
         "--citation", action="store_true", help="check version DOI on DataCite"
@@ -124,8 +79,13 @@ def main():
     if a.horizons:
         blob = a.horizons.read_bytes()
         verdict = consistency(read(blob))
-    elif a.chart:
-        blob = retrieve(AEO)
+    elif a.chart or a.chart_file is not None:
+        if a.chart:
+            blob = retrieve(AEO)
+        else:
+            with a.chart_file.open("rb") as handle:
+                blob = handle.read(4_000_001)
+            require(0 < len(blob) <= 4_000_000, "empty or oversized capture")
         verdict = check_event(blob)
     else:
         blob = retrieve(RECORD)
@@ -141,4 +101,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        message = str(e) if type(e) is ValueError else type(e).__name__
+        print(
+            "::error title=Public reference check::ABSTAIN. Review required.", message
+        )
+        raise SystemExit(2) from None
