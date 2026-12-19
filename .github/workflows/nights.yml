@@ -5,8 +5,13 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times]
         default: registry
+      group:
+        description: Fixed group of records for the all-arrival-time study
+        type: choice
+        options: [a, b, c, d]
+        default: a
       first_seal:
         description: Commitment from the first signal job for comparison on a fresh runner
         type: string
@@ -41,6 +46,17 @@ jobs:
           sha256sum --check --quiet SHA256SUMS
           python3 -B -m unittest -v dips.sweep.test_source dips.sweep.test_labels
           python3 -Bu -m dips.sweep.labels --fetch
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Verify a fixed group of archived clocks using two independent readers
+        if: inputs.stage == 'sweep-times'
+        env:
+          GROUP: ${{ inputs.group }}
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          python3 -B -m unittest -v dips.sweep.test_source dips.sweep.test_labels dips.sweep.test_timegate
+          python3 -Bu -m dips.sweep.timegate "$GROUP" --fetch
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Verify registry metadata across all ten observations
