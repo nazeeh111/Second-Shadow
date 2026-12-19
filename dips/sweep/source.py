@@ -76,7 +76,19 @@ def public_row(site, row):
         )
         ref = urlsplit(prior.single(p, group, "file_ref"))
         normal = "/uranus_occ_" + site + "/data/global/" + name
-        if ref.hostname != "pds-rings.seti.org" or not ref.path.endswith(normal):
+        correct = urlsplit(SOURCE).path.rstrip("/") + normal
+        misplaced = correct.replace("u144_caha_123cm/data/", "u144_caha_123cmdata/")
+        if ref.hostname == "pds-rings.seti.org" and ref.path == correct:
+            pass
+        elif (
+            ref.hostname == "pds-rings.seti.org"
+            and site == "u144_caha_123cm"
+            and ref.path == misplaced
+        ):
+            # Keep the discrepancy. Only a separately verified manifest and
+            # global label establish where the bytes can be retrieved.
+            info.setdefault("registry_path_mismatch", {})[ext] = ref.path
+        else:
             # Report the public archive locator only. It never supplies a URL to fetch.
             locator = str(ref.hostname)
             if ref.hostname in {"pds-rings.seti.org", "opus.pds-rings.seti.org"}:

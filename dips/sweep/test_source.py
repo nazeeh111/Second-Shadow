@@ -52,6 +52,20 @@ class Selection(unittest.TestCase):
                 corrupt["properties"]["ops:Data_File_Info.ops:" + key] = [value]
                 self.assertRaises(ValueError, s.public_row, site, corrupt)
 
+    def test_locator_exception_does_not_generalize(self):
+        target = "ops:Data_File_Info.ops:file_ref"
+        for site in ("u144_caha_123cm", "u144_saao_188cm"):
+            row = member(site)
+            value = row["properties"][target][0].replace("cm/data/", "cmdata/")
+            row["properties"][target] = [value]
+            if site == "u144_caha_123cm":
+                _, item = s.public_row(site, row)
+                self.assertIn("123cmdata/", item["registry_path_mismatch"]["tab"])
+            else:
+                self.assertRaises(ValueError, s.public_row, site, row)
+            row["properties"][target] = [value.replace("/global/", "/browse/")]
+            self.assertRaises(ValueError, s.public_row, site, row)
+
     def test_registry_count(self):
         site = "u17b_saao_188cm"
         prefix = s.prior.PREFIX + site
