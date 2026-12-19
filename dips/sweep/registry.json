@@ -1,0 +1,748 @@
+{
+  "archive": "NASA PDS",
+  "field_credit": false,
+  "flux_read": false,
+  "frame": "e61723d93705069e3955595fede34e2c529f947ff477f3d84c2be09fe7a989c7",
+  "plan": "a0ac9653b96fd985fd0f576c9a6ab660c44420b486cbc8f96f52589eb3c5e786",
+  "revision": "7f5769ea4ba39f358536b6bb72750db7630d4532",
+  "sites": {
+    "u102a_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u102a_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u102a_irtf_320cm:data::1.0",
+      "members": 50,
+      "products": {
+        "u102a_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u102a_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 137582964,
+            "md5": "239f010243723bcb87fa037d5e9dcb3c"
+          },
+          "xml": {
+            "bytes": 28423,
+            "md5": "28e41714b406062fe7892a59ccc9e30f"
+          }
+        }
+      }
+    },
+    "u102b_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u102b_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u102b_irtf_320cm:data::1.0",
+      "members": 38,
+      "products": {
+        "u102b_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u102b_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 137582964,
+            "md5": "87b460a94732d4c8cd553126d63a3f4a"
+          },
+          "xml": {
+            "bytes": 28423,
+            "md5": "c0ad6d2a519a9db3fc147aff1b23448c"
+          }
+        }
+      }
+    },
+    "u103_eso_220cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u103_eso_220cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u103_eso_220cm:data::1.0",
+      "members": 68,
+      "products": {
+        "u103_eso_220cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u103_eso_220cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 50364468,
+            "md5": "b2527daec12ff5530f88c93671a856d6"
+          },
+          "xml": {
+            "bytes": 27893,
+            "md5": "37d92a422107e28d503f9305b486ab9e"
+          }
+        },
+        "u103_eso_220cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u103_eso_220cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 43417864,
+            "md5": "897a4ff1cc284e420f8f1e262710d45d"
+          },
+          "xml": {
+            "bytes": 27894,
+            "md5": "ede15adde414cdb1cc5b7bd1532f2a04"
+          }
+        }
+      }
+    },
+    "u1052_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u1052_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u1052_irtf_320cm:data::1.0",
+      "members": 52,
+      "products": {
+        "u1052_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u1052_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 30528264,
+            "md5": "13f1cda41486e1229dc6422b71df218e"
+          },
+          "xml": {
+            "bytes": 27368,
+            "md5": "1ed94ea3e28e9780abf71f7a9152479e"
+          }
+        }
+      }
+    },
+    "u12_eso_360cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u12_eso_360cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u12_eso_360cm:data::1.0",
+      "members": 82,
+      "products": {
+        "u12_eso_360cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u12_eso_360cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 14110984,
+            "md5": "d4e61a8dd797c6923e2bfd063d43883f"
+          },
+          "xml": {
+            "bytes": 28468,
+            "md5": "94826c69cbef321db1341310af0fa7ec"
+          }
+        },
+        "u12_eso_360cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u12_eso_360cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 4994984,
+            "md5": "c3370b8bd473c14ad8f20513cd331556"
+          },
+          "xml": {
+            "bytes": 28475,
+            "md5": "54e5a70533944ea87d628f63208adf09"
+          }
+        }
+      }
+    },
+    "u12_lco_250cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u12_lco_250cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u12_lco_250cm:data::1.0",
+      "members": 82,
+      "products": {
+        "u12_lco_250cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u12_lco_250cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 48215424,
+            "md5": "e84ab98d24b42bb07d369988c4bd869e"
+          },
+          "xml": {
+            "bytes": 27902,
+            "md5": "9c08b679d1464774545af8ca341cd677"
+          }
+        },
+        "u12_lco_250cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u12_lco_250cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 47010840,
+            "md5": "c14f36244194345f54d29aa23aeb6d48"
+          },
+          "xml": {
+            "bytes": 27907,
+            "md5": "729d4bff2de27bdc024a6e18e44b1cca"
+          }
+        }
+      }
+    },
+    "u134_saao_188cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u134_saao_188cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u134_saao_188cm:data::1.0",
+      "members": 86,
+      "products": {
+        "u134_saao_188cm_2220nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u134_saao_188cm:data:2220nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 207615044,
+            "md5": "873a88aee77d421d41fe42acbf18b66e"
+          },
+          "xml": {
+            "bytes": 28449,
+            "md5": "f9afee469a57458bc49e06e5aa010b64"
+          }
+        }
+      }
+    },
+    "u137_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u137_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u137_irtf_320cm:data::1.0",
+      "members": 86,
+      "products": {
+        "u137_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u137_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 185274060,
+            "md5": "00a11804a32f26643d54e753e6bf14f0"
+          },
+          "xml": {
+            "bytes": 28420,
+            "md5": "7624bff47b1fca048fea66a7b786b4c7"
+          }
+        }
+      }
+    },
+    "u13_sso_390cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u13_sso_390cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u13_sso_390cm:data::1.0",
+      "members": 87,
+      "products": {
+        "u13_sso_390cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u13_sso_390cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 2289016,
+            "md5": "047a450b4a6967920da8fed373a124b8"
+          },
+          "xml": {
+            "bytes": 28466,
+            "md5": "7eb7c043814b097a8355d857a7bac6d4"
+          }
+        },
+        "u13_sso_390cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u13_sso_390cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 8487896,
+            "md5": "451543b8dedaeb106ef8f986384421ca"
+          },
+          "xml": {
+            "bytes": 28470,
+            "md5": "21599c5f13b0d28ffe1db4361b842977"
+          }
+        }
+      }
+    },
+    "u144_caha_123cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u144_caha_123cm::1.1",
+      "collection": "urn:nasa:pds:uranus_occ_u144_caha_123cm:data::2.0",
+      "members": 53,
+      "products": {
+        "u144_caha_123cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u144_caha_123cm:data:2200nm_counts-v-time_occult_egress::1.1",
+          "registry_path_mismatch": {
+            "tab": "/pds4/bundles/uranus_occs_earthbased/uranus_occ_u144_caha_123cmdata/global/u144_caha_123cm_2200nm_counts-v-time_occult_egress.tab",
+            "xml": "/pds4/bundles/uranus_occs_earthbased/uranus_occ_u144_caha_123cmdata/global/u144_caha_123cm_2200nm_counts-v-time_occult_egress.xml"
+          },
+          "tab": {
+            "bytes": 3440812,
+            "md5": "adc2a1069275d502bcffb305a8654191"
+          },
+          "xml": {
+            "bytes": 28187,
+            "md5": "236fec1238405381477f9ad654ad1c84"
+          }
+        },
+        "u144_caha_123cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u144_caha_123cm:data:2200nm_counts-v-time_occult_ingress::1.1",
+          "registry_path_mismatch": {
+            "tab": "/pds4/bundles/uranus_occs_earthbased/uranus_occ_u144_caha_123cmdata/global/u144_caha_123cm_2200nm_counts-v-time_occult_ingress.tab",
+            "xml": "/pds4/bundles/uranus_occs_earthbased/uranus_occ_u144_caha_123cmdata/global/u144_caha_123cm_2200nm_counts-v-time_occult_ingress.xml"
+          },
+          "tab": {
+            "bytes": 3440812,
+            "md5": "1ecc7186fa32e95e1f9c06e4db9888c4"
+          },
+          "xml": {
+            "bytes": 28186,
+            "md5": "143423508f1f58893c6031c5fc25d760"
+          }
+        }
+      }
+    },
+    "u144_saao_188cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u144_saao_188cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u144_saao_188cm:data::1.0",
+      "members": 28,
+      "products": {
+        "u144_saao_188cm_2220nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u144_saao_188cm:data:2220nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 53000264,
+            "md5": "6c288cec57651424d09de460b2052763"
+          },
+          "xml": {
+            "bytes": 27399,
+            "md5": "df65f5bdf8802c5f486a643406943d25"
+          }
+        }
+      }
+    },
+    "u149_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u149_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u149_irtf_320cm:data::1.0",
+      "members": 37,
+      "products": {
+        "u149_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u149_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 2237076,
+            "md5": "56090dbd6cb53d367963d39e2a2a65c8"
+          },
+          "xml": {
+            "bytes": 28433,
+            "md5": "f621ede7805088916dcac7c239e38f6f"
+          }
+        }
+      }
+    },
+    "u14_ctio_150cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u14_ctio_150cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u14_ctio_150cm:data::1.0",
+      "members": 78,
+      "products": {
+        "u14_ctio_150cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_ctio_150cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 152640264,
+            "md5": "090d82403869e54007a3279516c404a9"
+          },
+          "xml": {
+            "bytes": 28435,
+            "md5": "52726671f7d036f621ce6277be8596c2"
+          }
+        }
+      }
+    },
+    "u14_eso_104cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u14_eso_104cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u14_eso_104cm:data::1.0",
+      "members": 66,
+      "products": {
+        "u14_eso_104cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_eso_104cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 10173720,
+            "md5": "9178f9d545cdb326077c72346c45882e"
+          },
+          "xml": {
+            "bytes": 27885,
+            "md5": "3060a97283b3e68c76877cc6307f1705"
+          }
+        },
+        "u14_eso_104cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_eso_104cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 10173720,
+            "md5": "14ae3dc633c21c0956cbc6b1f4217dd3"
+          },
+          "xml": {
+            "bytes": 27888,
+            "md5": "d0ec511216e835ec24817ee7e468161f"
+          }
+        }
+      }
+    },
+    "u14_lco_250cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u14_lco_250cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u14_lco_250cm:data::1.0",
+      "members": 80,
+      "products": {
+        "u14_lco_250cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_lco_250cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 38160264,
+            "md5": "e43b37d919b366edd009a709e9f5a38f"
+          },
+          "xml": {
+            "bytes": 28478,
+            "md5": "5c1d42ce24d149f5e492c537ac808ea4"
+          }
+        },
+        "u14_lco_250cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_lco_250cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 36368864,
+            "md5": "9eb0a0fa09b94df246289deddf4f8248"
+          },
+          "xml": {
+            "bytes": 28479,
+            "md5": "ab3f11338f85352145e81593d307d2ec"
+          }
+        }
+      }
+    },
+    "u14_opmt_200cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u14_opmt_200cm::1.1",
+      "collection": "urn:nasa:pds:uranus_occ_u14_opmt_200cm:data::2.0",
+      "members": 57,
+      "products": {
+        "u14_opmt_200cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_opmt_200cm:data:2200nm_counts-v-time_occult_egress::1.1",
+          "tab": {
+            "bytes": 25440264,
+            "md5": "3f89454777fae87b9a4b256e239f5a97"
+          },
+          "xml": {
+            "bytes": 28159,
+            "md5": "f97335750cae9ac4d97f2d5ac9e6c54b"
+          }
+        },
+        "u14_opmt_200cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u14_opmt_200cm:data:2200nm_counts-v-time_occult_ingress::1.1",
+          "tab": {
+            "bytes": 25440264,
+            "md5": "b7621159edc81a4e344c36185f3f84b2"
+          },
+          "xml": {
+            "bytes": 28161,
+            "md5": "8da47f68622b4b58a2270c9f5aed136d"
+          }
+        }
+      }
+    },
+    "u15_mso_190cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u15_mso_190cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u15_mso_190cm:data::1.0",
+      "members": 86,
+      "products": {
+        "u15_mso_190cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u15_mso_190cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 15262144,
+            "md5": "218b5a12fe16df002d1f7e09c7c5dfdf"
+          },
+          "xml": {
+            "bytes": 28383,
+            "md5": "829c5abf68f7b4e39b8927d7ebaab1b8"
+          }
+        }
+      }
+    },
+    "u17b_saao_188cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u17b_saao_188cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u17b_saao_188cm:data::1.0",
+      "members": 66,
+      "products": {
+        "u17b_saao_188cm_2220nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u17b_saao_188cm:data:2220nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 45757072,
+            "md5": "a6320c5d6fa2ff2d123691b32c40a3dd"
+          },
+          "xml": {
+            "bytes": 28454,
+            "md5": "ff4e00c0a79a5feeeb7b9af7e3d1bd99"
+          }
+        }
+      }
+    },
+    "u23_mcdonald_270cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u23_mcdonald_270cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u23_mcdonald_270cm:data::1.0",
+      "members": 44,
+      "products": {
+        "u23_mcdonald_270cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u23_mcdonald_270cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 33072264,
+            "md5": "52fc7869c03495b6cf63bcda12139311"
+          },
+          "xml": {
+            "bytes": 27406,
+            "md5": "26120860bc7eb16edc15c4a924e92381"
+          }
+        }
+      }
+    },
+    "u23_teide_155cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u23_teide_155cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u23_teide_155cm:data::1.0",
+      "members": 24,
+      "products": {
+        "u23_teide_155cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u23_teide_155cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 33072264,
+            "md5": "dd71a8f398fb98f1ca73d11c5a2f6f50"
+          },
+          "xml": {
+            "bytes": 27371,
+            "md5": "d57a7af4f486d6682bdeeda13f2a2c5f"
+          }
+        }
+      }
+    },
+    "u25_mcdonald_270cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u25_mcdonald_270cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u25_mcdonald_270cm:data::1.0",
+      "members": 85,
+      "products": {
+        "u25_mcdonald_270cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u25_mcdonald_270cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 27984264,
+            "md5": "770d57ff925f3ff02f58f4454acaf4cc"
+          },
+          "xml": {
+            "bytes": 27921,
+            "md5": "81690ae58a6b64815ba1ae4f82dd4e21"
+          }
+        },
+        "u25_mcdonald_270cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u25_mcdonald_270cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 27984264,
+            "md5": "afa3039efcf3d713604c053949a27fa9"
+          },
+          "xml": {
+            "bytes": 27924,
+            "md5": "1b147c59b95ef9adf9a0e03d5d250718"
+          }
+        }
+      }
+    },
+    "u28_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u28_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u28_irtf_320cm:data::1.0",
+      "members": 90,
+      "products": {
+        "u28_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u28_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 593600264,
+            "md5": "1a00820ea598f9bc54dcfaa1308d99d9"
+          },
+          "xml": {
+            "bytes": 28404,
+            "md5": "dac15d218a41f68ee0cd6f1d2b3fbfc6"
+          }
+        }
+      }
+    },
+    "u34_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u34_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u34_irtf_320cm:data::1.0",
+      "members": 83,
+      "products": {
+        "u34_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u34_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 1017600264,
+            "md5": "2378278d7d3a6437d13e783d78a248d7"
+          },
+          "xml": {
+            "bytes": 28395,
+            "md5": "db860cfeaa7bf295cbeadcb212565339"
+          }
+        }
+      }
+    },
+    "u36_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u36_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u36_irtf_320cm:data::1.0",
+      "members": 46,
+      "products": {
+        "u36_irtf_320cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u36_irtf_320cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 1186318344,
+            "md5": "83fb0381e4a65e204c3268e8745a7e04"
+          },
+          "xml": {
+            "bytes": 27880,
+            "md5": "5e9c18a71c0de625bf5b5da967c21417"
+          }
+        },
+        "u36_irtf_320cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u36_irtf_320cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 1653600264,
+            "md5": "04d1357603d2987e333b47df9195cad3"
+          },
+          "xml": {
+            "bytes": 27883,
+            "md5": "3b4a1b618382b000d0089cbf3cecb57b"
+          }
+        }
+      }
+    },
+    "u36_maunakea_380cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u36_maunakea_380cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u36_maunakea_380cm:data::1.0",
+      "members": 41,
+      "products": {
+        "u36_maunakea_380cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u36_maunakea_380cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 347188000,
+            "md5": "6f35b72c37542d68aa0d01e24b9c985a"
+          },
+          "xml": {
+            "bytes": 27932,
+            "md5": "8a1c658b4bc4ceb7613db77d330105a3"
+          }
+        },
+        "u36_maunakea_380cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u36_maunakea_380cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 347894384,
+            "md5": "0b2ab879ee9343e3dcebcfcf1499e2b3"
+          },
+          "xml": {
+            "bytes": 27935,
+            "md5": "100503ac3386b725edde264deadc45c1"
+          }
+        }
+      }
+    },
+    "u36_sso_230cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u36_sso_230cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u36_sso_230cm:data::1.0",
+      "members": 16,
+      "products": {
+        "u36_sso_230cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u36_sso_230cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 21030664,
+            "md5": "04862c9eea8f385c8d01f8a559d89e32"
+          },
+          "xml": {
+            "bytes": 27376,
+            "md5": "f3f8a9d8c015f078207cdc9e03f02a5b"
+          }
+        }
+      }
+    },
+    "u36_sso_390cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u36_sso_390cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u36_sso_390cm:data::1.0",
+      "members": 24,
+      "products": {
+        "u36_sso_390cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u36_sso_390cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 135172524,
+            "md5": "278ec94728413aee03caa7177e9440e8"
+          },
+          "xml": {
+            "bytes": 27361,
+            "md5": "3c41b13b89b5c5ab1aa59b2a79e0149e"
+          }
+        }
+      }
+    },
+    "u5_lco_250cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u5_lco_250cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u5_lco_250cm:data::1.0",
+      "members": 82,
+      "products": {
+        "u5_lco_250cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u5_lco_250cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 22380680,
+            "md5": "9823d77ccdc0f0a7c590290586e7c0b5"
+          },
+          "xml": {
+            "bytes": 27903,
+            "md5": "3d4979617045580e0dd18cb572087c72"
+          }
+        },
+        "u5_lco_250cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u5_lco_250cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 22036604,
+            "md5": "3dd39809ed52036f4a2623400f927092"
+          },
+          "xml": {
+            "bytes": 27904,
+            "md5": "ff04ea4a59feb68e39963a7d00639a27"
+          }
+        }
+      }
+    },
+    "u65_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u65_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u65_irtf_320cm:data::1.0",
+      "members": 73,
+      "products": {
+        "u65_irtf_320cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u65_irtf_320cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 165360264,
+            "md5": "37421839bd6801e9029fcb0c1f533b1d"
+          },
+          "xml": {
+            "bytes": 27877,
+            "md5": "cb583b255239221995b278645342d7d1"
+          }
+        },
+        "u65_irtf_320cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u65_irtf_320cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 406192264,
+            "md5": "4544df5bf69679639f41162075c0628e"
+          },
+          "xml": {
+            "bytes": 27881,
+            "md5": "0e5460f9ba655ceeb8d21281510b94d4"
+          }
+        }
+      }
+    },
+    "u83_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u83_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u83_irtf_320cm:data::1.0",
+      "members": 84,
+      "products": {
+        "u83_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u83_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 1653600264,
+            "md5": "b227261281490878496b6fcced5854de"
+          },
+          "xml": {
+            "bytes": 27350,
+            "md5": "42dd2bbbdb4eca91c69e7030f2e28de1"
+          }
+        }
+      }
+    },
+    "u84_irtf_320cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u84_irtf_320cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u84_irtf_320cm:data::1.0",
+      "members": 84,
+      "products": {
+        "u84_irtf_320cm_2200nm_counts-v-time_occult": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u84_irtf_320cm:data:2200nm_counts-v-time_occult::1.0",
+          "tab": {
+            "bytes": 1526400264,
+            "md5": "73cac64a47c2798b638005a8a704240e"
+          },
+          "xml": {
+            "bytes": 27350,
+            "md5": "92205f1b97fd8b96d5ab4fc98a9aa227"
+          }
+        }
+      }
+    },
+    "u9_lco_250cm": {
+      "bundle": "urn:nasa:pds:uranus_occ_u9_lco_250cm::1.0",
+      "collection": "urn:nasa:pds:uranus_occ_u9_lco_250cm:data::1.0",
+      "members": 61,
+      "products": {
+        "u9_lco_250cm_2200nm_counts-v-time_occult_egress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u9_lco_250cm:data:2200nm_counts-v-time_occult_egress::1.0",
+          "tab": {
+            "bytes": 17187316,
+            "md5": "6297f72569142a503b94a99f3ac903c2"
+          },
+          "xml": {
+            "bytes": 27898,
+            "md5": "e38ca6d1804dc4051a8c4feaecd51072"
+          }
+        },
+        "u9_lco_250cm_2200nm_counts-v-time_occult_ingress": {
+          "lidvid": "urn:nasa:pds:uranus_occ_u9_lco_250cm:data:2200nm_counts-v-time_occult_ingress::1.0",
+          "tab": {
+            "bytes": 13568688,
+            "md5": "8f5d6da7a20cb0ec753dbef025860d70"
+          },
+          "xml": {
+            "bytes": 27901,
+            "md5": "7f04c473456c2f27d4c29d479e107934"
+          }
+        }
+      }
+    }
+  }
+}

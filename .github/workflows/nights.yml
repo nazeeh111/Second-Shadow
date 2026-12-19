@@ -5,7 +5,7 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels]
         default: registry
       first_seal:
         description: Commitment from the first signal job for comparison on a fresh runner
@@ -32,6 +32,15 @@ jobs:
           sha256sum --check --quiet SHA256SUMS
           python3 -B -m unittest -v dips.sweep.test_source
           python3 -Bu -m dips.sweep.source --fetch
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Reconcile every public product with both the RMS manifest and detached XML
+        if: inputs.stage == 'sweep-labels'
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          python3 -B -m unittest -v dips.sweep.test_source dips.sweep.test_labels
+          python3 -Bu -m dips.sweep.labels --fetch
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Verify registry metadata across all ten observations
