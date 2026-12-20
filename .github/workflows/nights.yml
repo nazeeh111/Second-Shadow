@@ -6,7 +6,7 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check, sweep-recover, sweep-overlap]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check, sweep-recover, sweep-overlap, sweep-response]
         default: registry
       group:
         description: Fixed group of records for the all-arrival-time study
@@ -91,6 +91,17 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14'
+      - name: Test continuous filters on the three registered observations
+        if: inputs.stage == 'sweep-response'
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          python3 -Bu -m unittest -v dips.sweep.test_audit dips.sweep.test_overlap dips.sweep.test_response
+          python3 -Bu -m dips.sweep.attest
+          python3 -Bu -m dips.sweep.audit
+          python3 -Bu -m dips.sweep.response --fetch
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
       - name: Recheck all fast records for shared photometry after the disclosure
         if: inputs.stage == 'sweep-overlap'
         run: |
