@@ -1,0 +1,17 @@
+# Scoring a primary crossing
+
+Recorded before the 21 December 2026 windows. This specifies how to implement the last line of the [12 December forecast](../forecast.json) at [8ad3585](https://github.com/nazeeh111/Second-Shadow/commit/8ad358566eaea29bd46dc33e659ec93edbc63f38). The forecast SHA-256 is `80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7`. Its family, loss model, event, threshold and decision stay fixed. The primary score is descriptive. It cannot certify any moon exclusion.
+
+## What counts
+
+Keep every return and original time series privately, including partial, missing and clouded series. Before looking at the target, record usable intervals and calibration failures. Preserve clock and shutter logs, station survey, time reference, reduction method and the unaltered source frames. Have a second reducer check the target, assignment of the primary and interval endpoints. Always refer a candidate secondary or unresolved dip for independent reduction, including one outside an otherwise usable window. Keep the [independent secondary review](../RUN.md#observer-returns) separate.
+
+Assign one private record per camera. For a primary score require an identified primary, two unambiguous contacts, a surveyed position, and externally checked bounds. Include integration and reduction uncertainties, independent jitter and drift in the contact brackets. Supply one additional bound for the clock offset shared by both contacts. Require both contacts to fall within the documented usable interval for that site after accounting for the clock bound. A partial recording can time the primary if both edges qualify. It cannot stand in for a complete negative record. Retain unclear records for review and never impute a time for a missing edge. A reported absence of the primary, a reported loss and no submitted report are different outcomes.
+
+## Fixed calculation
+
+Use the unrounded along-track crossing at the submitted WGS84 location and ellipsoidal height, in seconds from 00:38:16.2 UTC. Use the signed speed, position angle, apparent coordinates, Earth rotation constants and UTC convention in [the original calculation](../geometry.py). Allow the station's surveyed position to vary inside its externally bounded three-dimensional error ball. Use the German or eastern US interval stated by the camera. Do not select the nearer predicted time, change the prediction using the event, or drop a late return because it disagrees with the chart.
+
+For disappearance and reappearance brackets D and R on the device's corrected time scale and a remaining common offset in [−c,c], the observed midpoint is (D+R)/2 + [−c,c]. The duration is R−D, with that same offset cancelled. Subtract the entire predicted crossing enclosure from the midpoint enclosure. Positive residuals mean later arrival. Use outward rounding at a microsecond or finer. State any enclosure that includes zero without assigning a sign. Do not pool stations as independent, subtract a common fit, or infer a shadow position from a companion separation.
+
+These residuals include possible path, shape, barycentric, time-standard, star and instrument effects. They compare with the printed linear prediction. They cannot assess an unmeasured uncertainty distribution or establish which mechanism caused a discrepancy. Keep per-camera results private. Publish only aggregate counts without times, locations, names or file fingerprints. If no independently auditable series is available, leave the score undefined and field validation pending.
