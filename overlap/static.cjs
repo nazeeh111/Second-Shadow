@@ -13,6 +13,8 @@ const {
 const html = src("../docs/contact.html");
 assert.ok(html.includes(src("contact.js")));
 assert.ok(html.includes(src("style.css")));
+const dark = html.match(/id="dark-level" x="20" y="(\d+)"/);
+assert.ok(dark && Number(dark[1]) <= 452, "dark level label touches trace");
 assert.ok(
   !/<(iframe|form|img|link)\b|\bsrc=|fetch\(|sendBeacon\(|localStorage|sessionStorage/i.test(
     html,

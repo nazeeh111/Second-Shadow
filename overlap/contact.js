@@ -174,7 +174,7 @@ function view() {
     el("tieLines").replaceChildren();
     for (const v of ends) {
       plot("points", "circle", { cx: v, cy: 0, r: 5.6 });
-      plot("tieLines", "path", { d: "M" + v + " " + 331 + "V456" });
+      plot("tieLines", "path", { d: "M" + v + " 342V" + (v < 96 ? 355 : 456) });
     }
   }
   for (const key of ["separation", "impact"])

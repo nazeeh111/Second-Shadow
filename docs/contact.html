@@ -640,9 +640,9 @@ footer p + p {
                   stroke="#0a514f"
                   stroke-linejoin="round"
                 />
-                <g fill="#132f40" font-size="21">
+                <g fill="#132f40" font-size="22">
                   <text x="20" y="392">Light</text>
-                  <text x="20" y="474">Dark</text>
+                  <text id="dark-level" x="20" y="450">Dark</text>
                   <text x="350" y="548" text-anchor="middle">
                     Seconds after primary midpoint
                   </text>
@@ -729,7 +729,7 @@ footer p + p {
             Moving orbit <span aria-hidden="true"> / </span> 21 December 2026
             UTC
           </p>
-          <h2 id="phaseTitle">What if every telescope sees just one dip?</h2>
+          <h2 id="phaseTitle">Can any telescope see a second dip?</h2>
           <p>
             Here the bodies move relative to each other. The examples above do
             not set these orbits. Select a fixed scenario to see a lower bound
@@ -959,7 +959,7 @@ function view() {
     el("tieLines").replaceChildren();
     for (const v of ends) {
       plot("points", "circle", { cx: v, cy: 0, r: 5.6 });
-      plot("tieLines", "path", { d: "M" + v + " " + 331 + "V456" });
+      plot("tieLines", "path", { d: "M" + v + " 342V" + (v < 96 ? 355 : 456) });
     }
   }
   for (const key of ["separation", "impact"])
