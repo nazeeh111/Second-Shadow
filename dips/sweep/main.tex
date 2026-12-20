@@ -1,0 +1,331 @@
+% The submitting authors can supply names and affiliations before deposit.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=0.93in,top=0.85in,bottom=0.96in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Continuous arrival bounds for short occultation dips},pdfauthor={}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2.6pt}
+\raggedbottom
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\dataref}[3]{\href{https://github.com/nazeeh111/Second-Shadow/blob/#1/dips/sweep/#2}{#3}}
+\newcommand{\us}{\,\mu{\rm s}}
+\newcommand{\ms}{\,{\rm ms}}
+\newcommand{\s}{\,{\rm s}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Continuous arrival bounds for short occultation dips\par}
+\end{center}
+
+\begin{abstract}
+Can a camera localize a synthetic dip at every allowed arrival on a recorded
+noise trace? We bound the full set of arrival times for a local contrast test
+and compare it with two peak searches on 46,080 blinded injections.
+Five of eight eligible files in the primary group passed the continuous
+test at full and half disappearing light. Two products share all time and
+brightness samples. Three of six still pass after omitting both.
+In a separate two-stage response model on the shared trace, changing
+the shutter weighting and midpoint can change the timing verdict over
+at least 292.57095 of 705 seconds. The bounds condition on a fixed
+noise realization and two tabulated signals. They supply no field
+false-exclusion rate.
+\end{abstract}
+
+\section{Which negative observations could be informative?}
+\noindent
+A null search for a small companion requires an unobscured shadow,
+a covered time window and a calibrated response. Light-curve reduction
+tools such as SORA \cite{sora} address an important part of this chain.
+Here we isolate a timing question. A detector may flag a trace yet return
+only a feature far from the added dip. It may also miss a short interval
+between successful random trials. We evaluate both failures.
+
+After earlier development studies, we fixed a
+\dataref{7f5769ea4ba39f358536b6bb72750db7630d4532}{plan.md}{selection}
+in the public Earth-based Uranus archive \cite{pds,french}. It includes 32
+observations with 46 global time series at 2.20 or 2.22\,$\mu$m. Two readers
+checked all 49,953,973 rows without interpreting brightness. From each
+file's first sample, divide the rows into disjoint blocks of one plus
+$\lceil 241\s/\delta\rceil$ samples, with $\delta$ the lower median step.
+Require a span of at least 241 s, valid fields, no flags, one sample per bin,
+positive steps of at most 100 ms and sky and ring radii exceeding 30,000 and
+55,000 km. Of 911 whole blocks, 808 failed and 31 more had gaps above 25 ms.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Archive group & Files & Eligible & Fast blocks & Pass & Fail \\
+\midrule
+Previously unused U identifiers & 22 & 8 & 29 & 5 & 3\\
+Other telescopes at earlier identifiers & 24 & 7 & 43 & 2 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+A pass requires no alarm on any unmodified fast block and a guarantee
+for every allowed arrival on every such block at both full and half light.
+The prediction was at least one passing primary file. Files lacking
+fast blocks receive no credit. The count is by file, with no independence
+claim about telescopes, U identifiers or repeated observations.
+
+\paragraph{Scope of a null.}
+Let $u$ be a shared geometric and observing state under a moon model
+$H$, and let $A_i$ be genuine recovery at station $i$. A network
+calculation needs $\int \Pr(\bigcap_i A_i^c\mid u,H)\,dP_H(u)$ or a
+declared worst case. Our single-trace test supplies neither that law
+nor a justification for multiplying marginal miss rates. Missing data
+cannot be treated as a successful search.
+
+\newpage
+\section{Bounds for every arrival on a fixed trace}
+\noindent
+Let $T\in I=[3,238]$ s be the arrival measured from the first tag of a
+block. At each tag $t$ with complete flanks, let $c_t$ be the mean within
+$\pm25\ms$, requiring at least three samples. Let $b_t$ be the lesser mean
+of the two closed flanks at offsets of 2.30--2.75 s on each side.
+Each flank must be nonempty. A local alarm is any tag with $b_t>0$ and
+$c_t\le0.82 b_t$. A timing match requires $|t-T|\le100\ms$.
+Return all such alarms to the reviewer.
+
+\paragraph{Fixed synthetic deficit.}
+Diffraction and finite sources matter at small sizes \cite{nihei}.
+Use an opaque disk of diameter 4.30 km at 2.2023 au, impact parameter
+1 km, speed 14.5 km/s and a projected stellar radius of 50 m.
+Each of two separately computed tables gives equal weight to 550 and
+700 nm. They are alternative numerical realizations of the same model.
+Interpret their binary64 integrated deficits as exact samples of an odd
+piecewise linear primitive with $250\us$ knots, constant outside $\pm2$ s.
+Multiply its slope by $1-10^{-13/25}$ for a 1.3 magnitude drop.
+We bound this factor by integer powers and round slopes outwards on a
+$10^{-15}$ grid. No bound on physical model or optical quadrature error
+is asserted.
+
+For block median $M>0$ and fraction $f\in\{1,1/2,1/4\}$, subtract $fM$
+times the signed response averaged over each exposure. Use the lower
+median. Allow a midpoint error of up to $5\ms$ and any nonnegative unit-mass
+exposure weighting within $12.5\ms$ of that midpoint. The historical
+noise stays fixed. We do not simulate the change in photon variance
+during a dip. Inserting an optical template into infrared data is a
+transfer test.
+
+\paragraph{No electronics memory.}
+On a match, both flanks are outside the signal support since
+their nearest possible offset is 2.1825 s. For a radius $h\le100\ms$ bound the deficit
+from below at all offsets up to $h+42.5\ms$ across both tables. Denote
+this minimum by $L(h)$. With the printed flux in a common integer scale,
+a sufficient condition is
+\[
+ \lfloor fM L(h)\rfloor\ \ge\
+ \lceil c_t-0.82 b_t\rceil,\qquad b_t>0 .
+\]
+Indeed every central sample loses at least the left side. Take the
+largest qualifying radius among the 401 successive knots from 0 to
+100 ms. Clip $[t-h,t+h]$ to $I$ and union over tags. This yields a
+guaranteed set. To enclose all possible matches, replace the lower
+decrease by the ceiling of the largest decrease within $142.5\ms$.
+Each tag that could pass now contributes its full tolerance interval.
+
+Both constructions retain boundary points and isolated instants.
+A gap in the inner union alone is inconclusive. A gap in the outer
+union excludes on-time localization under the stated assumptions.
+Independent prefix-sum and sliding-window calculations agreed on
+all unmodified alarms and both unions. For example, an on-time alarm
+at $T$ can lie up to $100\ms$ away. Its central samples may lie a
+further $25\ms$ away and the contributing light another $17.5\ms$ away.
+The largest tested offset of $142.5\ms$ includes all three terms.
+
+\newpage
+\section{Paired injections and control alarms}
+\noindent
+After the timing census, the
+\dataref{d7cfe347dfce33b5b4ca6f990cf0b55c112487e3}{challenge.md}{fixed challenge}
+drew 1,024 placements per eligible file. Each draw chose a uniform fast
+block, an integer microsecond in $[3,238)$ s, a table and a common
+$-5$ or $+5$ ms shift. Pair all three fractions on this draw.
+Use a rectangular exposure as wide as the shortest block interval.
+Integrate the lower tabulated slopes in half-microsecond units and
+round the decrement down. Shuffle the signals together with a blank per
+block. The scans receive samples and time tags without placement
+information. Record all answers before comparing with true centers.
+
+The two reference procedures search nine widths from 0.08 to 2.6 s with
+an 18\% minimum depth and a noise-dependent threshold. They retain the
+strongest peak alone or add a nonoverlapping second candidate separated
+by at least 300 ms. All scans receive the same traces. Their review
+burdens differ. The local rule flags 16 of 72 blanks and the peak rules
+flag 12. The \emph{away} column counts matches with no on-time alarm
+on the corresponding blank. An unrelated alarm can still coincide.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+$f$ & Rule & Matched & Away & Misplaced only & Silent\\
+\midrule
+1 & Local & 15,341 & 14,656 & 19 & 0\\
+ & One peak & 12,307 & 12,306 & 3,053 & 0\\
+ & Two peaks & 13,056 & 13,050 & 2,304 & 0\\
+\addlinespace
+$1/2$ & Local & 15,028 & 14,343 & 330 & 2\\
+ & One peak & 12,288 & 12,287 & 3,072 & 0\\
+ & Two peaks & 12,292 & 12,286 & 3,068 & 0\\
+\addlinespace
+$1/4$ & Local & 9,437 & 8,752 & 2,089 & 3,834\\
+ & One peak & 7,376 & 7,375 & 3,448 & 4,536\\
+ & Two peaks & 7,437 & 7,431 & 3,387 & 4,536\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Of 15,360 half-light draws the local rule matched 2,737 missed by
+the two-peak rule, with one discordance in the other direction. Both
+silent local trials landed in one CTIO 1.5 m block of U14, at
+79.312231 and 79.355335 s. Both lie inside the open outer-set gap
+$(79.110,79.670)$ s. The gap precludes a match. Silence was observed
+only at the specified draws. Rejecting on silence would have falsely
+rejected two half-light injections. Counting misplaced alarms as negatives
+would have added 330.
+
+For each file, fraction and rule we invert exact binomial tails
+\cite{cp} for match, match away from a control alarm and silence. Give
+each one-sided statement error $0.05/(46\cdot3^3)$. Conditional on the
+trace and independent draws from the specified law, 1,024 matches yield
+a lower bound of 0.990165 after directed rounding. The paired cells
+need no independence for this simultaneous guarantee. It does not
+transfer to a new camera. In the primary group alone, at half light the
+local rule matched 8,098 of 8,192 draws. Of those matches, 537 were
+already within a blank alarm neighborhood. Reported successes include
+these coincidences, with a separate count after their removal.
+
+\newpage
+\section{How much can electronics and shutters change?}
+\noindent
+The five primary passes were U28, U84, U102A, U102B and U134. The two
+components of the U102 double star were observed at the same telescope
+on 8 July 1992 \cite[Sec.~4.21]{french}. A subsequent comparison found
+matching timestamp and signal column hashes over all 648,975 rows.
+The differing whole-file hashes had hidden that duplication. Of the
+72 fast blocks, 69 have distinct normalized signals and relative times.
+Counting U102 once gives four passes in seven eligible primary files.
+Omitting the pair gives three in six.
+
+U102 had 10 ms sampling and a reported 125 ms instrumental time constant.
+We specified a separate analysis after disclosure, including the 153.5 ms
+estimate at U14 CTIO and the 30 ms example at U137 \cite{french}.
+Use zero, one or two identical causal low-pass stages on the added
+signal. For the last case, on a cell of length $\Delta$ with constant
+input $s$, set $h=\Delta/\tau$ and $a=\exp(-h)$. From zero states
+before the signal, the two successive outputs obey
+\[
+ y^+=s+a(y-s),\qquad z^+=s+a[z-s+h(y-s)] .
+\]
+Alternating rational sums enclose $a$. All updates round outwards.
+The first state is monotone inside a cell. If $|s|\le B$, then
+$|z''|\le4B/\tau^2$ inside the cell. Expand the linear chord enclosure
+by $Bh^2/2$ to cover the full second response. Include causal tails
+through both flanks. The two-stage convention and a correction
+subtracting $2\tau$ from an alarm time are sensitivity assumptions.
+
+\paragraph{A single exposure choice must serve all candidates.}
+Fix a true arrival and a profile. Among tags in the tolerance, all
+central samples are within 125 ms of its midpoint and all flank samples
+are at least 2.2 s away. No sample has both roles. Minimizing each
+central deficit while maximizing each flank deficit hinders all
+candidates simultaneously, including the positive-flank test. The
+opposite choices favor them all. This requires independent exposure
+choices, with no common shutter shape or duty constraint.
+
+For sample offset in $[u,v]$ and $J=17.5\ms$, all accessible phases
+are in $[u-J,v+J]$. Each phase in $[v-J,u+J]$ is accessible throughout
+the offset cell. The minimum lower enclosure over the first interval
+bounds the smallest deficit from below. The minimum upper enclosure
+over complete cells inside the second bounds it from above, by uniform
+weighting on such a cell. Reverse the operations for a maximum. At
+a given arrival the most adverse eligible choice for a sample is at
+least as adverse as each candidate-specific construction. Apply these
+enclosures to the five central and two sets of 46 flank terms separately.
+This gives inner and outer sets for guaranteed localization $G$ and
+possible localization $P$ for each profile on U102.
+
+For example, write $C^-$ for a lower bound on the mean central
+deficit before multiplying by $fM$, and $R^+$ for an upper bound on
+either flank deficit. A whole offset cell is guaranteed when
+\[
+ b_t>fM R^+,\qquad c_t-fM C^-\le0.82(b_t-fM R^+).
+\]
+The numerical test uses each flank's own bound. Reversing the
+envelopes gives a necessary condition.
+
+\newpage
+\section{What a shutter measurement can resolve}
+\noindent
+For U102A at half light, the no-memory guarantee spans all three
+235 s domains. With two 125 ms stages a first calculation pooled the
+minimum central and maximum flank responses, yielding a guaranteed
+41.455 s and an upper possible length of 613.45225 s. We then
+\dataref{b89be93ee91e04fa9c664d473e4e00188bb32b46}{sharp.md}{specified}
+a test of whether more than half the difference could be attributed
+to measurement choices. Require a possible match and a possible
+failure for each profile separately. With inner and outer enclosures
+denoted by superscripts $-$ and $+$, respectively, the witness set is
+\[
+ \mathcal W=\bigcap_{j=1}^{2}
+  \left(P_j^{-}\setminus G_j^{+}\right).
+\]
+The shutter choices can depend on the true arrival. We do not posit
+one shutter that produces every success, or one that causes all failures.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Step ($\mu$s) & Shift (ms) & Guaranteed & Impossible & Either & Open\\
+\midrule
+250 & 0   & 180.454250 & 225.654750 & 287.374250 & 11.516750\\
+250 & 250 & 626.949250 &  42.588000 &  33.676750 &  1.786000\\
+25  & 0   & 183.149325 & 228.130900 & 292.570950 &  1.148825\\
+25  & 250 & 627.628200 &  42.697975 &  34.503750 &  0.170075\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Durations are seconds. Each row partitions 705 s. The uncorrected
+$250\us$ witness length exceeds $285.998625\s$ by $1.375625\s$.
+Direct enumeration of closed knots and intervening open cells reproduced
+the counts and durations. At $25\us$, at least $627.628200-476.869100
+=150.759100\s$ shift from impossible to guaranteed under the assumed
+correction. The finer calculation subdivides the same optical slopes.
+
+These results motivate a step-response measurement through the entire
+camera and timestamp chain. Enforce real exposure shapes, shared clock
+errors and nonoverlap before transferring the result. No archived file
+establishes the sensitivity of a future station. In particular, a
+fully hidden companion cannot be rejected by a better timing test.
+
+\noindent\textit{Data and code.}
+\dataref{cfea35ddd69f7221fb40ce20838ed8483ffb401b}{replay.md}{The replay ledger}
+links all runs, interval files and two independent numerical checks.
+The preregistered file split precedes signal access. The response and
+duplication studies are post hoc.
+
+\begingroup
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1.4pt}
+\bibitem{sora} A.~R. Gomes-J\'unior et al. (2022), \emph{MNRAS} \textbf{511},
+1167--1181. \doi{10.1093/mnras/stac032}.
+\bibitem{pds} NASA Planetary Data System, Ring-Moon Systems Node,
+\href{https://pds-rings.seti.org/pds4/bundles/uranus_occs_earthbased/}{Earth-based Uranus occultations},
+global time series, v1.0. The \dataref{4b0ded071e483de5461deb4a245607554e3d6687}{registry.json}{inventory} gives each product identifier.
+\bibitem{french} R.~G. French et al. (2023), \emph{Icarus} \textbf{395}, 115474.
+\doi{10.1016/j.icarus.2023.115474}.
+\bibitem{nihei} T.~C. Nihei et al. (2007), \emph{AJ} \textbf{134}, 1596.
+\doi{10.1086/521396}.
+\bibitem{cp} C.~J. Clopper and E.~S. Pearson (1934), \emph{Biometrika}
+\textbf{26}, 404--413. \doi{10.1093/biomet/26.4.404}.
+\end{thebibliography}
+\endgroup
+\end{document}

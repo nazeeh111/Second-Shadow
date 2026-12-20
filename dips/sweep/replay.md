@@ -18,6 +18,17 @@ python3 -B -m unittest discover -s dips/sweep -t . -v
 
 The first three steps check membership, job records and the original computation from the returned classes. The data-only reader in [audit.py](audit.py) imports no project modules. It reconstructs all random placements by rejection sampling, checks closed interval membership and all three outcomes, and evaluates the binomial tails by a second polynomial method. It verifies file, observation and U-number summaries and the post hoc U102 omissions. Its two silent half-light cases are listed in [audit.json](audit.json).
 
+## Typeset the note
+
+The standalone submission archive contains only `main.tex`, including equations, tables and references. The linked inventory and programs are reproducibility aids. None is required by TeX. Supply author names and affiliations before deposit. No submission has been made.
+
+~~~sh
+python3 -B -m dips.sweep.article --pdf
+python3 -B -m dips.sweep.article --engine pdflatex --pdf --render
+~~~
+
+The first command checks the archived source, recomputes the table entries and checks the retained PDF with Poppler. The second compiles the bundled source in a fresh directory, verifies its pages and embedded fonts and renders every page there. With the pinned Tectonic resources, `--engine tectonic --offline --pdf --render` also compares the rebuilt PDF bytes. The five Tectonic pages were visually checked at the recorded file digest in the repository's checksum list.
+
 ## Which revision ran?
 
 The [original plan](https://github.com/nazeeh111/Second-Shadow/commit/7f5769ea4ba39f358536b6bb72750db7630d4532) preceded the [timing-only census](inputs.md). The [analysis revision](https://github.com/nazeeh111/Second-Shadow/commit/d7cfe347dfce33b5b4ca6f990cf0b55c112487e3) binds all optical and computation files in [binding.json](binding.json) and has the timing census as its immediate parent. It contains no interval or trial results. The following four initial runs and four separate confirmation runs used that revision. The final initial job finished at 00:50:19 UTC on December 20, 2026. The earliest confirmation began at 00:52:11 UTC.

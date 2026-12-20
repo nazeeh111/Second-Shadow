@@ -4,6 +4,8 @@
 
 **Aeolia remains ABSTAIN.** This is a software experiment on public Uranus photometry. No file below is an Aeolia station. Missing or clouded records have zero negative weight. The geometric obstruction in the [forecast](../../forecast.json) persists at perfect detector sensitivity.
 
+[Research note, 5 pages](arrival.pdf) · [Single-file LaTeX bundle](arrival-source.tar.gz) · [Build and numerical checks](article.py)
+
 [Before reading the data](plan.md) · [Inputs](inputs.md) · [Exact rules](challenge.md) · [Results](decisions.json) · [Independent recount](audit.json) · [Reproduction ledger](replay.md)
 
 ## What passed?

@@ -27,6 +27,7 @@ jobs:
           python3 -B -m dips.sweep.response
           python3 -B -m dips.sweep.sharp
           python3 -B -m dips.sweep.direct
+          python3 -B -m dips.sweep.article
           python3 -B -m unittest discover -s dips/sweep -t . -v
           python3 -m dips.nights.match
           python3 -m dips.nights.maskcheck
