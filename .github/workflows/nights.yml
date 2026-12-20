@@ -1,11 +1,12 @@
 name: Screen new ground occultations before reviewing detector performance
+run-name: Archive ${{ inputs.stage }} group ${{ inputs.group }} ${{ inputs.first_seal }}
 on:
   workflow_dispatch:
     inputs:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check]
         default: registry
       group:
         description: Fixed group of records for the all-arrival-time study
@@ -57,6 +58,39 @@ jobs:
           sha256sum --check --quiet SHA256SUMS
           python3 -B -m unittest -v dips.sweep.test_source dips.sweep.test_labels dips.sweep.test_timegate
           python3 -Bu -m dips.sweep.timegate "$GROUP" --fetch
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Check the fixed optical and estimation controls before any challenge
+        if: inputs.stage == 'sweep-commit' || inputs.stage == 'sweep-confirm' || inputs.stage == 'sweep-check'
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          python3 -B -m dips.sweep.cohort
+          python3 -B -c 'from dips.sweep.binding import verify; print(verify())'
+          python3 -B -m unittest -v dips.sweep.test_experiment dips.sweep.test_veto dips.sweep.test_intervals
+      - name: Keep the first complete answer sealed and confirm it on a fresh runner
+        if: inputs.stage == 'sweep-commit' || inputs.stage == 'sweep-confirm' || inputs.stage == 'sweep-check'
+        env:
+          MODE: ${{ inputs.stage }}
+          GROUP: ${{ inputs.group }}
+          PIN: ${{ inputs.first_seal }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in
+            sweep-commit)
+              test -z "$PIN"
+              python3 -Bu -m dips.sweep.experiment "$GROUP" commit --fetch
+              ;;
+            sweep-confirm)
+              [[ "$PIN" =~ ^[a-f0-9]{64}$ ]]
+              python3 -Bu -m dips.sweep.experiment "$GROUP" confirm --first "$PIN" --fetch
+              ;;
+            sweep-check)
+              test -z "$PIN"
+              python3 -Bu -m dips.sweep.experiment "$GROUP" check --fetch
+              ;;
+            *) exit 2 ;;
+          esac
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Verify registry metadata across all ten observations
