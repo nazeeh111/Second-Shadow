@@ -1,0 +1,19 @@
+# A private camera check against every possible arrival
+
+This is a software transfer check on known development data. The [FGS results](../forty/) and [ground results](README.md) are known. The two previously usable 241 s FGS blocks have 9,640 samples each, with minimum sums 984 and 995. No new held-out telescope or field evidence is claimed. This plan fixes the transfer before computing its timing sets. The initial detector, acquisition requirements, event forecast and field return form remain unchanged.
+
+## Input and decision
+
+Use the existing [private rehearsal format](../disc/README.md#private-camera-rehearsal). Use a separate quiet recording, never an occultation return. Preserve the original row order and all flags. Apply the unmodified sampling checks to the whole supplied sequence, then retain all shutters that might touch the closed interval 0 through 241 s, including midpoints just outside. Keep the per-neighbor 90% gate and report the minimum integrated duty separately. Preserve the supplied origin. A common timing component may be removed from the spacing calculation only with independent evidence. The total clock error bound still applies when retaining shutters and locating dips.
+
+Use the [initial optical assumptions and local detector](challenge.md), including both pinned 1 km curves, a 1.3 magnitude drop before dilution, exactly the same 18% contrast rule, and a 100 ms tolerance. Use the lower median, exact decimal photometry on a common integer scale and eight extra decimal places. Evaluate three disappearing fractions 1, 1/2 and 1/4. Ignore no unmodified alarms. Require full timing guarantees on the first two fractions and zero unmodified alarms to label a **conditional optical pass**. Quarter light is a stress test. An unmodified alarm requires review. Failure of a sufficient condition need not mean the dip is undetectable.
+
+Build the closed guaranteed and outer sets on [3 s, 238 s] with the original 250 microsecond radii. Use every eligible center from the retained nominal timestamps, without shifting the arrival domain to the first timestamp. Record the duration and endpoints of each component and the complementary impossible intervals with explicit endpoint conventions. Keep all files local. No path, raw signal, private site, absolute timestamp or identifying comment is needed in the output. Do not give a field pass, certify a clock, assume an actual response delay or automatically set the injection attestation. The U102 example shows why the latter physical questions matter.
+
+## Developer replay
+
+Use the [published pinned record](../forty/telemetry.py) F64Y0106M. Keep the nine complete 241 s blocks, marking the seven that fail the established raw counter checks as withheld. For eligible blocks 2 and 6, model 25,000 µs spacing and exposure, a first midpoint of 12,500 µs, and zero clock error. Use the unmodified sum of the four counters and a synthetic uncertainty equal to the ceiling of its square root. These metadata are test inputs. They were not measured, and this is spacecraft telemetry. Keep the archived record out of version control.
+
+Rebuild the nonempty result for each usable block from a second implementation with direct sample sums and an independent interval sweep. Compare all retained tags and interval endpoints as well as durations, even if the first implementation fails. Check short clips, clock jitter, common offsets, low signal-to-noise, flagged observations, malformed rows, edge exposures, a displaced timestamp origin, a missing timestamp, a blank alarm and a known loss of coverage. Record both successful and unsuccessful controls.
+
+Any disagreement stops the developer replay. Every outcome leaves the field decision **ABSTAIN**. Motion, overlap with a primary, an unknown double star, absolute timing and a camera's actual response remain separate from this fixed-baseline test.
