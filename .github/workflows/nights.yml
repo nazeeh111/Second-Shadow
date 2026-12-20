@@ -6,7 +6,7 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check, sweep-recover]
         default: registry
       group:
         description: Fixed group of records for the all-arrival-time study
@@ -20,8 +20,68 @@ on:
 permissions:
   contents: read
 jobs:
+  recover:
+    if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main' && inputs.stage == 'sweep-recover'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: c
+            commitment: '44b3b7d44706b9d42f4e99352aa7545c502b6601f61bc9c6f84d94df19f645e4'
+          - group: b
+            commitment: '49fdf8a934a9437867b76e6e1a9d7d55e2f09c0c520602f85b19868efa7f6b9f'
+          - group: d
+            commitment: 'b2ccb4251298dc751e7c0bdddcbdbc5550c9110bb8989b6e5d2c1c53be0936ee'
+          - group: a
+            commitment: 'ad1b51f7d8e4af3dffcb1e244e79b2adf4ec5df2770086466f298284fea3f5be'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: d7cfe347dfce33b5b4ca6f990cf0b55c112487e3
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Replay the exact frozen study and recover only its sealed derivative
+        env:
+          GROUP: ${{ matrix.group }}
+          COMMITMENT: ${{ matrix.commitment }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = d7cfe347dfce33b5b4ca6f990cf0b55c112487e3
+          sha256sum --check --quiet SHA256SUMS
+          python3 -Bu - <<'PY'
+          import os, zlib
+          from pathlib import Path
+          from dips.sweep import experiment as e, binding
+          g = os.environ["GROUP"]
+          e.need(binding.verify() == "8284e24e458a91aedbaef41c856cac30d45efa2e957aebc18679740843fd22d1", "different study")
+          answer = e.measure(g, True)
+          e.need(e.tag(answer) == os.environ["COMMITMENT"], "different replication")
+          e.need(answer["decision"] == "ABSTAIN" and answer["field_credit"] is False, "scope")
+          buf = e.package(answer)
+          out = zlib.compress(buf, 9)
+          path = Path("derivative") / f"answer-{g}.zlib"
+          path.parent.mkdir()
+          with path.open("xb") as f:
+              f.write(out)
+          print("::notice title=Covered bytes::", g, len(buf), e.seal(buf), len(out), e.seal(out), flush=True)
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: intervals-${{ matrix.group }}
+          path: derivative/answer-${{ matrix.group }}.zlib
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
   survey:
-    if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
+    if: inputs.stage != 'sweep-recover' && github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     steps:
