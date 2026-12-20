@@ -95,6 +95,8 @@ jobs:
           python3 -m field.recheck
           python3 -m field.replay_frames
           python3 -m unittest field.test_frames -v
+          python3 -B -m field.primary field/primary.csv
+          python3 -B -m unittest -v field.test_primary
           python3 -m field.check
           python3 -m unittest field.test_manifest field.test_diagnostic field.test_finder field.test_check field.test_pairs.Geometry -v
           python3 public_packet.py --check

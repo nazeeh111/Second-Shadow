@@ -55,6 +55,17 @@ geometry.py uses the WGS84 fundamental plane and a linear geocentric track. The 
 
 The common 241 s capture bracket covers nominal local times, ±1,091 km of along-track search (about 75 s at 14.5 km/s) and baseline. It cannot bound ephemeris tails. For the hypothetical narrow model the ±136 km along allowance is about 9.4 s. Over roughly 42 s from closest approach a 126 km, 14 h orbit can move 0.66 km. The ±1 km credited core would need to survive this, the station's changing projection, finite chord, star size and dilution. At 550 nm the Fresnel length is about 0.30 km. A 4.3 km central geometric chord lasts about 0.30 s. Exposure smearing, gaps and grazing can erase it. Field requirements are screening targets only. Validate actual response with timestamp-level injections spanning those effects and the full search window. Use independent calibration runs to bound false alarms and non-detections. For example, even 256/256 successes cannot support 99% simultaneous recovery over 40 cells. A one-sided 95% Bonferroni design needs at least 666 independent successes per cell with zero failures, before accounting for transfer.
 
+## Primary timing
+
+The [timing protocol](field/primary-plan.md) implements the [frozen primary residual](forecast.json) at the surveyed station. See the [private operator instructions](field/primary.md) before entering any contact or location. Only an audited pair of primary contacts can be timed. A late pair entirely after a cloud gap can qualify, even if the recording cannot support a secondary null. The primary check never gives negative evidence. Preserve every candidate for independent reduction.
+
+```sh
+python3 -B -m field.primary field/primary.csv
+python3 -B -m unittest -v field.test_primary
+```
+
+The header-only form must report zero scored and no timing summary. Run the independent return analysis below even if no primary was timed.
+
 ## Observer returns
 
 For an optional frame-level audit, [seal a private time and shutter log](field/frames.md) before inspecting the target. Its checks can only remove unsupported nulls. Replay 202,461 synthetic frames with `python3 -m field.replay_frames`.
