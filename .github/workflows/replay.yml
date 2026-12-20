@@ -19,6 +19,9 @@ jobs:
           python3 checker.py
           python3 paper/check.py
           python3 -m unittest test_sources test_public -v
+          python3 -B -m field.clock.build
+          node field/clock/static.cjs
+          python3 -Bu -m field.clock.compare
           python3 -B -m dips.sweep.cohort
           python3 -B -m dips.sweep.attest
           python3 -B -m dips.sweep.score

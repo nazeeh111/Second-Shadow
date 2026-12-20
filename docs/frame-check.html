@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-hLo6dlt63vVCMzgrbr7uiZEs8A5rUTDWw7IeMsAng/A='; style-src 'sha256-JHwzf0rWY6lD0oo46/qgE66rouS2l4zSBWX5zYcj+WY='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
+    />
+    <title>Frame timing · (396) Aeolia · 21 December 2026</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #17323b;
+  --body: #435860;
+  --line: #d1dcd8;
+  --accent: #14636c;
+  --amber: #8d421d;
+  --pale: #eef4f2;
+  color: var(--ink);
+  background: #f5f5ef;
+  font:
+    16px/1.45 system-ui,
+    -apple-system,
+    sans-serif;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.wrap {
+  max-width: 1120px;
+  width: 91%;
+  margin: 0 auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.mast,
+.mast a,
+.windows,
+.intro,
+.tagbar,
+.tracks h3,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.mast {
+  min-height: 68px;
+  font-size: 0.9rem;
+}
+.mast a {
+  text-decoration: none;
+  font-size: 1.11rem;
+  letter-spacing: -0.035em;
+  gap: 6px;
+  color: var(--ink);
+}
+.mast svg {
+  width: 44px;
+}
+.dot {
+  color: #9d6041;
+  margin: 0 4px;
+}
+a,
+button {
+  font-weight: 650;
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+input,
+button {
+  font: inherit;
+}
+button {
+  border: 1px solid #abbebb;
+  background: white;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font-weight: 620;
+  color: var(--ink);
+  min-height: 42px;
+}
+button:hover {
+  background: #e4efed;
+}
+input:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b45d2e;
+  outline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.intro {
+  margin: 36px 0 22px;
+  align-items: flex-start;
+}
+.offline {
+  flex-shrink: 0;
+  font-size: 0.92rem;
+  padding-top: 0.3rem;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.65rem);
+  line-height: 1.1;
+  font-weight: 680;
+  letter-spacing: -0.06em;
+  margin: 0.45rem 0 0.85rem;
+}
+p,
+dd {
+  color: var(--body);
+}
+.explain {
+  font-size: 1.07rem;
+  max-width: 690px;
+}
+.kicker,
+.tagbar b,
+.meters span {
+  font-size: 0.78rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  font-weight: 730;
+  color: var(--accent);
+}
+aside {
+  border-left: 4px solid #ab582a;
+  background: #faeadc;
+  padding: 13px 18px;
+  font-size: 0.99rem;
+  color: #673213;
+}
+.windows {
+  margin: 24px 0;
+  justify-content: flex-start;
+  gap: 25px;
+}
+.windows b {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+  font-size: 1.04rem;
+}
+.windows p,
+.privacy,
+.inputs a,
+#step-note,
+#exposed,
+.receipt p,
+footer {
+  font-size: 0.9rem;
+}
+.choice {
+  display: flex;
+  border-radius: 6px;
+  gap: 0;
+}
+.choice button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.choice button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.choice button[aria-pressed="true"],
+.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.panel {
+  display: grid;
+  grid-template-columns: minmax(300px, 36%) minmax(0, 1fr);
+  border: 1px solid #baccc7;
+  background: #fff;
+  border-radius: 10px;
+  margin: 0 0 24px;
+}
+.inputs {
+  padding: 26px;
+  background: var(--pale);
+  border-right: 1px solid var(--line);
+  border-radius: 10px 0 0 10px;
+}
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  margin-bottom: 10px;
+}
+h3 {
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
+}
+.inputs > a {
+  display: block;
+  width: max-content;
+  margin: 12px auto 20px;
+}
+.primary {
+  display: block;
+  width: 100%;
+  margin: 21px 0 0;
+  min-height: 49px;
+}
+.primary:hover {
+  background: #0c4f56;
+}
+.examples {
+  border-top: 1px solid #cbd7d4;
+  padding-top: 21px;
+  margin-top: 23px;
+}
+#demos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+#demos button {
+  padding: 0.45rem 0.2rem;
+  font-size: 0.93rem;
+}
+#demos button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.results {
+  padding: 20px 32px 22px;
+  min-width: 0;
+}
+.tagbar {
+  min-height: 35px;
+  margin-bottom: 7px;
+}
+.tagbar button {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-size: 0.9rem;
+  color: var(--accent);
+  min-height: 34px;
+  padding: 0.3rem;
+}
+#title {
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  margin-bottom: 7px;
+}
+#results[data-state="fail"] #title,
+#results[data-state="fail"] #step-note,
+#compare[data-match="no"] {
+  color: var(--amber);
+}
+.meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  padding: 19px 0;
+  border-block: 1px solid var(--line);
+  margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.meters span {
+  display: block;
+  font-size: 0.73rem;
+  color: #4a646a;
+  letter-spacing: 0.045em;
+}
+.meters b {
+  font-size: 1.45rem;
+  letter-spacing: -0.032em;
+  overflow-wrap: anywhere;
+}
+.tracks h3 {
+  margin: 18px 0 0;
+}
+.tracks h3 span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--body);
+}
+.tracks svg {
+  display: block;
+  width: 100%;
+  max-height: 115px;
+  overflow: visible;
+}
+.tracks text {
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.limit {
+  font-size: 15px;
+}
+#step-note {
+  font-weight: 650;
+}
+#exposed {
+  margin-top: 8px;
+}
+#problems {
+  margin: 11px 0 0;
+  padding-left: 1.16rem;
+  font-size: 0.94rem;
+  color: var(--body);
+}
+#problems li + li {
+  margin-top: 6px;
+}
+#receipt {
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+  margin-top: 19px;
+  font-size: 0.93rem;
+}
+#digest {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+  background: var(--pale);
+  padding: 12px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+#receipt label {
+  display: block;
+  margin: 0.75rem 0 0.3rem;
+  font-weight: 640;
+}
+#expect {
+  border: 1px solid #99aeae;
+  border-radius: 5px;
+  padding: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+#compare {
+  font-weight: 620;
+  margin-top: 5px;
+  color: var(--accent);
+}
+details {
+  border-bottom: 1px solid #cbd7d4;
+  padding: 0.9rem 0.1rem;
+}
+details p,
+dl {
+  max-width: 760px;
+  margin: 15px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 685;
+  color: var(--accent);
+}
+dt {
+  font-weight: 660;
+  overflow-wrap: anywhere;
+  margin: 12px 0 2px;
+}
+dd {
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+pre {
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: white;
+  padding: 0.7rem;
+}
+footer.wrap {
+  margin: 20px auto 36px;
+  color: var(--body);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 780px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+  .inputs {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 10px 10px 0 0;
+  }
+  .intro {
+    display: block;
+    margin: 25px 0 17px;
+  }
+  .offline {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+  .windows {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .choice {
+    width: 100%;
+  }
+  .choice button {
+    flex: 1;
+    padding: 0.55rem 0.25rem;
+  }
+  .inputs,
+  .results {
+    padding: 20px;
+  }
+  .primary {
+    margin-top: 15px;
+  }
+  .inputs > a {
+    margin: 10px auto 15px;
+  }
+  .mast {
+    font-size: 0.82rem;
+  }
+  .examples {
+    padding-top: 14px;
+    margin-top: 16px;
+  }
+  .tracks svg {
+    margin: 0.4rem 0;
+  }
+}
+@media (max-width: 480px) {
+  .wrap {
+    width: 92%;
+  }
+  .mast {
+    font-size: 0.78rem;
+    gap: 0;
+  }
+  .mast a {
+    font-size: 0.98rem;
+    gap: 3px;
+  }
+  .mast > span {
+    width: 95px;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .mast svg {
+    width: 34px;
+  }
+  .dot {
+    display: none;
+  }
+  .inputs,
+  .results,
+  aside {
+    padding: 16px;
+  }
+  .windows {
+    margin: 17px 0;
+  }
+  .meters {
+    gap: 15px 10px;
+  }
+  .meters b {
+    font-size: 1.19rem;
+  }
+  .meters span {
+    font-size: 0.72rem;
+    min-height: 2.95em;
+  }
+  .tracks h3 {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tracks text {
+    font-size: 21px;
+  }
+  .tracks .limit {
+    font-size: 17px;
+  }
+  .tracks svg {
+    margin: 0.7rem 0;
+  }
+}
+@media print {
+  .intro,
+  .windows,
+  .inputs,
+  .tagbar button,
+  details,
+  footer.wrap,
+  #expect,
+  #receipt label,
+  #compare {
+    display: none;
+  }
+  .panel {
+    display: block;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a
+          href="index.html"
+          id="packet"
+          aria-label="Second Shadow observer packet"
+        >
+          <svg aria-hidden="true" viewBox="0 0 44 34">
+            <circle cx="15" cy="17" r="12" fill="#296975" />
+            <circle cx="23" cy="17" r="11" fill="#f5f5ef" />
+            <circle cx="37" cy="10" r="4" fill="#a95126" /></svg
+          >Second Shadow</a
+        >
+        <span>(396) Aeolia <span class="dot">/</span> 21 Dec 2026</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kicker">Observer tools &nbsp; / &nbsp; Timing only</p>
+          <h1>Check your frame log</h1>
+          <p class="explain">
+            Check the camera clock before opening the star’s light curve. Keep
+            the original recording and every flagged frame.
+          </p>
+        </div>
+        <a class="offline" href="frame-check.html" download="frame-check.html"
+          >Save offline copy ↓</a
+        >
+      </div>
+      <aside>
+        <strong>Abstain from exclusion.</strong> Even a complete log cannot rule
+        out the moon. Preserve any possible dip for independent review.
+      </aside>
+      <noscript
+        >JavaScript is required. The packet also contains Python readers in
+        field/frames.py and regional/clip.py.</noscript
+      >
+      <section class="windows" aria-label="Recording interval">
+        <div class="choice" role="group" aria-label="Window">
+          <button id="de" type="button" aria-pressed="true">Germany</button
+          ><button id="us" type="button" aria-pressed="false">
+            Eastern US
+          </button>
+        </div>
+        <div>
+          <b id="time">00:36:00–00:40:01 UTC</b>
+          <p id="constraint">241 s · German station IDs · Simulated sites</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="inputs">
+          <h2>Timing CSV</h2>
+          <p>
+            Only use the eight timing columns. Leave out names, coordinates and
+            brightness data.
+          </p>
+          <input type="file" id="file" accept=".csv,text/csv" hidden />
+          <button id="choose" class="primary" type="button">
+            Choose timing CSV
+          </button>
+          <a id="empty" download="frames.csv" href="#columns"
+            >Download blank CSV ↓</a
+          >
+          <p class="privacy">
+            This checker reads the file in this tab. It sends no data and keeps
+            no saved copy. Use the offline file for private work.
+          </p>
+          <div class="examples">
+            <h3>Try a simulated log</h3>
+            <div id="demos">
+              <button data-example="quiet">Clean</button
+              ><button data-example="jitter">1 µs jitter</button
+              ><button data-example="missing">Lost frame</button
+              ><button data-example="cloud">Cloud</button>
+            </div>
+          </div>
+        </div>
+        <div class="results" id="results">
+          <div class="tagbar">
+            <b id="kind">Simulated log</b
+            ><button id="forget" type="button">Clear</button>
+          </div>
+          <div role="status" aria-live="polite">
+            <h2 id="title">No timing file selected</h2>
+            <p id="why">Select a timing log or choose an example.</p>
+          </div>
+          <div id="readouts" hidden>
+            <div class="meters">
+              <div><span>Records</span><b id="rows"></b></div>
+              <div><span>Timing pass</span><b id="pass"></b></div>
+              <div><span>UTC error bound</span><b id="error"></b></div>
+              <div><span>Longest step bound</span><b id="high"></b></div>
+            </div>
+            <div class="tracks">
+              <h3>Frame spacing <span>25 ms maximum</span></h3>
+              <svg
+                role="img"
+                viewBox="0 0 530 109"
+                aria-labelledby="step-title step-desc"
+              >
+                <title id="step-title">Largest bounded frame spacing</title>
+                <desc id="step-desc">No measurements yet</desc>
+                <rect
+                  x="15"
+                  y="35"
+                  width="500"
+                  height="22"
+                  rx="3"
+                  fill="#e3e9e8"
+                />
+                <rect
+                  id="bar"
+                  x="15"
+                  y="35"
+                  width="0"
+                  height="22"
+                  rx="3"
+                  fill="#206770"
+                />
+                <path d="M265 24V68" stroke="#18262e" stroke-width="2.5" />
+                <text x="15" y="90">0</text>
+                <text x="265" y="90" text-anchor="middle">25 ms</text>
+                <text x="515" y="90" text-anchor="end">50 ms</text>
+                <text x="265" y="16" text-anchor="middle" class="limit">
+                  Limit
+                </text>
+              </svg>
+              <p id="step-note"></p>
+            </div>
+            <p id="exposed" hidden></p>
+            <ul id="problems"></ul>
+          </div>
+          <section id="receipt" hidden>
+            <h3>Private log commitment</h3>
+            <code id="digest"></code>
+            <p>
+              Have an independent custodian keep this digest, the time and
+              project revision before signal review. A digest alone cannot
+              establish when a log was created.
+            </p>
+            <label for="expect">Compare an earlier commitment</label>
+            <input
+              id="expect"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              inputmode="text"
+              maxlength="128"
+              placeholder="64 hexadecimal characters"
+            />
+            <p id="compare" role="status"></p>
+          </section>
+        </div>
+      </section>
+      <details id="columns">
+        <summary>CSV format and quality flags</summary>
+        <p>
+          Keep the exact header and native order. Germany accepts the simulated
+          packet IDs and permits interleaving. Use one camera per log and
+          <code>LOCAL</code> for the eastern US. Do not mix the two windows. Use
+          UTF-8 with one record per line.
+        </p>
+        <pre>
+ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality</pre>
+        <dl>
+          <dt>frame</dt>
+          <dd>Unwrapped integer frame counter, increasing by one.</dd>
+          <dt>mid_utc</dt>
+          <dd>
+            UTC midpoint with up to six decimal places, such as
+            <code>2026-12-21T00:36:00.025Z</code>.
+          </dd>
+          <dt>exp_min_us, exp_max_us</dt>
+          <dd>
+            Measured lower and upper shutter durations, in whole microseconds.
+          </dd>
+          <dt>shared_us</dt>
+          <dd>
+            Bound for one constant offset across the clip. Use zero unless
+            independent evidence supports it.
+          </dd>
+          <dt>jitter_us</dt>
+          <dd>
+            Per-frame error bound including drift and all remaining uncertainty,
+            in microseconds.
+          </dd>
+          <dt>quality</dt>
+          <dd>
+            Use <code>ok</code> only for reviewed frames. Mark every other frame
+            <code>clock</code>, <code>gap</code>, <code>cloud</code>,
+            <code>saturated</code>, <code>dropped</code>,
+            <code>missing</code> or <code>unknown</code>. On flagged rows leave
+            unknown timing fields blank.
+          </dd>
+        </dl>
+      </details>
+      <details>
+        <summary>What the timing check can establish</summary>
+        <p>
+          An unknown constant shift cancels when taking a frame difference.
+          Residuals on two frames can add. The reader requires spacing of at
+          most 25 ms, no overlap, 20–25 ms exposures, 90% minimum duty per
+          adjacent pair, and absolute UTC midpoint error of at most 5 ms.
+        </p>
+        <p>
+          Germany requires 9,640 or more frames and an outer shutter interval
+          bracketing the full window. The US supplement requires at least 12,600
+          frames, covered endpoints and 90% integrated duty for all allowed
+          clock shifts. US target altitude is below the 30° screen. Neither
+          check verifies weather, sensitivity, timing hardware, the star or
+          observer position.
+        </p>
+        <p>
+          Follow the observer packet for the separate private return and audit.
+          Use the Python reader if browser file access or the built-in SHA-256
+          function is unavailable.
+        </p>
+      </details>
+    </main>
+    <footer class="wrap">Exploratory timing check · No observing credit</footer>
+    <script>
+      // Independent, read-only implementation of the two published timing screens.
+"use strict";
+const FrameClock = (() => {
+  const header =
+    "ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality";
+  const limits = { de: [2160, 241], us: [2490, 315] };
+  const flags = [
+    "ok",
+    "clock",
+    "gap",
+    "cloud",
+    "saturated",
+    "missing",
+    "dropped",
+    "unknown",
+  ];
+  const utf = new TextEncoder();
+  const min = (a, b) => (a < b ? a : b);
+  const max = (a, b) => (a > b ? a : b);
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  const ensure = (value) => {
+    if (!value) throw new Error("Invalid timing log");
+  };
+  const hex = (bytes) =>
+    Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  function joined(a, b) {
+    const body = new Uint8Array(a.length + b.length);
+    body.set(a);
+    body.set(b, a.length);
+    return body;
+  }
+  async function commit(raw, meta) {
+    const bytes = Uint8Array.from(meta.seed.match(/../g), (s) =>
+      parseInt(s, 16),
+    );
+    const combined = joined(joined(utf.encode(meta.prefix + "\0"), bytes), raw);
+    return hex(
+      new Uint8Array(
+        await globalThis.crypto.subtle.digest("SHA-256", combined),
+      ),
+    );
+  }
+  function days(y, m, d) {
+    const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const lengths = [
+      31,
+      leap ? 29 : 28,
+      31,
+      30,
+      31,
+      30,
+      31,
+      31,
+      30,
+      31,
+      30,
+      31,
+    ];
+    ensure(y > 0 && m >= 1 && m <= 12 && d >= 1 && d <= lengths[m - 1]);
+    let t = y - 1;
+    return (
+      365 * t +
+      Math.floor(t / 4) -
+      Math.floor(t / 100) +
+      Math.floor(t / 400) +
+      lengths.slice(0, m - 1).reduce((a, b) => a + b, 0) +
+      d -
+      1
+    );
+  }
+  const origin = days(2026, 12, 21);
+  function utc(s, start) {
+    const parts =
+      /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(?:\.(\d{1,6}))?Z$/.exec(s);
+    ensure(parts && s === parts[0]);
+    const [y, m, d, h, n, a] = parts.slice(1, 7).map(Number);
+    ensure(h < 24 && n < 60 && a < 60);
+    return (
+      BigInt((days(y, m, d) - origin) * 86400 + h * 3600 + n * 60 + a - start) *
+        1000000n +
+      BigInt((parts[7] || "").padEnd(6, "0"))
+    );
+  }
+  // Every valid field contains only a restricted alphabet. Quoting a whole
+  // field is fine, but a comma, quote or linebreak inside a value is invalid.
+  function fields(line) {
+    ensure(line.length <= 1024 && !line.includes("\r"));
+    const parts = line
+      .split(",")
+      .map((v) =>
+        v.length >= 2 && v.startsWith('"') && v.endsWith('"')
+          ? v.slice(1, -1)
+          : v,
+      );
+    ensure(parts.length === 8);
+    return parts;
+  }
+  function visit(row, start, bad) {
+    const a = row.slice(1, -1),
+      nums = [];
+    for (let j = 0; j < a.length; j++) {
+      const s = a[j];
+      if (s === "" && bad) nums.push(null);
+      else if (j === 1) nums.push(utc(s, start));
+      else {
+        ensure(/^[0-9]{1,18}$/.test(s));
+        nums.push(BigInt(s));
+      }
+    }
+    if (nums.includes(null)) return null;
+    const [i, t, l, u, b, j] = nums;
+    return { i, t, l, u, b, j };
+  }
+  function state() {
+    return {
+      n: 0,
+      count: 0,
+      faults: new Set(),
+      error: 0n,
+      high: 0n,
+      first: null,
+      last: null,
+      inside: 0n,
+      border: [],
+    };
+  }
+  function add(st, f, duration, regional) {
+    st.n++;
+    if (f.l < 20000n || f.u < f.l || f.u > 25000n) st.faults.add("exposure");
+    st.error = max(st.error, f.b + f.j);
+    if (st.error > 5000n) st.faults.add("clock");
+    if (st.last) {
+      const a = st.last,
+        delta = f.t - a.t,
+        r = a.j + f.j;
+      if (f.i !== a.i + 1n) st.faults.add("counter");
+      if (f.b !== a.b) st.faults.add("shared_offset");
+      if (delta <= r || delta + r > 25000n) st.faults.add("cadence");
+      if (2n * (delta - r) < a.u + f.u) st.faults.add("overlap");
+      if (10n * min(a.l, f.l) < 9n * (delta + r)) st.faults.add("duty");
+      st.high = max(st.high, delta + r);
+    } else st.first = f;
+    st.last = f;
+    if (!regional || st.faults.size) return;
+    const radius = f.l + 2n * (f.j + f.b);
+    const low = 2n * f.t - radius,
+      high = 2n * f.t + radius;
+    if (low > 0n && high < duration) st.inside += 2n * f.l;
+    else if (low <= duration && high >= 0n) st.border.push(f);
+  }
+  function illuminated(st, bound, p) {
+    // Time and offset use half-microseconds here.
+    let frontier = -bound;
+    const ranges = st.border
+      .map((f) => {
+        const r = f.l - 2n * f.j,
+          q = p - 2n * f.t;
+        return [q - r, q + r];
+      })
+      .filter(([a, b]) => a <= b)
+      .sort((x, y) => cmp(x[0], y[0]));
+    for (const [a, b] of ranges) {
+      if (a > frontier) return false;
+      if (b >= bound) return true;
+      frontier = max(frontier, b);
+    }
+    return false;
+  }
+  function finish(st, regional, seconds) {
+    const faults = st.faults,
+      duration = BigInt(seconds) * 2000000n;
+    if (st.n < seconds * 40) faults.add("short");
+    if (!regional) {
+      const a = st.first,
+        b = st.last;
+      if (!a || 2n * (a.t + a.b + a.j) > a.l) faults.add("start");
+      if (!b || 2n * (b.t - b.b - b.j) + b.l < duration) faults.add("end");
+      return null;
+    }
+    if ([...faults].some((v) => v !== "short")) return null;
+    if (st.n === 0) {
+      faults.add("start");
+      faults.add("end");
+      faults.add("integrated_duty");
+      return null;
+    }
+    const bound = st.first.b * 2n;
+    if (!illuminated(st, bound, 0n)) faults.add("start");
+    if (!illuminated(st, bound, duration)) faults.add("end");
+    // On each interval of fixed positive terms the sum of minima of
+    // affine functions is concave. Only zero crossings and the two
+    // extremes of the common offset can minimize it.
+    const cuts = new Set([-bound, bound]);
+    const trapezoids = st.border.map((f) => {
+      const r = f.l - 2n * f.j;
+      const a = -2n * f.t - r,
+        b = duration - 2n * f.t + r;
+      for (const t of [a, b]) if (t >= -bound && t <= bound) cuts.add(t);
+      return [a, b, 2n * f.l];
+    });
+    let least = duration + 1n;
+    for (const b of cuts) {
+      let sum = st.inside;
+      for (const [x, y, height] of trapezoids)
+        sum += max(0n, min(height, min(b - x, y - b)));
+      least = min(least, sum);
+    }
+    ensure(least <= duration);
+    if (least * 10n < duration * 9n) faults.add("integrated_duty");
+    return Number((least * 1000000n) / duration);
+  }
+  async function inspect(raw, mode, meta) {
+    ensure(
+      raw instanceof Uint8Array &&
+        raw.length <= 134217728 &&
+        Object.hasOwn(limits, mode),
+    );
+    const regional = mode === "us",
+      [start, span] = limits[mode];
+    const clips = new Map(),
+      okIds = new Set(meta[mode].ids),
+      quality = {};
+    const body = new TextDecoder("utf-8", { fatal: true }).decode(raw);
+    let offset = 0,
+      n = 0;
+    while (offset < body.length) {
+      const newline = body.indexOf("\n", offset),
+        end = newline < 0 ? body.length : newline;
+      const next = fields(
+        body.slice(offset, end - (body[end - 1] === "\r" ? 1 : 0)),
+      );
+      offset = end + 1;
+      if (n++ === 0) {
+        ensure(next.join(",") === header);
+        continue;
+      }
+      const id = next[0],
+        q = next.at(-1);
+      ensure(okIds.has(id) && flags.includes(q));
+      if (!clips.has(id)) clips.set(id, state());
+      const st = clips.get(id);
+      st.count++;
+      quality[q] = (quality[q] || 0) + 1;
+      const flag = q !== "ok";
+      if (flag) st.faults.add("flagged");
+      const f = visit(next, start, flag);
+      if (f) add(st, f, BigInt(span) * 2000000n, regional);
+    }
+    ensure(n > 0);
+    if (regional && !clips.size) clips.set("LOCAL", state());
+    let high = 0n,
+      error = 0n,
+      passed = 0,
+      duty = null;
+    const counts = {};
+    for (const st of clips.values()) {
+      duty = finish(st, regional, span);
+      if (!st.faults.size) passed++;
+      for (const reason of st.faults)
+        counts[reason] = (counts[reason] || 0) + 1;
+      high = max(high, st.high);
+      error = max(error, st.error);
+    }
+    const stamp = await commit(raw, meta[mode]);
+    const common = { log_commitment: stamp, field: "ABSTAIN" };
+    const report = regional
+      ? {
+          ...common,
+          quality,
+          usable_timing_only: passed === 1,
+          duty_lower_ppm: duty,
+          duration_seconds: 315,
+          faults: Object.keys(counts).sort(),
+          scope: "US timing supplement, no station ID or location",
+          coverage_credit: false,
+        }
+      : {
+          ...common,
+          field_credit: false,
+          logged: clips.size,
+          timing_pass: passed,
+          timing_failures: counts,
+          scope: "timing only",
+        };
+    return {
+      report,
+      stats: {
+        records: n - 1,
+        timed: [...clips.values()].reduce((sum, st) => sum + st.n, 0),
+        high: String(high),
+        error: String(error),
+        passed,
+        total: clips.size,
+        counts,
+        duty,
+      },
+    };
+  }
+  function example(mode, example) {
+    ensure(
+      Object.hasOwn(limits, mode) &&
+        ["quiet", "jitter", "cloud", "missing"].includes(example),
+    );
+    const [start, span] = limits[mode];
+    const rows = [header];
+    for (let i = 0; i <= span * 40; i++) {
+      const t = new Date(
+        Date.UTC(2026, 11, 21) + start * 1000 + i * 25,
+      ).toISOString();
+      const at = i === 4800,
+        q = at && example === "cloud" ? "cloud" : "ok";
+      const jitter = example === "jitter" ? 1 : 0;
+      const id = mode === "us" ? "LOCAL" : "A-89";
+      if (at && example === "missing") continue;
+      rows.push([id, i, t, 24000, 24000, 3000, jitter, q].join(","));
+    }
+    return utf.encode(rows.join("\n") + "\n");
+  }
+  return { inspect, example, header, utc };
+})();
+if (typeof module !== "undefined" && module.exports)
+  module.exports = FrameClock;
+
+"use strict";
+(() => {
+  const config = {"de":{"ids":["A+29","A+49","A+64","A+65","A+66","A+67","A+68","A+69","A+70","A+71","A+72","A+73","A+74","A+9","A-11","A-31","A-51","A-71","A-83","A-84","A-85","A-86","A-87","A-88","A-89","A-90","A-91","A-92","B+29","B+49","B+64","B+65","B+66","B+67","B+68","B+69","B+70","B+71","B+72","B+73","B+74","B+9","B-11","B-31","B-51","B-71","B-83","B-84","B-85","B-86","B-87","B-88","B-89","B-90","B-91","B-92"],"prefix":"second-shadow/frame-log/v1","seed":"80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7158d821407d751a00bf87d853c4c3a31511496561a7ea854ff19d96b7537a5f13260bac62b907c78b4bbbb2127da01a47373bb81704e7e265984d6fea4a1f943"},"us":{"ids":["LOCAL"],"prefix":"Second Shadow / 396 / regional times / v2","seed":"ec1ee3bedd3fbf2bcc4e9db06a6da17f429d6526e769784d7e3caedfcd9b71e8"}};
+  const $ = (id) => document.getElementById(id);
+  const write = (id, s) => {
+    $(id).textContent = s;
+  };
+  const format = (v) => v.toLocaleString("en-US");
+  const ms = (us) =>
+    format(us / 1000n) + "." + (us % 1000n).toString().padStart(3, "0") + " ms";
+  const demos = [...document.querySelectorAll("[data-example]")];
+  const labels = {
+    clock: "Absolute UTC uncertainty exceeds 5 ms.",
+    cadence: "Some frame spacings can exceed 25 ms or run backward.",
+    counter: "The native counter does not advance by exactly one.",
+    shared_offset: "The common clock bound changes within the log.",
+    duty: "An exposure can cover less than 90% of an adjacent step.",
+    overlap: "Adjacent exposures can overlap.",
+    flagged: "The log includes flagged frames. Preserve the original flags.",
+    short: "There are too few timed frames for the selected window.",
+    exposure: "The exposure interval falls outside 20–25 ms or is reversed.",
+    start: "The window start is not guaranteed.",
+    end: "The window end is not guaranteed.",
+    integrated_duty: "The full-window duty guarantee is below 90%.",
+  };
+  let mode = "de",
+    sequence = 0,
+    originalHeading = "",
+    originalState = "";
+  function clean() {
+    sequence++;
+    originalHeading = originalState = "";
+    $("results").dataset.state = "idle";
+    $("file").value = "";
+    $("expect").value = "";
+    $("readouts").hidden = $("receipt").hidden = true;
+    $("exposed").hidden = true;
+    for (const id of [
+      "rows",
+      "pass",
+      "error",
+      "high",
+      "step-note",
+      "digest",
+      "compare",
+      "problems",
+      "step-desc",
+      "exposed",
+    ])
+      write(id, "");
+    $("bar").setAttribute("width", 0);
+    demos.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    write("kind", "Timing only");
+    write("title", "No timing file selected");
+    write("why", "Choose a timing CSV or try a simulated log.");
+  }
+  function show(result, demo) {
+    const { records, passed, total, high, error, counts, duty } = result.stats;
+    const good = passed === total && records > 0;
+    const simulated = Boolean(demo);
+    const limit = BigInt(high);
+    const root = $("results");
+    root.dataset.state = good ? "pass" : "fail";
+    write(
+      "kind",
+      simulated ? "Simulated log · Example only" : "Private log · Timing only",
+    );
+    write(
+      "title",
+      records === 0
+        ? "No frame records"
+        : good
+          ? "Timing checks passed"
+          : passed
+            ? "Some logs failed"
+            : "Withhold timing credit",
+    );
+    let note = good
+      ? "Timing meets the selected rules. Weather, clock calibration and detection sensitivity still need independent checks."
+      : "Keep every record and review the issues below. Failed timing supplies no negative evidence.";
+    if (demo === "jitter")
+      note =
+        "One microsecond of jitter per frame can add two microseconds to a 25 ms step. A constant clock offset cancels from the spacing.";
+    if (demo === "quiet")
+      note =
+        "Every 24 ms shutter has a 25 ms step. A common 3 ms offset cancels when comparing adjacent frames.";
+    if (demo === "cloud")
+      note =
+        "A cloud flag blocks credit even when the timestamps and exposure durations look perfect.";
+    if (demo === "missing")
+      note =
+        "One missing record leaves a 50 ms gap. A long file can still have a break in coverage.";
+    if (!records)
+      note =
+        "This file has a header but no recordings. No timing evidence is available.";
+    write("why", note);
+    write("rows", format(records));
+    write(
+      "pass",
+      records
+        ? passed + " of " + total + (total === 1 ? " log" : " logs")
+        : "None",
+    );
+    write("error", result.stats.timed ? ms(BigInt(error)) : "—");
+    write("high", limit > 0n ? ms(limit) : "—");
+    $("bar").setAttribute("width", Math.min(500, Number(limit) / 100));
+    $("bar").setAttribute("fill", limit > 25000n ? "#a34319" : "#166970");
+    const text =
+      limit === 0n
+        ? "No positive step to display."
+        : limit > 25000n
+          ? format(limit - 25000n) + " µs above the limit."
+          : limit === 25000n
+            ? "At the limit. No spacing margin."
+            : format(25000n - limit) + " µs below the limit.";
+    write("step-desc", ms(limit) + " upper step bound. " + text);
+    write("step-note", text + (limit > 50000n ? " Scale ends at 50 ms." : ""));
+    if (mode === "us") {
+      $("exposed").hidden = false;
+      write(
+        "exposed",
+        duty === null
+          ? "Integrated duty withheld."
+          : "Minimum integrated duty " + (duty / 10000).toFixed(4) + "%.",
+      );
+    }
+    for (const [key, n] of Object.entries(counts).sort()) {
+      const li = document.createElement("li");
+      li.textContent =
+        labels[key] + (total > 1 ? " Affected logs " + n + "." : "");
+      $("problems").append(li);
+    }
+    $("readouts").hidden = false;
+    if (!simulated && records) {
+      originalHeading = $("title").textContent;
+      originalState = root.dataset.state;
+      write("digest", result.report.log_commitment);
+      $("receipt").hidden = false;
+    }
+  }
+  function fail(message) {
+    $("results").dataset.state = "fail";
+    write("kind", "Timing check stopped");
+    write("title", "Withhold timing credit");
+    write("why", message);
+  }
+  async function run(file, demo) {
+    clean();
+    const token = sequence,
+      region = mode;
+    if (demo)
+      demos
+        .find((b) => b.dataset.example === demo)
+        .setAttribute("aria-pressed", "true");
+    write("kind", demo ? "Simulated log" : "Private timing log");
+    write("title", "Checking frames…");
+    write("why", "No timing verdict yet.");
+    if (!globalThis.crypto?.subtle) {
+      fail(
+        "The built-in SHA-256 function is unavailable. Use the packet’s Python reader.",
+      );
+      return;
+    }
+    if (file?.size > 134217728) {
+      fail(
+        "The browser limit is 128 MiB. Use the Python reader on the full file.",
+      );
+      return;
+    }
+    try {
+      const bytes = demo
+        ? FrameClock.example(region, demo)
+        : new Uint8Array(await file.arrayBuffer());
+      if (token !== sequence) return;
+      const result = await FrameClock.inspect(bytes, region, config);
+      if (token === sequence) show(result, demo);
+    } catch {
+      if (token === sequence)
+        fail(
+          "Unable to read this log. Check the window, exact header, timing fields and quality flags. No file contents are shown.",
+        );
+    }
+  }
+  function choose(region) {
+    if (mode === region) return;
+    const demo = demos.find((b) => b.getAttribute("aria-pressed") === "true")
+      ?.dataset.example;
+    mode = region;
+    clean();
+    for (const id of ["de", "us"])
+      $(id).setAttribute("aria-pressed", String(id === region));
+    write(
+      "time",
+      region === "de" ? "00:36:00–00:40:01 UTC" : "00:41:30–00:46:45 UTC",
+    );
+    write(
+      "constraint",
+      region === "de"
+        ? "241 s · German station IDs · Simulated sites"
+        : "315 s · LOCAL only · Below 30° altitude",
+    );
+    if (demo) run(null, demo);
+  }
+  $("expect").addEventListener("input", () => {
+    const candidate = $("expect").value.trim(),
+      saved = $("digest").textContent;
+    const ok = /^[a-f0-9]{64}$/.test(candidate) && candidate === saved;
+    $("compare").dataset.match = ok ? "yes" : "no";
+    if (originalHeading) {
+      write(
+        "title",
+        !candidate || ok ? originalHeading : "Digest mismatch · Withhold",
+      );
+      $("results").dataset.state = !candidate || ok ? originalState : "fail";
+    }
+    write(
+      "compare",
+      candidate === ""
+        ? ""
+        : ok
+          ? "Matches the earlier digest."
+          : "No match. Withhold credit and preserve both copies.",
+    );
+  });
+  for (const name of ["de", "us"]) $(name).onclick = () => choose(name);
+  for (const b of demos) b.onclick = () => run(null, b.dataset.example);
+  $("empty").href =
+    "data:text/csv;charset=utf-8," +
+    encodeURIComponent(FrameClock.header + "\n");
+  $("choose").onclick = () => {
+    clean();
+    $("file").click();
+  };
+  $("file").onchange = () => {
+    const value = $("file").files[0];
+    if (value) run(value, null);
+  };
+  $("forget").onclick = clean;
+  window.addEventListener("pagehide", clean);
+  run(null, "jitter");
+})();
+
+    </script>
+  </body>
+</html>

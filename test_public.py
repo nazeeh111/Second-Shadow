@@ -53,6 +53,7 @@ class Publication(unittest.TestCase):
         self.assertEqual(head.meta["citation_pdf_url"], SITE + "aeolia.pdf")
         self.assertIn("aeolia.pdf", head.links)
         self.assertIn("arrivals.html", head.links)
+        self.assertIn("frame-check.html", head.links)
         self.assertEqual(public["aeolia.pdf"], (ROOT / "paper/aeolia.pdf").read_bytes())
         self.assertIn(
             public_packet.PROJECT + "/archive/refs/heads/main.zip", head.links
@@ -73,6 +74,7 @@ class Publication(unittest.TestCase):
         self.assertIn(SITE + "aeolia.pdf", urls)
         self.assertIn(SITE + "recovery.html", urls)
         self.assertIn(SITE + "arrivals.html", urls)
+        self.assertIn(SITE + "frame-check.html", urls)
 
     def test_abort_on_inconsistent_source(self):
         read = Path.read_bytes

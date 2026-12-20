@@ -49,6 +49,7 @@ def public_files():
 <a href="{PROJECT}/tree/{SNAPSHOT}/field">Check the star</a>
 <a href="{PROJECT}/archive/refs/heads/{SNAPSHOT}.zip">Download offline packet</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>
+<a href="frame-check.html">Check a timing CSV</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/field/frames.md">Verify frame timing</a>
 <a href="chords.html">Try a station loss</a>
 <a href="calendar.html">Compare dates</a>

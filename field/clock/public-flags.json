@@ -1,0 +1,36 @@
+{
+  "counter_sha256": "1aa50edcfb6aff799098cc809acb25906be0d9b47a01ef86392074fcac4f96d6",
+  "data": "archived HST counter range and sum flags only",
+  "de": {
+    "comparison_sha256": "17f79442017bf64bb8f25d63ee4bcfaa0e0657ef1f174ee3b70e006a72cda96f",
+    "inputs": 9,
+    "outcomes": {
+      "0": "withhold",
+      "1": "withhold",
+      "2": "pass",
+      "3": "withhold",
+      "4": "withhold",
+      "5": "withhold",
+      "6": "pass",
+      "7": "withhold",
+      "8": "withhold"
+    }
+  },
+  "field": "ABSTAIN",
+  "field_credit": false,
+  "rates_estimated": false,
+  "time_source": "simulated",
+  "us": {
+    "comparison_sha256": "acbe2d35650e400495acba8dd56199852c28a46f065d1edba8533333d919da41",
+    "inputs": 7,
+    "outcomes": {
+      "0": "withhold",
+      "1": "withhold",
+      "2": "withhold",
+      "3": "withhold",
+      "4": "withhold",
+      "5": "withhold",
+      "6": "withhold"
+    }
+  }
+}
