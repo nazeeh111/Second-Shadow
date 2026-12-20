@@ -38,13 +38,18 @@ jobs:
       - name: Check all four frozen hashes and create the dedicated evidence ref once
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: nazeeh111/Second-Shadow
         run: |
           set -euo pipefail
           python3 -I -B - <<'PY'
           import base64, hashlib, json, subprocess, zlib
           from pathlib import Path
 
-          origin = "d7cfe347dfce33b5b4ca6f990cf0b55c112487e3"
+          import os, sys, traceback
+          def report(typ, value, tb):
+              print("::error title=Transfer rejected::", typ.__name__, "line", traceback.extract_tb(tb)[-1].lineno)
+          sys.excepthook = report
+          origin = os.environ["GITHUB_SHA"]
           destination = "refs/heads/codex/arrival-evidence-d7cfe347"
           ledger = {
               "a": (1109458, 134432, "3df4ef4ae08ca25e029cfbdde0129543653692c6d45a2c836ad2929fb7795b4d", "ad1b51f7d8e4af3dffcb1e244e79b2adf4ec5df2770086466f298284fea3f5be"),
@@ -56,14 +61,19 @@ jobs:
           zip_pins = {"a":"142e006b147c5d61b1112b440ef602b929fce75e0ef1f847b5833d0ab8296de7","b":"9d3b2846d534c35b5c2ce7f16fba4ea57e449d93a99baef4c06a819aae2d81d8","c":"4f82d38f13724547bb49a7d3cd1aad2b446205399686333981895dc094666cb5","d":"3f1ea9f0edc45ea933392e08cf3723a38ac9d185c8ba51e394123fee6c663ecb"}
           def expect(ok):
               if not ok:
-                  raise SystemExit("Refused unverified transfer")
+                  raise ValueError("Refused unverified transfer")
 
           def api(endpoint, payload=None):
               call = ["gh", "api", "repos/nazeeh111/Second-Shadow/" + endpoint]
               if payload is not None:
                   call.extend(["--method", "POST", "--input", "-"])
               body = None if payload is None else json.dumps(payload).encode()
-              return json.loads(subprocess.check_output(call, input=body, timeout=60))
+              result = subprocess.run(call, input=body, capture_output=True, timeout=60)
+              if result.returncode:
+                  code = next((n for n in (400,401,403,404,409,422,500,502,503) if str(n).encode() in result.stderr), 0)
+                  print("::error title=GitHub operation::", endpoint, code)
+                  raise SystemExit(2)
+              return json.loads(result.stdout)
 
           root = Path("checked")
           expect(sorted(v.name for v in root.iterdir()) == [f"answer-{g}.zlib" for g in ledger])
@@ -95,7 +105,9 @@ jobs:
               obj = api("git/blobs", {"content": packed, "encoding": "base64"})
               updates.append(dict(path="dips/sweep/" + filename, mode="100644", type="blob", sha=obj["sha"]))
           tree = api("git/trees", {"base_tree": parent["tree"]["sha"], "tree": updates})
-          desc = {"tree": tree["sha"], "parents": [origin], "message": "Preserve four reproduced arrival interval records at the sealed study revision"}
+          bot = {"name": "github-actions[bot]", "email": "41898282+github-actions[bot]@users.noreply.github.com"}
+          desc = {"tree": tree["sha"], "parents": [origin], "author": bot, "committer": bot,
+                  "message": "Archive four reviewed arrival derivatives from study d7cfe347"}
           commit = api("git/commits", desc)
           # Creation only. A pre-existing ref is never updated.
           created = api("git/refs", {"ref": destination, "sha": commit["sha"]})
