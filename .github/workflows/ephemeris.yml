@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Check all public references or only the GaiaMoons page
+        description: Check December 21 references, its chart alone or the December 23 follow-up
         type: choice
-        options: [all, chart]
+        options: [all, chart, followup]
         default: all
         required: true
 permissions:
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: ${{ fromJSON(inputs.scope == 'all' && '["chart","citation"]' || '["chart"]') }}
+        check: ${{ fromJSON(inputs.scope == 'all' && '["chart","citation"]' || inputs.scope == 'followup' && '["followup"]' || '["chart"]') }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -52,6 +52,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m unittest track.test_chart track.test_freshness -v
-          python3 -B -m track.freshness "--$KIND"
+          if [[ "$KIND" == followup ]]; then
+            python3 -B -m unittest cadence.test_followup -v
+            python3 -B -m cadence.followup --fetch
+          else
+            python3 -B -m track.freshness "--$KIND"
+          fi
           git diff --exit-code
           test -z "$(git status --porcelain)"
