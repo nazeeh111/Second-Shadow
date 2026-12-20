@@ -40,7 +40,8 @@ def check_row(vector, before):
     for z, n in zip((al, ah, pl, ph), counts, strict=True):
         need((n > 0 or z == 0) and (z < audit.FULL or n == 1), "bad union")
     need(
-        0 <= both <= mixed <= ph - al
+        0 <= both <= mixed
+        and max(0, pl - ah) <= mixed <= min(pl - al, ph - ah)
         and unclassified >= 0
         and al + mixed + unclassified == ph,
         "arrival partition",
@@ -128,6 +129,11 @@ def verify(doc):
             for v, p in zip(grid, previous, strict=True):
                 check_row(v, p)
     need(doc["predictions"] == totals(blocks), "different prediction")
+    need(
+        seal(package(doc))
+        == "ae48702116eda73963fa122e86e7e55291eabd675da1c8cd85f14e489dda5c26",
+        "changed registered cross-profile witnesses",
+    )
 
 
 def measure(fetch):

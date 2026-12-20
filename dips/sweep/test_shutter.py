@@ -1,6 +1,8 @@
 """Spot and adversarial checks independent of the archived observation."""
 
+import copy
 import itertools
+import json
 import random
 import unittest
 from types import SimpleNamespace
@@ -82,6 +84,27 @@ class Shutter(unittest.TestCase):
             [[5, 12, 23, 27], [1, 1, 1, 1], 6, 11, 12],
             [[0, 0], [1, 27]],
         )
+
+    def test_changed_report(self):
+        result = json.loads((sharp.HERE / "sharp.json").read_bytes())
+        sharp.verify(result)
+        original = sharp.source_record()
+        changed = copy.deepcopy(result)
+        grid = changed["blocks"]["22"]["coverage"][3][1]
+        prior = original["22"]["coverage"][3][1]
+        self.assertEqual(grid[3], 112088500)
+        grid[4] += grid[3]
+        grid[2] = grid[3] = 0
+        changed["predictions"] = sharp.totals(changed["blocks"])
+        self.assertFalse(changed["predictions"]["over_half"])
+        with self.assertRaisesRegex(ValueError, "arrival partition"):
+            sharp.verify(changed)
+        grid = result["blocks"]["22"]["coverage"][3][1]
+        grid[2] -= 1
+        sharp.check_row(grid, prior)
+        result["predictions"] = sharp.totals(result["blocks"])
+        with self.assertRaisesRegex(ValueError, "cross-profile"):
+            sharp.verify(result)
 
     def test_previous_records(self):
         self.assertEqual(set(sharp.source_record()), {"22", "23", "24"})
