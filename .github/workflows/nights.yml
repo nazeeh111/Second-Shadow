@@ -6,7 +6,7 @@ on:
       stage:
         description: Check the registry, sources, detached labels or timing and quality fields
         type: choice
-        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check, sweep-recover]
+        options: [registry, labels, locate, opus, times, signal, confirm, sweep-registry, sweep-labels, sweep-times, sweep-commit, sweep-confirm, sweep-check, sweep-recover, sweep-preserve]
         default: registry
       group:
         description: Fixed group of records for the all-arrival-time study
@@ -20,6 +20,88 @@ on:
 permissions:
   contents: read
 jobs:
+  preserve:
+    if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main' && github.actor == 'nazeeh111' && inputs.stage == 'sweep-preserve'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          run-id: 50563798738
+          github-token: ${{ github.token }}
+          pattern: intervals-?
+          path: checked
+          merge-multiple: true
+      - name: Check all four frozen hashes and create the dedicated evidence ref once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import base64, hashlib, json, subprocess, zlib
+          from pathlib import Path
+
+          origin = "d7cfe347dfce33b5b4ca6f990cf0b55c112487e3"
+          destination = "refs/heads/codex/arrival-evidence-d7cfe347"
+          ledger = {
+              "a": (1109458, 134432, "3df4ef4ae08ca25e029cfbdde0129543653692c6d45a2c836ad2929fb7795b4d", "ad1b51f7d8e4af3dffcb1e244e79b2adf4ec5df2770086466f298284fea3f5be"),
+              "b": (1616463, 193904, "e69bfe1e8c9e54d2ebcab37b878252d5d1265fa62b19feed43815e8ade8f6bed", "49fdf8a934a9437867b76e6e1a9d7d55e2f09c0c520602f85b19868efa7f6b9f"),
+              "c": (661814, 86108, "9c092ccc790126c1027f2e93ddfd301e1435099a1cfff53e344cebaa4ef37386", "44b3b7d44706b9d42f4e99352aa7545c502b6601f61bc9c6f84d94df19f645e4"),
+              "d": (1370796, 162776, "20575edc18553d31749885cd594cef12ed3250626f94f417411d9e105f0c506d", "b2ccb4251298dc751e7c0bdddcbdbc5550c9110bb8989b6e5d2c1c53be0936ee"),
+          }
+
+          zip_pins = {"a":"142e006b147c5d61b1112b440ef602b929fce75e0ef1f847b5833d0ab8296de7","b":"9d3b2846d534c35b5c2ce7f16fba4ea57e449d93a99baef4c06a819aae2d81d8","c":"4f82d38f13724547bb49a7d3cd1aad2b446205399686333981895dc094666cb5","d":"3f1ea9f0edc45ea933392e08cf3723a38ac9d185c8ba51e394123fee6c663ecb"}
+          def expect(ok):
+              if not ok:
+                  raise SystemExit("Refused unverified transfer")
+
+          def api(endpoint, payload=None):
+              call = ["gh", "api", "repos/nazeeh111/Second-Shadow/" + endpoint]
+              if payload is not None:
+                  call.extend(["--method", "POST", "--input", "-"])
+              body = None if payload is None else json.dumps(payload).encode()
+              return json.loads(subprocess.check_output(call, input=body, timeout=60))
+
+          root = Path("checked")
+          expect(sorted(v.name for v in root.iterdir()) == [f"answer-{g}.zlib" for g in ledger])
+          files = []
+          for g, (size, width, expected, tag) in ledger.items():
+              path = root / f"answer-{g}.zlib"
+              expect(path.is_file() and not path.is_symlink() and path.stat().st_size < 200000)
+              zipped = path.read_bytes()
+              expect(hashlib.sha256(zipped).hexdigest() == zip_pins[g])
+              packed = base64.b64encode(zipped).decode("ascii")
+              expect(len(packed) == width)
+              stream = zlib.decompressobj()
+              raw = stream.decompress(zipped, size + 1)
+              expect(len(raw) == size and stream.eof and not stream.unused_data and not stream.unconsumed_tail)
+              expect(hashlib.sha256(raw).hexdigest() == expected)
+              expect(hashlib.sha256(b"arrival-coverage-v1\0" + raw).hexdigest() == tag)
+              doc = json.loads(raw)
+              expect(doc["group"] == g and doc["binding"] == "8284e24e458a91aedbaef41c856cac30d45efa2e957aebc18679740843fd22d1")
+              expect(doc["field_credit"] is False and doc["decision"] == "ABSTAIN")
+              files.append((path.name, packed))
+              print("Checked", g, expected, hashlib.sha256(zipped).hexdigest())
+
+          run = api("actions/runs/50563798738")
+          expect(run["head_sha"] == "01fc85ab7748c01611006de47ae3a07805cd9a02" and run["run_attempt"] == 1 and run["conclusion"] == "success")
+          expect(run["event"] == "workflow_dispatch" and run["path"] == ".github/workflows/nights.yml")
+          parent = api("git/commits/" + origin)
+          updates = []
+          for filename, packed in files:
+              obj = api("git/blobs", {"content": packed, "encoding": "base64"})
+              updates.append(dict(path="dips/sweep/" + filename, mode="100644", type="blob", sha=obj["sha"]))
+          tree = api("git/trees", {"base_tree": parent["tree"]["sha"], "tree": updates})
+          desc = {"tree": tree["sha"], "parents": [origin], "message": "Preserve four reproduced arrival interval records at the sealed study revision"}
+          commit = api("git/commits", desc)
+          # Creation only. A pre-existing ref is never updated.
+          created = api("git/refs", {"ref": destination, "sha": commit["sha"]})
+          expect(created["ref"] == destination and created["object"]["sha"] == commit["sha"])
+          print("::notice title=Verified interval archive::" + commit["sha"])
+          PY
   recover:
     if: github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main' && inputs.stage == 'sweep-recover'
     permissions:
@@ -81,7 +163,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   survey:
-    if: inputs.stage != 'sweep-recover' && github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
+    if: inputs.stage != 'sweep-recover' && inputs.stage != 'sweep-preserve' && github.event.repository.private == false && github.repository == 'nazeeh111/Second-Shadow' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     steps:
