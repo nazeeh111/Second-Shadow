@@ -4,9 +4,22 @@
 
 **Aeolia remains ABSTAIN.** This is a software experiment on public Uranus photometry. No file below is an Aeolia station. Missing or clouded records have zero negative weight. The geometric obstruction in the [forecast](../../forecast.json) persists at perfect detector sensitivity.
 
-[Research note, 5 pages](arrival.pdf) · [Single-file LaTeX bundle](arrival-source.tar.gz) · [Build and numerical checks](article.py)
+[Inspect the timing gaps](https://nazeeh111.github.io/Second-Shadow/arrivals.html) · [Block counts and durations](blocks.csv) · [Research note, 5 pages](arrival.pdf) · [Single-file LaTeX bundle](arrival-source.tar.gz) · [Build and numerical checks](article.py)
 
 [Before reading the data](plan.md) · [Inputs](inputs.md) · [Exact rules](challenge.md) · [Results](decisions.json) · [Independent recount](audit.json) · [Reproduction ledger](replay.md)
+
+## Inspect a time or a trial
+
+The [offline explorer](../../docs/arrivals.html) starts on the earlier of the two silent half-light injections. The second button moves to the other case. The colored band shows the continuous timing bounds. The points below refer to actual injection trials. Select a different record, original block number, fraction or gap. The timing bounds change with the recording and light fraction. The camera response comparison is separate and always concerns U102A.
+
+The [CSV](blocks.csv) records 72 blocks at three fractions. Durations are integer microseconds within the 235 s arrival range. Each trial count is local to the block. The sum of the three timing durations is always 235,000,000. In each file the number of trial outcomes across its blocks is 1,024 per fraction. An unmodified block can raise several nearby alarms. The CSV counts all local tags and the web inventory counts blocks with at least one tag.
+
+Run both commands from the project root to check the published page against the commitments and independently compare the visible results with every disclosed trial byte. The time lookup uses closed inner and outer sets. Gaps include domain endpoints only when those endpoints lie outside the outer set.
+
+~~~sh
+python3 -B -m dips.sweep.atlas
+node dips/sweep/atlas-test.cjs
+~~~
 
 ## What passed?
 

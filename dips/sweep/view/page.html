@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>When would a dip go unnoticed? · Second Shadow</title>
+    <meta
+      name="description"
+      content="Inspect 46,080 blinded synthetic dips on 15 archived Uranus recordings, the gaps in localization and the effect of a delayed camera response."
+    />
+    <style>
+      @@STYLE@@
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to results</a>
+    <main id="main">
+      <nav aria-label="Study links">
+        <a href="index.html">← Observing packet</a
+        ><a href="#delay">Camera delay</a><a href="#ledger">All files</a
+        ><a
+          href="https://github.com/nazeeh111/Second-Shadow/blob/main/dips/sweep/arrival.pdf"
+          >Research note ↗</a
+        >
+      </nav>
+      <header>
+        <p class="eyebrow">Second Shadow · Archived noise and simulated dips</p>
+        <h1>When would a dip go unnoticed?</h1>
+        <p class="intro">
+          We added 46,080 artificial dips to 15 public recordings of Uranus
+          occultations. When half the light belonged to the disappearing star,
+          two trials produced silence. Both fell inside the same 560&nbsp;ms gap
+          in the detector’s timing coverage.
+        </p>
+        <p class="hold">
+          <strong>Aeolia · Abstain</strong> These tests give no field credit.
+          The 5% limit fails even at perfect sensitivity.
+        </p>
+      </header>
+      <noscript
+        >Enable JavaScript to explore every arrival. The recording inventory and
+        the two silent examples are available below.</noscript
+      >
+      <section id="explore" hidden>
+        <div class="head">
+          <h2>Inspect an arrival</h2>
+          <a id="permalink" href="./arrivals.html">Link to this view ↗</a>
+        </div>
+        <p class="fine">
+          Each block spans about 241 seconds. Times below are seconds from its
+          first sample.
+        </p>
+        <div class="choices">
+          <label>Recording<select id="file"></select></label>
+          <label>Archive block<select id="block"></select></label>
+          <label
+            >Disappearing light<select id="fraction">
+              <option value="1">All light</option>
+              <option value="2" selected>Half</option>
+              <option value="4">Quarter</option>
+            </select></label
+          >
+        </div>
+        <div id="facts">
+          <span id="sampling"></span><span id="control"></span
+          ><span id="eligibility"></span>
+        </div>
+        <div class="presets">
+          <span>Silent half-light trials</span
+          ><button id="first" type="button">79.312231 s</button
+          ><button id="second" type="button">79.355335 s</button>
+        </div>
+        <div class="plot">
+          <div class="head">
+            <label class="inline" for="time"
+              >Center
+              <input
+                type="number"
+                id="time"
+                min="3"
+                max="238"
+                step=".000001"
+                value="79.312231"
+                inputmode="decimal"
+              />
+              s</label
+            >
+            <label class="inline"
+              >Show
+              <select id="span">
+                <option value="2">2 seconds</option>
+                <option value="12">12 seconds</option>
+                <option value="235">Full block</option>
+              </select></label
+            >
+          </div>
+          <figure>
+            <svg
+              id="strip"
+              viewBox="0 0 800 222"
+              role="img"
+              aria-labelledby="strip-title strip-desc"
+            >
+              <title id="strip-title">
+                Local detector timing and blinded trial results
+              </title>
+              <desc id="strip-desc">
+                The vertical marker denotes the selected time. The band shows
+                limits on finding a dip within 100 milliseconds.
+              </desc>
+              <defs>
+                <pattern
+                  id="uncertain"
+                  patternUnits="userSpaceOnUse"
+                  width="7"
+                  height="7"
+                >
+                  <rect width="7" height="7" fill="#fbf2cf" />
+                  <path
+                    d="M-1 1L1 -1M0 7L7 0M6 8L8 6"
+                    stroke="#b39445"
+                    stroke-width="1.4"
+                  />
+                </pattern>
+                <pattern
+                  id="no-match"
+                  patternUnits="userSpaceOnUse"
+                  width="5"
+                  height="5"
+                >
+                  <rect width="5" height="5" fill="#a04320" />
+                  <path d="M0 0L5 0" stroke="#df8766" stroke-width="1.5" />
+                </pattern>
+              </defs>
+              <g id="strip-marks"></g>
+            </svg>
+            <figcaption>
+              <div class="key">
+                <span><i class="yes"></i>Guaranteed</span
+                ><span><i class="maybe"></i>Unresolved</span
+                ><span><i class="no"></i>Impossible</span>
+              </div>
+              <span class="fine"
+                >Bands refer to an alarm within ±100 ms. Marks below show actual
+                trial outcomes.</span
+              >
+            </figcaption>
+          </figure>
+          <label class="slide"
+            ><span>Move across the block</span
+            ><input
+              id="slider"
+              type="range"
+              min="3000000"
+              max="238000000"
+              step="1"
+              value="79312231"
+            /><span class="edge"
+              ><span>3 s</span><span>238 s</span></span
+            ></label
+          >
+          <div class="results" aria-live="polite" aria-atomic="true">
+            <div>
+              <p class="eyebrow">Local timing bound</p>
+              <h3 id="status"></h3>
+              <p id="reason"></p>
+              <p id="blank"></p>
+            </div>
+            <div>
+              <p class="eyebrow" id="outcome-label">Injected trial</p>
+              <h3 id="outcome"></h3>
+              <p id="peaks"></p>
+              <p id="conditions"></p>
+            </div>
+          </div>
+          <div class="draws">
+            <label>Jump to an injection<select id="draw"></select></label>
+            <label>Jump to a timing gap<select id="gap"></select></label>
+          </div>
+        </div>
+        <p id="occupancy"></p>
+        <p class="fine">
+          A match is any flagged time within ±100 ms of the center. A misplaced
+          alarm is farther away. Silence means no alarm anywhere. When a
+          matching feature is already present on the unmodified block, a match
+          alone cannot establish recovery of the dip.
+        </p>
+        <div
+          class="scroll"
+          role="region"
+          tabindex="0"
+          aria-label="Three methods on identical injected curves"
+        >
+          <table>
+            <caption id="stats-caption"></caption>
+            <thead>
+              <tr>
+                <th scope="col">Detector</th>
+                <th scope="col">Matched</th>
+                <th scope="col">Misplaced</th>
+                <th scope="col">Silent</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="stats"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="delay">
+        <div class="head">
+          <h2>How much does camera delay matter?</h2>
+          <label id="block-pick" hidden
+            >U102A
+            <select id="slow">
+              <option value="all">All three blocks</option>
+              <option value="22">Block 22</option>
+              <option value="23">Block 23</option>
+              <option value="24">Block 24</option>
+            </select></label
+          >
+        </div>
+        <p>
+          At U102A, sampling every 10 ms coexisted with a reported 125 ms
+          response. For a half-light dip, the initial model guaranteed all 705
+          seconds. With two assumed 125 ms response stages, only 183.149325
+          seconds remain guaranteed. Correcting the assumed 250 ms delay raises
+          that figure to 627.628200 seconds.
+        </p>
+        <div id="response" hidden>
+          <svg
+            id="delay-bars"
+            viewBox="0 0 800 178"
+            role="img"
+            aria-labelledby="delay-title delay-desc"
+          >
+            <title id="delay-title">
+              Certified durations before and after the assumed timestamp
+              correction
+            </title>
+            <desc id="delay-desc">
+              Each bar partitions the selected arrival duration under the slower
+              response.
+            </desc>
+            <defs>
+              <pattern
+                id="either-mark"
+                patternUnits="userSpaceOnUse"
+                width="5"
+                height="5"
+              >
+                <rect width="5" height="5" fill="#dbb553" />
+                <path d="M0 0L5 5" stroke="#f9e8ad" stroke-width="1.35" />
+              </pattern>
+            </defs>
+            <g id="delay-marks"></g>
+          </svg>
+          <div class="key">
+            <span><i class="yes"></i>Guaranteed</span
+            ><span><i class="no"></i>Impossible</span
+            ><span><i class="both"></i>Either outcome</span
+            ><span><i class="open"></i>Unresolved</span>
+          </div>
+          <div
+            class="scroll"
+            role="region"
+            tabindex="0"
+            aria-label="Exact response durations"
+          >
+            <table>
+              <caption id="timing-caption">
+                Time in seconds
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Timing</th>
+                  <th scope="col">Guaranteed</th>
+                  <th scope="col">Impossible</th>
+                  <th scope="col">Either outcome</th>
+                  <th scope="col">Unresolved</th>
+                </tr>
+              </thead>
+              <tbody id="durations"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="fine">
+          Either outcome means two permissible exposure choices can give
+          opposite answers for that arrival. Unresolved means the numerical
+          bounds do not decide. These are duration totals, not probabilities.
+          The response stages and correction are hypothetical. A measured camera
+          response is needed before applying a correction.
+        </p>
+      </section>
+      <section id="ledger">
+        <h2>Which files passed the timing test?</h2>
+        <p>
+          Five of eight eligible files with new event identifiers passed. U102A
+          and U102B share identical printed time and flux columns. Counting them
+          once gives four of seven. Dropping both gives three of six. Among
+          earlier identifiers at other telescopes, two of seven files passed.
+        </p>
+        <p>
+          A pass requires a guaranteed timed match at every arrival from 3 to
+          238 seconds in every eligible block, for both full and half light, and
+          no alarms on unmodified data. Blank counts below are blocks with any
+          such alarm. All 72 blocks were used, including three duplicates. The
+          other 31 scheduled files had no eligible fast block.
+        </p>
+        <div
+          class="scroll"
+          role="region"
+          tabindex="0"
+          aria-label="Fifteen eligible recordings"
+        >
+          <table id="files">
+            <caption>
+              Initial optical model · Guaranteed half-light duration and total
+              time in seconds
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Recording</th>
+                <th scope="col">Identifier</th>
+                <th scope="col">Blocks</th>
+                <th scope="col">Blank</th>
+                <th scope="col">Guaranteed</th>
+                <th scope="col">Total</th>
+                <th scope="col">Test</th>
+              </tr>
+            </thead>
+            <tbody>
+              @@TABLE@@
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">
+          <a
+            href="https://github.com/nazeeh111/Second-Shadow/blob/main/dips/sweep/blocks.csv"
+            >Download block counts and durations (CSV) ↗</a
+          >
+        </p>
+      </section>
+      <section id="method">
+        <h2>What silence can tell us</h2>
+        <p>
+          Both quiet half-light centers, 79.312231 s and 79.355335 s, occur in
+          CTIO U14 block 0. A local match is impossible strictly between
+          79.110000 and 79.670000 s under the initial model. The endpoints are
+          outside this open gap. An alarm elsewhere in the block is still
+          possible.
+        </p>
+        <p>
+          The local test compares a central mean within 25 ms against both
+          flanks, each 2.30 to 2.75 seconds away. It reports every center at
+          least 18% below both flank means. The bands enclose two diffraction
+          profiles at 1 km impact, allowing a 5 ms timing error and an exposure
+          extending up to 12.5 ms on either side. They hold the archived
+          background fixed.
+        </p>
+        <p>
+          The 1,024 draws per file reuse the same placements for three light
+          fractions. Counting every silent local test as an exclusion would have
+          rejected 0 full-light, 2 half-light and 3,834 quarter-light
+          injections. These counts cannot estimate the field false-exclusion
+          rate. No missing, clouded or simulated recording supports an
+          exclusion.
+        </p>
+      </section>
+      <footer>
+        <a href="recovery.html">Previous detector study</a
+        ><a
+          href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/sweep"
+          >Protocols and records ↗</a
+        ><a
+          href="https://pds-rings.seti.org/pds4/bundles/uranus_occs_earthbased/"
+          >PDS data ↗</a
+        >
+      </footer>
+    </main>
+    <script id="archive" type="application/json">
+      @@RECORDS@@
+    </script>
+    <script>
+      @@SCRIPT@@
+    </script>
+  </body>
+</html>
