@@ -1,0 +1,119 @@
+{
+  "blocks": {
+    "0": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 445,
+        "out_of_range": 4
+      },
+      "status": "WITHHOLD"
+    },
+    "1": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 0,
+        "out_of_range": 4
+      },
+      "status": "WITHHOLD"
+    },
+    "2": {
+      "blank_tags": 0,
+      "both_readers_sha256": "7b511dd099143d0709cf39a13c453263df0b6805b09dbbc5f60cb008e33536d4",
+      "durations_us": {
+        "1": {
+          "guaranteed_us": 235000000,
+          "impossible_us": 0,
+          "undecided_us": 0
+        },
+        "2": {
+          "guaranteed_us": 235000000,
+          "impossible_us": 0,
+          "undecided_us": 0
+        },
+        "4": {
+          "guaranteed_us": 135904000,
+          "impossible_us": 60100000,
+          "undecided_us": 38996000
+        }
+      },
+      "field_credit": false,
+      "status": "CONDITIONAL OPTICAL PASS",
+      "test_csv_sha256": "a7154886ba7578026998bac1943cc8a075fe4aee204876880ea10042332431c5"
+    },
+    "3": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 0,
+        "out_of_range": 4
+      },
+      "status": "WITHHOLD"
+    },
+    "4": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 0,
+        "out_of_range": 8
+      },
+      "status": "WITHHOLD"
+    },
+    "5": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 0,
+        "out_of_range": 8
+      },
+      "status": "WITHHOLD"
+    },
+    "6": {
+      "blank_tags": 0,
+      "both_readers_sha256": "7029883739a23a7edfcf707b3882a8691fbd6cd6debe874bea21a1510f1a9a0e",
+      "durations_us": {
+        "1": {
+          "guaranteed_us": 235000000,
+          "impossible_us": 0,
+          "undecided_us": 0
+        },
+        "2": {
+          "guaranteed_us": 235000000,
+          "impossible_us": 0,
+          "undecided_us": 0
+        },
+        "4": {
+          "guaranteed_us": 135376750,
+          "impossible_us": 59912500,
+          "undecided_us": 39710750
+        }
+      },
+      "field_credit": false,
+      "status": "CONDITIONAL OPTICAL PASS",
+      "test_csv_sha256": "997158d34d0ca264b9bc028ca3ea4f9d47dd8de587b9c41ad94d818510e42271"
+    },
+    "7": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 0,
+        "out_of_range": 4
+      },
+      "status": "WITHHOLD"
+    },
+    "8": {
+      "field_credit": false,
+      "reason": {
+        "nonpositive": 0,
+        "out_of_range": 4
+      },
+      "status": "WITHHOLD"
+    }
+  },
+  "field": "ABSTAIN",
+  "field_credit": false,
+  "injection_attestation": false,
+  "measurement_authenticated": false,
+  "metadata": "assumed 25 ms spacing and shutter, zero timing error and synthetic count uncertainties",
+  "plan": "00d4f2dd331bb403f7c9708bab945c27757cc053",
+  "prior_outcomes_known": true,
+  "public_sha256": "1aa50edcfb6aff799098cc809acb25906be0d9b47a01ef86392074fcac4f96d6",
+  "response_calibrated": false,
+  "source": "F64Y0106M",
+  "unused_tail_samples": 2928
+}

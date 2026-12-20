@@ -8,6 +8,8 @@
 
 [Before reading the data](plan.md) · [Inputs](inputs.md) · [Exact rules](challenge.md) · [Results](decisions.json) · [Independent recount](audit.json) · [Reproduction ledger](replay.md)
 
+For a private quiet clip, run the [continuous camera rehearsal](camera.md). A second implementation reproduced every timing interval on the two usable Hubble test blocks. No field observation was involved.
+
 ## Inspect a time or a trial
 
 The [offline explorer](../../docs/arrivals.html) starts on the earlier of the two silent half-light injections. The second button moves to the other case. The colored band shows the continuous timing bounds. The points below refer to actual injection trials. Select a different record, original block number, fraction or gap. The timing bounds change with the recording and light fraction. The camera response comparison is separate and always concerns U102A.
