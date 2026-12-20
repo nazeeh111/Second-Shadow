@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -41,6 +41,8 @@ async function main() {
     assert.equal(await page.getByRole("link",{name:"Eastern US times"}).getAttribute("href"),"us-east.html");
     assert.equal(await page.getByRole("link",{name:"Check a timing CSV"}).getAttribute("href"),"frame-check.html");
     await require("../field/clock/view-test.cjs")(context,live,base,dir);
+    assert.equal(await page.getByRole("link",{name:"One dip or two?"}).getAttribute("href"),"contact.html");
+    await require("../overlap/view-test.cjs")(context,live,base,dir);
     const supplement=await context.newPage();
     const outbound=[];
     supplement.on("request",r=>{if (!["us-east.html","moving.css"].some(file=>r.url().endsWith("/"+file)))outbound.push(r.resourceType())});

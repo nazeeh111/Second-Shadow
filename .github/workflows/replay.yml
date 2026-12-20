@@ -19,6 +19,12 @@ jobs:
           python3 checker.py
           python3 paper/check.py
           python3 -m unittest test_sources test_public -v
+          python3 -B overlap/solve.py
+          python3 -B overlap/check.py
+          python3 -B -m overlap.limits
+          python3 -B -m unittest -v overlap.test_overlap
+          python3 -B -m overlap.export
+          node overlap/static.cjs
           python3 -B -m field.clock.build
           node field/clock/static.cjs
           python3 -Bu -m field.clock.compare

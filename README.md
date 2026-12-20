@@ -6,6 +6,8 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **Decision for Aeolia · Abstain from exclusion.** One allowed edge-on orbit hides the moon throughout the search window for at least **11.00% of uniformly distributed phases**. The limit is 5% for every model. Adding telescopes cannot fix that geometry. The drawing is schematic. No moon position is predicted.
 
+**[One dip or two?](https://nazeeh111.github.io/Second-Shadow/contact.html)** A moon can protrude and still disappear into a single continuous drop. The [moving contact calculation](overlap/) raises the lower bound for the 72 km sensitivity example from 11.0037% to **12.7752%** of uniform phases without a separate dip across 1,200 seconds. The frozen forecast remains unchanged. A shoulder or unusual duration still needs independent review.
+
 [Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
 **Observing from the eastern United States** · The [US timing supplement](https://nazeeh111.github.io/Second-Shadow/us-east.html) covers 33°–40° N and 75°–85° W. The German recording interval would end too early. [Print the US page](docs/us-east.pdf) for the exploratory interval of 00:41:30–00:46:45 UTC on December 21, or 7:41:30–7:46:45 pm EST on December 20. The low target fails the 30° altitude screen. No US site is selected. [Reproduce the continuous clock bounds](regional/) and use the separate private timing check.

@@ -1,0 +1,1623 @@
+{
+  "closest_passage_pad_s": 3,
+  "control": "ABSTAIN",
+  "intervals_ms_from_geocentre": {
+    "both": [
+      -136200,
+      508800
+    ],
+    "german": [
+      -136200,
+      104800
+    ],
+    "whole": [
+      -600000,
+      600000
+    ]
+  },
+  "meaning": "lower bounds on the phase fraction without a separate geometric moon interval",
+  "models": {
+    "D1-large-central-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 25530,
+            "nested": 0
+          },
+          "near": {
+            "joined": 23020,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 17510,
+      "moon_mm": 13326910,
+      "orbit_mm": 75983583,
+      "period_milliseconds": 25516800,
+      "primary_mm": 14528410
+    },
+    "D1-large-central-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 25482,
+            "nested": 0
+          },
+          "near": {
+            "joined": 22974,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 17510,
+      "moon_mm": 18084570,
+      "orbit_mm": 103109450,
+      "period_milliseconds": 25516800,
+      "primary_mm": 19715000
+    },
+    "D1-large-stress-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 15154,
+            "nested": 0
+          },
+          "near": {
+            "joined": 12826,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 46819,
+            "nested": 0
+          },
+          "near": {
+            "joined": 44491,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 11325,
+      "moon_mm": 12963901,
+      "orbit_mm": 65799818,
+      "period_milliseconds": 25516800,
+      "primary_mm": 14853232
+    },
+    "D1-large-stress-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 15110,
+            "nested": 0
+          },
+          "near": {
+            "joined": 12783,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 46776,
+            "nested": 0
+          },
+          "near": {
+            "joined": 44449,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 11325,
+      "moon_mm": 17207252,
+      "orbit_mm": 87337450,
+      "period_milliseconds": 25516800,
+      "primary_mm": 19715000
+    },
+    "D1-small-central-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 95262,
+            "nested": 75814
+          },
+          "near": {
+            "joined": 94940,
+            "nested": 75812
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 126928,
+            "nested": 107479
+          },
+          "near": {
+            "joined": 126605,
+            "nested": 107477
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 51761,
+            "nested": 32313
+          },
+          "near": {
+            "joined": 51439,
+            "nested": 32311
+          }
+        }
+      },
+      "density_floor_kg_m3": 17428,
+      "moon_mm": 2888288,
+      "orbit_mm": 84249860,
+      "period_milliseconds": 25516800,
+      "primary_mm": 19502282
+    },
+    "D1-small-central-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 95262,
+            "nested": 75814
+          },
+          "near": {
+            "joined": 94940,
+            "nested": 75812
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 126927,
+            "nested": 107479
+          },
+          "near": {
+            "joined": 126605,
+            "nested": 107477
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 51761,
+            "nested": 32313
+          },
+          "near": {
+            "joined": 51439,
+            "nested": 32311
+          }
+        }
+      },
+      "density_floor_kg_m3": 17428,
+      "moon_mm": 2919792,
+      "orbit_mm": 85168800,
+      "period_milliseconds": 25516800,
+      "primary_mm": 19715000
+    },
+    "D1-small-stress-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 122214,
+            "nested": 106513
+          },
+          "near": {
+            "joined": 121970,
+            "nested": 106512
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 153879,
+            "nested": 138179
+          },
+          "near": {
+            "joined": 153636,
+            "nested": 138178
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 78713,
+            "nested": 63013
+          },
+          "near": {
+            "joined": 78470,
+            "nested": 63011
+          }
+        }
+      },
+      "density_floor_kg_m3": 10886,
+      "moon_mm": 1938404,
+      "orbit_mm": 72395864,
+      "period_milliseconds": 25516800,
+      "primary_mm": 19619475
+    },
+    "D1-small-stress-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 122213,
+            "nested": 106513
+          },
+          "near": {
+            "joined": 121970,
+            "nested": 106512
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 153879,
+            "nested": 138179
+          },
+          "near": {
+            "joined": 153636,
+            "nested": 138178
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 78713,
+            "nested": 63013
+          },
+          "near": {
+            "joined": 78470,
+            "nested": 63011
+          }
+        }
+      },
+      "density_floor_kg_m3": 10886,
+      "moon_mm": 1947842,
+      "orbit_mm": 72748350,
+      "period_milliseconds": 25516800,
+      "primary_mm": 19715000
+    },
+    "D2-large-central-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 19653,
+            "nested": 0
+          },
+          "near": {
+            "joined": 17141,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 35356,
+            "nested": 699
+          },
+          "near": {
+            "joined": 32844,
+            "nested": 679
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 4306,
+      "moon_mm": 13326910,
+      "orbit_mm": 75983583,
+      "period_milliseconds": 51454800,
+      "primary_mm": 14528410
+    },
+    "D2-large-central-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 19629,
+            "nested": 0
+          },
+          "near": {
+            "joined": 17118,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 35333,
+            "nested": 699
+          },
+          "near": {
+            "joined": 32822,
+            "nested": 679
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 4306,
+      "moon_mm": 18084570,
+      "orbit_mm": 103109450,
+      "period_milliseconds": 51454800,
+      "primary_mm": 19715000
+    },
+    "D2-large-stress-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 40942,
+            "nested": 0
+          },
+          "near": {
+            "joined": 38613,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 56645,
+            "nested": 8914
+          },
+          "near": {
+            "joined": 54316,
+            "nested": 8903
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 19370,
+            "nested": 0
+          },
+          "near": {
+            "joined": 17040,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 2785,
+      "moon_mm": 12963901,
+      "orbit_mm": 65799818,
+      "period_milliseconds": 51454800,
+      "primary_mm": 14853232
+    },
+    "D2-large-stress-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 40920,
+            "nested": 0
+          },
+          "near": {
+            "joined": 38592,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 56624,
+            "nested": 8914
+          },
+          "near": {
+            "joined": 54295,
+            "nested": 8903
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 19348,
+            "nested": 0
+          },
+          "near": {
+            "joined": 17019,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 2785,
+      "moon_mm": 17207252,
+      "orbit_mm": 87337450,
+      "period_milliseconds": 51454800,
+      "primary_mm": 19715000
+    },
+    "D2-small-central-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 121000,
+            "nested": 101298
+          },
+          "near": {
+            "joined": 120677,
+            "nested": 101296
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 136703,
+            "nested": 117001
+          },
+          "near": {
+            "joined": 136381,
+            "nested": 117000
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 99427,
+            "nested": 79726
+          },
+          "near": {
+            "joined": 99105,
+            "nested": 79724
+          }
+        }
+      },
+      "density_floor_kg_m3": 4286,
+      "moon_mm": 2888288,
+      "orbit_mm": 84249860,
+      "period_milliseconds": 51454800,
+      "primary_mm": 19502282
+    },
+    "D2-small-central-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 120999,
+            "nested": 101298
+          },
+          "near": {
+            "joined": 120677,
+            "nested": 101296
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 136703,
+            "nested": 117001
+          },
+          "near": {
+            "joined": 136380,
+            "nested": 117000
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 99427,
+            "nested": 79726
+          },
+          "near": {
+            "joined": 99105,
+            "nested": 79724
+          }
+        }
+      },
+      "density_floor_kg_m3": 4286,
+      "moon_mm": 2919792,
+      "orbit_mm": 85168800,
+      "period_milliseconds": 51454800,
+      "primary_mm": 19715000
+    },
+    "D2-small-stress-area": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 147946,
+            "nested": 131998
+          },
+          "near": {
+            "joined": 147703,
+            "nested": 131997
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 163649,
+            "nested": 147701
+          },
+          "near": {
+            "joined": 163406,
+            "nested": 147700
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 126374,
+            "nested": 110425
+          },
+          "near": {
+            "joined": 126131,
+            "nested": 110424
+          }
+        }
+      },
+      "density_floor_kg_m3": 2677,
+      "moon_mm": 1938404,
+      "orbit_mm": 72395864,
+      "period_milliseconds": 51454800,
+      "primary_mm": 19619475
+    },
+    "D2-small-stress-primary": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 147946,
+            "nested": 131998
+          },
+          "near": {
+            "joined": 147703,
+            "nested": 131997
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 163649,
+            "nested": 147701
+          },
+          "near": {
+            "joined": 163406,
+            "nested": 147700
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 126374,
+            "nested": 110425
+          },
+          "near": {
+            "joined": 126130,
+            "nested": 110424
+          }
+        }
+      },
+      "density_floor_kg_m3": 2677,
+      "moon_mm": 1947842,
+      "orbit_mm": 72748350,
+      "period_milliseconds": 51454800,
+      "primary_mm": 19715000
+    },
+    "G1-large-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 661377,
+      "moon_mm": 19000000,
+      "orbit_mm": 570960000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G1-large-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 4605054,
+      "moon_mm": 19000000,
+      "orbit_mm": 1090270000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G1-large-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 32123,
+            "nested": 0
+          },
+          "near": {
+            "joined": 27743,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 47559,
+            "nested": 0
+          },
+          "near": {
+            "joined": 43179,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 10917,
+            "nested": 0
+          },
+          "near": {
+            "joined": 6537,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 489,
+      "moon_mm": 19000000,
+      "orbit_mm": 51650000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G1-small-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 74227,
+            "nested": 63322
+          },
+          "near": {
+            "joined": 74024,
+            "nested": 63319
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 89664,
+            "nested": 78758
+          },
+          "near": {
+            "joined": 89460,
+            "nested": 78756
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 53022,
+            "nested": 42116
+          },
+          "near": {
+            "joined": 52818,
+            "nested": 42114
+          }
+        }
+      },
+      "density_floor_kg_m3": 13332,
+      "moon_mm": 2400000,
+      "orbit_mm": 125600000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G1-small-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 39005,
+            "nested": 32090
+          },
+          "near": {
+            "joined": 38845,
+            "nested": 32086
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 54442,
+            "nested": 47526
+          },
+          "near": {
+            "joined": 54281,
+            "nested": 47522
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 17799,
+            "nested": 10884
+          },
+          "near": {
+            "joined": 17639,
+            "nested": 10880
+          }
+        }
+      },
+      "density_floor_kg_m3": 49420,
+      "moon_mm": 2400000,
+      "orbit_mm": 194380000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G1-small-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 197836,
+            "nested": 172314
+          },
+          "near": {
+            "joined": 197467,
+            "nested": 172313
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 213272,
+            "nested": 187750
+          },
+          "near": {
+            "joined": 212903,
+            "nested": 187749
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 176630,
+            "nested": 151108
+          },
+          "near": {
+            "joined": 176261,
+            "nested": 151107
+          }
+        }
+      },
+      "density_floor_kg_m3": 1234,
+      "moon_mm": 2400000,
+      "orbit_mm": 56820000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G2-large-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 6474,
+            "nested": 0
+          },
+          "near": {
+            "joined": 3306,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 19589,
+      "moon_mm": 19050000,
+      "orbit_mm": 174680000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G2-large-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 210,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 85088,
+      "moon_mm": 19050000,
+      "orbit_mm": 285010000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G2-large-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 18516,
+            "nested": 0
+          },
+          "near": {
+            "joined": 14442,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 34244,
+            "nested": 0
+          },
+          "near": {
+            "joined": 30170,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 979,
+      "moon_mm": 19050000,
+      "orbit_mm": 64350000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G2-small-72": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 149359,
+            "nested": 131644
+          },
+          "near": {
+            "joined": 149088,
+            "nested": 131643
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 165087,
+            "nested": 147372
+          },
+          "near": {
+            "joined": 164817,
+            "nested": 147371
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 127752,
+            "nested": 110037
+          },
+          "near": {
+            "joined": 127481,
+            "nested": 110035
+          }
+        }
+      },
+      "density_floor_kg_m3": 2608,
+      "moon_mm": 2150000,
+      "orbit_mm": 72000000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G2-small-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 93895,
+            "nested": 82023
+          },
+          "near": {
+            "joined": 93689,
+            "nested": 82022
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 109623,
+            "nested": 97752
+          },
+          "near": {
+            "joined": 109418,
+            "nested": 97750
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 72287,
+            "nested": 60416
+          },
+          "near": {
+            "joined": 72082,
+            "nested": 60414
+          }
+        }
+      },
+      "density_floor_kg_m3": 8040,
+      "moon_mm": 2150000,
+      "orbit_mm": 104780000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G2-small-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 64094,
+            "nested": 55291
+          },
+          "near": {
+            "joined": 63922,
+            "nested": 55288
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 79823,
+            "nested": 71019
+          },
+          "near": {
+            "joined": 79651,
+            "nested": 71017
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 42487,
+            "nested": 33684
+          },
+          "near": {
+            "joined": 42315,
+            "nested": 33681
+          }
+        }
+      },
+      "density_floor_kg_m3": 18905,
+      "moon_mm": 2150000,
+      "orbit_mm": 139330000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G2-small-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 153881,
+            "nested": 135680
+          },
+          "near": {
+            "joined": 153605,
+            "nested": 135678
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 169609,
+            "nested": 151408
+          },
+          "near": {
+            "joined": 169333,
+            "nested": 151407
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 132273,
+            "nested": 114072
+          },
+          "near": {
+            "joined": 131998,
+            "nested": 114071
+          }
+        }
+      },
+      "density_floor_kg_m3": 2421,
+      "moon_mm": 2150000,
+      "orbit_mm": 70230000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G3-large-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 661377,
+      "moon_mm": 19000000,
+      "orbit_mm": 570960000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G3-large-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 4605054,
+      "moon_mm": 19000000,
+      "orbit_mm": 1090270000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G3-large-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 32123,
+            "nested": 0
+          },
+          "near": {
+            "joined": 27743,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 47559,
+            "nested": 0
+          },
+          "near": {
+            "joined": 43179,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 10917,
+            "nested": 0
+          },
+          "near": {
+            "joined": 6537,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 489,
+      "moon_mm": 19000000,
+      "orbit_mm": 51650000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G3-small-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 74227,
+            "nested": 63322
+          },
+          "near": {
+            "joined": 74024,
+            "nested": 63319
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 89664,
+            "nested": 78758
+          },
+          "near": {
+            "joined": 89460,
+            "nested": 78756
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 53022,
+            "nested": 42116
+          },
+          "near": {
+            "joined": 52818,
+            "nested": 42114
+          }
+        }
+      },
+      "density_floor_kg_m3": 13332,
+      "moon_mm": 2400000,
+      "orbit_mm": 125600000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G3-small-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 39005,
+            "nested": 32090
+          },
+          "near": {
+            "joined": 38845,
+            "nested": 32086
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 54442,
+            "nested": 47526
+          },
+          "near": {
+            "joined": 54281,
+            "nested": 47522
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 17799,
+            "nested": 10884
+          },
+          "near": {
+            "joined": 17639,
+            "nested": 10880
+          }
+        }
+      },
+      "density_floor_kg_m3": 49420,
+      "moon_mm": 2400000,
+      "orbit_mm": 194380000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G3-small-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 197836,
+            "nested": 172314
+          },
+          "near": {
+            "joined": 197467,
+            "nested": 172313
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 213272,
+            "nested": 187750
+          },
+          "near": {
+            "joined": 212903,
+            "nested": 187749
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 176630,
+            "nested": 151108
+          },
+          "near": {
+            "joined": 176261,
+            "nested": 151107
+          }
+        }
+      },
+      "density_floor_kg_m3": 1234,
+      "moon_mm": 2400000,
+      "orbit_mm": 56820000,
+      "period_milliseconds": 52344000,
+      "primary_mm": 19700000
+    },
+    "G4-large-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 6474,
+            "nested": 0
+          },
+          "near": {
+            "joined": 3306,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 19589,
+      "moon_mm": 19050000,
+      "orbit_mm": 174680000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G4-large-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 210,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 85088,
+      "moon_mm": 19050000,
+      "orbit_mm": 285010000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G4-large-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 18516,
+            "nested": 0
+          },
+          "near": {
+            "joined": 14442,
+            "nested": 0
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 34244,
+            "nested": 0
+          },
+          "near": {
+            "joined": 30170,
+            "nested": 0
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 0,
+            "nested": 0
+          },
+          "near": {
+            "joined": 0,
+            "nested": 0
+          }
+        }
+      },
+      "density_floor_kg_m3": 979,
+      "moon_mm": 19050000,
+      "orbit_mm": 64350000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G4-small-central": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 93895,
+            "nested": 82023
+          },
+          "near": {
+            "joined": 93689,
+            "nested": 82022
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 109623,
+            "nested": 97752
+          },
+          "near": {
+            "joined": 109418,
+            "nested": 97750
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 72287,
+            "nested": 60416
+          },
+          "near": {
+            "joined": 72082,
+            "nested": 60414
+          }
+        }
+      },
+      "density_floor_kg_m3": 8040,
+      "moon_mm": 2150000,
+      "orbit_mm": 104780000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G4-small-max": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 64094,
+            "nested": 55291
+          },
+          "near": {
+            "joined": 63922,
+            "nested": 55288
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 79823,
+            "nested": 71019
+          },
+          "near": {
+            "joined": 79651,
+            "nested": 71017
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 42487,
+            "nested": 33684
+          },
+          "near": {
+            "joined": 42315,
+            "nested": 33681
+          }
+        }
+      },
+      "density_floor_kg_m3": 18905,
+      "moon_mm": 2150000,
+      "orbit_mm": 139330000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    },
+    "G4-small-min": {
+      "coverage_ppm": {
+        "both": {
+          "edge": {
+            "joined": 153881,
+            "nested": 135680
+          },
+          "near": {
+            "joined": 153605,
+            "nested": 135678
+          }
+        },
+        "german": {
+          "edge": {
+            "joined": 169609,
+            "nested": 151408
+          },
+          "near": {
+            "joined": 169333,
+            "nested": 151407
+          }
+        },
+        "whole": {
+          "edge": {
+            "joined": 132273,
+            "nested": 114072
+          },
+          "near": {
+            "joined": 131998,
+            "nested": 114071
+          }
+        }
+      },
+      "density_floor_kg_m3": 2421,
+      "moon_mm": 2150000,
+      "orbit_mm": 70230000,
+      "period_milliseconds": 51372000,
+      "primary_mm": 19700000
+    }
+  },
+  "plan": "feb4f28c81978bb564d7bcb613f00252035bee41",
+  "stations_credited": 0,
+  "trials_sampled": 0
+}

@@ -46,6 +46,7 @@ def public_files():
 <a href="us-east.html">Eastern US times</a>
 <a href="recovery.html">Test dip recovery</a>
 <a href="arrivals.html">Inspect missed dips</a>
+<a href="contact.html">One dip or two?</a>
 <a href="{PROJECT}/tree/{SNAPSHOT}/field">Check the star</a>
 <a href="{PROJECT}/archive/refs/heads/{SNAPSHOT}.zip">Download offline packet</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>

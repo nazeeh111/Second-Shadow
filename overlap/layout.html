@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Move two overlapping shadows across one ray. Inspect a geometric bound on missing a distinct moon occultation for (396) Aeolia."
+    />
+    <title>One dip or two? · Second Shadow</title>
+    <style>
+      /*CONTACT_STYLE*/
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Related work">
+        <a href="index.html">← Observer map</a>
+        <a href="#phase">Phase bounds</a>
+        <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/overlap"
+          >Proof &amp; checks ↗</a
+        >
+      </nav>
+      <header>
+        <p class="eyebrow">
+          Occultation geometry <span aria-hidden="true"> / </span> (396) Aeolia
+        </p>
+        <h1>One dip or two?</h1>
+        <p>
+          The moon can stick out beyond the asteroid and still give one
+          uninterrupted disappearance. Move the moon or change where the star
+          crosses the two disks.
+        </p>
+      </header>
+      <aside>
+        <strong>Abstain from exclusion.</strong> These are simulated rays.
+        Report any unusual duration, shoulder or possible second dip for
+        independent review.
+      </aside>
+      <noscript
+        ><p>
+          With a 2 km offset, 19 km between centers produces 95.669 ms of
+          overlap. At 21.5 km there are 76.745 ms of light between events. The
+          moving 72 km example gives at least 12.7752% of phases without a
+          separate dip in the full span. The proof and observer links work
+          without JavaScript.
+        </p></noscript
+      >
+      <div id="app" hidden>
+        <section class="experiment" aria-labelledby="setTitle">
+          <h2 id="setTitle" class="sr">Straight passes at fixed separation</h2>
+          <div class="demo">
+            <fieldset id="examples">
+              <legend class="sr">Example passes</legend>
+              <button type="button" data-preset="hidden">Hidden</button>
+              <button type="button" data-preset="joined">Joined</button>
+              <button type="button" data-preset="split">Separate</button>
+              <button type="button" data-preset="miss">Miss</button>
+            </fieldset>
+            <figure>
+              <svg
+                id="profile"
+                viewBox="0 0 700 568"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-labelledby="chart-title chart-desc"
+              >
+                <title id="chart-title">
+                  The primary limb, moon and ideal light curve
+                </title>
+                <desc id="chart-desc">
+                  Projected separation and offset are adjustable.
+                </desc>
+                <defs>
+                  <pattern
+                    id="grid"
+                    width="50"
+                    height="50"
+                    patternUnits="userSpaceOnUse"
+                    y="48"
+                  >
+                    <path
+                      d="M0 50V0H50"
+                      fill="none"
+                      stroke="#427080"
+                      stroke-width="1"
+                    />
+                  </pattern>
+                  <pattern
+                    id="hatch"
+                    width="10"
+                    height="10"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(30)"
+                  >
+                    <rect width="10" height="10" fill="#a14f23" />
+                    <path d="M0 0V10" stroke="#ffd8a0" stroke-width="2" />
+                  </pattern>
+                  <clipPath id="sky">
+                    <rect width="700" height="355" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#sky)">
+                  <rect width="700" height="355" fill="#102f40" />
+                  <circle
+                    cx="-650"
+                    cy="198"
+                    r="985"
+                    stroke-width="4"
+                    fill="#056762"
+                    stroke="#8ce5d2"
+                  />
+                  <rect
+                    width="700"
+                    height="355"
+                    fill="url(#grid)"
+                    opacity=".58"
+                  />
+                  <circle
+                    id="disk"
+                    cy="198"
+                    r="107.5"
+                    stroke-width="4"
+                    fill="url(#hatch)"
+                    stroke="#ffd591"
+                  />
+                  <path
+                    d="M0 198H700"
+                    stroke="#c8dfdc"
+                    stroke-width="1.8"
+                    stroke-dasharray="7 9"
+                    opacity=".8"
+                  />
+                  <path id="center" stroke="#fff2d3" stroke-width="3.5" />
+                  <text x="23" y="300" font-size="23" fill="#e5fffa">
+                    Primary
+                  </text>
+                  <text
+                    id="satLabel"
+                    y="251"
+                    font-size="23"
+                    fill="white"
+                    font-weight="600"
+                    text-anchor="middle"
+                  >
+                    Moon
+                  </text>
+                  <path
+                    d="M570 327H670M570 319V335M670 319V335"
+                    stroke="white"
+                    stroke-width="2"
+                  />
+                  <text
+                    x="620"
+                    y="309"
+                    fill="white"
+                    font-size="21"
+                    text-anchor="middle"
+                  >
+                    2 km
+                  </text>
+                  <g id="trajectory">
+                    <path
+                      d="M0 0H679"
+                      stroke="#fff"
+                      stroke-width="3.2"
+                      stroke-dasharray="12 7"
+                    />
+                    <path d="M672 -8L692 0L672 8Z" fill="#fff" />
+                    <text x="20" y="-16" font-size="22" fill="white">
+                      Star path
+                    </text>
+                    <path id="inPrimary" stroke="#89eee0" stroke-width="7" />
+                    <path id="inMoon" stroke="#ffce74" stroke-width="7" />
+                    <g
+                      id="points"
+                      fill="white"
+                      stroke="#102f40"
+                      stroke-width="3"
+                    />
+                  </g>
+                </g>
+                <rect y="355" width="700" height="213" fill="#eaf0ec" />
+                <g
+                  id="ticks"
+                  fill="#314d55"
+                  font-size="20"
+                  text-anchor="middle"
+                />
+                <path id="shade" fill="#c7deda" />
+                <path
+                  id="flux"
+                  fill="none"
+                  stroke-width="4"
+                  stroke="#0a514f"
+                  stroke-linejoin="round"
+                />
+                <g fill="#132f40" font-size="21">
+                  <text x="20" y="392">Light</text>
+                  <text x="20" y="474">Dark</text>
+                  <text x="350" y="548" text-anchor="middle">
+                    Seconds after primary midpoint
+                  </text>
+                </g>
+                <g
+                  id="tieLines"
+                  stroke="#789599"
+                  stroke-dasharray="5 5"
+                  stroke-width="1.5"
+                />
+              </svg>
+              <figcaption>
+                The diagram shows the right edge of the primary and a point star
+                moving at 14.50 km/s. The trace below uses the same horizontal
+                scale. It omits diffraction, exposure and noise.
+              </figcaption>
+            </figure>
+          </div>
+          <div id="settings">
+            <div
+              class="result"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p class="eyebrow" id="events"></p>
+              <p class="measure" id="measure"></p>
+              <p id="interpretation"></p>
+            </div>
+            <div class="slider">
+              <label for="separation">Center separation</label
+              ><output id="dLabel" for="separation"></output>
+              <input
+                id="separation"
+                type="range"
+                min="1600"
+                max="2400"
+                step="1"
+                value="1900"
+              />
+            </div>
+            <div class="slider">
+              <label for="impact">Path offset</label
+              ><output id="bLabel" for="impact"></output>
+              <input
+                id="impact"
+                type="range"
+                min="0"
+                max="250"
+                step="1"
+                value="200"
+              />
+            </div>
+            <dl class="readings">
+              <div>
+                <dt>Primary ends</dt>
+                <dd id="primaryEnd"></dd>
+              </div>
+              <div>
+                <dt>Moon starts</dt>
+                <dd id="moonStart"></dd>
+              </div>
+              <div>
+                <dt>Moon ends</dt>
+                <dd id="moonEnd"></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <details>
+          <summary>Where does a gap become possible?</summary>
+          <p>
+            These two disks move together. The primary radius is 19.70 km and
+            the moon radius is 2.15 km. At 17.55 km between centers, the moon
+            just fits inside the primary. Yet no path produces two separate dips
+            until the centers are more than
+            <strong id="critical"></strong> apart along the track. A
+            near-grazing path is the first to see a break. Tangency alone has
+            zero duration.
+          </p>
+        </details>
+        <section id="phase" aria-labelledby="phaseTitle">
+          <p class="eyebrow">
+            Moving orbit <span aria-hidden="true"> / </span> 21 December 2026
+            UTC
+          </p>
+          <h2 id="phaseTitle">What if every telescope sees just one dip?</h2>
+          <p>
+            Here the bodies move relative to each other. The examples above do
+            not set these orbits. Select a fixed scenario to see a lower bound
+            on the fraction of uniformly distributed starting phases with
+            <strong>no separate moon dip anywhere</strong>.
+          </p>
+          <div class="fields">
+            <label for="case">Orbit scenario<select id="case"></select></label>
+            <label for="window"
+              >Time span<select id="window">
+                <option value="whole">Full analysis · 1,200 s</option>
+                <option value="german">German · 241 s</option>
+                <option value="both">Both regions · 645 s</option>
+              </select></label
+            >
+          </div>
+          <label class="check"
+            ><input type="checkbox" id="near" /> Allow a small tilt away from
+            exact edge-on alignment</label
+          >
+          <div id="bound" aria-live="polite" aria-atomic="true">
+            <p id="model"></p>
+            <div id="rows"></div>
+            <p id="threshold"></p>
+            <p id="detail"></p>
+          </div>
+          <p class="fine">
+            The two bars overlap in meaning. Never add their percentages. Both
+            use the same phase at all stations. A zero means the bound is
+            inconclusive. The calculation gives no probability for the orbit
+            itself.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <p>
+          Field validation is pending. A blended signal or a missing, cloudy or
+          uncalibrated recording cannot support rejection.
+        </p>
+        <p>
+          <a
+            href="https://github.com/nazeeh111/Second-Shadow/blob/main/overlap/bounds.json"
+            >Full numerical record</a
+          >
+          · <a href="frame-check.html">Check a time log</a> ·
+          <a href="arrivals.html">Inspect missed dips</a>
+        </p>
+      </footer>
+    </main>
+    <script id="proof" type="application/json">
+      __CONTACT_DATA__
+    </script>
+    <script>
+      /*CONTACT_SCRIPT*/
+    </script>
+  </body>
+</html>
