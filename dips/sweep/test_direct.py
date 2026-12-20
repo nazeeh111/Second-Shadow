@@ -10,6 +10,18 @@ from . import filters as f
 
 
 class Compare(unittest.TestCase):
+    def test_tamper(self):
+        doc = d.json.loads((d.HERE / "direct.json").read_bytes())
+        d.validate(doc)
+        value = doc["results"]["25"]["records"]["22"][0]
+        value[2] -= 25
+        with self.assertRaisesRegex(ValueError, "enumeration"):
+            d.validate(doc)
+        value[2] = value[3] = 0
+        value[4] = value[0][3] - value[0][0]
+        with self.assertRaisesRegex(ValueError, "counts"):
+            d.validate(doc)
+
     def test_levels(self):
         for port in d.PORTS:
             y = d.channel(port, 1)

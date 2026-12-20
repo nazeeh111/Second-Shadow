@@ -267,11 +267,18 @@ def validate(doc):
                     and 0 <= a <= min(b, c)
                     and max(b, c) <= d <= 235000000
                     and 0 <= u <= m
+                    and max(0, c - b) <= m <= min(c - a, d - b)
                     and q >= 0
                     and a + m + q == d
                     and all(z % n == 0 for z in (*v[0], u, m, q)),
                     "counts",
                 )
+
+    need(
+        seal(source.package(doc))
+        == "842093707dd861b24f011d828667dcdac50bc315a1dd521ad18aa1a4bbbac5c3",
+        "different independent enumeration",
+    )
 
 
 if __name__ == "__main__":

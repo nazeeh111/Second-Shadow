@@ -19,6 +19,15 @@ jobs:
           python3 checker.py
           python3 paper/check.py
           python3 -m unittest test_sources test_public -v
+          python3 -B -m dips.sweep.cohort
+          python3 -B -m dips.sweep.attest
+          python3 -B -m dips.sweep.score
+          python3 -B -m dips.sweep.audit
+          python3 -B -m dips.sweep.overlap
+          python3 -B -m dips.sweep.response
+          python3 -B -m dips.sweep.sharp
+          python3 -B -m dips.sweep.direct
+          python3 -B -m unittest discover -s dips/sweep -t . -v
           python3 -m dips.nights.match
           python3 -m dips.nights.maskcheck
           python3 -m dips.nights.recount
