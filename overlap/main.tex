@@ -1,0 +1,315 @@
+% Anonymous submission draft. Authors and affiliations to be supplied on deposit.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=0.98in,top=0.91in,bottom=0.98in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{22,43,55}
+\definecolor{muted}{RGB}{58,82,90}
+\definecolor{teal}{RGB}{0,97,90}
+\definecolor{copper}{RGB}{148,62,20}
+\hypersetup{pdftitle={When a protruding moon gives no separate occultation},pdfauthor={},
+ colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parskip}{4.6pt plus 0.3pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\topic}[1]{\par{\bfseries\color{teal}#1}\enspace}
+\newcommand{\head}[2]{\clearpage{\small\bfseries\color{teal}#1\par}{\Large\bfseries #2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\par{\color{muted}\small #1\par}}
+\newcommand{\km}{\,{\rm km}}
+\newcommand{\s}{\,{\rm s}}
+\newcommand{\ms}{\,{\rm ms}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries When a protruding moon gives\par no separate occultation\par}
+\end{center}
+
+\begin{abstract}
+When a moon lies inside an asteroid's projected limb, a point star cannot
+undergo a separate geometric disappearance behind it. How much more can
+one infer from the motion of a station? We bound the set of orbital phases
+for which every moon passage joins the primary interval, even for
+arbitrarily many stations. The bound uses perpendicularity at closest
+approach and includes relative orbital motion, rotation of the Earth and
+finite observing windows. For a specified edge-on example at (396) Aeolia
+the uniform-phase lower bound on missing a distinct second event increases
+from 11.0037\% to 12.7752\%. In one large-companion sensitivity case the
+lower bound exceeds 5\% for a 241-second window. We give explicit rays
+showing why that result cannot be carried over to another window or size
+without recalculation. The calculation is prospective geometry with no
+field observations.
+\end{abstract}
+
+\topic{A distinction visible in the timings}
+Consider two opaque disks with radii $R>r$. Let the projected ray move
+at constant speed $V$ along their line of centers at normal offset $b$.
+The centers have constant separation $D$. If $|b|<r$, the time between
+leaving the first disk and entering the second is
+\begin{equation}
+ \Delta=\frac{D-\sqrt{R^2-b^2}-\sqrt{r^2-b^2}}{V}.
+\end{equation}
+A positive gap is possible for some crossing precisely when
+$D>\sqrt{R^2-r^2}$. Indeed the sum of the half chords decreases with
+$|b|$ up to $r$. A strict inequality permits a ray just inside the
+limiting tangent. Full containment would require $D\le R-r$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(432,87)%
+\small%
+\put(0,71){\textbf{Separation}}%
+\put(107,71){\textbf{Blocked intervals}}%
+\put(325,71){\textbf{Signed gap}}%
+\put(0,50){$19.0\km$}%
+\put(0,21){$21.5\km$}%
+{\color{teal}\put(107,52){\rule{89.44pt}{5pt}}\put(107,23){\rule{89.44pt}{5pt}}}%
+{\color{copper}\put(140.00,45){\rule{64.21pt}{5pt}}\put(241.72,16){\rule{64.21pt}{5pt}}}%
+\put(324,50){$-95.669\ms$}%
+\put(324,21){$+76.745\ms$}%
+\put(107,5){\line(1,0){200.6}}%
+\put(107,2){\line(0,1){6}}\put(196.44,2){\line(0,1){6}}\put(307.60,2){\line(0,1){6}}%
+\end{picture}
+\end{center}
+\note{The bars show the final part of the primary event (upper) and
+the entire moon passage (lower) on a common clock from $1.20$ to $1.54\s$
+after primary midpoint. The middle tick marks primary egress. We use
+$R=19.7$, $r=2.15$, $b=2$ in km and $V=14.50\km/\mathrm{s}$.
+Both disks overlap in projection in both examples.}
+
+A negative gap can still change the total duration. A search restricted to
+separate intervals loses that information. An anomalous duration requires
+investigation even when the light never returns between the two passages.
+
+\head{1 \quad MOVING DISKS}{A sufficient condition at closest passage}
+Occultation timings can constrain asteroid satellites and stellar
+multiplicity \cite{herald}. Here the observable is a separate, positive
+duration interval of geometric occultation by the moon. Count a moon
+passage even when the station misses the primary. When the intervals
+intersect, their union is a single disappearance. Take a point source,
+parallel rays and a fixed linear sky plane. An observer outside both
+paths records no disappearance.
+
+\topic{Motion}
+Write the projected station coordinate relative to a moving system
+reference as $X(t)$, with
+\[
+ \dot X=V e_x+g,\qquad \norm{g}\le W,\qquad
+ \norm{\dot g}\le A .
+\]
+The initial position is arbitrary. A constant shift shared by all sites
+is therefore harmless to the argument. Let $d$ be the projected vector
+from primary to moon for a circular relative orbit of radius $a$,
+period $P$ and frequency $n=2\pi/P$. Projection gives
+$\norm{\dot d}\le an$ and $\norm{\ddot d}\le an^2$.
+For any fixed fraction $f\in[0,1]$, the station relative to the moon
+is $u=X-fd$ and relative to the primary is $u+d$.
+
+\topic{One interval per disk}
+Put $v=V-W-an$ and choose a guard time $L$. For each example we check
+\begin{equation}
+ v>0,\quad 2R<Lv,\quad
+ v^2>[2R+L(W+an)](A+an^2).
+\end{equation}
+The along-track component of either relative velocity is at least $v$.
+Any two instants inside the same disk are less than $L$ apart. Between
+them the absolute along coordinate is bounded by $R$ and the absolute
+normal coordinate by $R+L(W+an)$. Thus, for either relative vector $q$,
+\[
+ \tfrac12(\norm q^2)''=
+ \norm{\dot q}^2+q\cdot\ddot q
+ \ \ge\ v^2-[2R+L(W+an)](A+an^2)>0 .
+\]
+There can be no internal gap. The local model extends through both
+margins of the observing window. Any moon contact in the window has
+a closest passage within the extension since the along coordinate
+crosses the whole disk in less than $L$.
+
+\topic{Simultaneous obstruction}
+At that minimum $u\cdot \dot u=0$. Expanding $\dot u$ yields
+$|u_x|\le r\eta$ for $\eta=(W+an)/V$. Also $|u_y|\le r$.
+Consequently $\norm{u+d}^2\le R^2$ is guaranteed by
+\begin{equation}
+ \norm d^2+2r\left(\eta|d_x|+|d_y|\right)\le R^2-r^2 .
+\end{equation}
+If (3) holds throughout the extended interval, every relevant moon
+passage meets the primary passage at the same station. This statement
+covers all stations at once. It concerns a complete passage even when a
+recording clips an endpoint. Missing exposure time cannot establish that
+the star reappeared between two recorded dark samples.
+
+\head{2 \quad COMMON PHASE}{An arc guaranteed to give no separate dip}
+Let $\theta$ be measured from conjunction in the edge-on limit. In
+track coordinates the projected vector is a rotation through $\beta$ of
+\[
+ a(\sin\theta,\cos i\cos\theta),\qquad
+ \theta(t)=\theta_0\pm n(t-t_0).
+\]
+Consider fixed orbits with $|\beta|\le B$ and $|\cos i|\le C$.
+Changing the sign of both projected coordinates does not affect (3).
+We use either $B=C=0$ or the entire neighborhood $B=0.010$ rad and
+$C=0.001$. This is a choice of orientations for an obstruction, with
+no assumed probability on poles.
+
+\topic{Common phase}
+Center the time interval at $t_0$ and let $H$ be its half-width.
+For a proposed fraction $p$ of all phases, take $\theta_0$ within
+$\pi p/2$ of zero or $\pi$. These two arcs have total length
+$2\pi p$. Throughout the padded time interval define
+\begin{align}
+ z&=\sin\left(\min\{\pi/2,\ \pi p/2+n(H+L)\}\right),\\
+ D^2_{\max}&=a^2\left[C^2+(1-C^2)z^2\right].
+\end{align}
+Then $|\sin\theta|\le z$ and $\norm d^2\le D^2_{\max}$.
+The component bounds $|d_x|\le a(z+BC)$ and $|d_y|\le a(Bz+C)$
+follow from $|\sin\beta|\le B$.
+
+\topic{Sufficient fraction}
+By (3) it is enough to have
+\begin{equation}
+ D^2_{\max}+2ra\{(\eta+B)z+C(1+\eta B)\}
+ \le R^2-r^2 .
+\end{equation}
+We call this the contact bound. For a comparison based solely on
+nesting, set $L=0$ in (4) and require $D^2_{\max}\le(R-r)^2$.
+The two fractions must never be added. Each positive bound gives a
+worst-case miss probability of one by exhibiting a fixed phase. Under
+a separate uniform phase assumption, each gives a lower bound on the
+probability of no geometrically separate moon dip. The same phase
+applies to the entire array.
+
+\topic{What the numbers certify}
+The left side of (6) is increasing in $z$ and reaches the threshold
+before saturation when a positive bound exists. The reader checks the
+signs at adjacent integer millionths of $p$. For every positive entry
+it proves success at the lower endpoint and failure of this particular
+inequality at the upper endpoint. For every zero entry it verifies
+failure even at $p=0$. There is no sampling over phases. The one-part-per-million
+precision describes the calculation of the sufficient fraction.
+It gives no error bound on the unknown orbit or on phases outside the arcs.
+
+\head{3 \quad APPLICATION}{Three windows for (396) Aeolia}
+For the 21 December 2026 prediction \cite{event}, take geocentric
+closest approach at 00:38:16.2 UTC. Use $V=14.50\km/\mathrm{s}$,
+$W=0.47\km/\mathrm{s}$, $A=4\times10^{-5}\km/\mathrm{s}^2$
+and $L=3\s$. The rotation envelope uses constant sidereal rotation
+on a WGS84 ellipsoid up to 2.1 km height. The 241 s German interval
+is 00:36:00 to 00:40:01. Enclosing that interval and the exploratory
+eastern US window through 00:46:45 gives a span of 645 s. The full
+analysis covers 600 s to each side of geocentric closest approach.
+Changing $t_0$ shifts all phase arcs together.
+
+\topic{Model choices}
+Two examples from the GaiaMoons family use $R=19.7\km$,
+$r=2.15\km$, $P=14.27$ h and $a$ of 72 or $104.78\km$. The first
+was added as a sensitivity example after inspecting the high implied
+density of the second. The DR4 alternatives \cite{gaia,tables} use
+$k=r/R$, $s=a/R$ and $J=19.715\km$. We cross both periods, 7.088
+and 14.293 h, with both size alternatives. We keep $R=J$ and
+$R=J/\sqrt{1+k^2}$ separately. No scalar separation supplies an
+orbital phase or position angle.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Example & Span (s) & Nested & Contact & Tilt allowed\\
+\midrule
+72 km & 1200 & 11.0037 & 12.7752 & 12.7481\\
+104.78 km & 1200 & 6.0416 & 7.2287 & 7.2082\\
+Small, central & 1200 & 3.2313 & 5.1761 & 5.1439\\
+Large, central & 241 & 0.0699 & 3.5356 & 3.2844\\
+Large, stress & 241 & 0.8914 & 5.6645 & 5.4316\\
+Large, stress & 645 & 0 & 4.0942 & 3.8613\\
+Large, stress & 1200 & 0 & 1.9370 & 1.7040\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Percent of phases without a separate moon dip. Nested and Contact
+assume exact edge-on motion parallel to the track. Tilt allowed uses (6)
+over the whole orientation neighborhood. DR4 rows show the area-equivalent
+convention. Small uses the shorter period and Large the longer one.}
+
+The central pairs $(k,s)$ are $(0.1481,4.32)$ and $(0.9173,5.23)$.
+The large stress case sets both to lower endpoints $(0.8728,4.43)$
+in a chosen sensitivity rectangle. Its density for equal-density
+spheres is $3\pi s^3/[GP^2(1+k^3)]$, between 2.785 and
+$2.786\,\mathrm{g\,cm^{-3}}$ with the nominal constant \cite{G}.
+The short-period small example exceeds $17\,\mathrm{g\,cm^{-3}}$.
+We retain such kinematic tests without assigning branch weights.
+
+For the large stress case the 5\% contact test with tilt holds at
+352.049 s and fails at 352.050 s of total span. For $R=J$ those
+endpoints are 351.507 and 351.508 s, with a 5.4295\% bound at 241 s.
+Extending a window can weaken this obstruction without proving visibility.
+
+\head{4 \quad LIMITS}{Why a time window matters}
+Two mathematical rays illustrate the cost of extending a conclusion.
+Use the large area-equivalent branch, exact edge-on orientation,
+$g=0$, $f=1/(1+k^3)$ and an increasing phase. Times below are seconds
+relative to geocentric closest approach. Let $\tau=-15.7\s$ be the German
+midpoint. For each case take $d_x(t)=a\sin(\pi p/2+n(t-\tau))$ and
+$d_y(t)=0$. For a chosen arrival time $t_*$ put
+\[
+ X(t)=\left(f d_x(t_*)+V(t-t_*),\ r-0.001\km\right).
+\]
+Each row has its own fixed translation. The table gives instants with
+strict signs for primary only, light between the disks, and moon only.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Large model & $p$ & Primary & Light & Moon at $t_*$\\
+\midrule
+Stress & 0.054316 & 419.50 & 419.96 & 420.00\\
+Central & 0.049999 & 99.50 & 99.96 & 100.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first phase belongs to a certified German arc yet permits a
+separate dip in the eastern interval. The second ray rules out assuming
+that the central model admits the same symmetric 5\% obstruction in the
+German window. Neither construction estimates the total missed phase
+fraction. These rays need not pass through a real observing location.
+
+\topic{Reproduction}
+The \href{https://github.com/nazeeh111/Second-Shadow/tree/6e085311d2f5c28e2b7f12de1f095bcfbcfb7bef/overlap}{files for the contact test}
+include a rational verifier. It uses alternating series and integer
+square roots for all 492 bounds, including repeated prediction rows.
+A separate numerical replay finds overlapping passages in 7,312
+near-grazing examples at both ends of both arcs. The examples use
+rounded scales. No simulated station counts as field evidence.
+
+\topic{Decision}
+Abstain from excluding the specified family. A separate-dip search
+cannot use the duration information lost during overlap. Finite stellar
+profiles, binary stars, diffraction and camera integration require a
+different signal model. Ambiguous events should be retained for that
+analysis. Missing, cloudy or uncalibrated observations supply no negative
+evidence. Data from ESA Gaia were processed by DPAC with national funding
+including the Gaia Multilateral Agreement institutions.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\renewcommand{\refname}{\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{herald} D. Herald et al. Precise astrometry and diameters of asteroids from
+occultations -- a data set of observations and their interpretation.
+\emph{MNRAS} 499, 4570--4590 (2020). \href{https://doi.org/10.1093/mnras/staa3077}{doi:10.1093/mnras/staa3077}.
+\bibitem{event} GaiaMoons. \href{https://gaiamoons.imcce.fr/occ.php?p=111926}{(396) Aeolia, 21 December 2026}.
+Event 111926, JPL79. Checked 20 December 2026.
+\bibitem{gaia} Gaia Collaboration, P. Tanga et al. Gaia Data Release 4:
+Dynamical and physical properties of small bodies from epoch astrometry.
+\href{https://arxiv.org/abs/2612.04628v1}{arXiv:2612.04628v1} (2026).
+\bibitem{tables} ESA Gaia DR4. \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/}{Astrometric satellite detections}
+and \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/}{astrometric satellite physical model}. Gaia@AIP (2026).
+\bibitem{G} NIST. \href{https://physics.nist.gov/cuu/pdf/all.pdf}{2022 CODATA adjustment}.
+Newtonian constant of gravitation, p.~1.
+\end{thebibliography}
+\endgroup
+\end{document}

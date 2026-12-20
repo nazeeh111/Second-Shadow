@@ -2,7 +2,7 @@
 
 **Aeolia remains ABSTAIN.** For the [frozen](../forecast.json) 21 December occultation, there are phases in which the moon protrudes and every station has at most one continuous disappearance. A station may miss both bodies. Take a 4.30 km moon on the [72 km sensitivity orbit](../RESEARCH.md#why-more-stations-cannot-fix-it). For edge-on motion along the track, the lower bound on the fraction of starting phases without a separate moon interval rises from **11.0037% by containment to 12.7752% by contact**. The new figure is for a specific geometric statistic. A distorted duration, unresolved shoulder or shifted contact still merits investigation.
 
-[Move the two disks](https://nazeeh111.github.io/Second-Shadow/contact.html) · [Prior specification](plan.md) · [All 492 bounds](bounds.json) · [Floating-point producer](solve.py) · [Rational checker](check.py) · [Contact replay](contacts.py)
+[Five-page paper](contact.pdf) · [LaTeX archive](contact-source.tar.gz) · [Move the two disks](https://nazeeh111.github.io/Second-Shadow/contact.html) · [Prior specification](plan.md) · [All 492 bounds](bounds.json) · [Floating-point producer](solve.py) · [Rational checker](check.py) · [Contact replay](contacts.py)
 
 ## Two passing disks
 
@@ -75,6 +75,10 @@ The German span is 00:36:00–00:40:01 UTC on 21 December. Both regions use the 
 
 For the central large area-equivalent model take $0.049999\pi/2$ at the German midpoint and move the synthetic grazing alignment to $t=100$ s. The same three signs now occur at 99.50, 99.96 and 100 s in the German window. This rules out extending that particular symmetric arc to the central model. The calculation does not rule out other hidden phases. The constant translations are unrestricted here. No prediction places an observer at either crossing.
 
+## How long can this argument rule out a 5% guarantee?
+
+Set the phase fraction to 0.05 in the contact inequality and vary the total span. For the tilted, long-period large stress example the inequality holds strictly at 352.049 s and fails at 352.050 s with the area-equivalent radius. With the primary radius convention these values are 351.507 s and 351.508 s. The [paper checker](article.py) verifies signs at both ends with exact fractions. These are cutoffs for this inequality. No recommendation to change the campaign follows. Keep the [forecast](../forecast.json) and the simulated nine-point test separate. Revisiting the full family would require independent phase-resolving astrometry, calibrated station coverage and a new decision protocol.
+
 ## Independent checks
 
 From the root, using a standard Python 3.12 or newer installation, run
@@ -94,5 +98,16 @@ The checker verifies the [plan revision](https://github.com/nazeeh111/Second-Sha
 The direct replay is a separate numerical check on the rounded lengths. For each positive joined bound it tests both edges around zero and both around π, both grazing sides and senses, and all four sign combinations of the tilt limits for the neighborhood. It uses the equal-density motion split. All 7,312 examples have exposed moon area and overlapping intervals. These are deliberate boundary cases, with repeated rows and no independent observations.
 
 The offline [diagram](../docs/contact.html) separates the straight-path example from the moving-orbit study. Use the four presets or the two sliders. The [interface test](static.cjs) checks all 201,051 slider pairs against a separate integer discriminant. The first test caught a floating-point gap of about $2.2\times10^{-16}$ s at exact external tangency. The displayed interval count was correct. The reader now also sets the gap to zero.
+
+## Compile the paper
+
+The [source bundle](contact-source.tar.gz) contains a single file, `main.tex`. The diagram uses LaTeX primitives. No external images, author identifiers or build scripts are needed by the typesetter. The [paper record](paper.json) binds the source, compiled PDF, reference targets, analysis inputs and threshold brackets. For a source-only check or to compile the archive using Tectonic and Poppler, run
+
+~~~sh
+python3 -B -m overlap.article --check
+python3 -B -m overlap.article --from-package --render
+~~~
+
+Add `--offline --exact` with a preloaded matching Tectonic cache for a byte comparison. Use `--engine pdflatex` to check TeX Live independently. The author list and submission choices require the authors' approval. All five pages were checked visually from a fresh archive extraction. The first text check did not recognize an ffi ligature. The page check now normalizes equivalent Unicode characters, and the first-page timing ticks were aligned before the final rebuild.
 
 [Gaia DR4 tables, credits and conventions](../gaia/README.md) · [Kalliope–Linus development replay](../archive.md) · [Actual field decision](../OBSERVE.md). Withhold any exclusion on missing, uncalibrated or clouded records. Preserve every possible secondary or anomalous primary for independent reduction.

@@ -6,13 +6,15 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **Decision for Aeolia · Abstain from exclusion.** One allowed edge-on orbit hides the moon throughout the search window for at least **11.00% of uniformly distributed phases**. The limit is 5% for every model. Adding telescopes cannot fix that geometry. The drawing is schematic. No moon position is predicted.
 
-**[One dip or two?](https://nazeeh111.github.io/Second-Shadow/contact.html)** A moon can protrude and still disappear into a single continuous drop. The [moving contact calculation](overlap/) raises the lower bound for the 72 km sensitivity example from 11.0037% to **12.7752%** of uniform phases without a separate dip across 1,200 seconds. The frozen forecast remains unchanged. A shoulder or unusual duration still needs independent review.
+**[One dip or two?](https://nazeeh111.github.io/Second-Shadow/contact.html)** A moon can protrude and still disappear into a single continuous drop. The [moving contact calculation](overlap/) raises the lower bound for the 72 km sensitivity example from 11.0037% to **12.7752%** of uniform phases without a separate dip across 1,200 seconds. A shoulder or unusual duration still needs independent review. [Five-page proof](overlap/contact.pdf) · [LaTeX](overlap/contact-source.tar.gz).
 
 [Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
 **Observing from the eastern United States** · The [US timing supplement](https://nazeeh111.github.io/Second-Shadow/us-east.html) covers 33°–40° N and 75°–85° W. The German recording interval would end too early. [Print the US page](docs/us-east.pdf) for the exploratory interval of 00:41:30–00:46:45 UTC on December 21, or 7:41:30–7:46:45 pm EST on December 20. The low target fails the 30° altitude screen. No US site is selected. [Reproduce the continuous clock bounds](regional/) and use the separate private timing check.
 
 **[Check your frame log offline](https://nazeeh111.github.io/Second-Shadow/frame-check.html)** before opening the light curve. The clock checker supports both intervals, includes simulated faults and reproduces the [private timing commitments](field/clock/) without transmitting records. It grants no observing credit.
+
+The [December 20 check at 15:19 UTC](https://github.com/nazeeh111/Second-Shadow/actions/runs/50642878886) matched the full event page, both solution pairs, all eleven Horizons samples and the published metadata. This leaves the original forecast in force. No observer was confirmed by the check.
 
 The [December 20 check at 12:52 UTC](https://github.com/nazeeh111/Second-Shadow/actions/runs/50627586410) matched all eleven JPL79 samples, both GaiaMoons solution pairs and the article metadata. The intervals and abstention remain unchanged.
 

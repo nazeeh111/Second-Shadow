@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "da7916873e47bce37a830cd7c89d47865d9f8f15a853eadb28cd074189298a6a",
+  "contact_cutoffs_ms": {
+    "D2-large-stress-area": [
+      352049,
+      352050
+    ],
+    "D2-large-stress-primary": [
+      351507,
+      351508
+    ]
+  },
+  "credited_stations": 0,
+  "field_decision": "ABSTAIN",
+  "inputs": {
+    "bounds.json": "3e48f543c314d60e2787a8b01f264c955ca15f81128b1ca16efb6c39bd9d1690",
+    "check.py": "4fdb506e97f5e9d88889b34c989e94b9b7db6c23a7b349098a4e48c4e3748d69",
+    "contacts.py": "aa58510ff9a904aa19b277d97ed3485b32a2545d07c59a35fb1a7a7e4431bdc8",
+    "limits.py": "7666f9a71ab6a15a1f1f26a11705c029aec273757929837671e898556e86a3d9",
+    "plan.md": "896916f1aebdb366a116954c38f888d81492570ba14508bcc5aeb8cf3dbf6414",
+    "solve.py": "0434e2f9565f20f3ec8a400311b6324f454ab359de17709be85539d97b86606a",
+    "test_overlap.py": "2126d8a4e5e81fe9ce87a905a41bd6f2906e10502ce35a4c9692fa5058c08b0e"
+  },
+  "pages": 5,
+  "pdf_sha256": "ccbbd0063120487fbd4071d8c06ac24412a472c08353614d90a912532a99f848",
+  "references": {
+    "G": "https://physics.nist.gov/cuu/pdf/all.pdf",
+    "event": "https://gaiamoons.imcce.fr/occ.php?p=111926",
+    "gaia": "https://arxiv.org/abs/2612.04628v1",
+    "herald": "https://doi.org/10.1093/mnras/staa3077",
+    "physical": "https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/",
+    "tables": "https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/"
+  },
+  "source_date_epoch": 1797724800,
+  "source_sha256": "2f79f8c610e65fa77a56e57ad18d30baeb762721aa643b325cca2157718fc78a",
+  "study_revision": "6e085311d2f5c28e2b7f12de1f095bcfbcfb7bef"
+}

@@ -22,6 +22,7 @@ jobs:
           python3 -B overlap/solve.py
           python3 -B overlap/check.py
           python3 -B -m overlap.limits
+          python3 -B -m overlap.article --check
           python3 -B -m unittest -v overlap.test_overlap
           python3 -B -m overlap.export
           node overlap/static.cjs
