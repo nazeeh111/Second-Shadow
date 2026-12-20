@@ -1,0 +1,23 @@
+# Does a protruding moon always give a second disappearance?
+
+This is a secondary calculation on the [frozen Aeolia event](../forecast.json). We already know the containment obstruction and the sign of several comparisons from exploratory geometry. This is a proof exercise with no independent light curves. Leave the field decision, both observing sheets, public positions and all previous forecasts unchanged.
+
+## Observable and hypotheses
+
+Ask whether **any ground trajectory can have a separate geometric moon interval**. Treat the star as a single point and the two silhouettes as opaque circles. A moon passage with a gap from the primary counts even if the station misses the primary entirely. A passage joined continuously to the primary counts as one interval. A shifted ingress, egress or unusual duration can still carry information and must be reported. An ambiguous candidate vetoes a field rejection. We will make no claim about fitting the limb, brightness during the primary drop, detecting fringes, multiple stars or the likelihood of a particular recording.
+
+Use the [linear chart frame](../geometry.py). A site moves relative to the system reference at 14.50 km/s along the track plus a vector of length at most 0.47 km/s from Earth rotation, with acceleration norm at most 0.00004 km/s². Use any constant common path translation, any fixed positions, and any split of the circular relative motion about the system reference between the two bodies with fractions in [0,1] summing to one. Include both senses. Use one orbital phase for all stations. No camera or weather loss is needed.
+
+Treat a moon contact anywhere inside the requested time range as relevant. Compare the complete geometric passage, even at a window boundary. Enlarge both ends by three seconds when checking the instant of least distance. Prove this padding suffices. Consider three separate ranges, the full ±600 s analysis, the entire 241 s German interval and the union of that interval with the exploratory eastern US interval, enclosed together. For each calculation center the phase arcs at the midpoint of its range. A change of origin preserves the uniform measure. Never multiply phase probabilities across stations or regions.
+
+## Fixed cases
+
+* Include all four GaiaMoons rows from [the event](../event.json) and both sizes. Use the smallest permitted relative radius, the listed radius and the largest permitted radius from [the original protocol](../protocol.md). Keep the 72 km sensitivity example on row 2. Duplicated rows are aliases.
+* Cross the two [rounded DR4 scales](../dr4-protocol.json) with both periods and both radius conventions at J = 19.715 km. Also evaluate the lower endpoints of k and s in each [earlier sensitivity rectangle](../cone/plan.md) together, leaving each period and J at its central value. These last cases are an additional stress test only. Drop the pole-alignment hypothesis throughout this calculation. Report the implied equal-density two-body values. Do not filter by density, attach probabilities to models or infer a sky position from a scale.
+* Test exact edge-on motion along the track and a separate neighborhood with absolute projected nodal angle at most 0.010 radian from the track and absolute cosine of inclination at most 0.001. These orientations are examples permitted by an unconstrained pole. Give bounds for the worst phase and separately for uniform phase at each fixed orbit. No average over poles.
+
+## Target and checks
+
+At a closest moon passage the vector from the moon to the projected station is perpendicular to the relative velocity. Bound its projection on the primary-to-moon displacement. If the entire perpendicular diameter lies inside the primary at that instant, every such chord joins the primary. Compare this criterion with simultaneous disk containment at matched time spans. For the ideal translating, aligned case, find the sharp critical separation and demonstrate both outcomes with nonzero-duration chords.
+
+We expect this argument to increase the uniform-phase obstruction for the 72 km witness and to give an obstruction exceeding 5% on the German window for at least one large DR4 sensitivity case at the longer period. We do not expect simultaneous nesting to explain that second result. Check whether the second conclusion survives the orientation neighborhood. Retain all failures and undecided cases. Determine the certified fraction to one part per million with directed arithmetic. A zero bound never proves a dip is possible. Include a standalone verifier, negative controls and a direct contact replay. Keep this question distinct from the original minimum deployment certificate.
