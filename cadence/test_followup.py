@@ -23,7 +23,7 @@ def page():
         (b"2.58", b"1.22"),
         (
             b"</table>",
-            b"<tr><th>Moon distance</th><td>19.3 deg</td></tr><tr><th>Moon illumination</th><td>99.0%</td></tr></table>",
+            b"<tr><th>Moon distance to the object</th><td>19.3 deg</td></tr><tr><th>Fraction of illuminated Moon</th><td>99.0%</td></tr></table>",
         ),
     ]:
         if old not in buf:
@@ -33,6 +33,20 @@ def page():
 
 
 class Chart(unittest.TestCase):
+    def test_reject_wrong_lunar_units_and_exchanged_fields(self):
+        data = page()
+        with self.assertRaisesRegex(ValueError, "public page"):
+            followup.checked_page(data)
+        for bad in (
+            data.replace(b"99.0%", b"0.99%"),
+            data.replace(b"19.3 deg", b"99 deg").replace(b"99.0%", b"19.3%"),
+            data.replace(b"99.0%", b"99.0"),
+            data.replace(b"19.3 deg", b"19.3%"),
+            data.replace(b"19.3 deg", b"19.3 23 deg"),
+        ):
+            with self.assertRaises(ValueError):
+                followup.verify(bad)
+
     def test_keep_both_time_references(self):
         data = page()
         self.assertEqual(len(followup.verify(data)), 64)

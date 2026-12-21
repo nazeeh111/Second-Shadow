@@ -95,21 +95,26 @@ def verify(data):
             expected[:2] == expected[2:] and vals in (expected, expected[:2]),
             "changed solution " + key,
         )
-    # Whitelist numeric lunar conditions. Pages may have more unrelated text.
-    lunar = [
-        numeric(" ".join(row[1:]))
-        for row in t.rows
-        if len(row) > 1 and "moon" in row[0]
-    ]
-    require(any(D(ref["moon_distance_deg"]) in r for r in lunar), "moon distance")
-    require(
-        any(
-            D(ref["moon_fraction"]) in r or 100 * D(ref["moon_fraction"]) in r
-            for r in lunar
-        ),
-        "moon illumination",
-    )
+    # Keep the two lunar rows separate. The fractional field is printed as a percent.
+    distance = values(t, r"^moon distance to the object\b", "lunar separation")
+    lighting = values(t, r"^fraction of illuminated moon\b", "lunar illumination")
+
+    def quantity(v, units, target, key):
+        match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s*" + units, v)
+        require(match and D(match[1]) == target, "changed " + key + " value or units")
+
+    quantity(distance, r"(?:°|deg)", D(ref["moon_distance_deg"]), "moon distance")
+    quantity(lighting, r"%", 100 * D(ref["moon_fraction"]), "moon illumination")
     return hashlib.sha256(data).hexdigest()
+
+
+PAGE = "4d475998b4d13c8b388500da3fa7b851c5e87a8e1aec1ad1313988c8a8b672f9"
+
+
+def checked_page(raw):
+    digest = verify(raw)
+    require(digest == PAGE, "different public page, review required")
+    return digest
 
 
 def request():
@@ -133,7 +138,7 @@ if __name__ == "__main__":
     if opts.fetch:
         try:
             body = request()
-            digest = verify(body)
+            digest = checked_page(body)
         except (ValueError, OSError, KeyError, TypeError) as exc:
             why = str(exc) if type(exc) is ValueError else type(exc).__name__
             print("::error title=Check the follow-up::ABSTAIN. Review required.", why)
