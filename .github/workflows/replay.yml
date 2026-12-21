@@ -84,6 +84,11 @@ jobs:
           python3 -m cadence.visibility
           python3 -B -m unittest -v cadence.field23.test_stellar.Scalar
           python3 -IB cadence/field23/verify.py
+          python3 -IB cadence/field23/history.py
+          python3 -B -m cadence.field23.veto
+          python3 -IB cadence/field23/check.py
+          python3 -B -m cadence.field23.contacts cadence/field23/contacts.csv
+          python3 -B -m unittest -v cadence.field23.test_clock
           python3 -B -m cadence.north
           python3 -IB cadence/north_check.py
           python3 -B -m cadence.north_table

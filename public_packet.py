@@ -29,6 +29,11 @@ def public_files():
 
     if len(read("coverage.csv").splitlines()) != 1:
         raise ValueError("only a blank return form may be distributed")
+    contacts = read("cadence/field23/contacts.csv")
+    if len(contacts.splitlines()) != 1 or not contacts.startswith(
+        b"camera,primary,secondary,event,"
+    ):
+        raise ValueError("only a blank contact form may be distributed")
     points = read("sites.csv")
     if {r["status"] for r in csv.DictReader(points.decode().splitlines())} != {
         "SIMULATED"
@@ -148,6 +153,7 @@ nav a{font-weight:600}a:focus-visible{outline:3px solid #b65412;outline-offset:4
         "aeolia.pdf": read("paper/aeolia.pdf"),
         "map.kml": read("map.kml"),
         "coverage.csv": read("coverage.csv"),
+        "contacts23.csv": contacts,
         "sites.csv": points,
     }
 

@@ -83,9 +83,19 @@ code{font-size:.92em;overflow-wrap:anywhere}aside{margin:18px 0 25px}footer{gap:
 <p>Record UTC bounds and missing frames before examining the signal. Keep the original video, site survey, calibration and <a href="timing23.csv" download>timing log</a> private. Use the <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/north.md#private-timing-log">23 December reader</a>. The earlier camera tools use a different date.</p>
 <p>Refer possible dips, ambiguous contacts and blends for independent reduction. Cloud, timing gaps or missing calibration give no negative evidence. This exercise cannot authorize an exclusion or validate site safety.</p></div>
 </div></section>
+<section>
+<h2>What can a clear recording tell us?</h2>
+<div class="notes">
+<div><h3>A secondary dip needs review</h3>
+<p>The <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/cadence/field23">regional Gaia check</a> found no other listed star within 10″ in the selected files. Check the actual aperture. The two star fits differ by 1.34 km across the track. Neither resolves an unseen blend.</p>
+<p>With no second dip, abstain. Even for a perfect camera, one allowed range of nearly edge-on orbits hides a 4.30 km moon for at least <strong>5.078% of uniform phases</strong>. The ceiling is 5%. <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/field23/decision.md">See the proof</a>.</p></div>
+<div><h3>A primary dip can test the clock prediction</h3>
+<p>Keep a private <a href="contacts23.csv" download>contact log</a>. Record independent uncertainty brackets for disappearance and reappearance. Preserve partial and late measurements. A second reducer must check the primary identification.</p>
+<p>The <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/field23/decision.md#use-the-timing-data-privately">local reader</a> compares both contacts to the full predicted interval. It never uploads data. Timing a primary alone cannot rule a moon out.</p></div>
+</div></section>
 <section><h2>Why start earlier than the central crossing suggests?</h2>
 <p>At 100° W alone, the timing calculation gives 07:13:15–07:17:45 UTC. That would cut into the margins elsewhere in the region. The common interval covers the printed model, the table’s 0.8 s earlier time and the specified baseline at both ends. It cannot bound actual ephemeris errors.</p>
-<p class="fine"><a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/north.md">Read the timing proof</a> · <a href="https://github.com/nazeeh111/Second-Shadow/actions/runs/50697992808">Check the source comparison</a></p>
+<p class="fine"><a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/north.md">Read the timing proof</a> · <a href="https://github.com/nazeeh111/Second-Shadow/actions/runs/50703881142">Check the source comparison</a></p>
 </section>
 <footer><span>23 December · JPL79 · Simulated references</span><a href="aeolia23.pdf">Print the one-page log</a></footer>
 <script>

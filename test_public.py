@@ -64,6 +64,11 @@ class Publication(unittest.TestCase):
             public_packet.PROJECT + "/archive/refs/heads/main.zip", head.links
         )
         self.assertEqual(len(public["coverage.csv"].splitlines()), 1)
+        self.assertEqual(len(public["contacts23.csv"].splitlines()), 1)
+        self.assertEqual(
+            public["contacts23.csv"],
+            (ROOT / "cadence/field23/contacts.csv").read_bytes(),
+        )
         self.assertEqual(len(public["sites.csv"].splitlines()), 57)
         self.assertEqual(sum("openstreetmap.org/" in link for link in head.links), 18)
 
@@ -92,6 +97,7 @@ class Publication(unittest.TestCase):
             "publication/head.html",
             "publication/citation.html",
             "field/after.json",
+            "cadence/field23/contacts.csv",
             "docs/aeolia23.html",
         ):
 

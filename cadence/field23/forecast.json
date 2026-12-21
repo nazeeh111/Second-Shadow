@@ -1,0 +1,385 @@
+{
+  "ambiguous_or_candidate_action": "REFER FOR INDEPENDENT REDUCTION",
+  "branch": "GM2.1",
+  "confirmed_deployments": 0,
+  "contract_revision": "fcfce6b4f6e7e0aad6467f7796be268668467667",
+  "date": "2026-12-23",
+  "diameter_km": "4.30",
+  "event": 111927,
+  "exclusions": [],
+  "field_validation": "PENDING",
+  "inputs": {
+    "cadence/chart.json": "8a037f9c76c148fbcd955e5390f482357026ee99794141a0a330ea3d5fd1e6e3",
+    "cadence/field23/plan.md": "3bee68cf04e76f439a7351041043c54f114ced06aabc556c3d0ca6dfe66ca85f",
+    "cadence/field23/stellar.json": "a6fe130facd353bf4067f411c8730e4cffb1c6488ff05d23e30912373ad517c9",
+    "cadence/north.json": "b7f641ad09913a5808ebfbbe9ee2bb36b63ce16ba2713ab1277dc41dc8eaf024",
+    "cadence/targets.json": "6a0e6501ddd0e86906a9cf4f4c826b6ffeb6d3a2c764458e98eb4fd4ac89944b",
+    "dr4-protocol.json": "a384697eb15b3a41a39a2d642c4d8b98e1ddb30d9b94ba215a2c4bf53d00c4c4",
+    "event.json": "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8",
+    "field/primary-plan.md": "e3ad95efc8650eb5618007664d3d7a5a81650b64172cf1b0dad54627e73625d7",
+    "forecast.json": "80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7",
+    "gaia/scales.json": "ab23f605292298ded65c2e263bcf36a7611fa1163dc0c0f72403ea9f8abe385f",
+    "protocol.md": "f6961f76b275beedd5f5feb3a3df44201f6d5195733bbc60f7b04540f1d066fa"
+  },
+  "largest_orbit_ppb": {
+    "recording": [
+      67554702,
+      67554703
+    ],
+    "recording_padded": [
+      67523557,
+      67523558
+    ],
+    "wide": [
+      33684111,
+      33684112
+    ],
+    "wide_padded": [
+      33652966,
+      33652967
+    ]
+  },
+  "miss_upper_requirement_ppb": 50000000,
+  "nominal_ppb": {
+    "DR4.1.area_equivalent.1": {
+      "recording": [
+        100503755,
+        100503756
+      ],
+      "recording_padded": [
+        100441051,
+        100441052
+      ],
+      "wide": [
+        32313386,
+        32313387
+      ],
+      "wide_padded": [
+        32250682,
+        32250683
+      ]
+    },
+    "DR4.1.area_equivalent.2": {
+      "recording": [
+        113542276,
+        113542277
+      ],
+      "recording_padded": [
+        113511180,
+        113511181
+      ],
+      "wide": [
+        79726188,
+        79726189
+      ],
+      "wide_padded": [
+        79695093,
+        79695094
+      ]
+    },
+    "DR4.1.primary.1": {
+      "recording": [
+        100503755,
+        100503756
+      ],
+      "recording_padded": [
+        100441051,
+        100441052
+      ],
+      "wide": [
+        32313386,
+        32313387
+      ],
+      "wide_padded": [
+        32250682,
+        32250683
+      ]
+    },
+    "DR4.1.primary.2": {
+      "recording": [
+        113542276,
+        113542277
+      ],
+      "recording_padded": [
+        113511180,
+        113511181
+      ],
+      "wide": [
+        79726188,
+        79726189
+      ],
+      "wide_padded": [
+        79695093,
+        79695094
+      ]
+    },
+    "DR4.2.area_equivalent.1": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "DR4.2.area_equivalent.2": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "DR4.2.primary.1": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "DR4.2.primary.2": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "GM1.1": {
+      "recording": [
+        75358043,
+        75358044
+      ],
+      "recording_padded": [
+        75327476,
+        75327477
+      ],
+      "wide": [
+        42116411,
+        42116412
+      ],
+      "wide_padded": [
+        42085844,
+        42085845
+      ]
+    },
+    "GM1.2": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "GM2.1": {
+      "recording": [
+        94287367,
+        94287368
+      ],
+      "recording_padded": [
+        94256221,
+        94256222
+      ],
+      "wide": [
+        60416776,
+        60416777
+      ],
+      "wide_padded": [
+        60385630,
+        60385631
+      ]
+    },
+    "GM2.2": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "GM3.1": {
+      "recording": [
+        75358043,
+        75358044
+      ],
+      "recording_padded": [
+        75327476,
+        75327477
+      ],
+      "wide": [
+        42116411,
+        42116412
+      ],
+      "wide_padded": [
+        42085844,
+        42085845
+      ]
+    },
+    "GM3.2": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    },
+    "GM4.1": {
+      "recording": [
+        94287367,
+        94287368
+      ],
+      "recording_padded": [
+        94256221,
+        94256222
+      ],
+      "wide": [
+        60416776,
+        60416777
+      ],
+      "wide_padded": [
+        60385630,
+        60385631
+      ]
+    },
+    "GM4.2": {
+      "recording": [
+        0,
+        0
+      ],
+      "recording_padded": [
+        0,
+        0
+      ],
+      "wide": [
+        0,
+        0
+      ],
+      "wide_padded": [
+        0,
+        0
+      ]
+    }
+  },
+  "null_action": "ABSTAIN",
+  "period_h": "14.27",
+  "reason": "No finite or continuous array qualifies for the stated family.",
+  "recording_utc": [
+    "07:12:45",
+    "07:18:15"
+  ],
+  "relative_radius_km": [
+    "7023/100",
+    "13933/100"
+  ],
+  "scope": "Uniform reference phase at a fixed edge-on circular orbit. PPB enclosures refer only to complete containment.",
+  "spans_seconds": {
+    "recording": "330",
+    "recording_padded": "1654/5",
+    "wide": "1200",
+    "wide_padded": "6004/5"
+  },
+  "star_dr3": "3379109745411574528",
+  "station_minimum": null,
+  "tilt_checks": {
+    "whole_branch_recording_padded": {
+      "abs_pole_los_max": "7/100",
+      "half_angle_rad": "1/10",
+      "uniform_lower_ppb": 50783366,
+      "worst_phase_miss_ppb": 1000000000
+    },
+    "witness_wide_padded": {
+      "abs_pole_los_max": "1/10",
+      "half_angle_rad": "11/50",
+      "uniform_lower_ppb": 93307148,
+      "worst_phase_miss_ppb": 1000000000
+    }
+  },
+  "witness_72_km_ppb": {
+    "recording": [
+      143907808,
+      143907809
+    ],
+    "recording_padded": [
+      143876662,
+      143876663
+    ],
+    "wide": [
+      110037217,
+      110037218
+    ],
+    "wide_padded": [
+      110006071,
+      110006072
+    ]
+  }
+}

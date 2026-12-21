@@ -66,6 +66,21 @@ python3 -B -m unittest -v field.test_primary
 
 The header-only form must report zero scored and no timing summary. Run the independent return analysis below even if no primary was timed.
 
+## Separate December 23 field test
+
+Use the [registered follow-up](cadence/field23/plan.md) and the [private contact instructions](cadence/field23/decision.md#use-the-timing-data-privately) with the December 23 forms only.
+
+```sh
+python3 -B -m cadence.field23.veto
+python3 -IB cadence/field23/check.py
+python3 -IB cadence/field23/verify.py
+python3 -IB cadence/field23/history.py
+python3 -B -m cadence.field23.contacts cadence/field23/contacts.csv
+python3 -B -m unittest -v cadence.field23.test_clock
+```
+
+The blank file reports zero contacts. For a full source clone, add `--history` to the history check. For the three recorded GitHub runs, add `--live`. Neither option is needed for the independent phase proof.
+
 ## First check after the windows
 
 Run `python3 -B -m field.after` to verify the [dated receipt](field/after.md) against both exact public templates. This verifies a historical check with zero supplied reports. For a later recording, work privately with copies as described below. Preserve the first receipt.
