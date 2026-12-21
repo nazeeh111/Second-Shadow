@@ -59,8 +59,8 @@ def public_files():
 <div class="archived"><strong>21 December archive</strong> · Both recording windows have closed.
 The <a href="{PROJECT}/blob/{SNAPSHOT}/field/after.md">first check at {when} UTC</a> had no usable reports.
 The result is unknown. No moon model is excluded.</div>
-<p><a href="aeolia23.html">23 December map and recording window →</a>
-<span>Different star · Northern US · 07:12:45–07:18:15 UTC</span></p>
+<p><a href="aeolia23.html">23 December map and times →</a>
+<span>Different star · North-central US <b>07:12:45–07:18:15 UTC</b></span></p>
 </div>
 <nav aria-label="Observing packet">
 <a href="field-sheet.pdf">Print map and run log</a>
@@ -121,6 +121,8 @@ The result is unknown. No moon model is excluded.</div>
 #observations p{border-left:4px solid #006269;padding:10px 16px;background:#e4eee9;margin:12px 0 18px}
 #observations p a{font-weight:700}
 #observations span{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
+#observations span b{display:inline-block;white-space:nowrap;margin-right:4px}
+@media(max-width:580px){#observations span b{display:block}}
 @media print{#observations{display:none}}
 nav{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin:15px 0}
 nav a{font-weight:600}a:focus-visible{outline:3px solid #b65412;outline-offset:4px}

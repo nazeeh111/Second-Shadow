@@ -6,6 +6,8 @@
 
 **Update from the published chart.** The table and chart differ by 0.8 s on December 23. The greatest integer half-width certified for both is **744 s**. The [replay and visibility calculation](sky.md) also shows why the German geometry cannot be reused for that follow-up. See the [1,139 intersections](meridians.csv).
 
+**23 December recording packet** · [Map and times](north.md) · [Separate field forecast](field23/plan.md). Within 43–45° N, 95–105° W and −100 to 2,500 m ellipsoidal height, use 07:12:45–07:18:15 UTC for the second star. Keep the first [21 December check](../field/after.md) separate. No observer is confirmed.
+
 ## The four predictions
 
 | Key | UTC reference in December 2026 | Star | Source |

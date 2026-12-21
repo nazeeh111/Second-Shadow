@@ -31,6 +31,15 @@ async function main() {
     assert.match(await dates.innerText(),/21 December archive[\s\S]*No moon model is excluded[\s\S]*23 December map[\s\S]*07:12:45–07:18:15 UTC/);
     assert.equal(await dates.getByRole("link",{name:/23 December map/}).getAttribute("href"),"aeolia23.html");
     assert.match(await dates.getByRole("link",{name:/first check/}).getAttribute("href"),/\/field\/after\.md$/);
+    for (const width of [320,390,581,1024]) {
+      await page.setViewportSize({width,height:880});
+      const time = dates.getByText("07:12:45–07:18:15 UTC",{exact:true});
+      assert.ok(await time.evaluate(t=>{
+        const r = t.getBoundingClientRect();
+        return r.left>0 && r.right<=innerWidth && r.height<30 && t.scrollWidth<=t.clientWidth;
+      }),"date or UTC clipped at "+width);
+    }
+    await page.setViewportSize({width:1260,height:1000});
     const track = page.locator("#track-check");
     assert.match(await track.innerText(),/JPL79.+1\.44 km.+3\.85 km.+Do not move a station/);
     const pin = "main";

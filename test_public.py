@@ -58,7 +58,7 @@ class Publication(unittest.TestCase):
         self.assertIn("aeolia23.html", head.links)
         self.assertIn(public_packet.PROJECT + "/blob/main/field/after.md", head.links)
         self.assertIn("No moon model is excluded", doc)
-        self.assertIn("07:12:45–07:18:15 UTC", doc)
+        self.assertIn("<b>07:12:45–07:18:15 UTC</b>", doc)
         self.assertEqual(public["aeolia.pdf"], (ROOT / "paper/aeolia.pdf").read_bytes())
         self.assertIn(
             public_packet.PROJECT + "/archive/refs/heads/main.zip", head.links
