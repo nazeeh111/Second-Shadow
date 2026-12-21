@@ -66,7 +66,7 @@ def verify(data):
         require(values(t, pattern, pattern) == clean(value), "mismatched " + pattern)
     stamp = values(t, r"^date at closest approach\b", "date")
     require(
-        re.search(r"\b23 dec\. 2026 07:15:29(?![.0-9])", stamp),
+        re.fullmatch(r"(?:wed\. )?23 dec\. 2026 07:15:29", stamp),
         "changed date or second",
     )
     for pattern, key in [

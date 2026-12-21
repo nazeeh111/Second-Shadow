@@ -22,4 +22,5 @@ jobs:
           python3 -B -m dips.sweep.article --engine pdflatex --pdf
           python3 -B -m overlap.article --from-package --engine pdflatex --render
           python3 -m regional.guide --engine pdflatex
+          python3 -B -m cadence.north_page --engine pdflatex
           git diff --exit-code

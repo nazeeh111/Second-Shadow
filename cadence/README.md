@@ -15,7 +15,7 @@
 | 2 | 30th, 15:57:13 | DR3 3376075917951396096 | [GaiaMoons 111934](https://gaiamoons.imcce.fr/occ.php?p=111934) |
 | 3 | 30th, 20:37:30 | TYC 1340-02064-1 | [IOTA India chart midpoint](../epochs/chart.json) |
 
-The first three events appear in the [GaiaMoons calendar](https://gaiamoons.imcce.fr/mainevent) checked December 14. The last is the separate [India prediction](https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/) used in the earlier [two-night calculation](../epochs/). Event 1 has G=12.9, a predicted 1.9 magnitude drop and a 99% illuminated Moon only 19.3 degrees away. A brighter target does not guarantee usable photometry. These are geocentric times or an explicit midpoint convention. Only the [first event](../OBSERVE.md) has a field packet.
+The first three events appear in the [GaiaMoons calendar](https://gaiamoons.imcce.fr/mainevent) checked December 14. The last is the separate [India prediction](https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/) used in the earlier [two-night calculation](../epochs/). Event 1 has G=12.9, a predicted 1.9 magnitude drop and a 99% illuminated Moon only 19.3 degrees away. A brighter target does not guarantee usable photometry. These are geocentric times or an explicit midpoint convention. Use the [original field packet](../OBSERVE.md) for the first event. A [separate central US supplement](north.md) covers the second event and its different star. Its [map](../docs/aeolia23.html) and [printable log](../docs/aeolia23.pdf) show simulated references only.
 
 ## The result depends on the question
 

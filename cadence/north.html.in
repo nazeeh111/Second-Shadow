@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A separate 23 December 2026 observing interval for (396) Aeolia. Nominal US reference line, alternative meridians, UTC clock and abstention rules.">
+<title>Aeolia on 23 December · Central US clock and sky map</title>
+<link rel="stylesheet" href="moving.css">
+<style>
+main{max-width:1020px}nav{margin-bottom:25px;gap:8px 22px;font-size:14px}nav a:last-child{margin-left:auto}
+h1{font-size:clamp(35px,5.5vw,53px);line-height:1.08;letter-spacing:-.025em}
+.intro{max-width:70ch}header .overline{color:#04615b}
+.time{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;background:#163a4c;color:white;padding:20px 24px;margin:22px 0 12px;border-left:5px solid #119781;font-variant-numeric:tabular-nums}
+.time small{color:#bbe7da;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.time b{display:block;font-size:clamp(21px,3vw,32px);line-height:1.35;white-space:nowrap}
+.time p{font-size:14px;max-width:33ch}
+.row{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(225px,1fr);gap:17px 32px}
+h2{font-size:clamp(26px,3vw,33px)}
+h3{margin:0 0 6px}figure{margin:16px 0 0}
+figure svg{width:100%;display:block;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;font-size:14px}
+.key i{margin-right:6px;display:inline-block;height:10px;width:10px;background:#00675f;border-radius:50%}
+.key span:last-child i{transform:rotate(45deg);background:#a14416;border-radius:1px}
+.dash{border-left:1px solid #97aaa2;padding-left:24px}
+.dash strong{font-weight:630;display:block;line-height:1.32;font-size:21px;font-variant-numeric:tabular-nums}
+select{appearance:auto;width:100%;min-height:42px;font:inherit;color:var(--ink);background:#fffdf7;border:1px solid #758f8b;padding:5px 6px;margin-top:5px}
+summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bd5820;outline-offset:3px}
+dl{margin:10px 0 0}dt{font-size:14px;color:var(--muted)}dd{margin:0 0 10px 0;font-variant-numeric:tabular-nums}
+.facts{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:15px;justify-content:flex-start}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #b6c9c1;padding:5px 4px;text-align:right}th:first-child,td:first-child{text-align:left}
+tr[data-alt=true] td:first-child{color:#84310d;font-weight:650}
+tr[aria-current=true]{background:#d2ece5}
+details{max-width:none;margin-top:16px}summary{font-weight:650}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:13px 28px}.notes p{margin:0 0 10px}
+code{font-size:.92em;overflow-wrap:anywhere}aside{margin:18px 0 25px}footer{gap:12px}
+@media(max-width:740px){.row,.notes{grid-template-columns:1fr}.time{align-items:flex-start;flex-direction:column;padding:14px 15px;gap:8px}.time p{max-width:none}nav a:last-child{margin-left:0}.dash{border:0;padding:0}.dash dl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.dash strong{font-size:19px}}
+@media(max-width:500px){main{padding:15px 16px 30px}.intro{font-size:16px}.key{font-size:13px}table{font-size:12px}th,td{padding:5px 1px}.time b{font-size:clamp(18px,5.55vw,24px)}.dash strong{font-size:17px}nav{gap:8px 15px}}
+@media print{body{background:white}nav,footer,select,summary{display:none}.time{color:black;border:1px solid}.time small{color:black}.dash{border:0}section{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Related observer tools"><a href="index.html">21 December guide</a><a href="calendar.html">Compare dates</a><a href="https://gaiamoons.imcce.fr/occ.php?p=111927">Current prediction ↗</a><a href="aeolia23.pdf">Print sheet and log ↓</a></nav>
+<header>
+<p class="overline">23 December 2026 UTC · Central United States</p>
+<h1>A second night for Aeolia</h1>
+<p class="intro">A different star passes behind the predicted path of (396) Aeolia. Use this interval only within <b>43–45° N, 95–105° W</b> and −100 to 2,500 m above the WGS84 ellipsoid.</p>
+<div class="time"><div><small>Wed 23 Dec · Record continuously</small><b>07:12:45 – 07:18:15 UTC</b></div><p>Allow 5 min 30 s plus extra frames at each end. Confirm the prediction and local clock before travel.</p></div>
+<div class="facts"><span><b>Target</b> Gaia DR3 3379109745411574528</span><span>G 12.9</span><span>Nominal drop 1.9 mag</span></div>
+<aside><b>Exploratory only. ABSTAIN.</b> All locations are simulated. The nearly full Moon is just 19.3° away. Test the actual field before accepting a recording. Even a clear null on both nights leaves allowed orbits unresolved.</aside>
+</header>
+<section class="row">
+<div>
+<h2>Where the reference line falls</h2>
+<div class="key"><span><i></i>Simulated reference</span><span><i></i>Alternate meridian</span></div>
+<figure>%%GRAPH%%
+<figcaption>Zero height, latitude exaggerated for legibility. The line joins samples of the system barycentre. Neither a primary chord nor a moon position is guaranteed. Use the <a href="aeolia23.kml" download>geographic overlay</a> for true scale.</figcaption></figure>
+</div>
+<div class="dash">
+<label for="point">Inspect a longitude</label>
+<select id="point" aria-controls="detail">%%OPTIONS%%</select>
+<dl id="detail" aria-live="polite">
+<div><dt>Nominal crossing</dt><dd><strong id="middle">07:15:27 UTC</strong></dd></div>
+<div><dt>Reference latitude</dt><dd><strong id="north">43.78750° N</strong></dd></div>
+<div><dt>Target at least</dt><dd id="target">67.64°</dd></div>
+<div><dt>Sun at most</dt><dd id="sun">−68.07°</dd></div>
+</dl>
+<p class="fine">Keep the entire recording interval. The crossing time is for orientation only.</p>
+</div>
+</section>
+<details><summary>View all 14 simulated references and alternatives</summary>
+<table><thead><tr><th>West</th><th>North</th><th>UTC</th><th>Star min</th><th>Sun max</th></tr></thead>
+<tbody>%%TABLE%%</tbody></table>
+<p class="fine">The three alternatives at 104.75°, 100.25° and 95.25° W are places to recalculate access and timing. None can replace a lost observation. <a href="aeolia23.csv" download>Download simulated points</a>.</p></details>
+<section>
+<h2>Before taking a recording</h2>
+<div class="notes">
+<div><h3>Confirm the star</h3>
+<p>ICRF 06ʰ 36ᵐ 57.4055ˢ, +21° 31′ 33.491″. Check a fresh image and the <a href="https://gaiamoons.imcce.fr/occ.php?p=111927">finding chart</a>. Verify multiplicity, sky background, horizon and access. Stop for an updated path, a different source or an unverified clock.</p>
+<p>Use a tracked, linear video system at ≥40 Hz, 20–25 ms exposure, ≥90% duty and ≤5 ms absolute UTC error. Require S/N ≥10 per frame. Test blinded dips on the same instrument, target field and sky background.</p></div>
+<div><h3>Preserve each interruption</h3>
+<p>Record UTC bounds and missing frames before examining the signal. Keep the original video, site survey, calibration and <a href="timing23.csv" download>timing log</a> private. Use the <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/north.md#private-timing-log">23 December reader</a>. The earlier camera tools use a different date.</p>
+<p>Refer possible dips, ambiguous contacts and blends for independent reduction. Cloud, timing gaps or missing calibration give no negative evidence. This exercise cannot authorize an exclusion or validate site safety.</p></div>
+</div></section>
+<section><h2>Why start earlier than the central crossing suggests?</h2>
+<p>At 100° W alone, the timing calculation gives 07:13:15–07:17:45 UTC. That would cut into the margins elsewhere in the region. The common interval covers the printed model, the table’s 0.8 s earlier time and the specified baseline at both ends. It cannot bound actual ephemeris errors.</p>
+<p class="fine"><a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/north.md">Read the timing proof</a> · <a href="https://github.com/nazeeh111/Second-Shadow/actions/runs/50697992808">Check the source comparison</a></p>
+</section>
+<footer><span>23 December · JPL79 · Simulated references</span><a href="aeolia23.pdf">Print the one-page log</a></footer>
+<script>
+(()=>{
+const control=document.getElementById("point"), rows=Array.from(document.querySelectorAll("tbody tr")),marker=document.getElementById("activePoint");
+const show=()=>{
+const i=control.selectedIndex, c=rows[i].cells, p=document.getElementById("tick"+i);
+rows.forEach((r,n)=>r.setAttribute("aria-current",n===i?"true":"false"));
+for(const [id,v] of [["middle",c[2].textContent+" UTC"],["north",c[1].textContent+" N"],["target",c[3].textContent],["sun",c[4].textContent]])document.getElementById(id).textContent=v;
+marker.setAttribute("transform",p.getAttribute("transform"));
+};
+control.addEventListener("change",show);
+window.addEventListener("pageshow",show);show();
+})();
+</script>
+</main></body></html>

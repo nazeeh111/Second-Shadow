@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>(396) Aeolia | 23 December 2026 | simulated references</name>
+    <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+    <Placemark>
+      <name>Sampled barycentric line at zero height. No moon position.</name>
+      <LineString>
+        <coordinates>-105,43.827051,0 -104.75,43.827918,0 -104,43.828722,0 -103,43.825602,0 -102,43.817691,0 -101,43.804989,0 -100.25,43.792319,0 -100,43.787496,0 -99,43.765208,0 -98,43.738126,0 -97,43.706246,0 -96,43.669565,0 -95.25,43.638903,0 -95,43.628082,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 105 W | 07:15:54 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-105,43.827051,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated alternate | 104.75 W | 07:15:53 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-104.75,43.827918,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 104 W | 07:15:49 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-104,43.828722,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 103 W | 07:15:43 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-103,43.825602,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 102 W | 07:15:38 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-102,43.817691,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 101 W | 07:15:32 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-101,43.804989,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated alternate | 100.25 W | 07:15:28 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-100.25,43.792319,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 100 W | 07:15:27 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-100,43.787496,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 99 W | 07:15:22 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-99,43.765208,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 98 W | 07:15:16 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-98,43.738126,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 97 W | 07:15:11 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-97,43.706246,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 96 W | 07:15:06 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-96,43.669565,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated alternate | 95.25 W | 07:15:02 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-95.25,43.638903,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 95 W | 07:15:00 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+      <Point>
+        <coordinates>-95,43.628082,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

@@ -82,6 +82,11 @@ jobs:
           python3 -m unittest cone.test_mixed -v
           node transit/test-risk.cjs
           python3 -m cadence.visibility
+          python3 -B -m cadence.north
+          python3 -IB cadence/north_check.py
+          python3 -B -m cadence.north_table
+          python3 -B -m cadence.north_page
+          python3 -B -m unittest -v cadence.test_north cadence.test_north_page cadence.test_followup
           python3 -m unittest cadence.test_schedule cadence.test_precision -v
           python3 -m cadence.export --check
           node cadence/view-test.cjs

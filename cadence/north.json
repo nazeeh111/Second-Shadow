@@ -1,0 +1,98 @@
+{
+  "approved_sites": 0,
+  "central_only": [
+    "07:13:15",
+    "07:17:45"
+  ],
+  "coordinates": {
+    "epoch_shift_us": [
+      -800000,
+      0
+    ],
+    "height_m": [
+      -100,
+      2500
+    ],
+    "latitude_N": [
+      43,
+      45
+    ],
+    "longitude_E": [
+      -105,
+      -95
+    ]
+  },
+  "duration_s": 330,
+  "event": 111927,
+  "field_credit": false,
+  "forecast": "Separate printed 23 December geometry only",
+  "grid_s": 15,
+  "iterations_us": [
+    [
+      -450000000,
+      450000000
+    ],
+    [
+      -41729856,
+      35467062
+    ],
+    [
+      -32199843,
+      26036100
+    ],
+    [
+      -31982628,
+      25815713
+    ],
+    [
+      -31977552,
+      25810690
+    ],
+    [
+      -31977437,
+      25810572
+    ],
+    [
+      -31977434,
+      25810569
+    ]
+  ],
+  "model": "WGS84 rotating observer, UTC for UT1, linear JPL79 chart",
+  "plan": "39dddff49169fd8ab79700957a5cce4e724fb06abfe726ab10ea5562b84fb840",
+  "printed": "2026-12-23T07:15:29.800000+00:00",
+  "reserve_us_beyond_120s_121s": [
+    12822566,
+    18389431
+  ],
+  "status": "ABSTAIN",
+  "utc": [
+    "07:12:45",
+    "07:18:15"
+  ],
+  "witnesses": {
+    "end": {
+      "crossing_us": [
+        23440622,
+        23440623
+      ],
+      "point": [
+        43,
+        -105,
+        -100
+      ],
+      "shift_us": -800000
+    },
+    "start": {
+      "crossing_us": [
+        -30646362,
+        -30646361
+      ],
+      "point": [
+        43,
+        -95,
+        -100
+      ],
+      "shift_us": -800000
+    }
+  }
+}

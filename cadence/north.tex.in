@@ -1,0 +1,74 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.76in,right=.76in,top=.61in,bottom=.59in]{geometry}
+\usepackage{booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aeolia on 23 December 2026 UTC, central US recording interval},pdfauthor={}}
+\definecolor{sea}{HTML}{00625D}
+\definecolor{ink}{HTML}{163848}
+\definecolor{rust}{HTML}{893311}
+\definecolor{pale}{HTML}{E8F3F0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{1.3em}
+\pagestyle{empty}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par}
+\newcommand{\blank}[1]{\textcolor{sea}{\rule{#1}{.45pt}}}
+\begin{document}\color{ink}
+{\small\bfseries\color{sea} EXPLORATORY OBSERVATION\hfill WEDNESDAY 23 DECEMBER 2026 UTC}\par
+{\LARGE\bfseries (396) Aeolia in the central United States}\par
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+{\Large\bfseries 07:12:45--07:18:15 UTC}\hfill{\large 5 min 30 s}\par
+$43^\circ$--$45^\circ$ N,\ $95^\circ$--$105^\circ$ W,\ WGS84 ellipsoidal height $-100$ to $2{,}500$ m.
+}}\endgroup\par
+Start early and record extra frames after the end. Confirm your own clock and local prediction.
+The interval allows for the 0.8 s discrepancy between the chart and the table. Actual orbit and
+site errors can exceed those margins.
+
+{\color{rust}\bfseries ABSTAIN from exclusion.} All points are simulated. No access,
+weather or equipment approval exists. A companion can remain hidden on both nights.
+
+\head{Confirm a different target}
+\textbf{Gaia DR3 3379109745411574528}\hfill $G=12.9$\quad Nominal drop 1.9 mag\par
+ICRF\enspace $06^{\rm h}\,36^{\rm m}\,57.4055^{\rm s}$\quad $+21^\circ\,31'\,33.491''$.
+Check the chart, aperture and blends on a current image. The Moon is 99\% illuminated
+and $19.3^\circ$ away. Test the actual sky background.
+
+\begin{minipage}[t]{.50\linewidth}
+\head{Simulated reference line}\vspace{5pt}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+West & North & UTC & Type\\
+\midrule
+%%ROWS%%
+\bottomrule
+\end{tabular}}
+\par\vspace{6pt}\small At zero ellipsoidal height, nearest second.
+An alternate is another meridian to check.
+Neither chord nor moon position is predicted.
+\end{minipage}\hfill
+\begin{minipage}[t]{.465\linewidth}\raggedright
+\head{Before travel}
+Verify terrain, access and timing. Recalculate if the prediction changes.
+Check the star against the finding chart. A new site requires a new check.
+\head{Before recording}
+Use tracked, linear video at 40 Hz or faster, 20--25 ms integrations,
+at least 90\% duty, absolute UTC error at most 5 ms and per-frame
+S/N of at least 10. Test blinded dips with this instrument.
+\head{After recording}
+Keep raw data and survey private. Seal the quality log before viewing the signal.
+Cloud, gaps and missing calibration give no negative evidence.
+Refer candidates and ambiguous features for independent reduction.
+\end{minipage}
+
+\vspace{5pt}
+\head{Private log}
+Camera \blank{1.18in}\hfill Exposure \blank{.66in} ms\hfill Cadence \blank{.65in} Hz
+\hfill UTC error \blank{.52in} ms\par
+Start UTC \blank{1in}\quad End UTC \blank{1in}\quad Interruptions \blank{1.97in}\par
+Target confirmed \blank{.67in}\quad Quality log \blank{1in}\quad Review \blank{1.8in}\par
+{\small \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{GaiaMoons 111927, JPL79}
+\hfill \href{https://nazeeh111.github.io/Second-Shadow/aeolia23.html}{Map, overlay and local timing check}}
+\end{document}
