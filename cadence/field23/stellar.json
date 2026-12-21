@@ -1,0 +1,149 @@
+{
+  "action": "ABSTAIN",
+  "blend_cleared": false,
+  "complete_cone": false,
+  "contract": "3bee68cf04e76f439a7351041043c54f114ced06aabc556c3d0ca6dfe66ca85f",
+  "dr3": {
+    "aperture": [
+      {
+        "arcsec": 1,
+        "count": 0,
+        "missing_g": 0,
+        "other_over_target": 0.0
+      },
+      {
+        "arcsec": 2,
+        "count": 0,
+        "missing_g": 0,
+        "other_over_target": 0.0
+      },
+      {
+        "arcsec": 3,
+        "count": 0,
+        "missing_g": 0,
+        "other_over_target": 0.0
+      },
+      {
+        "arcsec": 5,
+        "count": 0,
+        "missing_g": 0,
+        "other_over_target": 0.0
+      },
+      {
+        "arcsec": 10,
+        "count": 0,
+        "missing_g": 0,
+        "other_over_target": 0.0
+      }
+    ],
+    "duplicated": false,
+    "listed_nss": 0.0,
+    "motion": {
+      "cross_relative_to_chart_km": -0.6233,
+      "formal_sigma_km": 0.45783
+    },
+    "multiple_peak_fraction_percent": 0.0,
+    "nearest_arcsec": 20.98663,
+    "ruwe": 1.2157564
+  },
+  "dr3_id": "3379109745411574528",
+  "dr4_associations": [
+    {
+      "aperture": [
+        {
+          "arcsec": 1,
+          "count": 0,
+          "missing_g": 0,
+          "other_over_target": 0.0
+        },
+        {
+          "arcsec": 2,
+          "count": 0,
+          "missing_g": 0,
+          "other_over_target": 0.0
+        },
+        {
+          "arcsec": 3,
+          "count": 0,
+          "missing_g": 0,
+          "other_over_target": 0.0
+        },
+        {
+          "arcsec": 5,
+          "count": 0,
+          "missing_g": 0,
+          "other_over_target": 0.0
+        },
+        {
+          "arcsec": 10,
+          "count": 0,
+          "missing_g": 0,
+          "other_over_target": 0.0
+        }
+      ],
+      "blend_indicator": 0.0,
+      "in_regional_field": true,
+      "motion": {
+        "cross_relative_to_chart_km": -1.96685,
+        "formal_sigma_km": 0.06293
+      },
+      "multiple_peak_fraction_percent": 0.0,
+      "multiplicity_pairs": null,
+      "nearest_arcsec": 20.99201,
+      "probable": true,
+      "ruwe": 0.9720999002456665,
+      "unreliable_astrometry": false,
+      "unreliable_g_photometry": false
+    }
+  ],
+  "event": 111927,
+  "exclusion": false,
+  "field_validation": "PENDING",
+  "path_update": false,
+  "region": "5313",
+  "region_inputs": {
+    "NssResolvedPair": {
+      "links_as_first": 0,
+      "links_as_second": 0,
+      "regional_rows": 15982,
+      "selected": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "NssResolvedPairSupp": {
+      "links_as_first": 0,
+      "links_as_second": 0,
+      "regional_rows": 5,
+      "selected": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "OpticalPair": {
+      "links_as_first": 0,
+      "links_as_second": 0,
+      "regional_rows": 6039,
+      "selected": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "dr3": {
+      "regional_rows": 515894,
+      "selected": 284,
+      "sha256": "67f286f3b0a0915dc7a2859500bca72932073fe4be55efe926c6b03862f12f50"
+    },
+    "dr3_neighbourhood": {
+      "regional_rows": 1618128,
+      "selected": 1,
+      "sha256": "2418968c657f7ac1e00a9252bfed40088a7a87fa8b87b4534c30ecc9eab8cd46"
+    },
+    "dr4": {
+      "regional_rows": 1653455,
+      "selected": 311,
+      "sha256": "5fa9f4528a2640c722f2506a3c837b42e82e336312d90bf736e039390fd8a874"
+    },
+    "nss": {
+      "regional_rows": 92915,
+      "selected": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "revision": "fcfce6b4f6e7e0aad6467f7796be268668467667",
+  "unresolved_link_count": 0
+}

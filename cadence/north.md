@@ -8,6 +8,8 @@ The [GaiaMoons table](https://gaiamoons.imcce.fr/occ.php?p=111927) gives 07:15:2
 
 ## What to do with a recording
 
+The [regional Gaia comparison](field23/) found no additional catalogue entry within 10″ in the selected partitions. The DR3 and probable DR4 projections differ by 1.34 km across the track. Check each aperture locally. Do not recenter the path or assume that the star is single.
+
 Use a tracking telescope with linear, unsaturated video, an independently verified UTC reference and comparison stars. Require at least 40 Hz, 20–25 ms integrations, at least 90% duty, absolute clock error at most 5 ms and signal-to-noise at least ten per frame. These are screening conditions, with no assumed aperture guarantee. The nearly full Moon is 19.3° from a G=12.9 target. Check the current image, dilution, background and target identity. Test blinded signals on the same equipment and sky. Protect the original video, clock and shutter evidence, and verify site access and conditions separately.
 
 Every point is simulated at zero height. At 105°, 100° and 95° W the preliminary crossings round to 07:15:54, 07:15:27 and 07:15:00 UTC. The alternatives at 104.75°, 100.25° and 95.25° W require fresh local calculations. A meridian cannot replace a recording. The coordinates sample only the system reference line. Actual chords depend on unresolved errors and the physical orbit. A shared orbital phase applies to all stations. Neither a separation range nor a relative phase supplies a unique sky position.
