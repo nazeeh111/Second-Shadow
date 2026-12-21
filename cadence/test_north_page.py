@@ -24,6 +24,8 @@ class Assets(unittest.TestCase):
         self.assertEqual(len(files["timing23.csv"].splitlines()), 1)
         html = (table.WEB / "aeolia23.html").read_text()
         self.assertEqual(guide.contents()[0].decode(), html)
+        self.assertIn((table.WEB / "moving.css").read_text(), html)
+        self.assertNotRegex(html, r"(?i)<link\s|@import\s|url\s*\(|<script[^>]+src=")
         ids = re.findall(r' id="([^"]+)"', html)
         self.assertEqual(len(set(ids)), len(ids))
         self.assertEqual(

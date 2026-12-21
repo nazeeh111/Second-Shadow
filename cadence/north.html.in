@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A separate 23 December 2026 observing interval for (396) Aeolia. Nominal US reference line, alternative meridians, UTC clock and abstention rules.">
 <title>Aeolia on 23 December · Central US clock and sky map</title>
-<link rel="stylesheet" href="moving.css">
 <style>
+%%BASE_CSS%%
 main{max-width:1020px}nav{margin-bottom:25px;gap:8px 22px;font-size:14px}nav a:last-child{margin-left:auto}
 h1{font-size:clamp(35px,5.5vw,53px);line-height:1.08;letter-spacing:-.025em}
 .intro{max-width:70ch}header .overline{color:#04615b}

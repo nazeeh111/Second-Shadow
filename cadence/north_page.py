@@ -69,7 +69,17 @@ def contents():
     for key, raw in table.assets().items():
         table.require((WEB / key).read_bytes() == raw, "geographic inputs")
     points = table.grid()
-    html = (BASE / "north.html.in").read_text()
+    base_style = (WEB / "moving.css").read_bytes()
+    table.require(
+        sha256(base_style).hexdigest()
+        == "b33c2dec5d97156f3e74064ca7a2ea346f51ef9a78e967889dc425e661c43672",
+        "review the common observer stylesheet",
+    )
+    html = (
+        (BASE / "north.html.in")
+        .read_text()
+        .replace("%%BASE_CSS%%", base_style.decode())
+    )
     tex = (BASE / "north.tex.in").read_text("ascii")
     options = []
     rows = []

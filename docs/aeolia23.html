@@ -5,8 +5,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A separate 23 December 2026 observing interval for (396) Aeolia. Nominal US reference line, alternative meridians, UTC clock and abstention rules.">
 <title>Aeolia on 23 December · Central US clock and sky map</title>
-<link rel="stylesheet" href="moving.css">
 <style>
+:root { color-scheme:light; --ink:#122f3d; --deep:#153949; --muted:#465f65; --green:#00675f; --rust:#953c14; --paper:#f7f6ef; --thin:#bcc9c6 }
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.53 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:966px;margin:0 auto;padding:28px 42px 45px}
+nav,footer,.option,.presets,.sliders label span,.report{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
+nav{border-top:5px solid #14615d;padding-top:12px;font-size:14px;margin-bottom:31px}
+a{color:var(--green);font-weight:640;text-underline-offset:3px}
+p{margin:0;max-width:77ch}
+h1,h2,.answer b,.report b,.option strong{font:normal 31px/1.15 Georgia,serif;letter-spacing:-.45px}
+.overline,.answer small,.report small,h3{text-transform:uppercase;font-weight:740;font-size:12px;letter-spacing:1.2px}
+.overline,.fine,.sliders small{color:var(--muted)}
+h1{font-size:clamp(34px,5.8vw,56px);letter-spacing:-1.2px;margin:10px 0 14px}
+.intro{font-size:18px;max-width:71ch}
+aside{border-left:4px solid #a84b19;background:#fae7d6;padding:13px 18px;margin:18px 0 24px;font-size:15px}
+aside b{color:#803510;margin-right:6px}
+h2{margin:0 0 9px}
+section+section,footer{border-top:1px solid #819995;padding-top:24px;margin-top:30px}
+.sliders,.risks,.bands{display:grid;gap:30px;grid-template-columns:1fr 1fr;margin-top:21px}
+.sliders label{font-weight:650}
+.sliders output{float:right;font-variant-numeric:tabular-nums;color:var(--green);font-size:18px;margin-left:6px}
+input[type=range]{width:100%;height:27px;margin:7px 0 0;display:block;accent-color:var(--green);cursor:pointer}
+.sliders small{font-size:13px;font-weight:500}
+.risks{grid-template-columns:1.4fr 1fr;align-items:stretch}
+.answer,.report{background:var(--deep);color:white;padding:18px 22px}
+.answer span,.report p{font-size:15px}
+.answer b,.report b{display:block;font-size:34px;margin:6px 0}
+.answer small,.report small{color:#baebdb;display:block}
+.answer.bad,.report.bad{background:#663119}
+.bad small{color:#ffe1be}
+#received{text-transform:none;letter-spacing:.4px;font-size:14px;line-height:1.3}
+.option{font-size:15px;font-weight:680}
+.option strong{font-size:25px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:17px;margin:6px 0 11px;background:#dce4de}
+.track div{height:100%;background:#197973}
+.track .bad{background:#ac542a}
+.track::after{content:"";height:calc(100% + 10px);position:absolute;left:20%;top:-5px;border-left:2px solid var(--ink)}
+.axis{display:flex;position:relative;justify-content:space-between;font-size:12px;color:var(--muted)}
+.axis :nth-child(2){position:absolute;left:20%;transform:translateX(-43%);font-weight:690}
+.presets{justify-content:flex-start;gap:6px;margin:18px 0 12px}
+button{cursor:pointer;color:var(--ink);padding:9px 13px;background:transparent;border:1px solid #8fa7a8;border-radius:5px;font:620 14px/1.3 system-ui}
+button:hover,summary:hover{background:#e1ede8}
+:focus-visible,.point input:focus-visible+span{outline:3px solid #bd5820;outline-offset:3px}
+details{max-width:79ch;font-size:15px}
+details p{margin:10px 0}
+summary{color:var(--green);font-weight:650;cursor:pointer;padding:7px 0}
+.bands{grid-template-columns:5fr 6fr;margin:16px 0 20px;gap:26px}
+h3{margin:0 0 8px}
+.band{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:5px;min-width:0}
+.point{text-align:center}
+.point b{display:block;min-height:25px;font-variant-numeric:tabular-nums;font-size:14px}
+.point.missing b{color:var(--rust);text-decoration:underline 2px;text-underline-offset:4px}
+.point label{display:block;position:relative;margin:5px 0 0}
+.point input{position:absolute;opacity:0;top:0;left:0;width:100%;height:100%;margin:0;cursor:pointer}
+.point span{display:block;line-height:42px;white-space:nowrap;font-size:14px;font-weight:650;border:1px dashed #839d9e;color:#445b63;border-radius:4px}
+.point input:checked+span{color:white;background:var(--green);border:1px solid var(--green)}
+.point label:hover span{box-shadow:0 0 0 2px var(--thin)}
+.point.missing span{border-color:#a35031;background:#fae5cd;color:#793410}
+.report{gap:12px 24px}
+.report div{min-width:166px}
+.report p{flex:1 0 240px}
+.fine,footer{font-size:14px;margin-top:15px}
+footer{margin-top:30px}
+@media(max-width:780px){
+main{padding:22px 24px}.bands{grid-template-columns:1fr;gap:15px}
+}
+@media(max-width:625px){
+main{padding:14px}.sliders,.risks{grid-template-columns:1fr;gap:15px}.sliders label{font-size:15px}
+.intro{font-size:16px}h2{font-size:27px}nav{font-size:13px;margin-bottom:20px}
+.answer,.report{padding:15px}.report p{flex-basis:100%}
+button{font-size:13px;padding:9px 10px}.point span{font-size:13px}.band{gap:4px}
+}
+
 main{max-width:1020px}nav{margin-bottom:25px;gap:8px 22px;font-size:14px}nav a:last-child{margin-left:auto}
 h1{font-size:clamp(35px,5.5vw,53px);line-height:1.08;letter-spacing:-.025em}
 .intro{max-width:70ch}header .overline{color:#04615b}

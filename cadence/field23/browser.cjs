@@ -9,7 +9,7 @@ module.exports = async (context, live, base, dir) => {
   const outgoing = [], errors = [];
   page.on("pageerror", err => errors.push(err.message));
   page.on("request", req => {
-    if (!req.url().endsWith("/aeolia23.html")) outgoing.push(req.resourceType());
+    if (req.url() !== url || req.resourceType() !== "document") outgoing.push(req.resourceType());
   });
   await page.goto(url);
   const main = await page.innerText("main");
