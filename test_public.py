@@ -55,6 +55,10 @@ class Publication(unittest.TestCase):
         self.assertIn("arrivals.html", head.links)
         self.assertIn("frame-check.html", head.links)
         self.assertIn("contact.html", head.links)
+        self.assertIn("aeolia23.html", head.links)
+        self.assertIn(public_packet.PROJECT + "/blob/main/field/after.md", head.links)
+        self.assertIn("No moon model is excluded", doc)
+        self.assertIn("07:12:45–07:18:15 UTC", doc)
         self.assertEqual(public["aeolia.pdf"], (ROOT / "paper/aeolia.pdf").read_bytes())
         self.assertIn(
             public_packet.PROJECT + "/archive/refs/heads/main.zip", head.links
@@ -77,6 +81,8 @@ class Publication(unittest.TestCase):
         self.assertIn(SITE + "arrivals.html", urls)
         self.assertIn(SITE + "frame-check.html", urls)
         self.assertIn(SITE + "contact.html", urls)
+        self.assertIn(SITE + "aeolia23.html", urls)
+        self.assertIn(SITE + "aeolia23.pdf", urls)
 
     def test_abort_on_inconsistent_source(self):
         read = Path.read_bytes
@@ -85,6 +91,8 @@ class Publication(unittest.TestCase):
             "paper/aeolia.pdf",
             "publication/head.html",
             "publication/citation.html",
+            "field/after.json",
+            "docs/aeolia23.html",
         ):
 
             def corrupt(path, key=name):

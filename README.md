@@ -2,6 +2,10 @@
 
 Can observers rule out an asteroid moon if every telescope records a clean light curve outside the main occultation? Second Shadow tests that question for **(396) Aeolia on 21 December 2026**. It includes a telescope placement optimizer, an independent proof checker and an observing packet.
 
+**21 December · [First return check](field/after.md)** at 00:46:52 UTC. Both windows have closed. No independent reports were supplied. The primary timing residual is undefined, the conditional miss bound is 100% and field validation is pending. [Replay the check](field/after.py).
+
+**23 December · [Northern US map](https://nazeeh111.github.io/Second-Shadow/aeolia23.html)** for a different star. Record continuously from **07:12:45 to 07:18:15 UTC** only within the [specified region and height range](cadence/north.md). The 14 points are simulated. Check access, clock, target and sky before use. [Print sheet](docs/aeolia23.pdf) · [KML](docs/aeolia23.kml) · [Timing template](docs/timing23.csv). The exclusion decision remains ABSTAIN.
+
 ![Separated shadows can produce two distinct dips. When the moon is hidden inside the primary shadow, the light curve has only one geometric dip.](docs/overlap.svg)
 
 **Decision for Aeolia · Abstain from exclusion.** One allowed edge-on orbit hides the moon throughout the search window for at least **11.00% of uniformly distributed phases**. The limit is 5% for every model. Adding telescopes cannot fix that geometry. The drawing is schematic. No moon position is predicted.
@@ -10,11 +14,13 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 [Research note (PDF)](paper/aeolia.pdf) · [LaTeX bundle](paper/aeolia-source.tar.gz) · [Read the proof](RESEARCH.md) · [Inspect the frozen forecast](forecast.json) · [Observer guide](OBSERVE.md) · [Reproduce the analysis](RUN.md)
 
-**Observing from the eastern United States** · The [US timing supplement](https://nazeeh111.github.io/Second-Shadow/us-east.html) covers 33°–40° N and 75°–85° W. The German recording interval would end too early. [Print the US page](docs/us-east.pdf) for the exploratory interval of 00:41:30–00:46:45 UTC on December 21, or 7:41:30–7:46:45 pm EST on December 20. The low target fails the 30° altitude screen. No US site is selected. [Reproduce the continuous clock bounds](regional/) and use the separate private timing check.
+**21 December archive · Eastern United States** · The [US timing supplement](https://nazeeh111.github.io/Second-Shadow/us-east.html) covers 33°–40° N and 75°–85° W. The German recording interval would end too early. [Print the US page](docs/us-east.pdf) for the exploratory interval of 00:41:30–00:46:45 UTC on December 21, or 7:41:30–7:46:45 pm EST on December 20. The low target fails the 30° altitude screen. No US site is selected. [Reproduce the continuous clock bounds](regional/) and use the separate private timing check.
 
 **[Score an observed primary crossing](field/primary.md)** · Compare an independently verified disappearance and reappearance against the unrounded local prediction. This test accepts partial recordings when both contacts qualify. It grants no credit toward a moon exclusion.
 
 **[Check your frame log offline](https://nazeeh111.github.io/Second-Shadow/frame-check.html)** before opening the light curve. The clock checker supports both intervals, includes simulated faults and reproduces the [private timing commitments](field/clock/) without transmitting records. It grants no observing credit.
+
+The [last check before the event](https://github.com/nazeeh111/Second-Shadow/actions/runs/50700547745) matched both GaiaMoons solutions, eleven JPL79 samples and the publication metadata by 00:24:05 UTC on December 21.
 
 The [December 20 check at 15:19 UTC](https://github.com/nazeeh111/Second-Shadow/actions/runs/50642878886) matched the full event page, both solution pairs, all eleven Horizons samples and the published metadata. This leaves the original forecast in force. No observer was confirmed by the check.
 

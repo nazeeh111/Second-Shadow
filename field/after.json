@@ -1,0 +1,70 @@
+{
+  "as_of_utc": "2026-12-21T00:46:52Z",
+  "claim_of_no_dip": false,
+  "contacts": {
+    "action": "ABSTAIN",
+    "field": "ABSTAIN",
+    "field_credit": false,
+    "primary": {
+      "loss": 0,
+      "missing": 0,
+      "no_primary": 0,
+      "partial": 0,
+      "two_edges": 0,
+      "unclear": 0
+    },
+    "purpose": "primary timing only",
+    "reported": 0,
+    "review_required": false,
+    "scored": 0,
+    "secondary_flags": 0,
+    "timing_summary": null
+  },
+  "coverage": {
+    "action": "ABSTAIN",
+    "conditional_bound": 1,
+    "field": "ABSTAIN",
+    "gap_count": 2,
+    "reason": "geometric veto survives all site reports",
+    "usable_count": 0,
+    "veto_count": 0
+  },
+  "coverage_rows": 0,
+  "event": "Second-Shadow-Aeolia-111926-v1",
+  "exclusions": [],
+  "false_exclusion_rate": null,
+  "independent_validation": "PENDING",
+  "inputs_at": "1a3538be48ef772b6478c7b09260349b41d78ec1",
+  "monitored_telescopes": false,
+  "record_utc": {
+    "DE": [
+      "2026-12-21T00:36:00Z",
+      "2026-12-21T00:40:01Z"
+    ],
+    "US": [
+      "2026-12-21T00:41:30Z",
+      "2026-12-21T00:46:45Z"
+    ]
+  },
+  "scope": "Only the supplied public forms. Observation elsewhere is unknown.",
+  "selective_coverage": {
+    "action": "ABSTAIN",
+    "field": "ABSTAIN",
+    "field_credit": false,
+    "hypothetical_upper_percent": {
+      "1": 100,
+      "2": 100
+    },
+    "minimum_simultaneous_coverage": 0,
+    "review_required": false,
+    "survivor_bounds_attested": false,
+    "usable_count": 0
+  },
+  "sha256": {
+    "actual.json": "eff62bd9f13c206e2462f1961446012a0d4f53110d63aae7002e034055133ac8",
+    "coverage.csv": "39b8ddc68be34e16e8bfc82afc0cb217715780f521e5603a6682488f24b8231e",
+    "field/primary.csv": "8d1d15d510de92de2cb88f827bd66cc78b53efa52e4c46aff8a638bdcc2cdc4c",
+    "forecast.json": "80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7",
+    "regional/window.json": "ec1ee3bedd3fbf2bcc4e9db06a6da17f429d6526e769784d7e3caedfcd9b71e8"
+  }
+}

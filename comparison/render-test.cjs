@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","aeolia23.html","aeolia23.pdf","aeolia23.csv","aeolia23.kml","timing23.csv","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -27,6 +27,10 @@ async function main() {
     assert.equal(await page.getByRole("link",{name:"Print map and run log"}).getAttribute("href"),"field-sheet.pdf");
     assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
     assert.match(await page.getByRole("link",{name:"Verify frame timing"}).getAttribute("href"),/\/blob\/main\/field\/frames\.md$/);
+    const dates = page.locator("#observations");
+    assert.match(await dates.innerText(),/21 December archive[\s\S]*No moon model is excluded[\s\S]*23 December map[\s\S]*07:12:45–07:18:15 UTC/);
+    assert.equal(await dates.getByRole("link",{name:/23 December map/}).getAttribute("href"),"aeolia23.html");
+    assert.match(await dates.getByRole("link",{name:/first check/}).getAttribute("href"),/\/field\/after\.md$/);
     const track = page.locator("#track-check");
     assert.match(await track.innerText(),/JPL79.+1\.44 km.+3\.85 km.+Do not move a station/);
     const pin = "main";

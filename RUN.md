@@ -66,6 +66,10 @@ python3 -B -m unittest -v field.test_primary
 
 The header-only form must report zero scored and no timing summary. Run the independent return analysis below even if no primary was timed.
 
+## First check after the windows
+
+Run `python3 -B -m field.after` to verify the [dated receipt](field/after.md) against both exact public templates. This verifies a historical check with zero supplied reports. For a later recording, work privately with copies as described below. Preserve the first receipt.
+
 ## Observer returns
 
 For an optional frame-level audit, [seal a private time and shutter log](field/frames.md) before inspecting the target. Its checks can only remove unsupported nulls. Replay 202,461 synthetic frames with `python3 -m field.replay_frames`.

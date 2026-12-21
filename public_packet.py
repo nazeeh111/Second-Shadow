@@ -40,7 +40,28 @@ def public_files():
         raise ValueError("forecast mismatch")
     # The observer view must stay useful with scripting disabled and without cookies.
     field = field.replace('href="RUN.md"', f'href="{PROJECT}/blob/{SNAPSHOT}/RUN.md"')
+    receipt = json.loads(read("field/after.json"))
+    northern = read("docs/aeolia23.html").decode()
+    if (
+        receipt["event"] != "Second-Shadow-Aeolia-111926-v1"
+        or receipt["coverage_rows"] != 0
+        or receipt["coverage"]["field"] != "ABSTAIN"
+        or receipt["contacts"]["timing_summary"] is not None
+        or receipt["independent_validation"] != "PENDING"
+        or receipt["exclusions"] != []
+        or "07:12:45" not in northern
+        or "07:18:15" not in northern
+    ):
+        raise ValueError("review the separate dates and return status")
+    when = receipt["as_of_utc"][11:19]
     body = f"""
+<div id="observations">
+<div class="archived"><strong>21 December archive</strong> · Both recording windows have closed.
+The <a href="{PROJECT}/blob/{SNAPSHOT}/field/after.md">first check at {when} UTC</a> had no usable reports.
+The result is unknown. No moon model is excluded.</div>
+<p><a href="aeolia23.html">23 December map and recording window →</a>
+<span>Different star · Northern US · 07:12:45–07:18:15 UTC</span></p>
+</div>
 <nav aria-label="Observing packet">
 <a href="field-sheet.pdf">Print map and run log</a>
 <a href="us-east.html">Eastern US times</a>
@@ -95,7 +116,13 @@ def public_files():
         raise ValueError("missing ephemeris caution")
     field = field.replace(
         "</style>",
-        """nav{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin:15px 0}
+        """#observations{margin-top:18px}
+#observations .archived{font-size:15px;color:#314b57}
+#observations p{border-left:4px solid #006269;padding:10px 16px;background:#e4eee9;margin:12px 0 18px}
+#observations p a{font-weight:700}
+#observations span{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
+@media print{#observations{display:none}}
+nav{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin:15px 0}
 nav a{font-weight:600}a:focus-visible{outline:3px solid #b65412;outline-offset:4px}
 @media print{nav{display:none}h1{font-size:26pt}section{grid-template-columns:1fr 1fr}svg{max-height:170px}}
 </style>""",
