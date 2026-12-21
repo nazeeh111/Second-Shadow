@@ -1,5 +1,11 @@
 name: Locate Gaia partitions from published file manifests
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      followup:
+        description: Check the separate December 23 field by regional identifiers
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -14,7 +20,18 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14'
+      - name: Verify all eight public inputs for the December 23 field
+        if: inputs.followup
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS > /dev/null
+          python3 -m pip install --only-binary=:all: duckdb==1.4.3
+          python3 -B -m unittest -v cadence.field23.test_stellar
+          python3 -Bu -m cadence.field23.stellar --fetch
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
       - name: Verify the source index and identify public product names
+        if: ${{ !inputs.followup }}
         run: |
           python3 -m unittest field.test_manifest -v
           python3 -m pip install --only-binary=:all: duckdb==1.4.3
