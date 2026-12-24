@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from decimal import Decimal as D
 from urllib.request import Request, urlopen
 
-from track.chart import COLUMNS, Table, clean, motion_key, numeric, values
+from track.chart import COLUMNS, Table, clean, motion_key, values
 from track.source import ROOT, require
 
 URL = "https://gaiamoons.imcce.fr/occ.php?p=111927"
@@ -74,27 +74,40 @@ def verify_values(data, ref, first, identifier, epoch_pattern):
         re.fullmatch(epoch_pattern, stamp),
         "changed date or second",
     )
-    for pattern, key in [
-        (r"^c/a\b", "ca_arcsec"),
-        (r"^p/a\b", "pa_deg"),
-        (r"^velocity\b", "velocity_kms"),
-        (r"^geocentric distance\b", "distance_au"),
-        (r"^star g magnitude\b", "G"),
-        (r"^magnitude drop\b", "drop_mag"),
-        (r"^ruwe\b", "ruwe"),
-        (r"^primary diameter\b", "primary_km"),
+
+    def measurements(pattern, key, unit):
+        values(t, pattern, key)  # requires precisely one row
+        (cells,) = [r[1:] for r in t.rows if len(r) > 1 and re.match(pattern, r[0])]
+        answers = []
+        while cells and not cells[-1]:
+            cells.pop()
+        for cell in cells:
+            v = re.fullmatch(r"([+-]?[0-9]+(?:\.[0-9]+)?)\s*" + unit, cell)
+            require(v is not None, "changed value or unit for " + key)
+            answers.append(D(v[1]))
+        return tuple(answers)
+
+    for pattern, key, unit in [
+        (r"^c/a\b", "ca_arcsec", "arcsec"),
+        (r"^p/a\b", "pa_deg", "(?:°|deg)"),
+        (r"^velocity\b", "velocity_kms", r"km\s*/\s*s"),
+        (r"^geocentric distance\b", "distance_au", "au"),
+        (r"^star g magnitude\b", "G", "(?:mag)?"),
+        (r"^magnitude drop\b", "drop_mag", "(?:mag)?"),
+        (r"^ruwe\b", "ruwe", ""),
+        (r"^primary diameter\b", "primary_km", "km"),
     ]:
-        require(numeric(values(t, pattern, key)) == (D(ref[key]),), "changed " + key)
+        require(measurements(pattern, key, unit) == (D(ref[key]),), "changed " + key)
     require(
-        numeric(values(t, r"^star apparent position\b", "direction"))
-        == numeric(ref["apparent"]),
+        values(t, r"^star apparent position\b", "direction") == clean(ref["apparent"]),
         "changed direction",
     )
     known = [
         dict(zip(first["window_columns"], r, strict=True)) for r in first["windows"]
     ]
     for kind, branch, key in COLUMNS:
-        vals = numeric(values(t, motion_key(kind, branch), key))
+        unit = "km" if branch else "h" if "period" in kind else ""
+        vals = measurements(motion_key(kind, branch), key, unit)
         expected = tuple(r[key] for r in known)
         require(
             expected[:2] == expected[2:] and vals in (expected, expected[:2]),

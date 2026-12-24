@@ -51,6 +51,30 @@ class Verify(unittest.TestCase):
                 ValueError, s.verify_page, data.replace(a.encode(), b.encode())
             )
 
+    def test_units(self):
+        before = table()
+        for old, new in [
+            (b"0.152 arcsec", b"0.152 deg"),
+            (b"1.08 deg", b"1.08 rad"),
+            (b" km/s", b" m/s"),
+            (b"2.1905 au", b"2.1905 km"),
+            (b"14.27 h", b"14.27 min"),
+            (b"0.16 h", b"0.16 days"),
+            (b"39.4 km", b"39.4 m"),
+            (b"4.30 km", b"4.30"),
+            (b"38.10 km", b"38.10 au"),
+            (b"68.78 km", b"68.78 mas"),
+            (b"13.2</td>", b"13.2 %</td>"),
+            (b"1.02</td>", b"1.02 s</td>"),
+            (b"21 31 52.948", b"21 31 52.948 arcmin"),
+            (b"90.0 deg", b"90.0 arcsec"),
+            (b"51.5%", b"51.5 deg"),
+        ]:
+            with self.subTest(case=old):
+                self.assertIn(old, before)
+                with self.assertRaises(ValueError):
+                    s.verify_page(before.replace(old, new, 1))
+
     def test_new_region(self):
         self.assertEqual(s.m.region(s.STAR), s.REGION)
         self.assertNotEqual(s.m.region(s.cat.DR3)[:4], s.REGION[:4])

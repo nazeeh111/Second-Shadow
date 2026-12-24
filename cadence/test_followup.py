@@ -1,5 +1,6 @@
 """Simulated positive and adverse table checks with public fields only."""
 
+import re
 import unittest
 
 from track.test_chart import fixture
@@ -29,7 +30,12 @@ def page():
         if old not in buf:
             raise ValueError(old)
         buf = buf.replace(old, new)
-    return buf
+    # Match the provider's dimensioned double-solution rows.
+    return re.sub(
+        rb"(<tr><th>(?:Estimated separation|Uncertainty in separation|Diameter |Uncertainty in diameter)[^<]+</th>)(.*?)</tr>",
+        lambda m: m[1] + m[2].replace(b"</td>", b" km</td>") + b"</tr>",
+        buf,
+    )
 
 
 class Chart(unittest.TestCase):
