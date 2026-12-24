@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Exploratory recording guide for (396) Aeolia on 30 December 2026 UTC, East Asia only. Chart, timing, star identification and private reporting.">
+<title>Aeolia on 30 December · East Asia observing guide</title>
+<meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}html{--ink:#143844;--accent:#00675c;--muted:#435d65;--rust:#873a10;--line:#c8d4d0;--coal:#133c47;--pale:#e1f0e8;--bg:#f8f7f1;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+body,p,h1,h2,h3,ul,dl,dt,dd,figure{margin:0}
+main{max-width:1128px;padding:0 42px 40px;margin:auto}
+nav,footer,.hrow,.legend,.files,.chips,.clock{display:flex;align-items:center;gap:8px 23px;flex-wrap:wrap}
+nav{border-top:5px solid var(--accent);padding:15px 0 0;font-size:.92rem;margin-bottom:32px}
+nav a:first-child{margin-right:auto}
+a{color:var(--accent);font-weight:650;text-underline-offset:.21em}
+a:hover{text-decoration-thickness:2px}
+h1,h2,strong.value{font:normal 2.04rem/1.16 Georgia,serif;letter-spacing:-.028em}
+h1{font-size:clamp(2.15rem,5.2vw,3.75rem);margin:7px 0 12px}
+h2{margin-bottom:10px}
+h3,.tag,dt{font-size:.755rem;font-weight:720;letter-spacing:.105em;text-transform:uppercase}
+h3,.tag,dt,.fine{color:var(--muted)}
+h3{margin-bottom:6px}
+.tag{color:var(--accent)}
+.dek{max-width:79ch;font-size:1.12rem}
+.clock{margin:22px 0 0;justify-content:space-between;align-items:center;background:var(--coal);color:white;padding:22px 26px 24px;border-left:6px solid #169987}
+.clock small{font-size:.84rem;color:#b7e8db;display:block;margin-bottom:.2rem}
+.clock b{font-size:clamp(1.35rem,3.4vw,2.45rem);letter-spacing:-.025em;line-height:1.16;white-space:nowrap;display:block}
+.clock p{max-width:38ch;font-size:1rem;line-height:1.45}
+.clock p span{white-space:nowrap}
+.chips{padding:13px 0;gap:4px 30px;font-size:.98rem}
+.chips span{white-space:nowrap}
+aside{background:#f7eadb;border-left:5px solid #a74b21;color:#673010;padding:14px 21px;margin-top:3px}
+aside a{color:inherit}
+section{padding-top:31px}
+.hrow{justify-content:space-between;align-items:baseline}
+.hrow a,.fine,footer,figcaption{font-size:.91rem}
+.hrow a{margin-bottom:12px}
+.legend{gap:6px 22px;font-size:.91rem}
+.legend i{display:inline-block;width:11px;height:11px;margin:0 7px 0 1px;background:var(--accent);border-radius:100%}
+.legend .sq{background:var(--rust);transform:rotate(45deg);border-radius:0}
+.legend .cross{display:inline-flex;justify-content:center;align-items:center;vertical-align:middle;height:14px;width:14px;margin:0 5px 0 0;font:700 1.02rem/1 Arial;background:white;color:var(--ink);border:1px solid var(--ink);transform:translateY(-1px)}
+.map{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(245px,1fr);gap:18px 24px;align-items:start;margin-top:14px}
+#track{width:100%;height:auto;display:block;margin-top:-6px}
+.pick{cursor:pointer}
+.pick .focus{fill:transparent;stroke:none}
+.pick[aria-pressed=true] .focus,.pick:focus-visible .focus,.pick:hover .focus{stroke:var(--ink);fill:rgba(255,255,255,.55);stroke-width:2.8}
+.pick:focus-visible{outline:none}
+.pick:focus-visible .focus{stroke:#9e3d09;stroke-width:3.5}
+figcaption{color:var(--muted);max-width:80ch}
+.reference{border-left:1px solid #bacac6;padding:7px 0 7px 22px;align-self:stretch}
+label{font-weight:650}
+select{display:block;margin:7px 0 16px;border-radius:5px;width:100%;min-height:45px;padding:8px;background:white;font:600 .97rem system-ui;color:var(--ink);border:1px solid #839f9c}
+:focus-visible{outline:3px solid #a7461d;outline-offset:3px}
+strong.value{display:block;font-size:clamp(1.75rem,2.4vw,2.1rem);margin:2px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 13px;margin-top:16px}
+dt{letter-spacing:.04em;font-size:.71rem}
+dd{font-weight:670;font-size:1.04rem}
+.flag{font-weight:600;color:var(--accent);font-size:.94rem;border-top:1px solid var(--line);padding-top:13px;margin-top:17px}
+.flag.stop{color:var(--rust)}
+details{border:solid var(--line);border-width:1px 0;padding:12px 0;margin:18px 0 0}
+summary{font-weight:650;color:var(--accent);cursor:pointer}
+details p{margin:9px 0 0;max-width:84ch}
+table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:right;margin:14px 0}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line)}
+tbody th,thead th:first-child{text-align:left}
+tbody tr[aria-current=true]{background:#d9eee5}
+tr.water td:nth-child(4){color:var(--rust);font-weight:650}
+td time{white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.finder{display:grid;grid-template-columns:minmax(132px,.82fr) 1fr;gap:15px;align-items:center;margin:17px 0}
+.finder svg{display:block;width:100%;height:auto;max-width:235px;margin:auto}
+.steps{list-style:none;padding:0;counter-reset:count}
+.steps li{padding:11px 0 11px 37px;position:relative;counter-increment:count;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(count,decimal-leading-zero);position:absolute;left:0;top:13px;color:var(--accent);font-size:.85rem;font-weight:700}
+.files{margin-top:15px;gap:12px}
+.files a{background:#e1eee9;padding:9px 13px;border:1px solid #b3cdc4;border-radius:4px}
+.files a.primary{background:var(--accent);border-color:var(--accent);color:white}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);justify-content:space-between;color:var(--muted)}
+p+p{margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+main{padding:0 24px 30px}.map{grid-template-columns:minmax(0,1.9fr) minmax(195px,1fr);gap:13px}.reference{padding-left:15px}
+.clock{align-items:start;gap:18px}.clock b{font-size:1.87rem}.clock p{max-width:33ch}
+.fields{gap:23px}.finder{grid-template-columns:1fr;gap:9px}.finder svg{max-width:180px}dd{font-size:.94rem}}
+@media(max-width:750px){
+.map,.fields{grid-template-columns:minmax(0,1fr)}.clock p{max-width:none}.clock small{margin:0 0 4px}.clock{padding:17px 20px;gap:12px}.reference{border:0;padding:5px 0 0}.finder{grid-template-columns:1fr 1.5fr}
+dl{grid-template-columns:repeat(4,minmax(0,1fr))}dt{font-size:.69rem}dd{font-size:1rem}
+.dek{font-size:1.05rem}.legend{gap:6px 14px}nav{gap:8px 15px;font-size:.85rem;margin-bottom:23px}}
+@media(max-width:540px){
+main{padding:0 15px 25px}nav a:first-child{width:100%}h1{font-size:2.27rem}h2{font-size:1.7rem}
+.clock{padding:15px 13px;border-left-width:4px}.clock b{font-size:clamp(1.13rem,5.65vw,1.7rem)}
+.clock p,.chips{font-size:.93rem}.chips{gap:4px 16px}aside{font-size:.94rem;padding:12px 14px}section{padding-top:24px}.legend{font-size:.83rem;gap:6px 13px}
+.map{margin-top:8px}#track{margin-left:-7px;width:calc(100% + 10px)}
+dl{grid-template-columns:1fr 1fr;gap:10px 20px}.finder{grid-template-columns:minmax(115px,1fr) 1.25fr;gap:10px;font-size:.93rem}
+table{font-size:.81rem}th,td{padding:6px 3px}td:nth-child(n+5),th:nth-child(n+5){display:none}
+.files{display:grid;grid-template-columns:1fr 1fr;font-size:.91rem}.files a.primary{grid-column:span 2}footer{display:grid}summary{font-size:.95rem}
+}
+@media(max-width:360px){table{font-size:.74rem}.finder{grid-template-columns:1fr}h1{font-size:2rem}}
+@media print{nav,footer,.files,select,label{display:none}section,.reference,aside,tr{break-inside:avoid}main{padding:0}body{font-size:11pt}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Related observations"><a href="index.html">Earlier observing guides</a><a href="https://gaiamoons.imcce.fr/occ.php?p=111934">Check prediction ↗</a><a href="aeolia30.pdf">Print map and log ↓</a></nav>
+<header>
+<div class="tag">East Asia · 30 December 2026</div>
+<h1>Recording Aeolia’s shadow</h1>
+<p class="dek">Use this window only within <b>23–25° N, 112–122° E</b>, at −100 to 4,000 m above the WGS84 ellipsoid. Verify the prediction and your actual site before travelling.</p>
+<div class="clock"><div><small>Record continuously · Wednesday 30 Dec</small><b>15:54:45 – 16:00:15 UTC</b></div><p><small>On a UTC+8 clock</small><span>23:54:45 on 30 Dec</span> through <span>00:00:15 on 31 Dec</span>. Keep extra frames at both ends.</p></div>
+<div class="chips"><span>Gaia DR3 <b>3376075917951396096</b></span><span>G <b>13.2</b></span><span>Nominal drop <b>1.6 mag</b></span><span>Duration <b>5 min 30 s</b></span></div>
+<aside><b>Exploratory only. ABSTAIN from exclusion.</b> A moon can hide inside the main shadow for more than 5% of allowed phases. Even a clean recording cannot rule out the full family. <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/east/decision.md">Check the bound ↗</a></aside>
+</header>
+<section aria-labelledby="map-title">
+<div class="hrow"><h2 id="map-title">Where the reference line falls</h2><a href="aeolia30.kml">Open geographic overlay</a></div>
+<div class="legend"><span><i></i>Simulated reference</span><span><i class="sq"></i>Alternate meridian</span><span><i class="cross">×</i>Over water</span></div>
+<div class="map">
+<figure>
+%%MAP%%
+<figcaption>The system moves west across the map. The dashed box marks the common clock region. This line joins zero-height references. It does not locate a moon. Land and water are approximate. No access or deployment has been confirmed.</figcaption>
+</figure>
+<div class="reference">
+<label for="point">Inspect a meridian</label>
+<select id="point">%%OPTIONS%%</select>
+<div aria-live="polite" aria-atomic="true">
+<h3>Nominal crossing</h3>
+<strong class="value" id="middle">15:57:43 UTC</strong>
+<div class="fine" id="local">23:57:43 on 30 Dec · UTC+8</div>
+<dl><div><dt>Longitude</dt><dd id="east">115° E</dd></div><div><dt>Latitude</dt><dd id="north">23.86445° N</dd></div><div><dt>Star above</dt><dd id="height">84.74° min</dd></div><div><dt>Sun below</dt><dd id="depth">83.55° min</dd></div></dl>
+<p id="mask" class="flag">Land on the map. Verify the horizon, permission, weather and access.</p>
+</div>
+<p class="fine">Keep the full interval. A crossing is only a reference time.</p>
+</div>
+</div>
+<details><summary>See all 14 references and alternate options</summary>
+<p>Four points lie over water on this map. Screen 112.25°, 116.75° and 120.25° E as backups for 112°, 117° and 121° E respectively. The 120.25° E alternate is close to the coast. Every alternative requires a new site check. Recalculate if the target, interval or ephemeris changes.</p>
+<table>
+<thead><tr><th>East</th><th>North</th><th>UTC</th><th>Mask</th><th>Star min</th><th>Sun max</th></tr></thead>
+<tbody>
+%%ROWS%%
+</tbody></table>
+<p class="fine">Diamonds mark alternate meridians. Sky limits use the common interval and omit local terrain, refraction and weather. Select any longitude above for its values.</p>
+</details>
+</section>
+<section class="fields">
+<div>
+<h2>Confirm the target</h2>
+<p>Use event <b>111934</b> for (396) Aeolia. The later India prediction concerns a different star.</p>
+<p><b>ICRF</b> &nbsp;06ʰ 29ᵐ 50.6175ˢ &nbsp;+21° 33′ 00.019″</p>
+<figure class="finder">
+<svg viewBox="0 0 210 191" role="img" aria-labelledby="find-title">
+<title id="find-title">Target and fainter northwestern source in the Gaia DR4 regional catalogue at its reference epoch</title>
+<circle cx="99" cy="94" r="74" fill="#e3eeed" stroke="#648385"/>
+<circle cx="99" cy="94" r="37" fill="#fcfcf7" stroke="#557979" stroke-dasharray="4 4"/>
+<circle cx="99" cy="94" r="5.6" fill="#00675c"/>
+<circle id="near" cx="%%X%%" cy="%%Y%%" r="3.5" fill="#953c14"/>
+<g font-size="14" fill="#163847" text-anchor="middle"><text x="99" y="15">N</text><text x="12" y="99">E</text><text x="187" y="99">W</text><text x="99" y="184">S</text><text x="100" y="114">Target</text><text x="139" y="42" fill="#853109">Other</text></g>
+</svg>
+<figcaption>North up, east left. The circles show 5″ and 10″ apertures. A second source lies about 8″ northwest at the catalogue epoch.</figcaption>
+</figure>
+<p>The fainter source adds about 0.94% of the target’s G-band light if fully included. Test seeing, drift and sky background on your camera. An unresolved double star remains possible.</p>
+</div>
+<div>
+<h2>Check the recording</h2>
+<ol class="steps">
+<li><b>Before the event</b>, confirm the star on a current image. Use tracked linear video and test blinded dips on a quiet baseline from the same field.</li>
+<li><b>Meet all limits together.</b> At least 40 frames/s, 20–25 ms exposures, at least 90% duty, S/N of 10 or better per frame and verified absolute UTC error at most 5 ms. At 40 frames/s use at least 22.5 ms.</li>
+<li><b>Preserve every gap.</b> Save raw frames and shutter timing privately. Mark cloud, saturation and missing coverage before viewing the target. They carry no negative evidence.</li>
+<li><b>Keep the contacts.</b> Record a bracket for each edge of the primary. Send secondary candidates and ambiguous features for independent reduction. Do not claim a moon exclusion.</li>
+</ol>
+</div>
+</section>
+<section>
+<h2>Take the packet offline</h2>
+<p>Save this page with the map embedded, or print both pages of the field sheet. Use camera labels only in your private copies. The contact and timing templates contain headers only.</p>
+<div class="files"><a class="primary" href="aeolia30.pdf" download>Map and private log · PDF</a><a href="aeolia30.csv" download>Reference times</a><a href="aeolia30.kml" download>Map overlay</a><a href="timing30.csv" download>Timing log</a><a href="contacts30.csv" download>Contact log</a></div>
+<p class="fine"><a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/east/decision.md#keep-returns-private">Use the December 30 readers locally ↗</a>. This page accepts no private measurements. The December 21 and 23 tools use different events.</p>
+</section>
+<details><summary>中文观测要点 · 中文觀測要點</summary>
+<p lang="zh-Hans">本次为小行星（396）Aeolia 掩星，目标恒星为 Gaia DR3 3376075917951396096。东八区请从 12 月 30 日 23:54:45 连续录到 12 月 31 日 00:00:15，前后各留余量。此时段仅适用于北纬 23° 至 25°、东经 112° 至 122°、WGS84 椭球高 −100 至 4,000 米的区域。请核对最新预报和实际地点。图中均为模拟点，水上点不作站址。请勿公开私人坐标或原始记录。未见第二次亮度下降也不能排除存在卫星。</p>
+<p lang="zh-Hant">本次為小行星（396）Aeolia 掩星，目標恆星為 Gaia DR3 3376075917951396096。東八區請從 12 月 30 日 23:54:45 連續錄到 12 月 31 日 00:00:15，前後各留餘量。此時段僅適用於北緯 23° 至 25°、東經 112° 至 122°、WGS84 橢球高 −100 至 4,000 公尺的區域。請核對最新預報和實際地點。圖中均為模擬點，水上點不作站址。請勿公開私人座標或原始紀錄。未見第二次亮度下降也不能排除衛星的存在。</p>
+</details>
+<footer><a href="https://github.com/nazeeh111/Second-Shadow/tree/%%REV%%/cadence/east">Frozen forecast ↗</a><span>Land from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Star data from ESA Gaia / DPAC</span></footer>
+</main>
+<script>
+%%APP%%
+</script>
+</body>
+</html>

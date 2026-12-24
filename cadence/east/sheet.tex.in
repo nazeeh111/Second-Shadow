@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=16mm,right=16mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{booktabs,xcolor,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aeolia on 30 December 2026, East Asia field packet},pdfauthor={}}
+\definecolor{sea}{HTML}{005E57}
+\definecolor{ink}{HTML}{173947}
+\definecolor{rust}{HTML}{903917}
+\definecolor{pale}{HTML}{E5F3EF}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{1.3em}
+\pagestyle{empty}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par}
+\newcommand{\blank}[1]{\textcolor{sea}{\rule{#1}{.4pt}}}
+\newcommand{\linefield}[1]{#1\space\leaders\hrule height .4pt\hfill\kern0pt\par}
+\newcommand{\band}{\par\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+{\Large\bfseries 15:54:45--16:00:15 UTC}\hfill {\large 30 December 2026}\par
+UTC$+8$\quad 23:54:45 on 30 Dec through 00:00:15 on 31 Dec.\hfill 5 min 30 s
+}}\endgroup\par}
+\newcommand{\topline}[1]{{\color{sea}\small\bfseries (396) AEOLIA\enspace / \enspace EAST ASIA
+\hfill GAIAMOONS 111934 \enspace / \enspace #1 OF 2}\par}
+\newcommand{\header}{\toprule East & North & UTC & Mask\\\midrule}
+\begin{document}
+\color{ink}\topline{1}
+{\LARGE\bfseries Where and when to record}\par
+\band
+Use only within $23^\circ$--$25^\circ$ N and $112^\circ$--$122^\circ$ E at WGS84 ellipsoidal height
+$-100$ to $4{,}000$ m. Start early and keep extra frames after the end. Verify the star, path,
+site and clock before travel. A changed forecast requires a fresh calculation.
+
+{\color{rust}\bfseries ABSTAIN from exclusion.} Even perfect coverage cannot rule out the
+whole family. Keep any candidate for independent review. No site or observer is confirmed.
+
+\begingroup\setlength{\unitlength}{.00114\linewidth}
+\centering
+\begin{picture}(848,442)
+\put(0,0){\includegraphics[width=848\unitlength]{coast.pdf}}
+\small
+%%LABELS%%
+\end{picture}\par
+\endgroup
+\textbf{Simulated system path.} Circles are reference points and diamonds are alternates.
+Crosses mark water and must be skipped. The dashed frame bounds the common clock.
+No line locates a satellite. Natural Earth land, scale 1 to 10 million, v5.1.1.
+
+\head{Local crossing estimates}
+\begin{minipage}[t]{.48\linewidth}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrl@{}}
+\header
+%%FIRST%%
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrl@{}}
+\header
+%%LAST%%
+\bottomrule
+\end{tabular*}
+\end{minipage}
+
+Coordinates in degrees at zero height. Times rounded to the nearest second.
+Use the entire common interval. A starred longitude is an alternate meridian.
+For a backup to 112, 117 or 121 degrees east, respectively screen 112.25, 116.75 or 120.25 degrees east. The land mask cannot verify islands, hazards, public access, terrain or weather.
+Check the exact location independently.
+
+\vfill
+{\small\textbf{Gaia DR3 3376075917951396096}\hfill
+\href{https://gaiamoons.imcce.fr/occ.php?p=111934}{gaiamoons.imcce.fr/occ.php?p=111934}}
+\clearpage
+\topline{2}
+{\LARGE\bfseries Confirm the field and keep a private log}\par
+\band
+\head{Use the correct star}
+\textbf{Gaia DR3 3376075917951396096}\hfill $G=13.2$\quad Nominal drop 1.6 mag\par
+ICRF\enspace $06^{\rm h}\,29^{\rm m}\,50.6175^{\rm s}$\qquad $+21^\circ\,33'\,00.019''$.
+The later India event uses a different star.
+
+\begin{minipage}[c]{.34\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(145,125)
+\small\color{ink}
+\put(0,0){\includegraphics[width=145\unitlength]{finder.pdf}}
+\put(68,48){\makebox(0,0)[c]{Target}}
+\put(118,108){\makebox(0,0)[c]{\color{rust}Other}}
+\put(68,120){\makebox(0,0){N}}
+\put(6,60){\makebox(0,0){E}}
+\put(134,60){\makebox(0,0){W}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.63\linewidth}\raggedright
+\textbf{Look northwest of the target.} A fainter source was about
+$5.8''$ west and $5.5''$ north at the catalogue epochs.
+The circles have $5''$ and $10''$ radii. Orientation assumes north up,
+east left. Symbol sizes are illustrative.
+
+Check the finder, drift and seeing with the actual camera.
+A $10''$ ideal aperture includes extra light equal to about 0.94\% of the
+target in $G$. Test for additional blends. An unresolved double star can
+change the shape and depth of a dip.
+\end{minipage}
+\head{Before starting}
+Use linear tracked video, at least 40 frames/s, 20--25 ms exposures and
+at least 90\% duty together. At 40 frames/s use at least 22.5 ms and verify actual
+duty. Require per-frame S/N of at least 10 and independently checked absolute
+UTC error at most 5 ms. Test blinded dips on a quiet baseline from this instrument
+and field. Check that the recorder handles the date change.
+
+\head{Private log}
+Keep precise positions, times and file names out of public submissions.\par
+Instrument \blank{1.48in}\hfill Exposure \blank{.65in} ms\hfill Rate \blank{.65in} Hz\par
+Duty \blank{.70in} \%\hfill S/N \blank{.78in}\hfill Absolute UTC bound \blank{.67in} ms\par
+Time source \blank{1.88in}\hfill Site survey \blank{1.76in}\par
+Start UTC \blank{1.7in}\hfill End UTC \blank{1.7in}\par
+\vspace{4pt}
+\linefield{Dropped frames, cloud and missing intervals}
+\vspace{4pt}
+\linefield{Aperture, comparison stars and injection test}
+\vspace{4pt}
+\linefield{Contact brackets and possible secondary features}
+\vspace{4pt}
+\linefield{Independent reducer and follow-up needed}
+
+\head{After recording}
+Preserve the unedited video, time reference and shutter log. Mark quality before
+examining the signal. Missing intervals, cloud and unknown sensitivity supply
+no negative evidence. Record separate brackets for both primary contacts.
+Refer any ambiguous feature or secondary candidate for independent reduction.
+
+\vfill
+{\small\color{rust}\bfseries ABSTAIN if there is no separate dip.\hfill
+\href{https://nazeeh111.github.io/Second-Shadow/aeolia30.html}{Private analysis instructions in the field guide}}
+\end{document}

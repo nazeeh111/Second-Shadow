@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","aeolia23.html","aeolia23.pdf","aeolia23.csv","aeolia23.kml","timing23.csv","contacts23.csv","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","aeolia30.html","aeolia30.csv","aeolia30.kml","aeolia30.pdf","contacts30.csv","timing30.csv","aeolia23.html","aeolia23.pdf","aeolia23.csv","aeolia23.kml","timing23.csv","contacts23.csv","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -28,17 +28,21 @@ async function main() {
     assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
     assert.match(await page.getByRole("link",{name:"Verify frame timing"}).getAttribute("href"),/\/blob\/main\/field\/frames\.md$/);
     const dates = page.locator("#observations");
+    assert.equal(await dates.getByRole("link",{name:/30 December map/}).getAttribute("href"),"aeolia30.html");
+    assert.match(await dates.innerText(),/^30 December map[\s\S]*East Asia[\s\S]*15:54:45–16:00:15 UTC[\s\S]*crosses midnight/);
     assert.match(await dates.innerText(),/21 December archive[\s\S]*No moon model is excluded[\s\S]*23 December map[\s\S]*07:12:45–07:18:15 UTC/);
     assert.equal(await dates.getByRole("link",{name:/23 December map/}).getAttribute("href"),"aeolia23.html");
     assert.match(await dates.innerText(), /23 December archive[\s\S]*outcome remains unknown/);
     assert.match(await dates.getByRole("link",{name:/first check/}).getAttribute("href"),/\/field\/after\.md$/);
     for (const width of [320,390,581,1024]) {
       await page.setViewportSize({width,height:880});
-      const time = dates.getByText("07:12:45–07:18:15 UTC",{exact:true});
-      assert.ok(await time.evaluate(t=>{
-        const r = t.getBoundingClientRect();
-        return r.left>0 && r.right<=innerWidth && r.height<30 && t.scrollWidth<=t.clientWidth;
-      }),"date or UTC clipped at "+width);
+      for (const stamp of ["07:12:45–07:18:15 UTC","15:54:45–16:00:15 UTC"]) {
+        const time = dates.getByText(stamp,{exact:true});
+        assert.ok(await time.evaluate(t=>{
+          const r = t.getBoundingClientRect();
+          return r.left>0 && r.right<=innerWidth && r.height<30 && t.scrollWidth<=t.clientWidth;
+        }),stamp+" clipped at "+width);
+      }
     }
     await page.setViewportSize({width:1260,height:1000});
     const track = page.locator("#track-check");
@@ -58,6 +62,7 @@ async function main() {
     assert.equal(await page.getByRole("link",{name:"One dip or two?"}).getAttribute("href"),"contact.html");
     await require("../overlap/view-test.cjs")(context,live,base,dir);
     await require("../cadence/field23/browser.cjs")(context,live,base,dir);
+    await require("../cadence/east/browser.cjs")(context,live,base,dir);
     const supplement=await context.newPage();
     const outbound=[];
     supplement.on("request",r=>{if (!["us-east.html","moving.css"].some(file=>r.url().endsWith("/"+file)))outbound.push(r.resourceType())});

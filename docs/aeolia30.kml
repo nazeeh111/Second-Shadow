@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>(396) Aeolia | 30 December 2026 | simulated references</name>
+    <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer.</description>
+    <Placemark>
+      <name>Sampled barycentric line at zero height. No moon position.</name>
+      <LineString>
+        <coordinates>112,23.815241,0 112.25,23.821261,0 113,23.837226,0 114,23.853630,0 115,23.864454,0 116,23.869696,0 116.75,23.869966,0 117,23.869358,0 118,23.863440,0 119,23.851943,0 120,23.834866,0 120.25,23.829725,0 121,23.812211,0 122,23.783979,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 112 E | 15:58:03 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>112,23.815241,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated alternate | 112.25 E | 15:58:01 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>112.25,23.821261,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 113 E | 15:57:56 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>113,23.837226,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 114 E | 15:57:49 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>114,23.853630,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 115 E | 15:57:43 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>115,23.864454,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 116 E | 15:57:36 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>116,23.869696,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated alternate | 116.75 E | 15:57:31 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>116.75,23.869966,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 117 E | 15:57:30 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>117,23.869358,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 118 E | 15:57:23 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: water.</description>
+      <Point>
+        <coordinates>118,23.863440,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 119 E | 15:57:16 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: water.</description>
+      <Point>
+        <coordinates>119,23.851943,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 120 E | 15:57:10 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: water.</description>
+      <Point>
+        <coordinates>120,23.834866,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated alternate | 120.25 E | 15:57:08 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>120.25,23.829725,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 121 E | 15:57:03 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: land.</description>
+      <Point>
+        <coordinates>121,23.812211,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Simulated reference | 122 E | 15:56:56 UTC</name>
+      <description>ABSTAIN. Nominal system reference only. No confirmed site, access or observer. Approximate land mask: water.</description>
+      <Point>
+        <coordinates>122,23.783979,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

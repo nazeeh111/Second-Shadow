@@ -1,0 +1,31 @@
+# East Asia · (396) Aeolia · 30 December 2026
+
+[Open the map](https://nazeeh111.github.io/Second-Shadow/aeolia30.html) · [Print the two-page map, finder and private log](../../docs/aeolia30.pdf) · [Reference points](../../docs/aeolia30.csv) · [KML](../../docs/aeolia30.kml)
+
+**Record continuously from 15:54:45 to 16:00:15 UTC.** On a UTC+8 clock start at 23:54:45 on December 30 and finish at 00:00:15 on December 31. Use UTC in every log. Add setup time and guard frames. This window applies only within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. Check the latest [GaiaMoons prediction](https://gaiamoons.imcce.fr/occ.php?p=111934) before leaving. The target is **DR3 3376075917951396096**. The India prediction later that day is a different star.
+
+**No exclusion deployment qualifies.** The forecast tests a separate secondary drop. Even a complete set of perfect light curves can miss a fully hidden moon. [Decision and proof](decision.md) · [Pre-analysis plan](plan.md) · [Frozen forecast](forecast.json). A precise primary timing or independently confirmed companion signal would still be useful. Refer any shoulder, candidate or ambiguous contact for independent reduction.
+
+## In the field
+
+1. Use the guide to identify the star, nominal crossing and nearby sources. Public marks are **simulated**. Four fall over water. For 112°, 117° and 121° E the map marks possible alternatives at 112.25°, 116.75° and 120.25° E respectively. The coastline screens out open water only. No road, access, weather, permission, horizon or observer has been verified. Survey a safe location privately and recompute its circumstances before use. Never interpret the central crossing time as the start or stop time.
+2. Verify linear response, tracking, adequate comparison stars and the dilution from the faint northwestern source. Test ≥40 frames/s, 20–25 ms exposures, ≥90% duty, S/N ≥10 per frame and independently verified absolute UTC error ≤5 ms together. At exactly 40 frames/s the exposure must be at least 22.5 ms. Check blinded recovery in actual recordings. A technical pass alone earns no sensitivity credit.
+3. Keep original files, raw timestamps, losses, calibration and any candidate private. Copy the [frame header](../../docs/timing30.csv) and [contact header](../../docs/contacts30.csv) to a private directory. Use event 111934. Follow the [two return checks](decision.md#keep-returns-private). A cloudy, absent, clipped or uncalibrated recording supplies no negative evidence. Do not submit logs, timestamps, hashes or observer locations in public issues.
+
+## Check the packet
+
+Run the [separate numerical readers](decision.md#reproduce-without-private-data) first. From the repository root the following commands compare every public asset with the forecast and source files.
+
+~~~sh
+python3 -B -m cadence.east.table
+python3 -B -m cadence.east.page
+python3 -B -m cadence.east.booklet
+python3 -B -m unittest -v cadence.east.test_assets test_public
+python3 -B public_packet.py --check
+~~~
+
+The [web page](../../docs/aeolia30.html) works from a local copy. Save the five linked downloads separately. JavaScript links the selection to the map. All rows, clocks and the field checklist remain readable with scripting disabled. The [browser tests](browser.cjs) run inside [the static guide check](../../.github/workflows/guide.yml).
+
+The [booklet builder](booklet.py) generates the LaTeX and both vector figures. Use `python3 -B -m cadence.east.booklet --engine pdflatex` with TeX Live and Poppler for a second typesetting check. With the original cached Tectonic environment use `--engine tectonic` for the [exact build](booklet.json).
+
+The outline comes from [Natural Earth 1:10m land](https://github.com/nvkelso/natural-earth-vector/blob/9380cca83db5f9aef52d5e762765100745f84b27/10m_physical/ne_10m_land.shp), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Download the pinned 7,166,824-byte SHP file to a separate folder and pass its path to `python3 -B -m cadence.east.land`. This verifies the SHA-256, reproduces the simplified layer and compares the water classification of each reference against the full source. The map cannot resolve local hazards. See the [Gaia credit and source limitations](../../gaia/README.md).

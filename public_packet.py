@@ -48,6 +48,32 @@ def public_files():
     receipt = json.loads(read("field/after.json"))
     follow = json.loads(read("cadence/field23/after.json"))
     northern = read("docs/aeolia23.html").decode()
+    east = json.loads(read("cadence/east/forecast.json"))
+    next_sheet = read("docs/aeolia30.html").decode()
+    references = list(csv.DictReader(read("docs/aeolia30.csv").decode().splitlines()))
+    if (
+        east["event"] != 111934
+        or str(east["star_dr3"]) != "3376075917951396096"
+        or east["date"] != "2026-12-30"
+        or east["recording_utc"] != ["15:54:45", "16:00:15"]
+        or east["confirmed_deployments"] != 0
+        or east["station_minimum"] is not None
+        or east["field_validation"] != "PENDING"
+        or east["exclusions"] != []
+        or east["null_action"] != "ABSTAIN"
+        or len(references) != 14
+        or {(r["event"], r["deployment"], r["decision"]) for r in references}
+        != {("111934", "SIMULATED", "ABSTAIN")}
+        or any(
+            len(read(f"docs/{name}30.csv").splitlines()) != 1
+            for name in ("contacts", "timing")
+        )
+        or not all(
+            word in next_sheet
+            for word in ("3376075917951396096", "15:54:45", "16:00:15", "ABSTAIN")
+        )
+    ):
+        raise ValueError("review the East Asia forecast and public forms")
     if (
         receipt["event"] != "Second-Shadow-Aeolia-111926-v1"
         or receipt["coverage_rows"] != 0
@@ -70,6 +96,9 @@ def public_files():
     when = receipt["as_of_utc"][11:19]
     body = f"""
 <div id="observations">
+<p><a href="aeolia30.html">30 December map and times →</a>
+<span>East Asia · Aeolia and a different star · <b>15:54:45–16:00:15 UTC</b></span>
+<span>Exploratory only. No confirmed stations. The recording crosses midnight on UTC+8 clocks.</span></p>
 <div class="archived"><strong>21 December archive</strong> · Both recording windows have closed.
 The <a href="{PROJECT}/blob/{SNAPSHOT}/field/after.md">first check at {when} UTC</a> had no usable reports.
 The result is unknown. No moon model is excluded.</div>

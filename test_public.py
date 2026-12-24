@@ -56,6 +56,9 @@ class Publication(unittest.TestCase):
         self.assertIn("frame-check.html", head.links)
         self.assertIn("contact.html", head.links)
         self.assertIn("aeolia23.html", head.links)
+        self.assertIn("aeolia30.html", head.links)
+        self.assertIn("<b>15:54:45–16:00:15 UTC</b>", doc)
+        self.assertLess(doc.index("30 December map"), doc.index("21 December archive"))
         self.assertIn(public_packet.PROJECT + "/blob/main/field/after.md", head.links)
         self.assertIn(
             public_packet.PROJECT + "/blob/main/cadence/field23/after.md", head.links
@@ -92,6 +95,8 @@ class Publication(unittest.TestCase):
         self.assertIn(SITE + "contact.html", urls)
         self.assertIn(SITE + "aeolia23.html", urls)
         self.assertIn(SITE + "aeolia23.pdf", urls)
+        self.assertIn(SITE + "aeolia30.html", urls)
+        self.assertIn(SITE + "aeolia30.pdf", urls)
 
     def test_abort_on_inconsistent_source(self):
         read = Path.read_bytes
@@ -104,6 +109,11 @@ class Publication(unittest.TestCase):
             "cadence/field23/after.json",
             "cadence/field23/contacts.csv",
             "docs/aeolia23.html",
+            "cadence/east/forecast.json",
+            "docs/aeolia30.html",
+            "docs/aeolia30.csv",
+            "docs/contacts30.csv",
+            "docs/timing30.csv",
         ):
 
             def corrupt(path, key=name):
