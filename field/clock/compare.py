@@ -6,6 +6,7 @@ import hashlib
 import json
 import subprocess
 from datetime import UTC, datetime, timedelta
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -17,7 +18,14 @@ from .build import HERE, ROOT, metadata
 
 HEADER = ",".join(frames.COLUMNS)
 DATE = datetime(2026, 12, 21, tzinfo=UTC)
-MODES = {"de": (2160, 241, "A-89"), "us": (2490, 315, "LOCAL")}
+EARLY = ("de", "us")
+LATER = ("north", "east")
+MODES = {
+    "de": (2160, 241, "A-89"),
+    "us": (2490, 315, "LOCAL"),
+    "north": (198765, 330, "LOCAL"),
+    "east": (834885, 330, "LOCAL"),
+}
 
 
 def text(
@@ -96,11 +104,14 @@ def examples(mode):
         HEADER.encode() + b"\n" + MODES[mode][2].encode() + b",,,,,,,missing\n",
         None,
     )
-    yield "leap", good.replace(b"2026-12-21", b"2024-02-29", 1), None
+    stamp = (
+        (DATE + timedelta(seconds=MODES[mode][0])).date().isoformat().encode("ascii")
+    )
+    yield "leap", good.replace(stamp, b"2024-02-29", 1), None
     yield "big", good.replace(b",0,2026", b",999999999999999999,2026", 1), None
     yield "shared", good.replace(b",3000,0,", b",3001,0,", 1), None
     for label, changed in (
-        ("invalid-date", good.replace(b"2026-12-21", b"2026-02-29", 1)),
+        ("invalid-date", good.replace(stamp, b"2026-02-29", 1)),
         ("wrong-zone", good.replace(b"Z,", b"+00:00,", 1)),
         ("unknown", good.replace(b",ok\n", b",good\n", 1)),
         ("unknown-id", good.replace(MODES[mode][2].encode() + b",0,", b"other,0,", 1)),
@@ -110,6 +121,23 @@ def examples(mode):
         ("quote", good.replace(b",ok\n", b',"ok\n', 1)),
     ):
         yield label, changed, None
+    if mode in LATER:
+        other = "east" if mode == "north" else "north"
+        yield "other_event", text(other), None
+        yield "other_day_same_hour", good.replace(stamp, b"2026-12-22"), None
+        yield "flag_with_exact_minimum", text(mode, "cloud", count=13200), None
+        yield (
+            "eligible_at_minimum",
+            text(mode, count=13200, offset=12500, shared=0, exposure=25000),
+            None,
+        )
+        yield "utc_plus_eight_as_utc", text(mode, offset=8 * 3600 * 1000000), None
+        yield "constant_five_ms", text(mode, shared=5000), None
+        yield (
+            "one_lost_second",
+            b"\n".join(good.splitlines()[:7000] + good.splitlines()[7040:]) + b"\n",
+            None,
+        )
     if mode == "de":
         a, b = good.splitlines(), text(mode, "cloud", name="B-89").splitlines()
         mixed = [a[0]]
@@ -143,8 +171,25 @@ def telemetry_example(mode, channels):
         )
 
 
+@cache
+def protocol(mode):
+    from cadence import north_frames as n
+    from cadence.east import returns as e
+
+    if mode == "north":
+        return (111927, n.ZERO, n.STOP, n.DOMAIN, n.window())
+    if mode == "east":
+        return (111934, e.ZERO, e.STOP, e.TAG, e.window())
+    raise ValueError(mode)
+
+
 def reference(path, mode):
     try:
+        if mode in LATER:
+            from cadence.north_frames import read_series
+
+            with path.open("rb") as stream:
+                return read_series(stream, *protocol(mode))
         if mode == "us":
             return clip.check(path)
         stamp, clips = frames.load(path)
@@ -173,7 +218,10 @@ def compare(root, mode, cases):
         else:
             report[name] = (
                 "pass"
-                if value.get("timing_pass", value.get("usable_timing_only"))
+                if value.get(
+                    "timing_pass",
+                    value.get("usable_timing_only", value.get("passes_timing_only")),
+                )
                 else "withhold"
             )
     run = subprocess.run(
@@ -201,6 +249,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--telemetry", action="store_true")
     parser.add_argument("--record", action="store_true")
+    parser.add_argument(
+        "--later",
+        action="store_true",
+        help="check the separate 23 and 30 December protocols",
+    )
     opts = parser.parse_args()
     scope = {
         "field": "ABSTAIN",
@@ -224,12 +277,17 @@ def main():
     with TemporaryDirectory(dir=ROOT / ".work", ignore_cleanup_errors=True) as scratch:
         root = Path(scratch)
         (root / "public.json").write_text(json.dumps(metadata()))
-        for mode in MODES:
+        for mode in LATER if opts.later else EARLY:
+            if opts.later:
+                # Resolve the public files outside the invalid-CSV handler.
+                protocol(mode)
             series = (
                 telemetry_example(mode, streams) if opts.telemetry else examples(mode)
             )
             scope[mode] = compare(root, mode, series)
     data = (json.dumps(scope, indent=2, sort_keys=True) + "\n").encode()
+    if opts.later:
+        key += "-later"
     target = HERE / (key + ".json")
     if opts.record:
         with target.open("xb") as stream:

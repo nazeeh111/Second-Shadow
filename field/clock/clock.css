@@ -154,15 +154,27 @@ footer {
   font-size: 0.9rem;
 }
 .choice {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.choice button {
+  padding: 0.6rem 0.8rem;
   border-radius: 6px;
-  gap: 0;
+  font-size: 0.91rem;
 }
-.choice button:first-child {
-  border-radius: 6px 0 0 6px;
+.windows > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.choice button:last-child {
-  border-radius: 0 6px 6px 0;
+#rollover {
+  margin-top: 0.45rem;
+}
+@media (max-width: 420px) {
+  .choice button {
+    font-size: 0.82rem;
+  }
 }
 .choice button[aria-pressed="true"],
 .primary {
@@ -408,7 +420,6 @@ footer.wrap {
     width: 100%;
   }
   .choice button {
-    flex: 1;
     padding: 0.55rem 0.25rem;
   }
   .inputs,

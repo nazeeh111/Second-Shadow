@@ -82,7 +82,7 @@ async function check(context, live, base, dir) {
         fullPage: true,
       });
   }
-  await click("Eastern US");
+  await click("21 Dec · Eastern US");
   assert.equal(await page.locator("#digest").textContent(), "");
   assert.equal(await page.locator("#expect").inputValue(), "");
   await supply(api.example("de", "quiet"));
@@ -91,6 +91,70 @@ async function check(context, live, base, dir) {
   await supply(api.example("us", "quiet"));
   assert.match(await text("digest"), /^6999e820d8aa/);
   assert.match(await text("exposed"), /96\.0000%/);
+  const settings = [
+    [
+      "north",
+      "23 Dec · Northern US",
+      "111927",
+      "07:12:45–07:18:15",
+      "3379109745411574528",
+      "ffec83576c7784f52919d2f438f55a365cbd762d2c1f379c2b03fa709c88fde8",
+    ],
+    [
+      "east",
+      "30 Dec · East Asia",
+      "111934",
+      "15:54:45–16:00:15",
+      "3376075917951396096",
+      "89bd2908375c5e26d5cd3c61e5430a6e84d0dd59c68a6cc23f2b2772019290fb",
+    ],
+  ];
+  for (const [mode, label, number, window, star, digest] of settings) {
+    await click(label);
+    assert.equal(await text("digest"), "");
+    assert.equal(await page.locator("#expect").inputValue(), "");
+    assert((await text("time")).includes(window));
+    assert((await text("constraint")).includes(number));
+    assert((await text("constraint")).includes(star));
+    assert.equal(await page.locator("#rollover").isVisible(), mode === "east");
+    const wrong = mode === "east" ? "north" : "east";
+    await supply(api.example(wrong, "quiet"));
+    assert.match(await text("title"), /Withhold/);
+    await supply(api.example(mode, "cloud"));
+    assert.match(await text("problems"), /flagged/);
+    await supply(api.example(mode, "quiet"));
+    assert.equal(await text("digest"), digest);
+    assert.match(await text("title"), /passed/);
+    assert.match(await text("exposed"), /96\.0000%/);
+    for (const width of [320, 375, 560, 781, 1190]) {
+      await page.setViewportSize({ width, height: 930 });
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        mode + " overflow " + width,
+      );
+    }
+    await page.locator("#expect").fill("0".repeat(64));
+    assert.match(await text("title"), /mismatch/);
+    console.log(
+      "Offline timing protocol",
+      number,
+      digest,
+      live ? "live fixture" : "local fixture",
+    );
+  }
+  for (const [mode, , number] of settings) {
+    await page.goto(url + "#" + number);
+    await page.waitForFunction(
+      (id) =>
+        document.getElementById(id).getAttribute("aria-pressed") === "true",
+      mode,
+    );
+    assert.equal(await text("digest"), "");
+    assert.equal(await page.locator("#expect").inputValue(), "");
+    assert.equal(await page.locator("#receipt").isVisible(), false);
+  }
   await supply(Buffer.from(api.header + "\nprivate-canary,xx,y,,,,,unknown\n"));
   assert.match(await text("title"), /Withhold/);
   assert.equal(await page.locator("#digest").textContent(), "");

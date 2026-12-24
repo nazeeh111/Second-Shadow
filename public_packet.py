@@ -98,12 +98,14 @@ def public_files():
 <div id="observations">
 <p><a href="aeolia30.html">30 December map and times →</a>
 <span>East Asia · Aeolia and a different star · <b>15:54:45–16:00:15 UTC</b></span>
-<span>Exploratory only. No confirmed stations. The recording crosses midnight on UTC+8 clocks.</span></p>
+<span>Exploratory only. No confirmed stations. The recording crosses midnight on UTC+8 clocks.</span>
+<span><a href="frame-check.html#111934">Check the 30 December frame log offline</a> · Timing only</span></p>
 <div class="archived"><strong>21 December archive</strong> · Both recording windows have closed.
 The <a href="{PROJECT}/blob/{SNAPSHOT}/field/after.md">first check at {when} UTC</a> had no usable reports.
 The result is unknown. No moon model is excluded.</div>
 <p><a href="aeolia23.html">23 December map and times →</a>
-<span>Different star · North-central US <b>07:12:45–07:18:15 UTC</b></span></p>
+<span>Different star · North-central US <b>07:12:45–07:18:15 UTC</b></span>
+<span><a href="frame-check.html#111927">Check the 23 December frame log offline</a> · Timing only</span></p>
 <div class="archived"><strong>23 December archive</strong> · The window has closed.
 No reports had reached the project at the <a href="{PROJECT}/blob/{SNAPSHOT}/cadence/field23/after.md">24 December check</a>.
 The outcome remains unknown.</div>

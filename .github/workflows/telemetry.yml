@@ -23,6 +23,7 @@ jobs:
           python3 -B -m unittest -v dips.sweep.test_camera
           python3 -Bu -m dips.sweep.camera_fgs
           python3 -Bu -m field.clock.compare --telemetry
+          python3 -Bu -m field.clock.compare --telemetry --later
           sha256sum .work/fgs/results.json
           cmp .work/fgs/results.json dips/forty/results.json
           git diff --exit-code

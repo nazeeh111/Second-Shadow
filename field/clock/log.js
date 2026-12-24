@@ -1,9 +1,16 @@
-// Independent, read-only implementation of the two published timing screens.
+// Independent, read-only implementation of the four published timing windows.
 "use strict";
 const FrameClock = (() => {
   const header =
     "ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality";
-  const limits = { de: [2160, 241], us: [2490, 315] };
+  // Seconds from 21 December 00:00:00 UTC. Use the actual day in
+  // each timestamp so a log for another star cannot pass on time of day.
+  const limits = {
+    de: [2160, 241],
+    us: [2490, 315],
+    north: [198765, 330],
+    east: [834885, 330],
+  };
   const flags = [
     "ok",
     "clock",
@@ -114,7 +121,7 @@ const FrameClock = (() => {
   function state() {
     return {
       n: 0,
-      count: 0,
+      good: 0,
       faults: new Set(),
       error: 0n,
       high: 0n,
@@ -166,10 +173,12 @@ const FrameClock = (() => {
     }
     return false;
   }
-  function finish(st, regional, seconds) {
+  function finish(st, regional, seconds, later) {
     const faults = st.faults,
       duration = BigInt(seconds) * 2000000n;
-    if (st.n < seconds * 40) faults.add("short");
+    // The 23 and 30 December protocols count unflagged rows here.
+    // Every flagged row vetoes the run for all four windows.
+    if ((later ? st.good : st.n) < seconds * 40) faults.add("short");
     if (!regional) {
       const a = st.first,
         b = st.last;
@@ -215,7 +224,8 @@ const FrameClock = (() => {
         raw.length <= 134217728 &&
         Object.hasOwn(limits, mode),
     );
-    const regional = mode === "us",
+    const later = mode === "north" || mode === "east",
+      regional = mode !== "de",
       [start, span] = limits[mode];
     const clips = new Map(),
       okIds = new Set(meta[mode].ids),
@@ -239,12 +249,14 @@ const FrameClock = (() => {
       ensure(okIds.has(id) && flags.includes(q));
       if (!clips.has(id)) clips.set(id, state());
       const st = clips.get(id);
-      st.count++;
       quality[q] = (quality[q] || 0) + 1;
       const flag = q !== "ok";
       if (flag) st.faults.add("flagged");
       const f = visit(next, start, flag);
-      if (f) add(st, f, BigInt(span) * 2000000n, regional);
+      if (f) {
+        if (!flag) st.good++;
+        add(st, f, BigInt(span) * 2000000n, regional);
+      }
     }
     ensure(n > 0);
     if (regional && !clips.size) clips.set("LOCAL", state());
@@ -254,7 +266,7 @@ const FrameClock = (() => {
       duty = null;
     const counts = {};
     for (const st of clips.values()) {
-      duty = finish(st, regional, span);
+      duty = finish(st, regional, span, later);
       if (!st.faults.size) passed++;
       for (const reason of st.faults)
         counts[reason] = (counts[reason] || 0) + 1;
@@ -263,25 +275,36 @@ const FrameClock = (() => {
     }
     const stamp = await commit(raw, meta[mode]);
     const common = { log_commitment: stamp, field: "ABSTAIN" };
-    const report = regional
+    const report = later
       ? {
           ...common,
+          event: meta[mode].event,
           quality,
-          usable_timing_only: passed === 1,
-          duty_lower_ppm: duty,
-          duration_seconds: 315,
+          duration_seconds: span,
           faults: Object.keys(counts).sort(),
-          scope: "US timing supplement, no station ID or location",
-          coverage_credit: false,
-        }
-      : {
-          ...common,
+          duty_lower_ppm: duty,
+          passes_timing_only: passed === 1,
           field_credit: false,
-          logged: clips.size,
-          timing_pass: passed,
-          timing_failures: counts,
-          scope: "timing only",
-        };
+        }
+      : regional
+        ? {
+            ...common,
+            quality,
+            usable_timing_only: passed === 1,
+            duty_lower_ppm: duty,
+            duration_seconds: 315,
+            faults: Object.keys(counts).sort(),
+            scope: "US timing supplement, no station ID or location",
+            coverage_credit: false,
+          }
+        : {
+            ...common,
+            field_credit: false,
+            logged: clips.size,
+            timing_pass: passed,
+            timing_failures: counts,
+            scope: "timing only",
+          };
     return {
       report,
       stats: {
@@ -310,7 +333,7 @@ const FrameClock = (() => {
       const at = i === 4800,
         q = at && example === "cloud" ? "cloud" : "ok";
       const jitter = example === "jitter" ? 1 : 0;
-      const id = mode === "us" ? "LOCAL" : "A-89";
+      const id = mode === "de" ? "A-89" : "LOCAL";
       if (at && example === "missing") continue;
       rows.push([id, i, t, 24000, 24000, 3000, jitter, q].join(","));
     }

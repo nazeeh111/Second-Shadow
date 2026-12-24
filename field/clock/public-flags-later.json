@@ -1,0 +1,32 @@
+{
+  "counter_sha256": "1aa50edcfb6aff799098cc809acb25906be0d9b47a01ef86392074fcac4f96d6",
+  "data": "archived HST counter range and sum flags only",
+  "east": {
+    "comparison_sha256": "e8f39376d2c756aebab853cdefde87b0d125bc40ad4a1dd7b8ad3b55cccd00fe",
+    "inputs": 6,
+    "outcomes": {
+      "0": "withhold",
+      "1": "withhold",
+      "2": "withhold",
+      "3": "withhold",
+      "4": "pass",
+      "5": "withhold"
+    }
+  },
+  "field": "ABSTAIN",
+  "field_credit": false,
+  "north": {
+    "comparison_sha256": "35627735aa765749dafc4ed09545d742632471172bea913b02de986559159690",
+    "inputs": 6,
+    "outcomes": {
+      "0": "withhold",
+      "1": "withhold",
+      "2": "withhold",
+      "3": "withhold",
+      "4": "pass",
+      "5": "withhold"
+    }
+  },
+  "rates_estimated": false,
+  "time_source": "simulated"
+}

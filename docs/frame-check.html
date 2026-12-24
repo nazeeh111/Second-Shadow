@@ -6,9 +6,9 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-hLo6dlt63vVCMzgrbr7uiZEs8A5rUTDWw7IeMsAng/A='; style-src 'sha256-JHwzf0rWY6lD0oo46/qgE66rouS2l4zSBWX5zYcj+WY='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
+      content="default-src 'none'; script-src 'sha256-E64Km2sd1nko41ftz3niah9R8hcjlvMKajHfi6iJDXk='; style-src 'sha256-d2nH1GIoQgHJwtndAgndPrg/XX5U1Z8iaCrQ2w8QcnI='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>Frame timing · (396) Aeolia · 21 December 2026</title>
+    <title>Frame timing · (396) Aeolia · December 2026</title>
     <style>
       * {
   box-sizing: border-box;
@@ -166,15 +166,27 @@ footer {
   font-size: 0.9rem;
 }
 .choice {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.choice button {
+  padding: 0.6rem 0.8rem;
   border-radius: 6px;
-  gap: 0;
+  font-size: 0.91rem;
 }
-.choice button:first-child {
-  border-radius: 6px 0 0 6px;
+.windows > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.choice button:last-child {
-  border-radius: 0 6px 6px 0;
+#rollover {
+  margin-top: 0.45rem;
+}
+@media (max-width: 420px) {
+  .choice button {
+    font-size: 0.82rem;
+  }
 }
 .choice button[aria-pressed="true"],
 .primary {
@@ -420,7 +432,6 @@ footer.wrap {
     width: 100%;
   }
   .choice button {
-    flex: 1;
     padding: 0.55rem 0.25rem;
   }
   .inputs,
@@ -532,7 +543,7 @@ footer.wrap {
             <circle cx="37" cy="10" r="4" fill="#a95126" /></svg
           >Second Shadow</a
         >
-        <span>(396) Aeolia <span class="dot">/</span> 21 Dec 2026</span>
+        <span>(396) Aeolia <span class="dot">/</span> Dec 2026</span>
       </div>
     </header>
     <main class="wrap">
@@ -555,18 +566,19 @@ footer.wrap {
       </aside>
       <noscript
         >JavaScript is required. The packet also contains Python readers in
-        field/frames.py and regional/clip.py.</noscript
+        field/frames.py, regional/clip.py, cadence/north_frames.py and cadence/east/returns.py.</noscript
       >
       <section class="windows" aria-label="Recording interval">
         <div class="choice" role="group" aria-label="Window">
-          <button id="de" type="button" aria-pressed="true">Germany</button
-          ><button id="us" type="button" aria-pressed="false">
-            Eastern US
-          </button>
+          <button id="de" type="button" aria-pressed="true">21 Dec · Germany</button>
+          <button id="us" type="button" aria-pressed="false">21 Dec · Eastern US</button>
+          <button id="north" type="button" aria-pressed="false">23 Dec · Northern US</button>
+          <button id="east" type="button" aria-pressed="false">30 Dec · East Asia</button>
         </div>
-        <div>
-          <b id="time">00:36:00–00:40:01 UTC</b>
+        <div aria-live="polite">
+          <b id="time">21 Dec 2026 · 00:36:00–00:40:01 UTC</b>
           <p id="constraint">241 s · German station IDs · Simulated sites</p>
+          <p id="rollover" hidden>UTC+8 crosses midnight, Dec 30 at 23:54:45 to Dec 31 at 00:00:15. Keep UTC in the CSV.</p>
         </div>
       </section>
       <section class="panel">
@@ -680,7 +692,7 @@ footer.wrap {
         <p>
           Keep the exact header and native order. Germany accepts the simulated
           packet IDs and permits interleaving. Use one camera per log and
-          <code>LOCAL</code> for the eastern US. Do not mix the two windows. Use
+          <code>LOCAL</code> for all other intervals. Do not mix windows. Use
           UTF-8 with one record per line.
         </p>
         <pre>
@@ -691,7 +703,7 @@ ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality</pre>
           <dt>mid_utc</dt>
           <dd>
             UTC midpoint with up to six decimal places, such as
-            <code>2026-12-21T00:36:00.025Z</code>.
+            <code id="sample-utc">2026-12-21T00:36:00.025Z</code>.
           </dd>
           <dt>exp_min_us, exp_max_us</dt>
           <dd>
@@ -727,11 +739,7 @@ ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality</pre>
         </p>
         <p>
           Germany requires 9,640 or more frames and an outer shutter interval
-          bracketing the full window. The US supplement requires at least 12,600
-          frames, covered endpoints and 90% integrated duty for all allowed
-          clock shifts. US target altitude is below the 30° screen. Neither
-          check verifies weather, sensitivity, timing hardware, the star or
-          observer position.
+          bracketing the full window. All other windows require both endpoints and at least 90% integrated duty for every allowed clock shift. The eastern US supplement requires 12,600 frames. Its target altitude is below the 30° screen. December 23 and 30 each require 13,200 good frames. Any flagged row blocks a pass. The checks cannot establish weather, sensitivity, clock calibration, star identity or observer position.
         </p>
         <p>
           Follow the observer packet for the separate private return and audit.
@@ -742,12 +750,19 @@ ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality</pre>
     </main>
     <footer class="wrap">Exploratory timing check · No observing credit</footer>
     <script>
-      // Independent, read-only implementation of the two published timing screens.
+      // Independent, read-only implementation of the four published timing windows.
 "use strict";
 const FrameClock = (() => {
   const header =
     "ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality";
-  const limits = { de: [2160, 241], us: [2490, 315] };
+  // Seconds from 21 December 00:00:00 UTC. Use the actual day in
+  // each timestamp so a log for another star cannot pass on time of day.
+  const limits = {
+    de: [2160, 241],
+    us: [2490, 315],
+    north: [198765, 330],
+    east: [834885, 330],
+  };
   const flags = [
     "ok",
     "clock",
@@ -858,7 +873,7 @@ const FrameClock = (() => {
   function state() {
     return {
       n: 0,
-      count: 0,
+      good: 0,
       faults: new Set(),
       error: 0n,
       high: 0n,
@@ -910,10 +925,12 @@ const FrameClock = (() => {
     }
     return false;
   }
-  function finish(st, regional, seconds) {
+  function finish(st, regional, seconds, later) {
     const faults = st.faults,
       duration = BigInt(seconds) * 2000000n;
-    if (st.n < seconds * 40) faults.add("short");
+    // The 23 and 30 December protocols count unflagged rows here.
+    // Every flagged row vetoes the run for all four windows.
+    if ((later ? st.good : st.n) < seconds * 40) faults.add("short");
     if (!regional) {
       const a = st.first,
         b = st.last;
@@ -959,7 +976,8 @@ const FrameClock = (() => {
         raw.length <= 134217728 &&
         Object.hasOwn(limits, mode),
     );
-    const regional = mode === "us",
+    const later = mode === "north" || mode === "east",
+      regional = mode !== "de",
       [start, span] = limits[mode];
     const clips = new Map(),
       okIds = new Set(meta[mode].ids),
@@ -983,12 +1001,14 @@ const FrameClock = (() => {
       ensure(okIds.has(id) && flags.includes(q));
       if (!clips.has(id)) clips.set(id, state());
       const st = clips.get(id);
-      st.count++;
       quality[q] = (quality[q] || 0) + 1;
       const flag = q !== "ok";
       if (flag) st.faults.add("flagged");
       const f = visit(next, start, flag);
-      if (f) add(st, f, BigInt(span) * 2000000n, regional);
+      if (f) {
+        if (!flag) st.good++;
+        add(st, f, BigInt(span) * 2000000n, regional);
+      }
     }
     ensure(n > 0);
     if (regional && !clips.size) clips.set("LOCAL", state());
@@ -998,7 +1018,7 @@ const FrameClock = (() => {
       duty = null;
     const counts = {};
     for (const st of clips.values()) {
-      duty = finish(st, regional, span);
+      duty = finish(st, regional, span, later);
       if (!st.faults.size) passed++;
       for (const reason of st.faults)
         counts[reason] = (counts[reason] || 0) + 1;
@@ -1007,25 +1027,36 @@ const FrameClock = (() => {
     }
     const stamp = await commit(raw, meta[mode]);
     const common = { log_commitment: stamp, field: "ABSTAIN" };
-    const report = regional
+    const report = later
       ? {
           ...common,
+          event: meta[mode].event,
           quality,
-          usable_timing_only: passed === 1,
-          duty_lower_ppm: duty,
-          duration_seconds: 315,
+          duration_seconds: span,
           faults: Object.keys(counts).sort(),
-          scope: "US timing supplement, no station ID or location",
-          coverage_credit: false,
-        }
-      : {
-          ...common,
+          duty_lower_ppm: duty,
+          passes_timing_only: passed === 1,
           field_credit: false,
-          logged: clips.size,
-          timing_pass: passed,
-          timing_failures: counts,
-          scope: "timing only",
-        };
+        }
+      : regional
+        ? {
+            ...common,
+            quality,
+            usable_timing_only: passed === 1,
+            duty_lower_ppm: duty,
+            duration_seconds: 315,
+            faults: Object.keys(counts).sort(),
+            scope: "US timing supplement, no station ID or location",
+            coverage_credit: false,
+          }
+        : {
+            ...common,
+            field_credit: false,
+            logged: clips.size,
+            timing_pass: passed,
+            timing_failures: counts,
+            scope: "timing only",
+          };
     return {
       report,
       stats: {
@@ -1054,7 +1085,7 @@ const FrameClock = (() => {
       const at = i === 4800,
         q = at && example === "cloud" ? "cloud" : "ok";
       const jitter = example === "jitter" ? 1 : 0;
-      const id = mode === "us" ? "LOCAL" : "A-89";
+      const id = mode === "de" ? "A-89" : "LOCAL";
       if (at && example === "missing") continue;
       rows.push([id, i, t, 24000, 24000, 3000, jitter, q].join(","));
     }
@@ -1067,7 +1098,7 @@ if (typeof module !== "undefined" && module.exports)
 
 "use strict";
 (() => {
-  const config = {"de":{"ids":["A+29","A+49","A+64","A+65","A+66","A+67","A+68","A+69","A+70","A+71","A+72","A+73","A+74","A+9","A-11","A-31","A-51","A-71","A-83","A-84","A-85","A-86","A-87","A-88","A-89","A-90","A-91","A-92","B+29","B+49","B+64","B+65","B+66","B+67","B+68","B+69","B+70","B+71","B+72","B+73","B+74","B+9","B-11","B-31","B-51","B-71","B-83","B-84","B-85","B-86","B-87","B-88","B-89","B-90","B-91","B-92"],"prefix":"second-shadow/frame-log/v1","seed":"80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7158d821407d751a00bf87d853c4c3a31511496561a7ea854ff19d96b7537a5f13260bac62b907c78b4bbbb2127da01a47373bb81704e7e265984d6fea4a1f943"},"us":{"ids":["LOCAL"],"prefix":"Second Shadow / 396 / regional times / v2","seed":"ec1ee3bedd3fbf2bcc4e9db06a6da17f429d6526e769784d7e3caedfcd9b71e8"}};
+  const config = {"de":{"ids":["A+29","A+49","A+64","A+65","A+66","A+67","A+68","A+69","A+70","A+71","A+72","A+73","A+74","A+9","A-11","A-31","A-51","A-71","A-83","A-84","A-85","A-86","A-87","A-88","A-89","A-90","A-91","A-92","B+29","B+49","B+64","B+65","B+66","B+67","B+68","B+69","B+70","B+71","B+72","B+73","B+74","B+9","B-11","B-31","B-51","B-71","B-83","B-84","B-85","B-86","B-87","B-88","B-89","B-90","B-91","B-92"],"prefix":"second-shadow/frame-log/v1","seed":"80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7158d821407d751a00bf87d853c4c3a31511496561a7ea854ff19d96b7537a5f13260bac62b907c78b4bbbb2127da01a47373bb81704e7e265984d6fea4a1f943"},"east":{"event":111934,"ids":["LOCAL"],"prefix":"second-shadow/111934/clock/2026-12-30/v1","seed":"21a46b1853363e74eae83eedfecfbd049f213c2475260f3a71695cb52aa7e739"},"north":{"event":111927,"ids":["LOCAL"],"prefix":"second-shadow/111927/clock/2026-12-23/v1","seed":"b7f641ad09913a5808ebfbbe9ee2bb36b63ce16ba2713ab1277dc41dc8eaf024"},"us":{"ids":["LOCAL"],"prefix":"Second Shadow / 396 / regional times / v2","seed":"ec1ee3bedd3fbf2bcc4e9db06a6da17f429d6526e769784d7e3caedfcd9b71e8"}};
   const $ = (id) => document.getElementById(id);
   const write = (id, s) => {
     $(id).textContent = s;
@@ -1090,7 +1121,29 @@ if (typeof module !== "undefined" && module.exports)
     end: "The window end is not guaranteed.",
     integrated_duty: "The full-window duty guarantee is below 90%.",
   };
-  let mode = "de",
+  const windows = {
+    de: [
+      "21 Dec 2026 · 00:36:00–00:40:01 UTC",
+      "241 s · German station IDs · Simulated sites",
+      "2026-12-21T00:36:00.025Z",
+    ],
+    us: [
+      "21 Dec 2026 · 00:41:30–00:46:45 UTC",
+      "315 s · LOCAL only · Below 30° altitude",
+      "2026-12-21T00:41:30.025Z",
+    ],
+    north: [
+      "23 Dec 2026 · 07:12:45–07:18:15 UTC",
+      "330 s · LOCAL · Event 111927 · Gaia DR3 3379109745411574528",
+      "2026-12-23T07:12:45.025Z",
+    ],
+    east: [
+      "30 Dec 2026 · 15:54:45–16:00:15 UTC",
+      "330 s · LOCAL · Event 111934 · Gaia DR3 3376075917951396096",
+      "2026-12-30T15:54:45.025Z",
+    ],
+  };
+  let mode = "",
     sequence = 0,
     originalHeading = "",
     originalState = "";
@@ -1182,7 +1235,7 @@ if (typeof module !== "undefined" && module.exports)
             : format(25000n - limit) + " µs below the limit.";
     write("step-desc", ms(limit) + " upper step bound. " + text);
     write("step-note", text + (limit > 50000n ? " Scale ends at 50 ms." : ""));
-    if (mode === "us") {
+    if (mode !== "de") {
       $("exposed").hidden = false;
       write(
         "exposed",
@@ -1254,18 +1307,13 @@ if (typeof module !== "undefined" && module.exports)
       ?.dataset.example;
     mode = region;
     clean();
-    for (const id of ["de", "us"])
+    for (const id of Object.keys(windows))
       $(id).setAttribute("aria-pressed", String(id === region));
-    write(
-      "time",
-      region === "de" ? "00:36:00–00:40:01 UTC" : "00:41:30–00:46:45 UTC",
-    );
-    write(
-      "constraint",
-      region === "de"
-        ? "241 s · German station IDs · Simulated sites"
-        : "315 s · LOCAL only · Below 30° altitude",
-    );
+    const [time, constraint, example] = windows[mode];
+    write("time", time);
+    write("constraint", constraint);
+    write("sample-utc", example);
+    $("rollover").hidden = mode !== "east";
     if (demo) run(null, demo);
   }
   $("expect").addEventListener("input", () => {
@@ -1289,7 +1337,7 @@ if (typeof module !== "undefined" && module.exports)
           : "No match. Withhold credit and preserve both copies.",
     );
   });
-  for (const name of ["de", "us"]) $(name).onclick = () => choose(name);
+  for (const name of Object.keys(windows)) $(name).onclick = () => choose(name);
   for (const b of demos) b.onclick = () => run(null, b.dataset.example);
   $("empty").href =
     "data:text/csv;charset=utf-8," +
@@ -1304,6 +1352,13 @@ if (typeof module !== "undefined" && module.exports)
   };
   $("forget").onclick = clean;
   window.addEventListener("pagehide", clean);
+  function initial() {
+    if (location.hash === "#111934") return "east";
+    if (location.hash === "#111927") return "north";
+    return location.hash === "#us" ? "us" : "de";
+  }
+  choose(initial());
+  window.addEventListener("hashchange", () => choose(initial()));
   run(null, "jitter");
 })();
 

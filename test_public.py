@@ -54,6 +54,8 @@ class Publication(unittest.TestCase):
         self.assertIn("aeolia.pdf", head.links)
         self.assertIn("arrivals.html", head.links)
         self.assertIn("frame-check.html", head.links)
+        self.assertIn("frame-check.html#111934", head.links)
+        self.assertIn("frame-check.html#111927", head.links)
         self.assertIn("contact.html", head.links)
         self.assertIn("aeolia23.html", head.links)
         self.assertIn("aeolia30.html", head.links)

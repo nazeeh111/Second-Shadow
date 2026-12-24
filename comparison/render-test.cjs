@@ -29,6 +29,8 @@ async function main() {
     assert.match(await page.getByRole("link",{name:"Verify frame timing"}).getAttribute("href"),/\/blob\/main\/field\/frames\.md$/);
     const dates = page.locator("#observations");
     assert.equal(await dates.getByRole("link",{name:/30 December map/}).getAttribute("href"),"aeolia30.html");
+    assert.equal(await dates.getByRole("link",{name:/Check the 30 December frame/}).getAttribute("href"),"frame-check.html#111934");
+    assert.equal(await dates.getByRole("link",{name:/Check the 23 December frame/}).getAttribute("href"),"frame-check.html#111927");
     assert.match(await dates.innerText(),/^30 December map[\s\S]*East Asia[\s\S]*15:54:45–16:00:15 UTC[\s\S]*crosses midnight/);
     assert.match(await dates.innerText(),/21 December archive[\s\S]*No moon model is excluded[\s\S]*23 December map[\s\S]*07:12:45–07:18:15 UTC/);
     assert.equal(await dates.getByRole("link",{name:/23 December map/}).getAttribute("href"),"aeolia23.html");

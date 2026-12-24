@@ -23,7 +23,29 @@
     end: "The window end is not guaranteed.",
     integrated_duty: "The full-window duty guarantee is below 90%.",
   };
-  let mode = "de",
+  const windows = {
+    de: [
+      "21 Dec 2026 · 00:36:00–00:40:01 UTC",
+      "241 s · German station IDs · Simulated sites",
+      "2026-12-21T00:36:00.025Z",
+    ],
+    us: [
+      "21 Dec 2026 · 00:41:30–00:46:45 UTC",
+      "315 s · LOCAL only · Below 30° altitude",
+      "2026-12-21T00:41:30.025Z",
+    ],
+    north: [
+      "23 Dec 2026 · 07:12:45–07:18:15 UTC",
+      "330 s · LOCAL · Event 111927 · Gaia DR3 3379109745411574528",
+      "2026-12-23T07:12:45.025Z",
+    ],
+    east: [
+      "30 Dec 2026 · 15:54:45–16:00:15 UTC",
+      "330 s · LOCAL · Event 111934 · Gaia DR3 3376075917951396096",
+      "2026-12-30T15:54:45.025Z",
+    ],
+  };
+  let mode = "",
     sequence = 0,
     originalHeading = "",
     originalState = "";
@@ -115,7 +137,7 @@
             : format(25000n - limit) + " µs below the limit.";
     write("step-desc", ms(limit) + " upper step bound. " + text);
     write("step-note", text + (limit > 50000n ? " Scale ends at 50 ms." : ""));
-    if (mode === "us") {
+    if (mode !== "de") {
       $("exposed").hidden = false;
       write(
         "exposed",
@@ -187,18 +209,13 @@
       ?.dataset.example;
     mode = region;
     clean();
-    for (const id of ["de", "us"])
+    for (const id of Object.keys(windows))
       $(id).setAttribute("aria-pressed", String(id === region));
-    write(
-      "time",
-      region === "de" ? "00:36:00–00:40:01 UTC" : "00:41:30–00:46:45 UTC",
-    );
-    write(
-      "constraint",
-      region === "de"
-        ? "241 s · German station IDs · Simulated sites"
-        : "315 s · LOCAL only · Below 30° altitude",
-    );
+    const [time, constraint, example] = windows[mode];
+    write("time", time);
+    write("constraint", constraint);
+    write("sample-utc", example);
+    $("rollover").hidden = mode !== "east";
     if (demo) run(null, demo);
   }
   $("expect").addEventListener("input", () => {
@@ -222,7 +239,7 @@
           : "No match. Withhold credit and preserve both copies.",
     );
   });
-  for (const name of ["de", "us"]) $(name).onclick = () => choose(name);
+  for (const name of Object.keys(windows)) $(name).onclick = () => choose(name);
   for (const b of demos) b.onclick = () => run(null, b.dataset.example);
   $("empty").href =
     "data:text/csv;charset=utf-8," +
@@ -237,5 +254,12 @@
   };
   $("forget").onclick = clean;
   window.addEventListener("pagehide", clean);
+  function initial() {
+    if (location.hash === "#111934") return "east";
+    if (location.hash === "#111927") return "north";
+    return location.hash === "#us" ? "us" : "de";
+  }
+  choose(initial());
+  window.addEventListener("hashchange", () => choose(initial()));
   run(null, "jitter");
 })();

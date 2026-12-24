@@ -1,4 +1,4 @@
-"""Build an offline-only document with an independent browser reader for two clock logs."""
+"""Build an offline-only document with an independent browser reader for four clock windows."""
 
 import argparse
 import json
@@ -13,6 +13,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DEST = ROOT / "docs" / "frame-check.html"
 PINS = {
+    "cadence/north.json": "b7f641ad09913a5808ebfbbe9ee2bb36b63ce16ba2713ab1277dc41dc8eaf024",
+    "cadence/east/clock.json": "21a46b1853363e74eae83eedfecfbd049f213c2475260f3a71695cb52aa7e739",
+    "cadence/north_frames.py": "c0c87c41dc8cedea255b8323d652b46fe2b27bf7ba1a4f25029ab8a68d56c466",
+    "cadence/east/returns.py": "171dd03b971cf69a1786477421f1f9862694f52773ef3b07ffb20ae88e65c08f",
     "field/frames.py": "58e3688ba090dbb24e7b221091c68e64c4cc429391e9b3950b21cfa441df2363",
     "regional/clip.py": "838c546714c2629a3b8ae157c9554997035c6185d6e94c81a883cc8731d56e9a",
     "regional/window.json": "ec1ee3bedd3fbf2bcc4e9db06a6da17f429d6526e769784d7e3caedfcd9b71e8",
@@ -33,6 +37,18 @@ def metadata():
     ):
         raise ValueError("review window and ID changes")
     return {
+        "north": {
+            "ids": ["LOCAL"],
+            "event": 111927,
+            "prefix": "second-shadow/111927/clock/2026-12-23/v1",
+            "seed": PINS["cadence/north.json"],
+        },
+        "east": {
+            "ids": ["LOCAL"],
+            "event": 111934,
+            "prefix": "second-shadow/111934/clock/2026-12-30/v1",
+            "seed": PINS["cadence/east/clock.json"],
+        },
         "de": {
             "ids": sorted(ids),
             "prefix": "second-shadow/frame-log/v1",

@@ -8,7 +8,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src '@@CSPJS@@'; style-src '@@CSPCSS@@'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>Frame timing · (396) Aeolia · 21 December 2026</title>
+    <title>Frame timing · (396) Aeolia · December 2026</title>
     <style>
       @@STYLE@@
     </style>
@@ -27,7 +27,7 @@
             <circle cx="37" cy="10" r="4" fill="#a95126" /></svg
           >Second Shadow</a
         >
-        <span>(396) Aeolia <span class="dot">/</span> 21 Dec 2026</span>
+        <span>(396) Aeolia <span class="dot">/</span> Dec 2026</span>
       </div>
     </header>
     <main class="wrap">
@@ -50,18 +50,19 @@
       </aside>
       <noscript
         >JavaScript is required. The packet also contains Python readers in
-        field/frames.py and regional/clip.py.</noscript
+        field/frames.py, regional/clip.py, cadence/north_frames.py and cadence/east/returns.py.</noscript
       >
       <section class="windows" aria-label="Recording interval">
         <div class="choice" role="group" aria-label="Window">
-          <button id="de" type="button" aria-pressed="true">Germany</button
-          ><button id="us" type="button" aria-pressed="false">
-            Eastern US
-          </button>
+          <button id="de" type="button" aria-pressed="true">21 Dec · Germany</button>
+          <button id="us" type="button" aria-pressed="false">21 Dec · Eastern US</button>
+          <button id="north" type="button" aria-pressed="false">23 Dec · Northern US</button>
+          <button id="east" type="button" aria-pressed="false">30 Dec · East Asia</button>
         </div>
-        <div>
-          <b id="time">00:36:00–00:40:01 UTC</b>
+        <div aria-live="polite">
+          <b id="time">21 Dec 2026 · 00:36:00–00:40:01 UTC</b>
           <p id="constraint">241 s · German station IDs · Simulated sites</p>
+          <p id="rollover" hidden>UTC+8 crosses midnight, Dec 30 at 23:54:45 to Dec 31 at 00:00:15. Keep UTC in the CSV.</p>
         </div>
       </section>
       <section class="panel">
@@ -175,7 +176,7 @@
         <p>
           Keep the exact header and native order. Germany accepts the simulated
           packet IDs and permits interleaving. Use one camera per log and
-          <code>LOCAL</code> for the eastern US. Do not mix the two windows. Use
+          <code>LOCAL</code> for all other intervals. Do not mix windows. Use
           UTF-8 with one record per line.
         </p>
         <pre>
@@ -186,7 +187,7 @@ ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality</pre>
           <dt>mid_utc</dt>
           <dd>
             UTC midpoint with up to six decimal places, such as
-            <code>2026-12-21T00:36:00.025Z</code>.
+            <code id="sample-utc">2026-12-21T00:36:00.025Z</code>.
           </dd>
           <dt>exp_min_us, exp_max_us</dt>
           <dd>
@@ -222,11 +223,7 @@ ID,frame,mid_utc,exp_min_us,exp_max_us,shared_us,jitter_us,quality</pre>
         </p>
         <p>
           Germany requires 9,640 or more frames and an outer shutter interval
-          bracketing the full window. The US supplement requires at least 12,600
-          frames, covered endpoints and 90% integrated duty for all allowed
-          clock shifts. US target altitude is below the 30° screen. Neither
-          check verifies weather, sensitivity, timing hardware, the star or
-          observer position.
+          bracketing the full window. All other windows require both endpoints and at least 90% integrated duty for every allowed clock shift. The eastern US supplement requires 12,600 frames. Its target altitude is below the 30° screen. December 23 and 30 each require 13,200 good frames. Any flagged row blocks a pass. The checks cannot establish weather, sensitivity, clock calibration, star identity or observer position.
         </p>
         <p>
           Follow the observer packet for the separate private return and audit.
