@@ -41,14 +41,14 @@ code{font-size:.92em;overflow-wrap:anywhere}aside{margin:18px 0 25px}footer{gap:
 </style>
 </head>
 <body><main>
-<nav aria-label="Related observer tools"><a href="index.html">21 December guide</a><a href="calendar.html">Compare dates</a><a href="https://gaiamoons.imcce.fr/occ.php?p=111927">Current prediction ↗</a><a href="aeolia23.pdf">Print sheet and log ↓</a></nav>
+<nav aria-label="Related observer tools"><a href="index.html">21 December guide</a><a href="calendar.html">Compare dates</a><a href="https://gaiamoons.imcce.fr/occ.php?p=111927">Prediction source ↗</a><a href="aeolia23.pdf">Print sheet and log ↓</a></nav>
 <header>
 <p class="overline">23 December 2026 UTC · Central United States</p>
 <h1>A second night for Aeolia</h1>
-<p class="intro">On 23 December, (396) Aeolia may occult a different star. Use this interval only within <b>43–45° N, 95–105° W</b> and −100 to 2,500 m above the WGS84 ellipsoid.</p>
-<div class="time"><div><small>Wed 23 Dec · Record continuously</small><b>07:12:45 – 07:18:15 UTC</b></div><p>Allow 5 min 30 s plus extra frames at each end. Confirm the prediction and local clock before travel.</p></div>
+<p class="intro">The 23 December window has closed. The <a href="https://github.com/nazeeh111/Second-Shadow/blob/main/cadence/field23/after.md">24 December check</a> found no reports supplied to the project. The outcome remains unknown. The clock below applies only within <b>43–45° N, 95–105° W</b> and −100 to 2,500 m above the WGS84 ellipsoid.</p>
+<div class="time"><div><small>Wed 23 Dec · Archived interval</small><b>07:12:45 – 07:18:15 UTC</b></div><p>The planned interval was 5 min 30 s. Retain the full recording and extra frames at each end.</p></div>
 <div class="facts"><span><b>Target</b> Gaia DR3 3379109745411574528</span><span>G 12.9</span><span>Nominal drop 1.9 mag</span></div>
-<aside><b>Exploratory only. ABSTAIN.</b> All locations are simulated. The nearly full Moon is just 19.3° away. Test the actual field before accepting a recording. Even a clear null on both nights leaves allowed orbits unresolved.</aside>
+<aside><b>Exploratory only. ABSTAIN.</b> All locations are simulated. The nearly full Moon was just 19.3° away. Test the actual field before accepting a recording. Even a clear null on both nights leaves allowed orbits unresolved.</aside>
 </header>
 <section class="row">
 <div>

@@ -46,6 +46,7 @@ def public_files():
     # The observer view must stay useful with scripting disabled and without cookies.
     field = field.replace('href="RUN.md"', f'href="{PROJECT}/blob/{SNAPSHOT}/RUN.md"')
     receipt = json.loads(read("field/after.json"))
+    follow = json.loads(read("cadence/field23/after.json"))
     northern = read("docs/aeolia23.html").decode()
     if (
         receipt["event"] != "Second-Shadow-Aeolia-111926-v1"
@@ -54,6 +55,14 @@ def public_files():
         or receipt["contacts"]["timing_summary"] is not None
         or receipt["independent_validation"] != "PENDING"
         or receipt["exclusions"] != []
+        or follow["event"] != 111927
+        or follow["contacts"]["reports"] != 0
+        or follow["claim_of_no_dip"] is not False
+        or follow["usable_recordings"] != 0
+        or follow["field"] != "ABSTAIN"
+        or follow["exclusions"] != []
+        or follow["primary_residual_s"] is not None
+        or "window has closed" not in northern
         or "07:12:45" not in northern
         or "07:18:15" not in northern
     ):
@@ -66,6 +75,9 @@ The <a href="{PROJECT}/blob/{SNAPSHOT}/field/after.md">first check at {when} UTC
 The result is unknown. No moon model is excluded.</div>
 <p><a href="aeolia23.html">23 December map and times →</a>
 <span>Different star · North-central US <b>07:12:45–07:18:15 UTC</b></span></p>
+<div class="archived"><strong>23 December archive</strong> · The window has closed.
+No reports had reached the project at the <a href="{PROJECT}/blob/{SNAPSHOT}/cadence/field23/after.md">24 December check</a>.
+The outcome remains unknown.</div>
 </div>
 <nav aria-label="Observing packet">
 <a href="field-sheet.pdf">Print map and run log</a>

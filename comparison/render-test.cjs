@@ -30,6 +30,7 @@ async function main() {
     const dates = page.locator("#observations");
     assert.match(await dates.innerText(),/21 December archive[\s\S]*No moon model is excluded[\s\S]*23 December map[\s\S]*07:12:45–07:18:15 UTC/);
     assert.equal(await dates.getByRole("link",{name:/23 December map/}).getAttribute("href"),"aeolia23.html");
+    assert.match(await dates.innerText(), /23 December archive[\s\S]*outcome remains unknown/);
     assert.match(await dates.getByRole("link",{name:/first check/}).getAttribute("href"),/\/field\/after\.md$/);
     for (const width of [320,390,581,1024]) {
       await page.setViewportSize({width,height:880});

@@ -88,7 +88,8 @@ jobs:
           python3 -B -m cadence.field23.veto
           python3 -IB cadence/field23/check.py
           python3 -B -m cadence.field23.contacts cadence/field23/contacts.csv
-          python3 -B -m unittest -v cadence.field23.test_clock
+          python3 -B -m cadence.field23.after
+          python3 -B -m unittest -v cadence.field23.test_clock cadence.field23.test_after
           python3 -B -m cadence.north
           python3 -IB cadence/north_check.py
           python3 -B -m cadence.north_table

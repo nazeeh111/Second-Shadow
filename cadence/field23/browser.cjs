@@ -14,6 +14,8 @@ module.exports = async (context, live, base, dir) => {
   await page.goto(url);
   const main = await page.innerText("main");
   assert.match(main, /3379109745411574528/);
+  assert.match(main, /window has closed/);
+  assert.match(main, /outcome remains unknown/);
   assert.doesNotMatch(main, /3378935816413954176/);
   assert.match(main, /5\.078% of uniform phases/);
   assert.match(await page.innerText("aside"), /ABSTAIN/);

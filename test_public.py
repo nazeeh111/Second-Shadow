@@ -57,6 +57,10 @@ class Publication(unittest.TestCase):
         self.assertIn("contact.html", head.links)
         self.assertIn("aeolia23.html", head.links)
         self.assertIn(public_packet.PROJECT + "/blob/main/field/after.md", head.links)
+        self.assertIn(
+            public_packet.PROJECT + "/blob/main/cadence/field23/after.md", head.links
+        )
+        self.assertIn("23 December archive", doc)
         self.assertIn("No moon model is excluded", doc)
         self.assertIn("<b>07:12:45–07:18:15 UTC</b>", doc)
         self.assertEqual(public["aeolia.pdf"], (ROOT / "paper/aeolia.pdf").read_bytes())
@@ -97,6 +101,7 @@ class Publication(unittest.TestCase):
             "publication/head.html",
             "publication/citation.html",
             "field/after.json",
+            "cadence/field23/after.json",
             "cadence/field23/contacts.csv",
             "docs/aeolia23.html",
         ):
