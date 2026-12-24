@@ -42,6 +42,10 @@ def offset(s):
 
 
 def box(lat, lon, height, radius):
+    return survey_box(lat, lon, height, radius, (north.LAT, north.LON, north.HEIGHT))
+
+
+def survey_box(lat, lon, height, radius, domains):
     """Conservative WGS84 chart box containing an entire 3-D survey ball."""
     b.need(all(type(k) in (int, F) for k in (lat, lon, height, radius)), "exact bounds")
     lat, lon, height, radius = map(F, (lat, lon, height, radius))
@@ -49,6 +53,10 @@ def box(lat, lon, height, radius):
     # On the closed chart box the inverse WGS84 latitude and longitude
     # gradients are bounded by 1/100000 and 1/70000 degrees per metre.
     # Height has unit gradient. See README for the first-exit argument.
+    b.need(
+        -45 <= domains[0][0] <= domains[0][1] <= 45 and domains[2][0] >= -100,
+        "metric domain",
+    )
     pi = b.PI[0]
     b.need(
         1000 * (b.R * (1 - b.E2) - F(1, 10)) * pi / 180 > 100000
@@ -60,7 +68,7 @@ def box(lat, lon, height, radius):
     for center, divisor, domain in zip(
         (lat, lon, height),
         (100000, 70000, 1),
-        (north.LAT, north.LON, north.HEIGHT),
+        domains,
         strict=True,
     ):
         interval = (center - radius / divisor, center + radius / divisor)
@@ -71,35 +79,44 @@ def box(lat, lon, height, radius):
 
 
 def analyze(row, reference_us):
+    return score_contacts(
+        row, reference_us, offset, box, north.enclosure, north.PRINTED
+    )
+
+
+def score_contacts(row, reference_us, stamp, chart, solve, origin):
     b.need(row[15] in ("yes", "no"), "audit state")
     b.need(all(row[4:8]) or not any(row[4:8]), "survey fields")
-    a, z, dlo, dhi, rlo, rhi = map(offset, row[8:14])
+    a, z, dlo, dhi, rlo, rhi = map(stamp, row[8:14])
     b.need(re.fullmatch("[0-9]{1,12}", row[14]), "clock bound")
     shared = int(row[14])
     b.need(
         a <= dlo - shared and dlo <= dhi < rlo <= rhi and rhi + shared <= z,
         "contact coverage",
     )
-    survey = box(*primary.coordinates(row[4:8])) if row[4] else None
+    survey = chart(*primary.coordinates(row[4:8])) if row[4] else None
     if row[15] != "yes":
         return "unaudited", None
     if not row[4]:
         return "unsurveyed", None
     if survey is None:
         return "outside", None
-    pred = north.enclosure(*survey, epoch=north.LAG)[-1]
+    pred = solve(*survey)[-1]
     result = primary.residual((dlo, dhi), (rlo, rhi), shared, pred)
     return "scored", {
         **result,
         "camera": row[0],
         "both_inside_recording": reference_us[0] <= dlo - shared
         and rhi + shared <= reference_us[1],
-        "time_origin_utc": north.PRINTED.isoformat(),
+        "time_origin_utc": origin.isoformat(),
     }
 
 
 def read(stream, detail=False):
-    times = reference()
+    return inspect_event(stream, detail, EVENT, reference(), analyze)
+
+
+def inspect_event(stream, detail, identifier, times, interpret):
     src = csv.reader(stream, strict=True)
     b.need(next(src, None) == COLS, "wrong header")
     seen = set()
@@ -111,7 +128,7 @@ def read(stream, detail=False):
         b.need(len(row) == len(COLS), "column count")
         label, first, second, event = row[:4]
         b.need(
-            event == EVENT
+            event == identifier
             and re.fullmatch("[A-Za-z0-9][A-Za-z0-9_-]{0,47}", label)
             and label not in seen,
             "camera or event",
@@ -121,7 +138,7 @@ def read(stream, detail=False):
         flags += int(second in ("candidate", "ambiguous"))
         status[first] += 1
         if first == "two_edges":
-            category, result = analyze(row, times)
+            category, result = interpret(row, times)
             summary[category] += 1
             if result is not None:
                 scores.append(result)
@@ -134,7 +151,7 @@ def read(stream, detail=False):
         or status["two_edges"] > len(scores)
     )
     result = {
-        "event": int(EVENT),
+        "event": int(identifier),
         "reports": len(seen),
         "primary": {k: status[k] for k in primary.PRIMARY},
         "two_contact_status": {

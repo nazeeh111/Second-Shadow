@@ -68,7 +68,13 @@ def minimum(items, span):
 
 
 def check(records):
-    seal = hashlib.sha256(DOMAIN + hashlib.sha256(window()).digest())
+    return read_series(records, 111927, ZERO, STOP, DOMAIN, window())
+
+
+def read_series(records, event, start, stop, domain, public):
+    span = (stop - start) // frame.US
+    frame.require(span == 330000000, "Expected one registered 330 s recording.")
+    seal = hashlib.sha256(domain + hashlib.sha256(public).digest())
 
     def lines():
         for j, line in enumerate(records):
@@ -92,29 +98,29 @@ def check(records):
         counts[row[-1]] += 1
         if flagged:
             faults.add("flagged")
-        data = frame.parse(row[1:-1], ZERO, flagged=flagged)
+        data = frame.parse(row[1:-1], start, flagged=flagged)
         if data is not None:
             tape.add(data)
             if not flagged:
                 good.append(data)
     faults.update(tape.faults)
-    if len(good) < SPAN // 25000:
+    if len(good) < span // 25000:
         faults.add("short")
     duty = None
     if not (faults - {"short"}):
-        d = minimum(good, SPAN)
+        d = minimum(good, span)
         bound = good[0].shared * 2 if good else 0
         if not endpoint(0, good, bound):
             faults.add("start")
-        if not endpoint(SPAN, good, bound):
+        if not endpoint(span, good, bound):
             faults.add("end")
-        if d * 10 < 18 * SPAN:
+        if d * 10 < 18 * span:
             faults.add("integrated_duty")
         if good:
-            duty = d * 1000000 // (2 * SPAN)
+            duty = d * 1000000 // (2 * span)
     return {
         "log_commitment": seal.hexdigest(),
-        "event": 111927,
+        "event": event,
         "quality": dict(counts),
         "duration_seconds": 330,
         "faults": sorted(faults),

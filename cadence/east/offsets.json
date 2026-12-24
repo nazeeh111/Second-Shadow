@@ -1,0 +1,21 @@
+{
+  "blend_cleared": false,
+  "delta_cross_km": 0.0600641,
+  "dr3": {
+    "catalogue_epoch": 2016.0,
+    "delta_g": 5.0678,
+    "east_arcsec": -5.7965,
+    "north_arcsec": 5.4903,
+    "position_angle_deg": 313.446,
+    "separation_arcsec": 7.98387
+  },
+  "dr4": {
+    "catalogue_epoch": 2017.5,
+    "delta_g": 5.0768,
+    "east_arcsec": -5.7992,
+    "north_arcsec": 5.4935,
+    "position_angle_deg": 313.4496,
+    "separation_arcsec": 7.98809
+  },
+  "event": 111934
+}

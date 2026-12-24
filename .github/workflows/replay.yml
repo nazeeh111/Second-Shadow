@@ -88,6 +88,9 @@ jobs:
           python3 -IB cadence/east/verify.py
           python3 -B -m cadence.east.clock
           python3 -IB cadence/east/check_clock.py
+          python3 -B -m cadence.east.forecast
+          python3 -IB cadence/east/check.py
+          python3 -B -m unittest -v cadence.east.test_forecast cadence.east.test_returns
           python3 -B -m unittest -v cadence.east.test_sources cadence.east.test_stellar cadence.east.test_clock
           python3 -IB cadence/field23/history.py
           python3 -B -m cadence.field23.veto
