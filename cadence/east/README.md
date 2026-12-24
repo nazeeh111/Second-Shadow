@@ -12,6 +12,12 @@
 2. Verify linear response, tracking, adequate comparison stars and the dilution from the faint northwestern source. Test ≥40 frames/s, 20–25 ms exposures, ≥90% duty, S/N ≥10 per frame and independently verified absolute UTC error ≤5 ms together. At exactly 40 frames/s the exposure must be at least 22.5 ms. Check blinded recovery in actual recordings. A technical pass alone earns no sensitivity credit.
 3. Keep original files, raw timestamps, losses, calibration and any candidate private. Copy the [frame header](../../docs/timing30.csv) and [contact header](../../docs/contacts30.csv) to a private directory. Use event 111934. Follow the [two return checks](decision.md#keep-returns-private). A cloudy, absent, clipped or uncalibrated recording supplies no negative evidence. Do not submit logs, timestamps, hashes or observer locations in public issues.
 
+## When the evidence existed
+
+The [plan push](https://github.com/nazeeh111/Second-Shadow/actions/runs/51589413691) completed at 12:56:51 UTC on December 24 before the four recorded regional jobs. The [forecast](https://github.com/nazeeh111/Second-Shadow/actions/runs/51595799638) passed its public replay at 13:36:31 UTC. The [guide replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/51598997128), [second TeX build](https://github.com/nazeeh111/Second-Shadow/actions/runs/51599035591) and [live and offline browser tests](https://github.com/nazeeh111/Second-Shadow/actions/runs/51599193083) used the same later revision. The last three checks ran concurrently.
+
+Run `python3 -IB cadence/east/history.py` to verify the fixed content and [nine receipts](history.json). Add `--history` for the file appearances and ancestry in a full clone. Add `--live` with GitHub CLI read access while the service retains the records. This establishes the order of recorded work. The calendar, earlier analyses and chart were already known. It does not establish a blind choice of event, a successful observation or outside review.
+
 ## Check the packet
 
 Run the [separate numerical readers](decision.md#reproduce-without-private-data) first. From the repository root the following commands compare every public asset with the forecast and source files.
