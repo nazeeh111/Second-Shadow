@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14'
@@ -93,7 +94,7 @@ jobs:
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet
-          python3 -IB cadence/east/history.py
+          python3 -IB cadence/east/history.py --history
           python3 -B -m cadence.east.two
           python3 -IB cadence/east/check_two.py
           python3 -IB cadence/east/vectors.py
@@ -102,12 +103,12 @@ jobs:
           python3 -B -m unittest -v cadence.east.test_assets cadence.east.test_history
           python3 -B -m unittest -v cadence.east.test_forecast cadence.east.test_returns
           python3 -B -m unittest -v cadence.east.test_sources cadence.east.test_stellar cadence.east.test_clock
-          python3 -IB cadence/field23/history.py
+          python3 -IB cadence/field23/history.py --history
           python3 -B -m cadence.field23.veto
           python3 -IB cadence/field23/check.py
           python3 -B -m cadence.field23.contacts cadence/field23/contacts.csv
-          python3 -B -m cadence.field23.after
-          python3 -B -m unittest -v cadence.field23.test_clock cadence.field23.test_after
+          python3 -B -m cadence.field23.after --history
+          python3 -B -m unittest -v cadence.field23.test_clock cadence.field23.test_after cadence.field23.test_history
           python3 -B -m cadence.north
           python3 -IB cadence/north_check.py
           python3 -B -m cadence.north_table

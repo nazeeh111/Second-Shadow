@@ -32,4 +32,12 @@ python3 -IB cadence/field23/verify.py --inputs .work/target/region
 python3 -B -m unittest -v cadence.field23.test_stellar
 ```
 
+### Replaying both software versions
+
+The original [retrieval](https://github.com/nazeeh111/Second-Shadow/actions/runs/50706445133/job/156466924763) and [verification](https://github.com/nazeeh111/Second-Shadow/actions/runs/50707192659/job/156469279330) used a reader specific to event 111927. After the return check we parameterized that reader for a second star. The previous Git history test then compared both original files to the changed source and failed.
+
+The [first repeat](https://github.com/nazeeh111/Second-Shadow/actions/runs/51592645735/job/159461555073) and [clean repeat](https://github.com/nazeeh111/Second-Shadow/actions/runs/51606490010/job/159507796731) used the shared code for 111927. All four jobs report the same [eight file identities and numerical result](checksums.json). Only the nine checksum lines per job are preserved, in sorted order. Their 763,066,165 input bytes are counted once. The second reader, the aggregate, the observation templates and the frozen forecast remain unchanged.
+
+From a full clone, `python3 -IB cadence/field23/history.py --history` checks the two original revisions against their original code digest, the two later revisions and current source against the shared code digest, and the common result against both. While GitHub retains the records, add `--live` to compare workflow identities, times and the specific successful steps. The public checksum lines can be compared to the linked job logs. These post-event software tests add no field evidence. The [dated intake](after.json) uses the earlier record alone.
+
 Use of these products follows the [Gaia data credits and source terms](../../gaia/README.md). Only derived diagnostics and file identities are included here. The underlying data are from the European Space Agency Gaia mission and the Gaia Data Processing and Analysis Consortium.
