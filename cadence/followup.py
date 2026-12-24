@@ -43,7 +43,12 @@ def references():
 
 
 def verify(data):
-    ref, first = references()
+    return verify_values(
+        data, *references(), "111927", r"(?:wed\. )?23 dec\. 2026 07:15:29"
+    )
+
+
+def verify_values(data, ref, first, identifier, epoch_pattern):
     t = Table()
     t.feed(data.decode("utf-8"))
     t.close()
@@ -55,7 +60,7 @@ def verify(data):
         "new chart announced",
     )
     fields = [
-        (r"^occultation event id\b", "111927"),
+        (r"^occultation event id\b", identifier),
         (r"^star source id\b", ref["star"]),
         (r"^prediction source\b", ref["ephemeris"]),
         (r"^stellar catalogue\b", "GaiaDR3"),
@@ -66,7 +71,7 @@ def verify(data):
         require(values(t, pattern, pattern) == clean(value), "mismatched " + pattern)
     stamp = values(t, r"^date at closest approach\b", "date")
     require(
-        re.fullmatch(r"(?:wed\. )?23 dec\. 2026 07:15:29", stamp),
+        re.fullmatch(epoch_pattern, stamp),
         "changed date or second",
     )
     for pattern, key in [
