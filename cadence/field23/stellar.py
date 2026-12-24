@@ -10,6 +10,7 @@ import gzip
 import hashlib
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 
 from field import catalog as cat
@@ -66,6 +67,22 @@ def fixed():
     return pins
 
 
+@dataclass(frozen=True)
+class Target:
+    event: int
+    identifier: str
+    origin: tuple[float, float]
+    epoch: str
+    scale: float
+    angle: float
+    region: str
+    contract: str
+    revision: str
+
+
+DEFAULT = Target(111927, STAR, ORIGIN, EPOCH, SCALE, PA, REGION, PLAN, REVISION)
+
+
 def distance(one, two):
     a = diag.separation(one, two)
     b = recheck.angle(one, two)
@@ -76,11 +93,11 @@ def distance(one, two):
     return a
 
 
-def nearby(row):
-    return distance(diag.position(row), ORIGIN) <= 180
+def nearby(row, target=DEFAULT):
+    return distance(diag.position(row), target.origin) <= 180
 
 
-def read_first(path):
+def read_first(path, target=DEFAULT):
     columns = cat.COMMON + cat.EXTRA["dr3"]
     hits = []
     n = 0
@@ -96,10 +113,10 @@ def read_first(path):
                 continue
             n += 1
             require(len(row) == len(names), "DR3 record")
-            if abs(float(row[keys["dec"]]) - ORIGIN[1]) > 0.051:
+            if abs(float(row[keys["dec"]]) - target.origin[1]) > 0.051:
                 continue
             obj = {k: row[i] for k, i in keys.items()}
-            if nearby(obj):
+            if nearby(obj, target):
                 hits.append(obj)
     require(0 < len(hits) <= MAX_ROWS < n, "incorrect DR3 cut")
     return n, hits
@@ -147,17 +164,22 @@ def selected(n, items):
     }
 
 
-def objects(paths, pair_paths, db):
-    n, rows = read_first(paths["dr3"][0])
+def objects(paths, pair_paths, db, target=DEFAULT):
+    n, rows = read_first(paths["dr3"][0], target)
     first = index(rows)
-    require(STAR in first, "target absent")
+    require(target.identifier in first, "target absent")
     census = {"dr3": selected(n, rows)}
     n, assoc = select(
-        db, paths["dr3_neighbourhood"], cat.NEIGHBORS, "dr3_source_id=?", [int(STAR)]
+        db,
+        paths["dr3_neighbourhood"],
+        cat.NEIGHBORS,
+        "dr3_source_id=?",
+        [int(target.identifier)],
     )
     links = index(assoc)
     require(
-        all(r["dr3_source_id"] == STAR for r in assoc) and len(links) < 128,
+        all(r["dr3_source_id"] == target.identifier for r in assoc)
+        and len(links) < 128,
         "unexpected relation",
     )
     census["dr3_neighbourhood"] = selected(n, assoc)
@@ -168,11 +190,11 @@ def objects(paths, pair_paths, db):
         paths["dr4"],
         cat.COMMON + cat.EXTRA["dr4"],
         'abs("dec"-?)<=0.051 AND abs(ra-?)<=0.055',
-        [ORIGIN[1], ORIGIN[0]],
+        [target.origin[1], target.origin[0]],
     )
-    second = index([r for r in stars if nearby(r)])
+    second = index([r for r in stars if nearby(r, target)])
     require(
-        second and all(manifest.region(k).startswith(REGION) for k in second),
+        second and all(manifest.region(k).startswith(target.region) for k in second),
         "DR4 region",
     )
     census["dr4"] = selected(n, list(second.values()))
@@ -213,21 +235,21 @@ def objects(paths, pair_paths, db):
             "links_as_first": len(links.keys() & ids1),
             "links_as_second": len(links.keys() & ids2),
         }
-    return summarize(first, second, links, relations, census)
+    return summarize(first, second, links, relations, census, target)
 
 
-def motion(row):
+def motion(row, target=DEFAULT):
     epoch, mu, nu = [cat.number(row[x]) for x in ("ref_epoch", "pmra", "pmdec")]
     if None in (mu, nu, epoch):
         return None
     require(1990 < epoch < 2040, "catalog epoch")
     xy = diag.position(row)
-    dt = diag.julian_year(EPOCH) - epoch
-    x, y = diag.plane(*xy, *ORIGIN)
-    u, v = recheck.tangent(xy, ORIGIN)
+    dt = diag.julian_year(target.epoch) - epoch
+    x, y = diag.plane(*xy, *target.origin)
+    u, v = recheck.tangent(xy, target.origin)
     require(math.hypot(x - u, y - v) < 1e-6, "projection disagreement")
-    a, b = math.sin(math.radians(PA)), math.cos(math.radians(PA))
-    offset = ((x + mu * dt) * a + (y + nu * dt) * b) * SCALE
+    a, b = math.sin(math.radians(target.angle)), math.cos(math.radians(target.angle))
+    offset = ((x + mu * dt) * a + (y + nu * dt) * b) * target.scale
     covariance = diag.covariance(row)
     variance = None
     if covariance is not None:
@@ -240,11 +262,11 @@ def motion(row):
         "cross_relative_to_chart_km": round(offset, 5),
         "formal_sigma_km": None
         if variance is None
-        else round(SCALE * math.sqrt(variance), 5),
+        else round(target.scale * math.sqrt(variance), 5),
     }
 
 
-def source(star, field):
+def source(star, field, target=DEFAULT):
     require(
         index(list(field.values())) == field and star["source_id"] in field,
         "source index",
@@ -277,7 +299,7 @@ def source(star, field):
         )
         require(row["other_over_target"] == check, "light ratio")
     return {
-        "motion": motion(star),
+        "motion": motion(star, target),
         "nearest_arcsec": round(neighbours[0][0], 5) if neighbours else None,
         "aperture": items,
         "ruwe": cat.number(star["ruwe"]),
@@ -285,10 +307,10 @@ def source(star, field):
     }
 
 
-def summarize(first, second, links, relations, census):
-    original = first[STAR]
-    target = {
-        **source(original, first),
+def summarize(first, second, links, relations, census, target=DEFAULT):
+    original = first[target.identifier]
+    dr3_target = {
+        **source(original, first, target),
         "duplicated": cat.bit(original["duplicated_source"]),
         "listed_nss": cat.number(original["non_single_star"]),
     }
@@ -303,7 +325,7 @@ def summarize(first, second, links, relations, census):
         }
         if k in second:
             star = second[k]
-            entry.update(source(star, second))
+            entry.update(source(star, second, target))
             entry.update(
                 {
                     name: cat.bit(star[name])
@@ -313,13 +335,13 @@ def summarize(first, second, links, relations, census):
             entry["blend_indicator"] = cat.number(star["blended"])
         candidates.append(entry)
     return {
-        "contract": PLAN,
-        "revision": REVISION,
-        "event": 111927,
-        "dr3_id": STAR,
-        "region": REGION,
+        "contract": target.contract,
+        "revision": target.revision,
+        "event": target.event,
+        "dr3_id": target.identifier,
+        "region": target.region,
         "region_inputs": census,
-        "dr3": target,
+        "dr3": dr3_target,
         "dr4_associations": candidates,
         "unresolved_link_count": sum(
             not item["in_regional_field"] for item in candidates

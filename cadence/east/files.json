@@ -1,0 +1,93 @@
+{
+  "partitions": {
+    "gdr3/gaia_source/": {
+      "files": {
+        "GaiaSource_383670-383945.csv.gz": "16dc6bb40e89fdf24d9218cbb3593c9e"
+      },
+      "rows": 3387,
+      "sha256": "9ec782f9c83b29885924c7d47bba18d70c86b8cbefbc408b19090b6a76e8e369"
+    },
+    "gdr4/Cross_match/Dr3Neighbourhood/": {
+      "files": {
+        "./data/region=5312/sector_001/Dr3Neighbourhood_5312_001_001.parquet": "c98bad76540dd99e8ac49fa90388b6a0"
+      },
+      "rows": 1788,
+      "sha256": "7a3c00f048ba00c362ff36faf4734907c69f69dfee9ffd68815bb2fe6cdc46f2"
+    },
+    "gdr4/GaiaSource/": {
+      "files": {
+        "./data/region=5312/sector_001/GaiaSource_5312_001_001.parquet": "98d7bc9d1260346e9eeaa05b08223e78",
+        "./data/region=5312/sector_001/GaiaSource_5312_001_002.parquet": "829668ef9e137a68275acd0b93cdc9e4",
+        "./data/region=5312/sector_001/GaiaSource_5312_001_003.parquet": "ffe3160452db4444dd9aa344f180d428"
+      },
+      "rows": 2813,
+      "sha256": "e11269a14d9a318470d04a06c09e20aebbb2288561639a87021fe81f1ce26011"
+    },
+    "gdr4/Non-single_stars/NssMultiplicity/": {
+      "files": {
+        "./data/region=5312/sector_001/NssMultiplicity_5312_001_001.parquet": "ea5cf6eaee20242f55e80ea262133337"
+      },
+      "rows": 1788,
+      "sha256": "2b7e60bb3fcd4b35499b20504d084947a15fe68d1426d72af9c600756ac4873e"
+    },
+    "gdr4/Non-single_stars/NssResolvedPair/": {
+      "files": {
+        "./data/region=5312/sector_001/NssResolvedPair_5312_001_001.parquet": "58e32df053f5cfd85ae7aae563e8361b"
+      },
+      "rows": 1788,
+      "sha256": "9c03d9151d350253416e8456a80116a00f527f52d79010245b505d0a3d20710b"
+    },
+    "gdr4/Non-single_stars/NssResolvedPairSupp/": {
+      "files": {
+        "./data/region=5312/sector_001/NssResolvedPairSupp_5312_001_001.parquet": "331e130e64403365df835cb51f171eed"
+      },
+      "rows": 1406,
+      "sha256": "ccc316e529d758b8524437ba932201a8a9bea8e7b4f631c8363b81c6265460ce"
+    },
+    "gdr4/Non-single_stars/OpticalPair/": {
+      "files": {
+        "./data/region=5312/sector_001/OpticalPair_5312_001_001.parquet": "b763a35ed21aa49f610f1daf625de5e1"
+      },
+      "rows": 1788,
+      "sha256": "b13879f2ef283cf934bf084c86c06beef6d5a73737699d4b3d22d9b92c43d890"
+    }
+  },
+  "products": {
+    "Dr3Neighbourhood_5312_001_001.parquet": {
+      "bytes": 27278620,
+      "sha256": "cd441f3ffb67a1ad34a24978a8470d7930060fd1880be46af88a48260446149d"
+    },
+    "GaiaSource_383670-383945.csv.gz": {
+      "bytes": 229133449,
+      "sha256": "096b78dfeb62172f75e013176640b8e74b359400993d272a6d764eb392c654e4"
+    },
+    "GaiaSource_5312_001_001.parquet": {
+      "bytes": 311267733,
+      "sha256": "ddbdd9b414fffcd719edc51a1a70b172c036eb7dbd848d3830ee4d9964eb6fd0"
+    },
+    "GaiaSource_5312_001_002.parquet": {
+      "bytes": 311623700,
+      "sha256": "de73a9ecfd7d8ca8c06ed89e92862ef02e3f1081b09d83939f1bb50a3d236513"
+    },
+    "GaiaSource_5312_001_003.parquet": {
+      "bytes": 77696028,
+      "sha256": "ebb40c92052b96832256d38e0cbbd6443201dc7747ad5177733cf8702c29d43d"
+    },
+    "NssMultiplicity_5312_001_001.parquet": {
+      "bytes": 1342064,
+      "sha256": "8172cf8fe14d6cb98fb8ab37cc70efff5d20ba2b92ff517ed6c8b8956b4e79e2"
+    },
+    "NssResolvedPairSupp_5312_001_001.parquet": {
+      "bytes": 66408,
+      "sha256": "6d2b1928ae0029f9b0e8a9a873592857e0ea9f0ce5c74aec17c0424fd6457789"
+    },
+    "NssResolvedPair_5312_001_001.parquet": {
+      "bytes": 8616640,
+      "sha256": "dcdaec80004aae6bc2048d0799e6cdaf6b397555ada4a6e87892363fd321341c"
+    },
+    "OpticalPair_5312_001_001.parquet": {
+      "bytes": 169862,
+      "sha256": "5f037b46ea3d8de2f30ca1412727556b53684be256e5531bbdfc627de0e1cee8"
+    }
+  }
+}
