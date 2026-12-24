@@ -1,0 +1,386 @@
+% Anonymous manuscript. Supply author metadata on deposit.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1in,top=0.93in,bottom=0.97in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{25,43,57}
+\definecolor{teal}{RGB}{0,91,88}
+\definecolor{muted}{RGB}{54,79,93}
+\definecolor{rust}{RGB}{154,57,19}
+\definecolor{paper}{RGB}{233,243,242}
+\hypersetup{pdftitle={Can two occultations expose a hidden satellite?},pdfauthor={},
+ colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parskip}{4.5pt plus .3pt minus .5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newcommand{\rev}{69fab6af754f9333ba29e0cd85357d98b96712c9}
+\newcommand{\topic}[1]{\par{\bfseries\color{teal}#1}\enspace}
+\newcommand{\head}[2]{\clearpage{\small\bfseries\color{teal}#1\par}{\Large\bfseries #2\par}\vspace{2pt}}
+\newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{7pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small#1}}\endgroup\par}
+\newcommand{\km}{\,{\rm km}}
+\newcommand{\s}{\,{\rm s}}
+\newcommand{\hr}{\,{\rm h}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\input{limits}
+
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Can two occultations expose a hidden satellite?\par}
+\vspace{5pt}
+{\large A geometric test for (396) Aeolia on 30 December 2026\par}
+\end{center}
+\begin{abstract}
+A moon projected inside the primary silhouette can evade an otherwise
+perfect search for a separate stellar occultation. Can a second star
+remove that ambiguity? We derive the exact worst-case clearance over
+two continuous time intervals for one shared circular orbit. For the
+two predicted occultations by (396) Aeolia on 30 December 2026, the
+largest common integer half-width guaranteeing some protrusion throughout
+at least one interval is 1,221 seconds at the listed periods. Allowing
+each period to range over its quoted error reduces the limit to 442
+seconds. Strict separation of the disks can fail even at the central
+instants. For the earlier event alone, a permitted family of nearly
+edge-on orbits exceeds a 5\% miss ceiling even with perfect coverage.
+The calculations are conditional on the printed inputs. No field
+outcome or satellite exclusion is inferred.
+\end{abstract}
+
+\topic{One orbit links both observations.}
+Consider an observer who can detect a separate loss of light anywhere
+in the shadow plane. Even this observer cannot see a second geometric
+interval when the satellite disk stays inside the primary disk.
+The additional star samples the same orbit after a definite phase
+advance. A new observation does not give the moon a new starting phase.
+
+We measure clearance in kilometres. The first test subtracts the
+difference of radii from projected centre separation. The second
+subtracts their sum. Positive means that some of the satellite is
+exposed, or that the disks are disjoint, respectively.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Periods & Half-width (s) & Protrusion (km) & Disjointness (km)\\
+\midrule
+\WholeFamily
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Each entry is the least possible clearance at the better of the
+two events, using its least favourable instant. Each column takes its
+own minimum. The better event can depend on the orbit.}
+
+\boxnote{Over the full period ranges, a moon must protrude at one or both
+central instants. Yet a single orbit can hide it at one instant in
+each 20-minute window. Even continuous protrusion does not guarantee
+a separate drop in a recorded light curve.}
+
+\head{1\quad Model}{Two events and one orbit}
+We use two distinct stars in the published predictions
+\cite{east,india}. The geocentric reference in the first prediction
+and the midpoint of the second chart are $g=16{,}817\s$ apart.
+The latter bisects a 20:30--20:45 UT plot. These conventions define
+the calculation. A station crossing requires its own geometry.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Star & UTC & Right ascension & Declination\\
+\midrule
+Gaia DR3 3376075917951396096 & 15:57:13 & 06 29 50.6175 & $+21$ 33 00.019\\
+TYC 1340-02064-1 & 20:37:30 & 06 29 39.2781 & $+21$ 33 02.461\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Printed ICRF directions in hours, minutes and seconds, and
+degrees, arcminutes and arcseconds. Their angular separation is
+$0.04394991^\circ$ to the displayed precision.}
+
+\topic{GaiaMoons alternatives.}
+Use a primary radius $R=19.7\km$. Each row below keeps two possible
+companion diameters $2r$ and the full corresponding interval of
+relative orbit radii $a$. The interval runs one reported error each
+way about the listed separation, clipped below at $R+r+1\km$.
+We use nominal diameters. Rows three and four duplicate one and two.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& Period (h) & Small $2r$ & Small $a$ & Large $2r$ & Large $a$\\
+\midrule
+G1 & $14.54\pm2.29$ & 4.80 & 56.82--194.38 & 38.00 & 51.65--1,090.27\\
+G2 & $14.27\pm0.16$ & 4.30 & 70.23--139.33 & 38.10 & 64.35--285.01\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Lengths are in kilometres. The combinations are geometric
+stress cases. We impose no additional mass or density prior.}
+
+\topic{Gaia DR4 alternatives.}
+Two astrometric periods and one physical-model row for minor planet
+396 are present in the DR4 products \cite{tanga,periods,scales}.
+For D1 use $(r/R,a/R)=(0.1481,4.32)$ and for D2 use $(0.9173,5.23)$.
+For each, take either $R=19.715\km$ or the area-equivalent
+$R=19.715\km/\sqrt{1+(r/R)^2}$. Cross these with the short
+$7.088\pm0.030\hr$ and the long $14.293\pm0.392\hr$ solutions.
+These are plug-in scales. A wobble period is a model input here.
+
+\topic{Shared uncertainties.}
+The 16 labels are retained without weights. Each orbit has one
+period, radius, phase and pole across both events and all stations.
+We compare nominal periods with continuous intervals over their
+quoted errors as sensitivity sets. The quoted errors do not supply a joint distribution. We hold the
+rays fixed. An interval
+of half-width $780\s$ covers every $600\s$ half-window under an
+independent shift of at most $180\s$ per event, provided all timing
+effects together respect that allowance.
+
+\head{2\quad Geometry}{An exact bound for two windows}
+Write $T_1=0$, $T_2=g$ and let $\rho_i(u)$ be the projected centre
+separation at $T_i+u$. For a fixed period $P$ in seconds and fixed radii,
+set $k=(R-r)/a$ for protrusion or $k=(R+r)/a$ for disjointness.
+The question is whether for every orbit there exists an event at
+which the condition holds for every instant in the closed interval.
+Its signed margin is
+\[
+ M(P,a,k,h)=\min_{\mathrm{pole},\,\phi}\;\;
+       \max_{i\in\{1,2\}}\;\;\min_{|u|\le h}\;
+                     \left\{\rho_i(u)-ak\right\}.
+\]
+Measure angles in half turns and identify opposite directions. Use
+the shortest distance between lines, in $[0,1/2]$. Let $\delta$ be
+the separation of the star lines and $d$ the separation of the orbital
+radius lines at the two reference times. Thus
+\[
+ d=\min_{j\in\mathbb Z}|2g/P-j|,\qquad
+ L=\tfrac12\pos{d-\delta-4h/P},\quad [x]_+=\max(0,x).
+\]
+Here the nearest integer is always one and $d>\delta$. Under these
+conditions the exact answer is
+\[
+ \boxed{\displaystyle M=a\{\sin(\pi L)-k\}.}
+\]
+
+\topic{Lower bound.}
+Choose any minimizing instant in each interval. A radius line can
+move at most $2h/P$ from its reference, so at the chosen instants
+the two lines remain at least $d-4h/P$ apart. A path between them
+through the two star lines has length $e_1+\delta+e_2$, where
+$e_i$ is the deviation from the respective star line. Hence at
+least one deviation is at least $L$. Projection gives
+$\rho_i=a\sin(\pi e_i)$, increasing up to a right angle. The
+argument permits every pole and both senses of motion.
+
+\topic{Attainment.}
+Place the orbit in the plane of the two stars. Take the first
+direction as zero and the second as $+\delta$. Choose
+$s=\operatorname{sign}(2g/P-1)$ and angular speed $2s/P$.
+With initial phase $(\delta-d)/2$, the second reference phase is
+$(\delta+d)/2$ modulo one. The offsets
+\[
+ (u_1,u_2)=(sb,-sb),\qquad b=\min\{h,P(d-\delta)/4\},
+\]
+give deviations $-L,+L$ in signed coordinates. Both event minima
+are therefore at most the claimed value. This single orbit and the
+lower bound establish equality.
+
+\topic{Continuous parameters.}
+For fixed diameters the margin is nondecreasing in $a$. Use the
+lower endpoint for each GaiaMoons case. On each period interval
+$2g/P-1$ keeps its sign, so the expression before clipping is
+affine in $1/P$. Checking both endpoints suffices. No phase, pole,
+radius or period grid enters this result.
+
+\topic{A direction check.}
+At $P=44{,}100\s$ for G1 small and $h=443\s$, the negative sense
+in the constructed plane gives $-5.11$ m of protrusion margin.
+Reversing the angular velocity and recentering the phase gives
+$+36.40$ m. Testing only the latter orientation would miss this
+counterexample.
+
+\head{3\quad Results}{How much timing freedom remains?}
+For a positive margin the strict condition is
+\[
+  h < H(P) = \frac{P}{4}\left(d-\delta-
+                              \frac{2\arcsin k}{\pi}\right).
+\]
+The right side is affine in $P$ on each of our branches. A
+nonpositive minimum rules out even $h=0$. We bracketed each
+threshold, then checked the last passing and first failing integers
+directly. The table gives the largest passing integer $h$ in seconds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Fixed periods}&\multicolumn{2}{c}{Expanded periods}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Case & Protrude & Disjoint & Protrude & Disjoint\\
+\midrule
+\ClassLimits
+\bottomrule
+\end{tabular}
+\end{center}
+\note{A dash means no admissible width. Identical rows are shown once.
+The two DR4 size conventions give the same $k$ and hence the same
+threshold, although kilometre margins can differ.}
+
+\begin{center}
+\setlength{\unitlength}{1bp}
+\small
+\begin{picture}(388,170)
+\put(0,0){\includegraphics[width=388bp]{sensitivity.pdf}}
+\put(30,156){\makebox(0,0)[l]{\footnotesize Protrusion (km)}}
+\put(178,156){\makebox(0,0)[l]{\footnotesize\bfseries\color{teal}Fixed, solid}}
+\put(256,156){\makebox(0,0)[l]{\footnotesize\bfseries\color{rust}Expanded, dashed}}
+\put(25,147){\makebox(0,0)[r]{\scriptsize 15}}
+\put(25,122){\makebox(0,0)[r]{\scriptsize 10}}
+\put(25,97){\makebox(0,0)[r]{\scriptsize 5}}
+\put(25,72){\makebox(0,0)[r]{\scriptsize 0}}
+\put(25,47){\makebox(0,0)[r]{\scriptsize $-5$}}
+\put(25,22){\makebox(0,0)[r]{\scriptsize $-10$}}
+\put(30,14){\makebox(0,0){\scriptsize 0}}
+\put(96,14){\makebox(0,0){\scriptsize 300}}
+\put(162,14){\makebox(0,0){\scriptsize 600}}
+\put(228,14){\makebox(0,0){\scriptsize 900}}
+\put(294,14){\makebox(0,0){\scriptsize 1200}}
+\put(360,14){\makebox(0,0){\scriptsize 1500}}
+\put(195,0){\makebox(0,0){\footnotesize Common half-width (s)}}
+\put(131,81){\makebox(0,0)[l]{\footnotesize\bfseries\color{rust}442}}
+\put(304,81){\makebox(0,0)[l]{\footnotesize\bfseries\color{teal}1,221}}
+\end{picture}
+\end{center}
+\note{Least clearance over the entire family. Squares mark the last
+passing integer half-widths. The curves illustrate the analytic bound.}
+
+At fixed periods the limiting zero lies at $1{,}221.609\s$ for
+D1 short. The expanded limit is $442.337\s$ for G1 small. For that
+branch take $P=44{,}100\s$ and $a=56.82\km$. At $h=600\s$ the first
+opening and the second closing are both $1.220\km$ inside the
+containment boundary, yet the two centres of the intervals have a
+positive margin of $3.374\km$ on this very orbit.
+
+\head{4\quad Consequences for a search}{Why the array still has to abstain}
+A protruding satellite can produce one continuous interval with the
+primary. Even disjoint disks need chords,
+sufficient signal and a usable recording. The test here requires a
+distinct secondary dip and caps the probability of zero such detections
+at $0.05$ for \emph{each} covered model. Consider the earlier star alone.
+
+\topic{A station-independent obstruction.}
+Let $u$ be the absolute cosine of the angle between the orbit pole
+and sight line. Measure orbital phase $\theta$ in radians from a
+minimum of projected separation. Then
+\[
+ \rho^2=a^2\left[u^2+(1-u^2)\sin^2\theta\right].
+\]
+If $\rho\le R-r$ over the full span $T$, the satellite silhouette is
+contained during the entire search. A common shift of the shadow
+cannot change containment. At fixed $u=0$ the two containment arcs
+each have half-angle $\arcsin((R-r)/a)$. Shorten each by $2\pi T/P$
+to keep the full recording inside. Under uniform initial phase,
+\[
+  \Pr(\hbox{no distinct dip})\ \geq\
+   \pos{\frac{2}{\pi}\arcsin\frac{R-r}{a}-\frac{2T}{P}} .
+\]
+One phase governs every station. For a phase in a surviving arc,
+the worst-case miss probability is one.
+
+\topic{A whole branch.}
+Take G2 small with $P=14.27\hr$, $R-r=17.55\km$ and
+$70.23\leq a\leq139.33\km$. For $u\leq0.07$ and within 0.1 radian
+of either minimum, $\rho^2\leq139.33^2(0.07^2+0.1^2)<17.55^2$
+in square kilometres. Replacing the arcsine above by 0.1 gives the
+last column below. The two edge-on columns use the exact arcsine.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Event & $T$ (s) & $a=72$ & $a=139.33$ & Entire branch\\
+\midrule
+\OneStar
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Conservative lower endpoints in percent. The two 330 s clocks
+are enlarged by the 0.8 s chart discrepancy on 23 December
+\cite{north} and a 1 s rounding allowance on 30 December respectively.
+The calculations are separate. We do not multiply the two rows.}
+
+At $a=72\km$ even $T=1{,}201\s$ leaves at least $10.9998285\%$
+of phases hidden edge-on. The whole-branch bound applies only to
+the shorter span. No finite number of telescopes, or even perfect
+coverage of the plane, can meet the first-event requirement for
+the entire family. This is infeasibility, with no optimal site count.
+
+\head{5\quad Scope}{Observing limits and reproduction}
+\topic{A useful measurement.}
+In the expanded set only G1 small and its duplicate break the
+protrusion guarantee at 600 and 780 s. On this branch $2g/P<1$.
+Solving $h<H(P)$ for $P$ gives
+\[
+ P>\frac{2g+4h}{1-\delta-2\arcsin(k)/\pi}.
+\]
+In this additional sensitivity calculation a supported period lower
+bound of 44,886 s suffices at $600\s$, or 45,783 s at $780\s$, with
+the other assumptions fixed. Neither would establish an exclusion.
+
+\topic{Observer context.}
+For the first star, a simulated regional screen covers
+$23$--$25^\circ$ N, $112$--$122^\circ$ E and WGS84 ellipsoidal heights
+from $-100$ to $4{,}000$ m. A linear track with a shared epoch
+shift up to $0.5\s$ gives a common exploratory interval of
+15:54:45--16:00:15 UTC. The 14 references include four over water.
+No deployment is confirmed. The nearest identified DR3 neighbour
+contributes about $0.94\%$ of the target flux in an ideal $10''$
+aperture. An unresolved blend remains possible.
+
+Predicted tracks, chord allocation and light-curve reduction have
+different error sources \cite{herald,buie,sora}. Verify the source,
+timing and detection response with independent data. The project
+received no usable returns for 21 or 23 December by its
+24 December 2026 check. Missing data give no negative evidence.
+There is no measured rate of false exclusion.
+
+\topic{Reproduction.}
+The \href{https://github.com/nazeeh111/Second-Shadow/tree/\rev/cadence/east}{archived analysis}
+uses rational bounds and a second reader based on sky dot products
+and forward sine inequalities. Run \texttt{python3 -IB
+cadence/east/check\_two.py} at the repository root. It checks 64
+thresholds and 300 signed margins with realizing orbits. Numerical
+precision refers only to the conditional calculation.
+\note{Data from ESA's Gaia mission were processed by DPAC with
+national funding including Gaia Multilateral Agreement institutions.}
+
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{east} GaiaMoons. \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{(396) Aeolia, 30 December 2026}, event 111934, JPL79.
+\bibitem{india} IOTA India. \href{https://iota-india.in/predictions/2026/december/2026-12-30-396-aeolia-tyc-1340-02064-1/}{396 Aeolia and TYC 1340-02064-1}, 30 December 2026. Chart of 13 October.
+\bibitem{tanga} Gaia Collaboration, P. Tanga et al. Gaia Data Release 4:
+Dynamical and physical properties of small bodies from epoch astrometry.
+\href{https://arxiv.org/abs/2612.04628v1}{arXiv:2612.04628v1} (2026).
+\bibitem{periods} ESA Gaia DR4. \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/}{Astrometric satellite detections}. Gaia@AIP (2026).
+\bibitem{scales} ESA Gaia DR4. \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/}{Astrometric satellite physical model}. Gaia@AIP (2026).
+\bibitem{north} GaiaMoons. \href{https://gaiamoons.imcce.fr/occ.php?p=111927}{(396) Aeolia, 23 December 2026}, event 111927, JPL79.
+\bibitem{herald} D. Herald et al. Precise astrometry and diameters of asteroids from occultations
+-- a data set of observations and their interpretation. \emph{MNRAS} 499, 4570--4590 (2020).
+\href{https://doi.org/10.1093/mnras/staa3077}{doi:\nolinkurl{10.1093/mnras/staa3077}}.
+\bibitem{buie} M. W. Buie et al. Size and shape constraints of (486958) Arrokoth from stellar
+occultations. \emph{AJ} 159, 130 (2020). \href{https://doi.org/10.3847/1538-3881/ab6ced}{doi:\nolinkurl{10.3847/1538-3881/ab6ced}}.
+\bibitem{sora} A. R. Gomes-J\'unior et al. SORA: Stellar occultation reduction and analysis.
+\emph{MNRAS} 511, 1167--1181 (2022). \href{https://doi.org/10.1093/mnras/stac032}{doi:\nolinkurl{10.1093/mnras/stac032}}.
+\end{thebibliography}
+\endgroup
+\end{document}

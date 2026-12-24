@@ -6,7 +6,7 @@
 
 **No exclusion deployment qualifies.** The forecast tests a separate secondary drop. Even a complete set of perfect light curves can miss a fully hidden moon. [Decision and proof](decision.md) · [Pre-analysis plan](plan.md) · [Frozen forecast](forecast.json). A precise primary timing or independently confirmed companion signal would still be useful. Refer any shoulder, candidate or ambiguous contact for independent reduction.
 
-**Could the later star help?** The [two-star test](two.md) shows why the answer depends on the period measurement. For at least one of the two events the companion must protrude throughout a ±780 s interval at fixed nominal periods. Including all quoted period ranges cuts the common guarantee to ±442 s. Partial protrusion can still produce one continuous dip. No second site or second clock is specified.
+**Could the later star help?** The [two-star test](two.md) and [six-page note](note/) show why the answer depends on the period measurement. For at least one of the two events the companion must protrude throughout a ±780 s interval at fixed nominal periods. Including all quoted period ranges cuts the common guarantee to ±442 s. Partial protrusion can still produce one continuous dip. No second site or second clock is specified.
 
 ## In the field
 

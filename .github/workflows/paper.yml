@@ -24,4 +24,5 @@ jobs:
           python3 -m regional.guide --engine pdflatex
           python3 -B -m cadence.north_page --engine pdflatex
           python3 -B -m cadence.east.booklet --engine pdflatex
+          python3 -B -m cadence.east.note.build --from-package --engine pdflatex --render
           git diff --exit-code
