@@ -8,7 +8,9 @@
 
 **30 December East Asia** · [Map, finder and private log](east/) · [Forecast and proof](east/decision.md). For GaiaMoons 111934 and DR3 3376075917951396096 use **15:54:45–16:00:15 UTC** within 23–25° N, 112–122° E and −100 to 4,000 m WGS84 ellipsoidal height. All 14 points are simulated. No array qualifies. One allowed branch has a geometric miss floor above 5% across its full radius range when the absolute line-of-sight pole cosine is at most 0.07. A null requires abstention. Keep the later India star and its clock separate.
 
-**23 December recording packet · [Closed without reports at the first check](field23/after.md)** · [Map and times](north.md) · [Separate field forecast](field23/plan.md). Within 43–45° N, 95–105° W and −100 to 2,500 m ellipsoidal height, use 07:12:45–07:18:15 UTC for the second star. Keep the first [21 December check](../field/after.md) separate. No observer is confirmed.
+**Two different stars on December 30** · The [same-day comparison](east/two.md) uses the published India chart midpoint for geometry alone. For every allowed circular orbit, some part of the companion must protrude throughout at least one whole window. The greatest common integer half-width is 1,221 s for nominal periods or 442 s for expanded periods. The favorable event can depend on the orbit. Even at the two central instants, strict separation of the disks can fail. No pair of null results qualifies by this calculation.
+
+**23 December recording packet · [Closed without reports at the first check](field23/after.md)** · [Map and times](north.md) · [Separate field forecast](field23/plan.md). Within 43–45° N, 95–105° W and −100 to 2,500 m ellipsoidal height, the second star used 07:12:45–07:18:15 UTC. Keep the first [21 December check](../field/after.md) separate. No observer is confirmed.
 
 ## The four predictions
 

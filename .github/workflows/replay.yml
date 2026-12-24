@@ -94,6 +94,10 @@ jobs:
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet
           python3 -IB cadence/east/history.py
+          python3 -B -m cadence.east.two
+          python3 -IB cadence/east/check_two.py
+          python3 -IB cadence/east/vectors.py
+          python3 -B -m unittest -v cadence.east.test_two
           python3 -B -m unittest -v cadence.east.test_assets cadence.east.test_history
           python3 -B -m unittest -v cadence.east.test_forecast cadence.east.test_returns
           python3 -B -m unittest -v cadence.east.test_sources cadence.east.test_stellar cadence.east.test_clock

@@ -6,6 +6,8 @@
 
 **No exclusion deployment qualifies.** The forecast tests a separate secondary drop. Even a complete set of perfect light curves can miss a fully hidden moon. [Decision and proof](decision.md) · [Pre-analysis plan](plan.md) · [Frozen forecast](forecast.json). A precise primary timing or independently confirmed companion signal would still be useful. Refer any shoulder, candidate or ambiguous contact for independent reduction.
 
+**Could the later star help?** The [two-star test](two.md) shows why the answer depends on the period measurement. For at least one of the two events the companion must protrude throughout a ±780 s interval at fixed nominal periods. Including all quoted period ranges cuts the common guarantee to ±442 s. Partial protrusion can still produce one continuous dip. No second site or second clock is specified.
+
 ## In the field
 
 1. Use the guide to identify the star, nominal crossing and nearby sources. Public marks are **simulated**. Four fall over water. For 112°, 117° and 121° E the map marks possible alternatives at 112.25°, 116.75° and 120.25° E respectively. The coastline screens out open water only. No road, access, weather, permission, horizon or observer has been verified. Survey a safe location privately and recompute its circumstances before use. Never interpret the central crossing time as the start or stop time.
