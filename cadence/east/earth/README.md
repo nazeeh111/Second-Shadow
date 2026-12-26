@@ -6,6 +6,23 @@ This is a follow-up to the [frozen December 30 decision](../forecast.json). Use 
 
 [Plan before computation](https://github.com/nazeeh111/Second-Shadow/blob/887b83c07b5647233ddbd5e67e07ebadf49cd0e8/cadence/east/earth/plan.md) · [All 256 intervals](bounds.json) · [Calculation](solve.py) · [Independent reader](check.py) · [Moving-ray checks](controls.py)
 
+## Standalone paper
+
+[Five-page paper](reach.pdf) · [LaTeX for submission](reach-source.tar.gz) · [Source and PDF digests](paper.json)
+
+The archive contains only `main.tex`. The contact diagram is drawn in LaTeX. The table has one entry per distinct set of inputs and displays percentage bounds rounded down. This anonymous preprint has no assigned authors or submission status.
+
+The [analysis revision](https://github.com/nazeeh111/Second-Shadow/tree/3c278a006a03e773afccf29b05592a70fa363dc2/cadence/east/earth) predates the paper. The first two commands need only Python 3.14's standard library. For the third, use pdfLaTeX and Poppler. For the last, use Tectonic and the matching cached TeX files. A different engine can produce a valid PDF with different bytes.
+
+~~~sh
+python3 -B -m cadence.east.earth.article --check
+python3 -B -m unittest -v cadence.east.earth.test_article
+python3 -B -m cadence.east.earth.article --from-package --engine pdflatex --render
+python3 -B -m cadence.east.earth.article --from-package --offline --render --exact
+~~~
+
+The compiler reads only the unpacked source in a fresh directory. The checks compare the displayed results with [the numerical record](bounds.json), check citation targets and verify page count, text and font embedding. The first offline build lacked a font used for the proof-ending symbol. The archived source draws it as a rule.
+
 ## What changes the answer?
 
 A moon can protrude from the primary silhouette and still give **one continuous disappearance**. At the farthest allowed orbital radius and shortest stress period, requiring the satellite to lie completely inside the primary at every possible moon contact certifies a phase fraction of only 4.6585074% in the near-aligned case. Requiring the two occultation intervals to meet whenever a moon is hit brings the bound above 5%. The contact condition also covers stations that see neither disk. A moon-only dip would count as a detection.

@@ -1,0 +1,368 @@
+% Self-contained, anonymous preprint. Supply author metadata at deposit.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1in,top=0.92in,bottom=0.94in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{19,41,53}
+\definecolor{accent}{RGB}{0,93,85}
+\definecolor{warm}{RGB}{153,59,26}
+\definecolor{line}{RGB}{165,180,185}
+\hypersetup{pdftitle={When an asteroid moon makes only one dip},
+ pdfauthor={},colorlinks=true,citecolor=accent,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .3pt minus .3pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\newpart}[2]{\clearpage{\color{accent}\small\bfseries #1\par}
+ {\Large\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par{\bfseries\color{accent}#1}\enspace}
+\newcommand{\km}{\,\mathrm{km}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\s}{\,\mathrm{s}}
+\newcommand{\vnorm}[1]{\lVert #1\rVert}
+\newcommand{\rev}{3c278a006a03e773afccf29b05592a70fa363dc2}
+\newcommand{\barat}[4]{\put(#1,#2){\color{#4}\rule{#3pt}{9pt}}}
+
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries When an asteroid moon makes only one dip\par}
+\vspace{5pt}
+{\large A terrestrial limit on the occultation of 30 December 2026\par}
+\end{center}
+\begin{abstract}
+Can an array exclude an asteroid satellite when no telescope sees
+a separate stellar disappearance? We bound the miss probability by
+combining Earth's finite reach with a test for overlapping contact
+intervals. For a 4.30 km companion of (396) Aeolia on a specified
+family of nearly edge-on orbits, some phases force a miss at every
+terrestrial station simultaneously. The bound is at least 5.545\%
+over the stated ranges of radius and period, even with perfect
+cameras. Requiring full silhouette containment certifies only
+4.658\% by the corresponding test. Only the contact test establishes
+this obstruction across the full range at a 5\% threshold. This is a conditional geometric
+forecast. No observation or satellite exclusion is reported.
+\end{abstract}
+
+\topic{The decision.}
+Consider GaiaMoons event 111934, a predicted occultation of
+Gaia DR3 3376075917951396096 at 15:57:13 UTC \cite{east}.
+We allow any number of terrestrial sites. A detection is a
+distinct geometric disappearance due to the satellite, including
+one at a station that misses the primary. A single prolonged interval
+does not qualify. We ask for a miss probability at most $1/20$
+\emph{for each} allowed model. An obstruction on one branch suffices
+to rule out the requested deployment.
+
+\topic{Why the distinction matters.}
+A satellite can extend a primary chord without producing a second
+drop. Figure 1 shows a moving example inside the central 5\% phase
+arcs. It also shows why an infinitely fast detector cannot repair
+this particular failure of the statistic.
+
+\begin{center}
+\begin{picture}(420,91)
+\small
+\put(0,71){Primary}
+\put(0,49){Satellite}
+\put(0,27){Combined}
+\barat{91}{70}{270}{ink}
+\barat{125.65}{48}{258.64}{accent}
+\barat{91}{26}{270}{ink}
+\barat{361}{26}{23.29}{warm}
+\put(91,19){\color{line}\line(1,0){315}}
+\multiput(91,16)(90,0){4}{\color{line}\line(0,1){5}}
+\put(406,16){\color{line}\line(0,1){5}}
+\put(361,35){\color{line}\line(0,1){35}}
+\put(91,4){\makebox(0,0){$-300$}}
+\put(181,4){\makebox(0,0){$-200$}}
+\put(271,4){\makebox(0,0){$-100$}}
+\put(361,4){\makebox(0,0){$0$}}
+\put(406,4){\makebox(0,0){$+50$}}
+\end{picture}
+\end{center}
+{\small\textbf{Figure 1.} Last part of a simulated disappearance, in
+milliseconds relative to primary egress. The satellite crosses the ray
+261.50 ms before egress and uncovers it 25.88 ms afterward. The final
+segment is dark throughout. The primary was already in front of the
+star at the left edge. Section 3 gives the trajectory.\par}
+
+\topic{Scope.}
+We use the full $\pm600\s$ analysis interval and a single point
+star. The other predicted Aeolia event later that day has a different
+star. Extending the analysis here supplies no new local recording
+instructions. Near alignment is a hypothesis. The orbital orientation remains
+unknown.
+
+\topic{Operational consequence.}
+The forecast calls for abstention from exclusion. For stations
+within $23$--$25^\circ$ N and $112$--$122^\circ$ E in the specified
+height range, the recording interval remains 15:54:45--16:00:15 UTC.
+A local prediction, site permission and independent timing and
+sensitivity checks are still needed. A primary chord or an
+unexpected feature could be scientifically useful.
+
+\newpart{1 \quad Moving contacts}{When two occultations form one interval}
+Use an orthographic sky plane with along-track unit vector $e_x$.
+For one common path offset write
+\begin{equation}
+ X(t)=V(t-t_0)e_x+Y(t)+T e_y .
+\end{equation}
+The projected site vector $Y$ varies by observer. The along-track
+translation is absorbed into $t_0$ and the transverse translation
+$T$ is shared. The modeled speed magnitude is $V=14.95\,\mathrm{km/s}$.
+We also test $14.50\,\mathrm{km/s}$ as a separate sensitivity case.
+The printed linear track and the circular orbit below are assumptions
+over the passage. We allow three seconds beyond each analysis endpoint
+to recover any clipped contact.
+
+\topic{Terrestrial envelope.}
+Assume $\vnorm{Y}\le B=6400\km$,
+$\vnorm{\dot Y}\le W=0.47\,\mathrm{km/s}$ and
+$\vnorm{\ddot Y}\le G=0.00004\,\mathrm{km/s^2}$.
+The WGS84 semimajor axis is $6378.137\km$ \cite{wgs}.
+Ellipsoidal heights from $-0.1$ to $4\km$ add at most $4\km$
+to the norm. The adopted rotation rate of $360.98564736629$ degrees
+per day is less than $7.30\times 10^{-5}$ radians per second.
+Multiplying $B$ by this limit once or twice proves the two derivative
+bounds. Projection cannot increase these norms.
+
+\topic{Connectedness.}
+Take opaque disks of radii $R>r$ and a projected relative orbit
+$d$ of physical radius $a$, with angular speed $n=2\pi/P$ for period
+$P$ in seconds. The vectors to the ray from the satellite and primary
+are $u=X-fd$ and $u+d$, respectively, for any fixed $f\in[0,1]$.
+Each has along speed at least $v=V-W-an>0$ and acceleration at most
+$G+an^2$. Two instants of coverage by one disk must be separated
+by at most $2R/v<3\s$. Between them the along coordinate has
+magnitude at most $R$, and the transverse coordinate has magnitude
+at most $R+3\s\,(W+an)$. For either ray vector $w$,
+\begin{equation}
+ \tfrac12 (\vnorm{w}^2)'' \ \ge\
+ v^2-[2R+3\s\,(W+an)](G+an^2)>0.
+\end{equation}
+The checker verifies both strict inequalities for every parameter
+range below. Convexity between covered instants rules out an internal
+gap. Each nonempty passage has a distance minimum, within three
+seconds of every hit of that disk.
+
+\topic{A sufficient contact test.}
+At the satellite minimum, $u\cdot\dot u=0$ and $\vnorm{u}\le r$.
+Since $\vnorm{\dot u-Ve_x}\le W+an$, we have
+$|u_x|\le r\eta$, with $\eta=(W+an)/V$. Thus $\vnorm{u+d}\le R$
+whenever
+\begin{equation}
+ \boxed{\vnorm{d}^2+2r\big(\eta|d_x|+|d_y|\big)+r^2\le R^2.}
+ \label{eq:contact}
+\end{equation}
+Both occultation intervals then contain that instant. The union
+is connected, even if the satellite protrudes. At a site missing
+the satellite entirely, no separate satellite signal is possible.
+
+\topic{Why a single crossing is enough.}
+A velocity bound alone does not force two disks to cover the ray
+at the same time. The role of (2) is to exclude an additional
+disconnected visit by either disk. It then suffices to establish
+one shared instant per lunar passage. This is weaker than requiring
+the satellite to stay inside the primary silhouette throughout.
+
+\newpart{2 \quad Reach and phase}{One common obstruction for every site}
+Rotate $a(\sin\theta,\cos i\cos\theta)$ by an angle $\beta$ in
+the sky plane to obtain $d$. The phase evolves at either $+n$
+or $-n$. Let $q$ be its angular distance to the nearest multiple
+of $\pi$, so $z=\sin q=|\sin\theta|$. If $|\beta|\le b$ and
+$|\cos i|\le c$, then
+\begin{align}
+ |d_x|&\le a(z+bc), & |d_y|&\le a(bz+c), \nonumber\\
+ \vnorm{d}^2&\le a^2\{c^2+(1-c^2)z^2\}. &&
+ \label{eq:projection}
+\end{align}
+Here $b=0.010$ radians and $c=0.001$ define the near-aligned
+neighborhood. We also evaluate the limiting case $b=c=0$.
+The angles are relative to the modeled track and sight line.
+
+\topic{When a hit can occur.}
+At any satellite hit, including its minimum, the along component
+of (1) satisfies $V|t-t_0|\le B+r+a(z+bc)$. This inequality
+limits the orbital motion that matters even if the camera runs
+for the whole analysis window. Distance to the set $\pi\mathbb Z$
+changes by at most $n|t-t_0|$, including at phase wraps. Consequently
+\begin{equation}
+ q(t_0)\ge F(z),\qquad
+ F(z)=\arcsin z-\frac{n}{V}\big[B+r+a(z+bc)\big].
+ \label{eq:F}
+\end{equation}
+An extrapolated $t_0$ outside the window simply defines the phase
+origin of the linear model. No observing opportunity there is assumed.
+
+\topic{Proposition.}
+Insert (\ref{eq:projection}) into (\ref{eq:contact}) and take
+$z_*$ to be the largest $z$ in $[0,1]$ satisfying the resulting
+quadratic inequality. The fraction of uniform phases that force
+a miss at every site is at least
+\begin{equation}
+ p=\max\{0,\,2 F(z_*)/\pi\}.
+ \label{eq:p}
+\end{equation}
+If the inequality fails at $z=0$, take $p=0$.
+
+\emph{Proof.}
+The quadratic is increasing for $z\ge0$. Also $an<V$, so
+$F$ is strictly increasing. If $q(t_0)\le F(z_*)$, (5) implies
+$z\le z_*$ at every satellite minimum associated with a hit.
+Section 1 therefore rules out a second interval at every station.
+Two arcs centered a half-turn apart have the required total length
+$4F(z_*)$ when this is positive. Dividing by $2\pi$ gives (6).
+\hfill\rule{.55em}{.55em}
+
+For comparison, use $\vnorm{d}\le R-r$ in place of (3) and
+apply (5) at every instant of satellite coverage. This is the
+containment test. Both proofs hold for each fixed translation.
+Mixing such cases preserves a common lower bound if phase remains
+conditionally uniform. Conditioning on a primary detection can
+change that distribution. No phase or translation is redrawn by
+station. Any positive bound supplies a worst phase with miss
+probability one.
+
+\topic{Numerical example.}
+For the expanded GM2.1 case in Section 3, any lunar coverage has
+$|t-t_0|\le (6400+2.15+139.33)/14.95<438\s$. At the limiting
+angle, (4) bounds the along separation much more tightly than the
+orbital radius. Using that angle in (5) avoids allocating orbital
+motion to times at which this geometry cannot reach Earth.
+
+\newpart{3 \quad Application to (396) Aeolia}{Which models cross the threshold?}
+For each GaiaMoons (GM) row retain both satellite diameters, the
+39.4 km primary and the stated period. For the expanded comparison
+allow one quoted error either way in period and orbital radius, with
+a minimum orbital radius of $R+r+1\km$. The GaiaMoons parameters are
+kinematic scenarios \cite{east}. For Gaia DR4 cross both ratios
+$(r/R,a/R)=(0.1481,4.32)$ and $(0.9173,5.23)$ with each period
+\cite{tanga,periods,scales}. Use $R=19.715\km$ (P) or divide this
+radius by $\sqrt{1+(r/R)^2}$ (A). Expand the periods by 0.030
+and 0.392 h respectively. There is no prior over labels or poles.
+
+The two distinct GM periods are $14.54\pm2.29$ h and
+$14.27\pm0.16$ h. For the first, the pairs of diameter and
+orbital radius in km are $(4.80,125.60\pm68.78)$ and
+$(38.00,570.96\pm519.31)$. For the second they are
+$(4.30,104.78\pm34.55)$ and $(38.10,174.68\pm110.33)$.
+Only radius and period vary in the expanded GM comparison.
+
+\begin{center}
+\small
+\textbf{Table 1.} Phase lower bounds in percent, rounded down.\\[3pt]
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Central & \multicolumn{2}{c}{Expanded} & Slower track\\
+\cmidrule(lr){3-4}
+Model & Joined & Contained & Joined & Expanded joined\\
+\midrule
+GM1.1 and GM3.1 & 6.608 & 1.778 & 2.476 & 2.354 \\
+GM1.2 and GM3.2 & 0.000 & 0.000 & 0.000 & 0.000 \\
+GM2.1 and GM4.1 & 8.560 & 4.658 & 5.545 & 5.439 \\
+GM2.2 and GM4.2 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\addlinespace[3pt]
+DR4 1, A, 7.088 h & 7.864 & 5.876 & 7.836 & 7.624 \\
+DR4 1, A, 14.293 h & 11.261 & 9.204 & 11.166 & 11.058 \\
+DR4 1, P, 7.088 h & 7.864 & 5.876 & 7.836 & 7.623 \\
+DR4 1, P, 14.293 h & 11.260 & 9.204 & 11.166 & 11.057 \\
+\addlinespace[3pt]
+DR4 2, A, 7.088 h & 0.000 & 0.000 & 0.000 & 0.000 \\
+DR4 2, A, 14.293 h & 0.917 & 0.000 & 0.822 & 0.706 \\
+DR4 2, P, 7.088 h & 0.000 & 0.000 & 0.000 & 0.000 \\
+DR4 2, P, 14.293 h & 0.911 & 0.000 & 0.816 & 0.700 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Columns use $V=14.95\,\mathrm{km/s}$ except the last, which uses
+$14.50\,\mathrm{km/s}$. All use the near-aligned neighborhood. Identical GM
+rows are grouped. Zero means that this test certifies no positive
+fraction. Every label remains in the model family.\par}
+
+For fixed sizes, increasing $a$ or decreasing $P$ makes (3) with
+(4) harder to satisfy and decreases (5) pointwise. Thus the largest
+radius and shortest period suffice over the continuous ranges.
+For GM2.1 and GM4.1 these endpoints are $139.33\km$ and $14.11$
+h. Their full intervals are $70.23$--$139.33\km$ and
+$14.11$--$14.43$ h. For the $4.30\km$ moon, the expanded joined
+bound exceeds $5\%$ for both speeds. No terrestrial array can meet
+the specified per-model guarantee.
+
+\topic{A protruding moon.}
+For Fig.~1 take those endpoints, $f=T=t_0=b=c=0$ and
+$\theta(t)=0.0499\pi/2+nt$. Set
+$Y(t)=-6127.4(\cos h,\sin h)\km$, $h=\omega(t-410\s)$, using
+the rotation rate in Section 1. At $409.85\s$ both disks cover
+the ray. At $410\s$ its distances to the moon and primary are
+2.100 and 20.037 km. The moon still covers it alone. Solving the two
+egress equations gives a continuous extension of $25.876\ms$.
+
+\newpart{4 \quad Checks and implications}{What could change this decision?}
+\topic{Reach.}
+For the expanded GM2.1 neighborhood, solving (6) at equality
+with $p=0.05$ gives
+\begin{equation}
+ B_*=\frac{V}{n}\big(\arcsin z_*-\pi/40\big)-r-a(z_*+bc).
+\end{equation}
+At $14.95\,\mathrm{km/s}$ this value lies between 7435.180 and
+7435.181 km. At the slower test speed it lies between 7208.890
+and 7208.891 km. Both exceed the adopted 6400 km reach. These
+thresholds apply only with the specified motion limits. A moving
+platform requires new bounds. A resolved relative position or a
+pole constraint could remove the possible alignment. It would
+leave open the sensitivity of the actual recordings.
+
+\topic{Independent replay.}
+The
+\href{https://github.com/nazeeh111/Second-Shadow/tree/\rev/cadence/east/earth}{archived calculation}
+uses integer square roots and a positive arcsine series with
+a geometric remainder bound. A second reader fixes each reported
+probability endpoint and seeks the corresponding sine by iterating
+\[
+ z\ \longmapsto\
+ \sin\!\left(\pi p/2+n[B+r+a(z+bc)]/V\right)
+\]
+from both ends of $[0,1]$. The tested arguments stay below one
+radian and the derivative is below 0.02. Outward-rounded Taylor
+terms enclose the test sign. The 256 results enclose the output
+of each sufficient test to one part per billion. This numerical
+width says nothing about model uncertainty.
+
+Run \texttt{python3 -IB cadence/east/earth/check.py} from that
+revision. Separate numerical controls include 768 grazing minima
+and 12 fixed-trajectory cases with varying path displacement. In a
+transverse example the satellite occults the star alone. Alignment matters.
+
+\topic{Observational limits.}
+The angle convention of the prediction needs confirmation. The
+calculation does not resolve stellar multiplicity, finite-source
+effects, diffraction, shape or limb structure. A duration residual
+or blended feature merits independent reduction \cite{herald,sora}.
+No failed or missing observation supplies negative evidence.
+No field validation or false-exclusion rate is available.
+
+{\footnotesize Gaia data were processed by the Gaia Data Processing and
+Analysis Consortium, funded by national institutions including those
+in the Gaia Multilateral Agreement.\par}
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{east} GaiaMoons. \href{https://gaiamoons.imcce.fr/occ.php?p=111934}{(396) Aeolia, 30 December 2026}, event 111934, JPL79.
+\bibitem{wgs} National Geospatial-Intelligence Agency. \href{https://earth-info.nga.mil/?action=wgs84&dir=wgs84}{World Geodetic System 1984}, defining parameters.
+\bibitem{tanga} Gaia Collaboration, P. Tanga et al. Gaia Data Release 4:
+Dynamical and physical properties of small bodies from epoch astrometry.
+\href{https://arxiv.org/abs/2612.04628v1}{arXiv:2612.04628v1} (2026).
+\bibitem{periods} ESA Gaia DR4. \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/}{Astrometric satellite detections}. Gaia@AIP (2026).
+\bibitem{scales} ESA Gaia DR4. \href{https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/}{Astrometric satellite physical model}. Gaia@AIP (2026).
+\bibitem{herald} D. Herald et al. Precise astrometry and diameters of asteroids from occultations
+-- a data set of observations and their interpretation. \emph{MNRAS} 499, 4570--4590 (2020).
+\href{https://doi.org/10.1093/mnras/staa3077}{doi:\nolinkurl{10.1093/mnras/staa3077}}.
+\bibitem{sora} A. R. Gomes-J\'unior et al. SORA: Stellar occultation reduction and analysis.
+\emph{MNRAS} 511, 1167--1181 (2022). \href{https://doi.org/10.1093/mnras/stac032}{doi:\nolinkurl{10.1093/mnras/stac032}}.
+\end{thebibliography}
+\endgroup
+\end{document}

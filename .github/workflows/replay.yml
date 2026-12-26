@@ -103,7 +103,8 @@ jobs:
           python3 -B -m cadence.east.earth.solve
           python3 -IB cadence/east/earth/check.py
           python3 -IB cadence/east/earth/controls.py
-          python3 -B -m unittest -v cadence.east.earth.test_earth
+          python3 -B -m unittest -v cadence.east.earth.test_earth cadence.east.earth.test_article
+          python3 -B -m cadence.east.earth.article --check
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet

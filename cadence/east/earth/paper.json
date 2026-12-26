@@ -1,0 +1,28 @@
+{
+  "archive": "8002dca1af154079389620a367cc87da561010cefb652e773478fb0eb1b9c8d4",
+  "citations": {
+    "east": "https://gaiamoons.imcce.fr/occ.php?p=111934",
+    "herald": "https://doi.org/10.1093/mnras/staa3077",
+    "periods": "https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_detections/",
+    "scales": "https://gaia.aip.de/metadata/gaiadr4/astrometric_satellite_phys_model/",
+    "sora": "https://doi.org/10.1093/mnras/stac032",
+    "tanga": "https://arxiv.org/abs/2612.04628v1",
+    "wgs": "https://earth-info.nga.mil/?action=wgs84&dir=wgs84"
+  },
+  "exclusions": [],
+  "files": {
+    "cadence/east/earth/bounds.json": "66021f244b5d03d1518188882ed43c69e24778a44fd264cf5f0b6fa68770806e",
+    "cadence/east/earth/check.py": "0f33e2372b6382c2e80fdadbf87ef094faa4e9e070d9cd93ee636c126f3b5cc1",
+    "cadence/east/earth/controls.py": "1188317d6594043036ea6147fe9567a680867aa707524ad054930427c412d12f",
+    "cadence/east/earth/plan.md": "abba35ad0ad7193246aae2f2a7a78c239715659c2d3bf38982cdd85c10d4f582",
+    "cadence/east/earth/solve.py": "e00f164b0b90cb4f28afa4ddda393ea729966e1667b75ddd8a952c903449aa39",
+    "cadence/east/earth/test_earth.py": "810ea9528eda14781039dcae77d941412be4962fdc802fb5eceba0baaec839c2"
+  },
+  "pages": 5,
+  "pdf": "9572c877e70e2dd2db2b9931a02d45996c6ee95781ca1900c65c00ce9b99a90a",
+  "physical_evidence": false,
+  "source": "d03b771c5c6aa6f6622b2cbff30d5bcab88082166b285fc7d8b28b3ce8e501b1",
+  "source_date_epoch": 1798243200,
+  "status": "ABSTAIN",
+  "study_revision": "3c278a006a03e773afccf29b05592a70fa363dc2"
+}
