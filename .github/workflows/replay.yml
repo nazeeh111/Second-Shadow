@@ -92,7 +92,7 @@ jobs:
           python3 -B -m cadence.east.check_orbit
           python3 -B -m cadence.east.bearing
           python3 -B -m cadence.east.check_bearing
-          python3 -B -m unittest -v cadence.east.test_bearing
+          python3 -B -m unittest -v cadence.east.test_bearing cadence.east.test_direct_inputs
           python3 -B -m unittest -v cadence.east.test_orbit cadence.east.test_geocenter
           python3 -B -m cadence.east.clock
           python3 -IB cadence/east/check_clock.py
