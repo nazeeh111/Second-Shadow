@@ -3,16 +3,16 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Check December 21 references, its chart alone or the December 23 follow-up
+        description: Select December 21, its chart, the December 23 follow-up, or the December 30 orbit
         type: choice
-        options: [all, chart, followup]
+        options: [all, chart, followup, east]
         default: all
         required: true
 permissions:
   contents: read
 jobs:
   query:
-    if: inputs.scope == 'all' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: (inputs.scope == 'all' || inputs.scope == 'east') && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -23,16 +23,26 @@ jobs:
         with:
           python-version: '3.14'
       - name: One public, geocentric Horizons request with no station data
+        env:
+          SCOPE: ${{ inputs.scope }}
         run: |
           set -euo pipefail
-          python3 -m unittest track.test_source -v
+          python3 -m unittest track.test_source cadence.east.test_orbit -v
+          if [[ "$SCOPE" == east ]]; then
+            date -u +%FT%TZ
+            python3 -Bu -m cadence.east.orbit .work/east/orbit.json --fetch
+            date -u +%FT%TZ
+            git diff --exit-code
+            test -z "$(git status --porcelain)"
+            exit 0
+          fi
           date -u +%FT%TZ
           python3 -m track.source --fetch .work/track/response.json
           python3 -m track.freshness --horizons .work/track/response.json
           git diff --exit-code
           test -z "$(git status --porcelain)"
   secondary:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: inputs.scope != 'east' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     strategy:

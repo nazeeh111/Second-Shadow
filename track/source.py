@@ -35,11 +35,28 @@ ARGS = {
     "EXTRA_PREC": "YES",
     "CSV_FORMAT": "YES",
 }
-URL = (
-    API
-    + "?"
-    + urlencode({"format": "json", **{k: "'" + v + "'" for k, v in ARGS.items()}})
-)
+EAST_START = datetime(2026, 12, 30, 15, 54, tzinfo=UTC)
+EAST_TIMES = [
+    (EAST_START + timedelta(seconds=15 * j)).strftime("%Y-%b-%d %H:%M:%S")
+    for j in range(29)
+]
+
+
+def query(east=False):
+    fields = dict(ARGS)
+    if east:
+        fields.update(
+            START_TIME="2026-12-30 15:54",
+            STOP_TIME="2026-12-30 16:01",
+            STEP_SIZE="28",  # 28 equal subintervals, 29 samples
+        )
+    return API + "?" + urlencode(
+        {"format": "json", **{k: "'" + v + "'" for k, v in fields.items()}}
+    )
+
+
+URL = query()
+EAST_URL = query(east=True)
 LABELS = [
     "ra_deg",
     "dec_deg",
@@ -78,7 +95,7 @@ def fields(line):
     return row
 
 
-def numbers(strings):
+def numbers(strings, *, east=False):
     require(
         len(strings) == len(LABELS)
         and all(
@@ -92,7 +109,8 @@ def numbers(strings):
     require(all(map(math.isfinite, values)), "nonfinite")
     ra, dec, r, rate, x, y, a, b, theta, area = values
     require(
-        99 < ra < 101 and 20 < dec < 23 and 2 < r < 3 and abs(rate) < 100,
+        (96 < ra < 99 if east else 99 < ra < 101)
+        and 20 < dec < 23 and 2 < r < 3 and abs(rate) < 100,
         "wrong sky or range",
     )
     require(
@@ -106,7 +124,7 @@ def numbers(strings):
     return values
 
 
-def read(raw):
+def read(raw, *, east=False):
     doc = json.loads(raw)
     require(
         not doc.get("error"),
@@ -150,23 +168,24 @@ def read(raw):
     require(
         len(header) == 13
         and canon[0] in ("dateuthrmn", "dateuthrmnsc")
+        and (not east or canon[0] == "dateuthrmnsc")
         and canon[1:3] == ["", ""]
         and canon[3:] == PATTERN,
         "verify column order, time and reference frame " + str(header)[:240],
     )
     rows = []
-    for timestamp, line in zip(TIMES, data.strip().splitlines(), strict=True):
+    for timestamp, line in zip(EAST_TIMES if east else TIMES, data.strip().splitlines(), strict=True):
         row = fields(line)
         require(
             row[:3]
             == [timestamp[:-3] if canon[0] == "dateuthrmn" else timestamp, "", ""],
             "unexpected epoch or flags " + str(row[:3])[:90],
         )
-        numbers(row[3:])
+        numbers(row[3:], east=east)
         # Retain decimal strings. Printed precision matters for the ellipse check.
         rows.append([timestamp, *row[3:]])
     return {
-        "url": URL,
+        "url": EAST_URL if east else URL,
         "signature": signature,
         "sha256": hashlib.sha256(raw).hexdigest(),
         "orbit": "JPL" + target[1],
@@ -176,10 +195,11 @@ def read(raw):
     }
 
 
-def fetch(path):
+def fetch(path, *, east=False):
+    url = EAST_URL if east else URL
     require(not path.exists(), "choose a new private destination")
     request = Request(
-        URL,
+        url,
         headers={
             "User-Agent": "Second-Shadow/1.0 (+https://github.com/nazeeh111/Second-Shadow)"
         },
@@ -187,7 +207,7 @@ def fetch(path):
     with urlopen(request, timeout=90) as response:
         raw = response.read(500001)
         require(
-            response.status == 200 and len(raw) <= 500000 and response.url == URL,
+            response.status == 200 and len(raw) <= 500000 and response.url == url,
             "HTTP response",
         )
     path.parent.mkdir(exist_ok=True, parents=True)
