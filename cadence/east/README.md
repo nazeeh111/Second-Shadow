@@ -8,6 +8,8 @@
 
 **Could the later star help?** The [two-star test](two.md) and [six-page note](note/) show why the answer depends on the period measurement. For at least one of the two events the companion must protrude throughout a ±780 s interval at fixed nominal periods. Including all quoted period ranges cuts the common guarantee to ±442 s. Partial protrusion can still produce one continuous dip. No second site or second clock is specified.
 
+**[December 26 orbit and star checks](ephemeris.md)** · The nine Gaia inputs and the [chart](chart.json) matched. A 29-sample [Horizons replay](https://github.com/nazeeh111/Second-Shadow/actions/runs/51904734362) agrees within the registered geocentric timing and impact tolerances. The two directions differ if the printed angle is read in the same frame. Do not infer a location, retime a station or move the observing window from this comparison.
+
 ## In the field
 
 1. Use the guide to identify the star, nominal crossing and nearby sources. Public marks are **simulated**. Four fall over water. For 112°, 117° and 121° E the map marks possible alternatives at 112.25°, 116.75° and 120.25° E respectively. The coastline screens out open water only. No road, access, weather, permission, horizon or observer has been verified. Survey a safe location privately and recompute its circumstances before use. Never interpret the central crossing time as the start or stop time.

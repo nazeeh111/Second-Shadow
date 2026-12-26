@@ -1,8 +1,10 @@
 # Second Shadow
 
-Can observers rule out an asteroid moon if every telescope records a clean light curve outside the main occultation? Second Shadow tests that question for **(396) Aeolia on 21 December 2026**. It includes a telescope placement optimizer, an independent proof checker and an observing packet.
+Can observers rule out an asteroid moon if every telescope records a clean light curve outside the main occultation? Second Shadow tests that question for **(396) Aeolia**. The next covered prediction is December 30, 2026 in East Asia. The December 21 and 23 intervals have closed. It includes a telescope placement optimizer, an independent proof checker and an observing packet.
 
 **30 December 2026 · [East Asia map and clock](https://nazeeh111.github.io/Second-Shadow/aeolia30.html)** · Record **15:54:45–16:00:15 UTC** only in the [specified region](cadence/east/). This crosses midnight on UTC+8 clocks. The 14 reference points include three possible alternates and four over water. All are simulated. **Abstain from exclusion** even after clear recordings. A permitted orbit hides a 4.3 km moon for more than 5% of phases across its full radius range. [Decision](cadence/east/decision.md) · [Frozen forecast](cadence/east/forecast.json) · [Two-page field packet](docs/aeolia30.pdf) · [KML](docs/aeolia30.kml) · [Blank clock](docs/timing30.csv) and [contact logs](docs/contacts30.csv).
+
+**[December 26 orbit check](cadence/east/ephemeris.md)** · The [29-sample Horizons comparison](https://github.com/nazeeh111/Second-Shadow/actions/runs/51904734362) puts geocentric closest approach 0.044 s later and 1.129 km nearer the center of Earth in projection. The direction differs under a literal reading of the chart angle. Do not apply these values as local corrections. Recheck the provider's latest site prediction before travel.
 
 [Audit the 30 December frame times](https://nazeeh111.github.io/Second-Shadow/frame-check.html#111934) or [recheck a 23 December log](https://nazeeh111.github.io/Second-Shadow/frame-check.html#111927). Save a local copy and select the exact date before using a private file. [Read the timing checks](field/clock/). A pass earns no observing credit.
 
@@ -24,7 +26,7 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **[Score an observed primary crossing](field/primary.md)** · Compare an independently verified disappearance and reappearance against the unrounded local prediction. This test accepts partial recordings when both contacts qualify. It grants no credit toward a moon exclusion.
 
-**[Check your frame log offline](https://nazeeh111.github.io/Second-Shadow/frame-check.html)** before opening the light curve. The clock checker supports both intervals, includes simulated faults and reproduces the [private timing commitments](field/clock/) without transmitting records. It grants no observing credit.
+**[Check your frame log offline](https://nazeeh111.github.io/Second-Shadow/frame-check.html)** before opening the light curve. The clock checker supports both December 21 intervals as well as December 23 and 30, includes simulated faults and reproduces the [private timing commitments](field/clock/) without transmitting records. It grants no observing credit.
 
 The [last check before the event](https://github.com/nazeeh111/Second-Shadow/actions/runs/50700547745) matched both GaiaMoons solutions, eleven JPL79 samples and the publication metadata by 00:24:05 UTC on December 21.
 
