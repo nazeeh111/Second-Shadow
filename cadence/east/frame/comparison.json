@@ -1,0 +1,629 @@
+{
+  "abscissa": "east at printed apparent star declination",
+  "action": "ABSTAIN",
+  "angle_units": [
+    "separation mas",
+    "bearing deg east of north"
+  ],
+  "apparent_printed": [
+    152.02562,
+    1.05181
+  ],
+  "astrometric_printed": [
+    151.02578,
+    1.05863
+  ],
+  "confirmed_sites": 0,
+  "erfa": "9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3",
+  "event": 111934,
+  "exclusions": [],
+  "field_validation": false,
+  "jpl_apparent_minus_printed_body": [
+    -47.09278,
+    0.2856
+  ],
+  "mixed_jpl_and_printed": [
+    158.59881,
+    -16.22049
+  ],
+  "offset_units": [
+    "east mas",
+    "north mas"
+  ],
+  "path_correction": false,
+  "plan_sha256": "8f993fd89e561e30c4338817aad22790a7ee011517bda7fd22b4091ba2f2af02",
+  "provider_method_identified": false,
+  "raw_sha256": "73fe7d6f751964db1226cd721d548bb5b6c58ddef3441b81882e8619ac3cb468",
+  "registered_at": "00c73bd873bc66d245abcf011a6ad0010c1005f2",
+  "systems": {
+    "iau1976": {
+      "body_minus_star_residual": [
+        0.41224,
+        -1.02622
+      ],
+      "example_apparent": [
+        151.5781,
+        1.08016
+      ],
+      "example_astrometric": [
+        151.59609,
+        0.92344
+      ],
+      "jpl_body_residual": [
+        68.85586,
+        1.76808
+      ],
+      "jpl_pair_residual": [
+        -0.07359,
+        -0.74843
+      ],
+      "one_second": {
+        "-1": {
+          "erfa_minus_horizons": [
+            115.94956,
+            1.48113
+          ],
+          "finite_minus_infinite": [
+            -0.01944,
+            -0.01807
+          ],
+          "mixed_with_horizons": {
+            "chart": [
+              182.1161,
+              -34.75575
+            ],
+            "dr3": [
+              182.57661,
+              -34.76634
+            ],
+            "dr4_association": [
+              182.54159,
+              -34.73101
+            ]
+          },
+          "same_frame": {
+            "chart": [
+              151.59184,
+              4.58916
+            ],
+            "dr3": [
+              151.92692,
+              4.46922
+            ],
+            "dr4_association": [
+              151.97098,
+              4.51044
+            ]
+          }
+        },
+        "0": {
+          "erfa_minus_horizons": [
+            115.94864,
+            1.48248
+          ],
+          "finite_minus_infinite": [
+            -0.01944,
+            -0.01807
+          ],
+          "mixed_with_horizons": {
+            "chart": [
+              187.75561,
+              -37.09077
+            ],
+            "dr3": [
+              188.21711,
+              -37.09532
+            ],
+            "dr4_association": [
+              188.17754,
+              -37.06151
+            ]
+          },
+          "same_frame": {
+            "chart": [
+              151.27597,
+              1.02914
+            ],
+            "dr3": [
+              151.63011,
+              0.91705
+            ],
+            "dr4_association": [
+              151.66732,
+              0.95931
+            ]
+          }
+        },
+        "1": {
+          "erfa_minus_horizons": [
+            115.95107,
+            1.48381
+          ],
+          "finite_minus_infinite": [
+            -0.01944,
+            -0.01807
+          ],
+          "mixed_with_horizons": {
+            "chart": [
+              193.6885,
+              -39.2862
+            ],
+            "dr3": [
+              194.15024,
+              -39.28539
+            ],
+            "dr4_association": [
+              194.10645,
+              -39.25309
+            ]
+          },
+          "same_frame": {
+            "chart": [
+              151.54509,
+              -2.53071
+            ],
+            "dr3": [
+              151.91692,
+              -2.63409
+            ],
+            "dr4_association": [
+              151.94714,
+              -2.59112
+            ]
+          }
+        }
+      },
+      "printed_body_residual": [
+        69.3417,
+        1.49028
+      ],
+      "printed_pair_transformed": [
+        151.00775,
+        1.21534
+      ],
+      "printed_star_residual": [
+        68.92945,
+        2.51651
+      ],
+      "untranslated": {
+        "centers": {
+          "all_eight_inside": false,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              4969.57286,
+              1.49028
+            ],
+            "object_icrf": [
+              0.0,
+              0.0
+            ],
+            "star_date": [
+              4940.0282,
+              2.51651
+            ],
+            "star_icrf": [
+              0.0,
+              0.0
+            ]
+          },
+          "separation_inside": false,
+          "smallest_fraction_left": -98.39146
+        },
+        "dr3": {
+          "all_eight_inside": false,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              4934.75405,
+              1.76808
+            ],
+            "object_icrf": [
+              -34.88,
+              0.2764
+            ],
+            "star_date": [
+              4960.82898,
+              2.15739
+            ],
+            "star_icrf": [
+              20.87696,
+              -0.35829
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": -98.21658
+        },
+        "dr4_association": {
+          "all_eight_inside": false,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              4934.75405,
+              1.76808
+            ],
+            "object_icrf": [
+              -34.88,
+              0.2764
+            ],
+            "star_date": [
+              4952.77048,
+              2.12201
+            ],
+            "star_icrf": [
+              12.82473,
+              -0.39398
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": -98.05541
+        },
+        "quarter": {
+          "all_eight_inside": false,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              4969.62413,
+              1.74028
+            ],
+            "object_icrf": [
+              0.0,
+              0.25
+            ],
+            "star_date": [
+              4939.97694,
+              2.26651
+            ],
+            "star_icrf": [
+              0.0,
+              -0.25
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": -98.39248
+        },
+        "rounding_example": {
+          "all_eight_inside": false,
+          "angle_inside": true,
+          "residuals_us_mas": {
+            "object_date": [
+              4934.75405,
+              1.76808
+            ],
+            "object_icrf": [
+              -34.88,
+              0.2764
+            ],
+            "star_date": [
+              4929.96798,
+              2.21691
+            ],
+            "star_icrf": [
+              -10.0,
+              -0.3
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": -97.69508
+        }
+      },
+      "witness_at_centers": {
+        "both_strictly_inside": false,
+        "remaining_mas": [
+          0.49154,
+          -0.01311
+        ],
+        "translation_mas": [
+          -69.13558,
+          -2.0034
+        ]
+      },
+      "witness_plus_minus_quarter_mas": {
+        "both_strictly_inside": true,
+        "remaining_mas": [
+          0.49083,
+          0.23689
+        ],
+        "translation_mas": [
+          -69.13558,
+          -2.0034
+        ]
+      }
+    },
+    "iau2006": {
+      "body_minus_star_residual": [
+        0.41221,
+        -1.02622
+      ],
+      "example_apparent": [
+        151.5781,
+        1.08014
+      ],
+      "example_astrometric": [
+        151.59609,
+        0.92344
+      ],
+      "jpl_body_residual": [
+        0.09648,
+        -0.23973
+      ],
+      "jpl_pair_residual": [
+        -0.07363,
+        -0.74843
+      ],
+      "one_second": {
+        "-1": {
+          "erfa_minus_horizons": [
+            47.19019,
+            -0.52667
+          ],
+          "finite_minus_infinite": [
+            -0.01944,
+            -0.01807
+          ],
+          "mixed_with_horizons": {
+            "chart": [
+              155.63326,
+              -13.01943
+            ],
+            "dr3": [
+              156.04867,
+              -13.09355
+            ],
+            "dr4_association": [
+              156.0577,
+              -13.0504
+            ]
+          },
+          "same_frame": {
+            "chart": [
+              151.59184,
+              4.58915
+            ],
+            "dr3": [
+              151.92692,
+              4.46921
+            ],
+            "dr4_association": [
+              151.97098,
+              4.51043
+            ]
+          }
+        },
+        "0": {
+          "erfa_minus_horizons": [
+            47.18927,
+            -0.52533
+          ],
+          "finite_minus_infinite": [
+            -0.01944,
+            -0.01807
+          ],
+          "mixed_with_horizons": {
+            "chart": [
+              158.15817,
+              -16.33114
+            ],
+            "dr3": [
+              158.58451,
+              -16.39529
+            ],
+            "dr4_association": [
+              158.58675,
+              -16.35271
+            ]
+          },
+          "same_frame": {
+            "chart": [
+              151.27597,
+              1.02913
+            ],
+            "dr3": [
+              151.63011,
+              0.91704
+            ],
+            "dr4_association": [
+              151.66732,
+              0.95929
+            ]
+          }
+        },
+        "1": {
+          "erfa_minus_horizons": [
+            47.19169,
+            -0.52399
+          ],
+          "finite_minus_infinite": [
+            -0.01944,
+            -0.01807
+          ],
+          "mixed_with_horizons": {
+            "chart": [
+              161.19389,
+              -19.52849
+            ],
+            "dr3": [
+              161.62945,
+              -19.5829
+            ],
+            "dr4_association": [
+              161.62513,
+              -19.54114
+            ]
+          },
+          "same_frame": {
+            "chart": [
+              151.54509,
+              -2.53072
+            ],
+            "dr3": [
+              151.91692,
+              -2.6341
+            ],
+            "dr4_association": [
+              151.94714,
+              -2.59113
+            ]
+          }
+        }
+      },
+      "printed_body_residual": [
+        0.58232,
+        -0.51752
+      ],
+      "printed_pair_transformed": [
+        151.00775,
+        1.21533
+      ],
+      "printed_star_residual": [
+        0.17011,
+        0.50871
+      ],
+      "untranslated": {
+        "centers": {
+          "all_eight_inside": false,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              41.73368,
+              -0.51752
+            ],
+            "object_icrf": [
+              0.0,
+              0.0
+            ],
+            "star_date": [
+              12.19168,
+              0.50871
+            ],
+            "star_icrf": [
+              0.0,
+              0.0
+            ]
+          },
+          "separation_inside": false,
+          "smallest_fraction_left": -0.03504
+        },
+        "dr3": {
+          "all_eight_inside": true,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              6.91486,
+              -0.23973
+            ],
+            "object_icrf": [
+              -34.88,
+              0.2764
+            ],
+            "star_date": [
+              32.99248,
+              0.14959
+            ],
+            "star_icrf": [
+              20.87696,
+              -0.35829
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": 0.28342
+        },
+        "dr4_association": {
+          "all_eight_inside": true,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              6.91486,
+              -0.23973
+            ],
+            "object_icrf": [
+              -34.88,
+              0.2764
+            ],
+            "star_date": [
+              24.93397,
+              0.11421
+            ],
+            "star_icrf": [
+              12.82473,
+              -0.39398
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": 0.21203
+        },
+        "quarter": {
+          "all_eight_inside": true,
+          "angle_inside": false,
+          "residuals_us_mas": {
+            "object_date": [
+              41.78493,
+              -0.26752
+            ],
+            "object_icrf": [
+              0.0,
+              0.25
+            ],
+            "star_date": [
+              12.14043,
+              0.25871
+            ],
+            "star_icrf": [
+              0.0,
+              -0.25
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": 0.1643
+        },
+        "rounding_example": {
+          "all_eight_inside": true,
+          "angle_inside": true,
+          "residuals_us_mas": {
+            "object_date": [
+              6.91486,
+              -0.23973
+            ],
+            "object_icrf": [
+              -34.88,
+              0.2764
+            ],
+            "star_date": [
+              2.13147,
+              0.20911
+            ],
+            "star_icrf": [
+              -10.0,
+              -0.3
+            ]
+          },
+          "separation_inside": true,
+          "smallest_fraction_left": 0.3024
+        }
+      },
+      "witness_at_centers": {
+        "both_strictly_inside": false,
+        "remaining_mas": [
+          0.49156,
+          -0.01311
+        ],
+        "translation_mas": [
+          -0.37622,
+          0.00441
+        ]
+      },
+      "witness_plus_minus_quarter_mas": {
+        "both_strictly_inside": true,
+        "remaining_mas": [
+          0.49084,
+          0.23689
+        ],
+        "translation_mas": [
+          -0.37622,
+          0.00441
+        ]
+      }
+    }
+  },
+  "utc": "2026-12-30T15:57:13Z"
+}

@@ -8,6 +8,8 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **[December 26 orbit check](cadence/east/ephemeris.md)** · The [29-sample Horizons comparison](https://github.com/nazeeh111/Second-Shadow/actions/runs/51904734362) puts geocentric closest approach 0.044 s later and 1.129 km nearer the center of Earth in projection. The direction differs under a literal reading of the chart angle. Do not apply these values as local corrections. Recheck the provider's latest site prediction before travel.
 
+**[Why 47 milliarcseconds need not move the track](cadence/east/frame/)** · With a common apparent coordinate system, the JPL asteroid paired with either stellar fit agrees with all eight printed coordinates and the rounded separation. Neither pair explains the bearing at the stated second. Keep the observing clock unchanged.
+
 [Audit the 30 December frame times](https://nazeeh111.github.io/Second-Shadow/frame-check.html#111934) or [recheck a 23 December log](https://nazeeh111.github.io/Second-Shadow/frame-check.html#111927). Save a local copy and select the exact date before using a private file. [Read the timing checks](field/clock/). A pass earns no observing credit.
 
 **[Can two occultations expose a hidden satellite?](cadence/east/note/two-stars.pdf)** The same orbit must fit the East Asia and IOTA India predictions. For the two December 30 stars, including period uncertainties cuts the guaranteed half-width for protrusion at one event from **1,221 s to 442 s**. The disks may overlap at both central instants. [Source bundle](cadence/east/note/two-stars-source.tar.gz) · [Thresholds and counterexamples](cadence/east/two.md).

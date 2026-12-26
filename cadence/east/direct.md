@@ -4,6 +4,8 @@
 
 [Predeclared comparisons](https://github.com/nazeeh111/Second-Shadow/blob/8f3e6d3f213ac6f2db7cf09cd19750b785cff76a/cadence/east/direct-plan.md) · [Input reader](https://github.com/nazeeh111/Second-Shadow/commit/ea6070982fa65854c07a703c7c83cf10fc40e227) · [Numerical results](direct.json) · [Independent checker](check_direct.py)
 
+A [later paired reduction](frame/) transforms both rays in the same system. It reproduces all eight coordinate bins for each stellar fit under one convention. It leaves the bearing unresolved at the printed time. The absolute discrepancy reported below still applies to the mixed-source comparison.
+
 ## Test of the illustrative position
 
 We used the same asteroid, star, absolute second and printed bins as the [initial bearing test](bearing.md). The public [GaiaMoons page](https://gaiamoons.imcce.fr/occ.php?p=111934) and all four coordinates matched the earlier digest in both follow-up jobs. At that second the new central ICRF asteroid ray differs from [the preceding 15 s interpolation](horizons.json) by only 0.000752 milliarcseconds (mas). These evaluations share JPL79 and DE441.

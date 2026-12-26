@@ -18,6 +18,9 @@ done
 cc -Ierfa/src -std=c99 -O1 erfa/src/t_erfa_c.c objects/*.o -lm -o tests
 ./tests
 cc -Ierfa/src -std=c99 -O1 -Wall -Werror "$base/cadence/verify_sky.c" objects/*.o -lm -o sky
+cc -Ierfa/src -std=c99 -O1 -Wall -Wextra -Werror "$base/cadence/east/frame/convert.c" objects/*.o -lm -o paired
 cd "$base"
+python3 -B -m cadence.east.frame.compare --binary "$work/paired"
+python3 -IB cadence/east/frame/check.py
 python3 -m cadence.visibility
 python3 -m cadence.verify_sky "$work/sky"
