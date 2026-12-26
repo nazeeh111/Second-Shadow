@@ -167,8 +167,11 @@ def read(raw, *, east=False):
     canon = [re.sub(r"[^a-z0-9]", "", s.lower()) for s in header]
     require(
         len(header) == 13
-        and canon[0] in ("dateuthrmn", "dateuthrmnsc")
-        and (not east or canon[0] == "dateuthrmnsc")
+        and (
+            header[0] in ("Date__(UT)__HR:MN:SC", "Date__(UT)__HR:MN:SC.fff")
+            if east
+            else canon[0] in ("dateuthrmn", "dateuthrmnsc")
+        )
         and canon[1:3] == ["", ""]
         and canon[3:] == PATTERN,
         "verify column order, time and reference frame " + str(header)[:240],
@@ -176,9 +179,15 @@ def read(raw, *, east=False):
     rows = []
     for timestamp, line in zip(EAST_TIMES if east else TIMES, data.strip().splitlines(), strict=True):
         row = fields(line)
+        printed = timestamp
+        if canon[0] == "dateuthrmn":
+            printed = timestamp[:-3]
+        elif east and header[0].endswith(".fff"):
+            # Horizons emits milliseconds for this sub-minute stepping.
+            # A nonzero offset must never be silently rounded or truncated.
+            printed += ".000"
         require(
-            row[:3]
-            == [timestamp[:-3] if canon[0] == "dateuthrmn" else timestamp, "", ""],
+            row[:3] == [printed, "", ""],
             "unexpected epoch or flags " + str(row[:3])[:90],
         )
         numbers(row[3:], east=east)

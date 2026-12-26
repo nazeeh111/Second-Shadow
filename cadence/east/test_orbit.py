@@ -70,6 +70,26 @@ class East(unittest.TestCase):
             with self.subTest(a=a), self.assertRaises(ValueError):
                 source.read(wrap(sample.replace(a, b, 1)), east=True)
 
+    def test_registered_milliseconds(self):
+        raw = artificial()
+        ms = raw.replace("HR:MN:SC", "HR:MN:SC.fff")
+        for when in source.EAST_TIMES:
+            ms = ms.replace(when + ",", when + ".000,")
+        self.assertEqual(
+            source.read(wrap(ms), east=True)["samples"],
+            source.read(wrap(raw), east=True)["samples"],
+        )
+        for wrong in (
+            ms.replace("15:57:15.000", "15:57:15.001"),
+            ms.replace("15:57:15.000", "15:57:14.999"),
+            ms.replace(".fff", ""),
+            ms.replace(".000,", ","),
+            ms.replace(".fff", ".ff"),
+            ms.replace(".fff", ".ffffff"),
+        ):
+            with self.assertRaises(ValueError):
+                source.read(wrap(wrong), east=True)
+
     def test_keep_prior(self):
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / "capture.json"
