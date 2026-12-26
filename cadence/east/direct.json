@@ -1,0 +1,325 @@
+{
+  "action": "ABSTAIN",
+  "body_apparent": {
+    "coordinate_bins": [
+      "outside",
+      "inside"
+    ],
+    "half_steps": [
+      0.12,
+      0.0018
+    ],
+    "offsets": [
+      -3375.04,
+      0.2856
+    ]
+  },
+  "body_icrf": {
+    "coordinate_bins": [
+      "inside",
+      "inside"
+    ],
+    "half_steps": [
+      0.12,
+      0.0018
+    ],
+    "offsets": [
+      -34.88,
+      0.2764
+    ]
+  },
+  "clock_sha256": "21a46b1853363e74eae83eedfecfbd049f213c2475260f3a71695cb52aa7e739",
+  "comparisons": {
+    "dr3": {
+      "15s": {
+        "all_display_bins": false,
+        "bearing_deg": 0.7604369,
+        "distance_mas": 151.647326,
+        "impact_km": 240.9176768,
+        "in_earlier_lead_interval": false,
+        "normal_deg": 0.7144928,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          false,
+          true
+        ],
+        "speed_kms": 14.9515884,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          20.876954,
+          -0.358288
+        ],
+        "time_after_printed_s": 0.01292076
+      },
+      "1s": {
+        "all_display_bins": false,
+        "bearing_deg": 0.760349,
+        "distance_mas": 151.648041,
+        "impact_km": 240.9188397,
+        "in_earlier_lead_interval": false,
+        "normal_deg": 0.7234022,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          false,
+          true
+        ],
+        "speed_kms": 14.9487805,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          20.876954,
+          -0.358288
+        ],
+        "time_after_printed_s": 0.01039249
+      },
+      "one_second_bins_at_fixed_star": [
+        "outside",
+        "inside"
+      ]
+    },
+    "dr4_association": {
+      "15s": {
+        "all_display_bins": false,
+        "bearing_deg": 0.8026884,
+        "distance_mas": 151.684551,
+        "impact_km": 240.9766068,
+        "in_earlier_lead_interval": false,
+        "normal_deg": 0.7144928,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          false,
+          true
+        ],
+        "speed_kms": 14.9515884,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          12.824729,
+          -0.393984
+        ],
+        "time_after_printed_s": 0.02480918
+      },
+      "1s": {
+        "all_display_bins": false,
+        "bearing_deg": 0.8026004,
+        "distance_mas": 151.685266,
+        "impact_km": 240.9777974,
+        "in_earlier_lead_interval": false,
+        "normal_deg": 0.7234022,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          false,
+          true
+        ],
+        "speed_kms": 14.9487805,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          12.824729,
+          -0.393984
+        ],
+        "time_after_printed_s": 0.02228254
+      },
+      "one_second_bins_at_fixed_star": [
+        "outside",
+        "inside"
+      ]
+    },
+    "example": {
+      "15s": {
+        "all_display_bins": true,
+        "bearing_deg": 1.0816902,
+        "distance_mas": 151.602698,
+        "impact_km": 240.8419091,
+        "in_earlier_lead_interval": true,
+        "normal_deg": 0.7144927,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          true,
+          true
+        ],
+        "speed_kms": 14.9515884,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          -40.0,
+          -0.3
+        ],
+        "time_after_printed_s": 0.10323517
+      },
+      "1s": {
+        "all_display_bins": true,
+        "bearing_deg": 1.0816008,
+        "distance_mas": 151.603412,
+        "impact_km": 240.843282,
+        "in_earlier_lead_interval": true,
+        "normal_deg": 0.7234021,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          true,
+          true
+        ],
+        "speed_kms": 14.9487805,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          -40.0,
+          -0.3
+        ],
+        "time_after_printed_s": 0.10072466
+      },
+      "one_second_bins_at_fixed_star": [
+        "inside",
+        "inside"
+      ]
+    },
+    "printed": {
+      "15s": {
+        "all_display_bins": false,
+        "bearing_deg": 0.8725316,
+        "distance_mas": 151.293225,
+        "impact_km": 240.3542893,
+        "in_earlier_lead_interval": false,
+        "normal_deg": 0.7144928,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          false,
+          false
+        ],
+        "speed_kms": 14.9515884,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          0.0,
+          0.0
+        ],
+        "time_after_printed_s": 0.04434115
+      },
+      "1s": {
+        "all_display_bins": false,
+        "bearing_deg": 0.8724431,
+        "distance_mas": 151.293939,
+        "impact_km": 240.3555253,
+        "in_earlier_lead_interval": false,
+        "normal_deg": 0.7234021,
+        "object_bins": [
+          true,
+          true
+        ],
+        "relative_bins": [
+          false,
+          false
+        ],
+        "speed_kms": 14.9487805,
+        "star_bins": [
+          true,
+          true
+        ],
+        "star_offsets": [
+          0.0,
+          0.0
+        ],
+        "time_after_printed_s": 0.04182464
+      },
+      "one_second_bins_at_fixed_star": [
+        "outside",
+        "outside"
+      ]
+    }
+  },
+  "confirmed_sites": 0,
+  "coordinate_offset_units": [
+    "microsecond of RA time",
+    "milliarcsecond of declination"
+  ],
+  "direct_minus_interpolation_mas": [
+    -0.00022295,
+    0.00071779,
+    0.00075162
+  ],
+  "epoch": "2026-12-30T15:57:13Z",
+  "event": 111934,
+  "examples_sha256": "d0858c0dd2511b1cdd56cfeb7a164a7f8178f24b2777b5ff33a038198de207e7",
+  "exclusions": [],
+  "field_validation": false,
+  "fixed_star_bearing_margin_deg": 0.0016,
+  "fixed_star_separation_margin_mas": 0.004,
+  "forecast_sha256": "96d5f8fe98aae9c1d1d554c8a509a40eb54a7d6ab24dcb2f4fe09265e22d4356",
+  "max_direction_rounding_deg": 0.045,
+  "normals_at_printed_stars": {
+    "apparent": [
+      {
+        "normal_deg": 0.8767205,
+        "possible_printed_angle": false,
+        "speed_kms": 14.9512581
+      },
+      {
+        "normal_deg": 0.8767215,
+        "possible_printed_angle": false,
+        "speed_kms": 14.9512581
+      }
+    ],
+    "icrf": [
+      {
+        "normal_deg": 0.7231438,
+        "possible_printed_angle": false,
+        "speed_kms": 14.9540995
+      },
+      {
+        "normal_deg": 0.7234021,
+        "possible_printed_angle": false,
+        "speed_kms": 14.9487805
+      }
+    ]
+  },
+  "path_correction": false,
+  "plan_sha256": "de26885e80c930f6fed3e27159412e1e9c4f5bbcb9651f18277cfede49c07986",
+  "provider_method_identified": false,
+  "raw_sha256": {
+    "catalogue": "74ecc0288e6afc702743f08ac07e81136f53b0a4dfdea9b3036a5ff04d758f1a",
+    "rays": "a32799c53d6225951462e0d98b657e8c1cdf538581991a985616656dc01b499b"
+  },
+  "reader_commit": "ea6070982fa65854c07a703c7c83cf10fc40e227",
+  "recording_utc": [
+    "15:54:45",
+    "16:00:15"
+  ],
+  "registration": "8f3e6d3f213ac6f2db7cf09cd19750b785cff76a",
+  "star": "3376075917951396096"
+}

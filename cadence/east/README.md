@@ -12,6 +12,8 @@
 
 [Check the 1.08° bearing](bearing.md) · A pair of coordinates inside the printed ranges can reproduce the bearing at the displayed second. Its continuous minimum comes roughly a tenth of a second later. Keep the interval and abstention unchanged.
 
+[One-second JPL and catalogue checks](direct.md) · Both propagated catalogue fits agree with the printed separation. Neither reproduces 1.08° at the printed time. The apparent right ascension is also inconsistent with the specified Horizons convention. Obtain an updated local prediction before travel.
+
 ## In the field
 
 1. Use the guide to identify the star, nominal crossing and nearby sources. Public marks are **simulated**. Four fall over water. For 112°, 117° and 121° E the map marks possible alternatives at 112.25°, 116.75° and 120.25° E respectively. The coastline screens out open water only. No road, access, weather, permission, horizon or observer has been verified. Survey a safe location privately and recompute its circumstances before use. Never interpret the central crossing time as the start or stop time.

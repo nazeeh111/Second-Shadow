@@ -1,0 +1,22 @@
+{
+  "action": "ABSTAIN",
+  "dr3": {
+    "cross_km": -0.56039,
+    "east_mas": 0.291264,
+    "formal_cross_sigma_km": 0.24759,
+    "north_mas": -0.358288,
+    "reference_epoch": 2016
+  },
+  "dr4_association": {
+    "cross_km": -0.62046,
+    "east_mas": 0.1789237,
+    "formal_cross_sigma_km": 0.08139,
+    "north_mas": -0.3939838,
+    "reference_epoch": 2017.5
+  },
+  "event": 111934,
+  "inventory_sha256": "1cb37c415d9c6bd23798fb925fd5d6be407af101888ad1beec011e6e8086e170",
+  "parallax": false,
+  "plan_sha256": "de26885e80c930f6fed3e27159412e1e9c4f5bbcb9651f18277cfede49c07986",
+  "radial_velocity": false
+}
