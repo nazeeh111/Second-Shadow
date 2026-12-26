@@ -1,5 +1,7 @@
 # East Asia · (396) Aeolia · 30 December 2026
 
+[Check the terrestrial limit](earth/) for the full analysis interval. A moon can extend a single disappearance. The moving-disk calculation still requires abstention even for an ideal array across Earth.
+
 [Open the map](https://nazeeh111.github.io/Second-Shadow/aeolia30.html) · [Print the two-page map, finder and private log](../../docs/aeolia30.pdf) · [Reference points](../../docs/aeolia30.csv) · [KML](../../docs/aeolia30.kml)
 
 **Record continuously from 15:54:45 to 16:00:15 UTC.** On a UTC+8 clock start at 23:54:45 on December 30 and finish at 00:00:15 on December 31. Use UTC in every log. Add setup time and guard frames. This window applies only within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. Check the latest [GaiaMoons prediction](https://gaiamoons.imcce.fr/occ.php?p=111934) before leaving. The target is **DR3 3376075917951396096**. The India prediction later that day is a different star.

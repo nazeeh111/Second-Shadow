@@ -1,0 +1,1258 @@
+{
+  "GM2.1_expanded_near_joined_5pct_reach_m": {
+    "14.50": [
+      7208890,
+      7208891
+    ],
+    "14.95": [
+      7435180,
+      7435181
+    ]
+  },
+  "alignment_rad": "0.010",
+  "contract": "887b83c07b5647233ddbd5e67e07ebadf49cd0e8",
+  "decision": "ABSTAIN",
+  "event": 111934,
+  "exclusions": [],
+  "field_credit": false,
+  "inputs": {
+    "cadence/east/clock.json": "21a46b1853363e74eae83eedfecfbd049f213c2475260f3a71695cb52aa7e739",
+    "cadence/east/earth/plan.md": "abba35ad0ad7193246aae2f2a7a78c239715659c2d3bf38982cdd85c10d4f582",
+    "cadence/east/forecast.json": "96d5f8fe98aae9c1d1d554c8a509a40eb54a7d6ab24dcb2f4fe09265e22d4356",
+    "cadence/targets.json": "6a0e6501ddd0e86906a9cf4f4c826b6ffeb6d3a2c764458e98eb4fd4ac89944b",
+    "dr4-protocol.json": "a384697eb15b3a41a39a2d642c4d8b98e1ddb30d9b94ba215a2c4bf53d00c4c4",
+    "event.json": "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8",
+    "gaia/scales.json": "ab23f605292298ded65c2e263bcf36a7611fa1163dc0c0f72403ea9f8abe385f"
+  },
+  "motion_limits": [
+    "0.47",
+    "0.00004"
+  ],
+  "phase_bound_ppb": {
+    "central": {
+      "DR4.1.area_equivalent.1": {
+        "14.50": {
+          "edge_joined": [
+            76858749,
+            76858750
+          ],
+          "edge_nested": [
+            56967842,
+            56967843
+          ],
+          "near_joined": [
+            76537045,
+            76537046
+          ],
+          "near_nested": [
+            56966253,
+            56966254
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            78971277,
+            78971278
+          ],
+          "edge_nested": [
+            59056842,
+            59056843
+          ],
+          "near_joined": [
+            78649523,
+            78649524
+          ],
+          "near_nested": [
+            59055253,
+            59055254
+          ]
+        }
+      },
+      "DR4.1.area_equivalent.2": {
+        "14.50": {
+          "edge_joined": [
+            111873525,
+            111873526
+          ],
+          "edge_nested": [
+            91952508,
+            91952509
+          ],
+          "near_joined": [
+            111551574,
+            111551575
+          ],
+          "near_nested": [
+            91950922,
+            91950923
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            112932114,
+            112932115
+          ],
+          "edge_nested": [
+            92988458,
+            92988459
+          ],
+          "near_joined": [
+            112610122,
+            112610123
+          ],
+          "near_nested": [
+            92986872,
+            92986873
+          ]
+        }
+      },
+      "DR4.1.primary.1": {
+        "14.50": {
+          "edge_joined": [
+            76855798,
+            76855799
+          ],
+          "edge_nested": [
+            56965542,
+            56965543
+          ],
+          "near_joined": [
+            76534100,
+            76534101
+          ],
+          "near_nested": [
+            56963953,
+            56963954
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            78968414,
+            78968415
+          ],
+          "edge_nested": [
+            59054612,
+            59054613
+          ],
+          "near_joined": [
+            78646666,
+            78646667
+          ],
+          "near_nested": [
+            59053023,
+            59053024
+          ]
+        }
+      },
+      "DR4.1.primary.2": {
+        "14.50": {
+          "edge_joined": [
+            111872061,
+            111872062
+          ],
+          "edge_nested": [
+            91951367,
+            91951368
+          ],
+          "near_joined": [
+            111550113,
+            111550114
+          ],
+          "near_nested": [
+            91949781,
+            91949782
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            112930695,
+            112930696
+          ],
+          "edge_nested": [
+            92987352,
+            92987353
+          ],
+          "near_joined": [
+            112608704,
+            112608705
+          ],
+          "near_nested": [
+            92985766,
+            92985767
+          ]
+        }
+      },
+      "DR4.2.area_equivalent.1": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "DR4.2.area_equivalent.2": {
+        "14.50": {
+          "edge_joined": [
+            10545120,
+            10545121
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            8035031,
+            8035032
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            11683916,
+            11683917
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            9170889,
+            9170890
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "DR4.2.primary.1": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "DR4.2.primary.2": {
+        "14.50": {
+          "edge_joined": [
+            10485750,
+            10485751
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            7976896,
+            7976897
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            11626252,
+            11626253
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            9114423,
+            9114424
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM1.1": {
+        "14.50": {
+          "edge_joined": [
+            65257470,
+            65257471
+          ],
+          "edge_nested": [
+            54133992,
+            54133993
+          ],
+          "near_joined": [
+            65053949,
+            65053950
+          ],
+          "near_nested": [
+            54131699,
+            54131700
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            66288535,
+            66288536
+          ],
+          "edge_nested": [
+            55152375,
+            55152376
+          ],
+          "near_joined": [
+            66084992,
+            66084993
+          ],
+          "near_nested": [
+            55150082,
+            55150083
+          ]
+        }
+      },
+      "GM1.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM2.1": {
+        "14.50": {
+          "edge_joined": [
+            84755996,
+            84755997
+          ],
+          "edge_nested": [
+            72661739,
+            72661740
+          ],
+          "near_joined": [
+            84550920,
+            84550921
+          ],
+          "near_nested": [
+            72659862,
+            72659863
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            85807231,
+            85807232
+          ],
+          "edge_nested": [
+            73699391,
+            73699392
+          ],
+          "near_joined": [
+            85602135,
+            85602136
+          ],
+          "near_nested": [
+            73697513,
+            73697514
+          ]
+        }
+      },
+      "GM2.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM3.1": {
+        "14.50": {
+          "edge_joined": [
+            65257470,
+            65257471
+          ],
+          "edge_nested": [
+            54133992,
+            54133993
+          ],
+          "near_joined": [
+            65053949,
+            65053950
+          ],
+          "near_nested": [
+            54131699,
+            54131700
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            66288535,
+            66288536
+          ],
+          "edge_nested": [
+            55152375,
+            55152376
+          ],
+          "near_joined": [
+            66084992,
+            66084993
+          ],
+          "near_nested": [
+            55150082,
+            55150083
+          ]
+        }
+      },
+      "GM3.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM4.1": {
+        "14.50": {
+          "edge_joined": [
+            84755996,
+            84755997
+          ],
+          "edge_nested": [
+            72661739,
+            72661740
+          ],
+          "near_joined": [
+            84550920,
+            84550921
+          ],
+          "near_nested": [
+            72659862,
+            72659863
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            85807231,
+            85807232
+          ],
+          "edge_nested": [
+            73699391,
+            73699392
+          ],
+          "near_joined": [
+            85602135,
+            85602136
+          ],
+          "near_nested": [
+            73697513,
+            73697514
+          ]
+        }
+      },
+      "GM4.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "expanded": {
+      "DR4.1.area_equivalent.1": {
+        "14.50": {
+          "edge_joined": [
+            76563506,
+            76563507
+          ],
+          "edge_nested": [
+            56672852,
+            56672853
+          ],
+          "near_joined": [
+            76241804,
+            76241805
+          ],
+          "near_nested": [
+            56671263,
+            56671264
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            78684920,
+            78684921
+          ],
+          "edge_nested": [
+            58770732,
+            58770733
+          ],
+          "near_joined": [
+            78363169,
+            78363170
+          ],
+          "near_nested": [
+            58769143,
+            58769144
+          ]
+        }
+      },
+      "DR4.1.area_equivalent.2": {
+        "14.50": {
+          "edge_joined": [
+            110902163,
+            110902164
+          ],
+          "edge_nested": [
+            90981981,
+            90981982
+          ],
+          "near_joined": [
+            110580219,
+            110580220
+          ],
+          "near_nested": [
+            90980395,
+            90980396
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            111989990,
+            111989991
+          ],
+          "edge_nested": [
+            92047144,
+            92047145
+          ],
+          "near_joined": [
+            111668004,
+            111668005
+          ],
+          "near_nested": [
+            92045558,
+            92045559
+          ]
+        }
+      },
+      "DR4.1.primary.1": {
+        "14.50": {
+          "edge_joined": [
+            76560542,
+            76560543
+          ],
+          "edge_nested": [
+            56670543,
+            56670544
+          ],
+          "near_joined": [
+            76238846,
+            76238847
+          ],
+          "near_nested": [
+            56668954,
+            56668955
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            78682045,
+            78682046
+          ],
+          "edge_nested": [
+            58768492,
+            58768493
+          ],
+          "near_joined": [
+            78360299,
+            78360300
+          ],
+          "near_nested": [
+            58766903,
+            58766904
+          ]
+        }
+      },
+      "DR4.1.primary.2": {
+        "14.50": {
+          "edge_joined": [
+            110900658,
+            110900659
+          ],
+          "edge_nested": [
+            90980809,
+            90980810
+          ],
+          "near_joined": [
+            110578716,
+            110578717
+          ],
+          "near_nested": [
+            90979223,
+            90979224
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            111988530,
+            111988531
+          ],
+          "edge_nested": [
+            92046007,
+            92046008
+          ],
+          "near_joined": [
+            111666547,
+            111666548
+          ],
+          "near_nested": [
+            92044421,
+            92044422
+          ]
+        }
+      },
+      "DR4.2.area_equivalent.1": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "DR4.2.area_equivalent.2": {
+        "14.50": {
+          "edge_joined": [
+            9572851,
+            9572852
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            7062860,
+            7062861
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            10740906,
+            10740907
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            8227974,
+            8227975
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "DR4.2.primary.1": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "DR4.2.primary.2": {
+        "14.50": {
+          "edge_joined": [
+            9511809,
+            9511810
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            7003087,
+            7003088
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            10681619,
+            10681620
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            8169918,
+            8169919
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM1.1": {
+        "14.50": {
+          "edge_joined": [
+            23706157,
+            23706158
+          ],
+          "edge_nested": [
+            16577183,
+            16577184
+          ],
+          "near_joined": [
+            23546071,
+            23546072
+          ],
+          "near_nested": [
+            16573615,
+            16573616
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            24923437,
+            24923438
+          ],
+          "edge_nested": [
+            17785941,
+            17785942
+          ],
+          "near_joined": [
+            24763333,
+            24763334
+          ],
+          "near_nested": [
+            17782374,
+            17782375
+          ]
+        }
+      },
+      "GM1.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM2.1": {
+        "14.50": {
+          "edge_joined": [
+            54564393,
+            54564394
+          ],
+          "edge_nested": [
+            45538168,
+            45538169
+          ],
+          "near_joined": [
+            54392910,
+            54392911
+          ],
+          "near_nested": [
+            45535656,
+            45535657
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            55624119,
+            55624120
+          ],
+          "edge_nested": [
+            46587586,
+            46587587
+          ],
+          "near_joined": [
+            55452619,
+            55452620
+          ],
+          "near_nested": [
+            46585074,
+            46585075
+          ]
+        }
+      },
+      "GM2.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM3.1": {
+        "14.50": {
+          "edge_joined": [
+            23706157,
+            23706158
+          ],
+          "edge_nested": [
+            16577183,
+            16577184
+          ],
+          "near_joined": [
+            23546071,
+            23546072
+          ],
+          "near_nested": [
+            16573615,
+            16573616
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            24923437,
+            24923438
+          ],
+          "edge_nested": [
+            17785941,
+            17785942
+          ],
+          "near_joined": [
+            24763333,
+            24763334
+          ],
+          "near_nested": [
+            17782374,
+            17782375
+          ]
+        }
+      },
+      "GM3.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      },
+      "GM4.1": {
+        "14.50": {
+          "edge_joined": [
+            54564393,
+            54564394
+          ],
+          "edge_nested": [
+            45538168,
+            45538169
+          ],
+          "near_joined": [
+            54392910,
+            54392911
+          ],
+          "near_nested": [
+            45535656,
+            45535657
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            55624119,
+            55624120
+          ],
+          "edge_nested": [
+            46587586,
+            46587587
+          ],
+          "near_joined": [
+            55452619,
+            55452620
+          ],
+          "near_nested": [
+            46585074,
+            46585075
+          ]
+        }
+      },
+      "GM4.2": {
+        "14.50": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        },
+        "14.95": {
+          "edge_joined": [
+            0,
+            0
+          ],
+          "edge_nested": [
+            0,
+            0
+          ],
+          "near_joined": [
+            0,
+            0
+          ],
+          "near_nested": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "pole_cosine": "0.001",
+  "positive_bound_worst_phase_miss_ppb": 1000000000,
+  "scope": "Lower bounds for one point star and one shared uniform phase at fixed translation and orbit.",
+  "site_reach_km": 6400,
+  "threshold_ppb": 50000000
+}
