@@ -9,6 +9,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from field.typeset import command
+
 from . import map_layer, table
 from .table import require
 
@@ -55,11 +57,7 @@ def build(files, points, engine):
     print(directory.relative_to(table.ROOT), flush=True)
     for name, data in files.items():
         (directory / name).write_bytes(data)
-    args = (
-        [engine, "--keep-logs", "-C"]
-        if engine == "tectonic"
-        else [engine, "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode"]
-    )
+    args = command(engine)
     env = {
         **os.environ,
         "TZ": "UTC",

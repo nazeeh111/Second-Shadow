@@ -9,6 +9,8 @@ import tempfile
 from hashlib import sha256
 from pathlib import Path
 
+from field.typeset import command
+
 from . import north_table as table
 
 WEB = table.WEB
@@ -122,11 +124,7 @@ def build(tex, engine):
     dest = Path(tempfile.mkdtemp(prefix="print-", dir=scratch))
     print(dest.relative_to(table.ROOT), flush=True)
     (dest / "clock.tex").write_bytes(tex)
-    args = (
-        [engine, "--keep-logs", "-C"]
-        if engine == "tectonic"
-        else [engine, "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode"]
-    )
+    args = command(engine)
     for _ in range(1 if engine == "tectonic" else 2):
         subprocess.run(
             [*args, "clock.tex"],

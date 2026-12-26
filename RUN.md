@@ -213,6 +213,18 @@ python3 -m unittest epochs.test_joint -v
 
 The independent reading packet `20c3c865d6e9b83486465bca170494f6d17f1ecfc97b2735b92c7989b4727081` flagged ambiguity about depth ordering and sensitivity beyond the timing assumption. The revision `f91048ed46b75ea5eeb89c5efd96e8b2c9286bd6ca22fecebd3981067358cad9` clarifies projected overlap and tests a 530 s perturbation. The local packet identifiers describe review history. The public replays take only files in this checkout. Empirical propagation errors are unknown.
 
+### Rebuild the three regional sheets offline
+
+A populated Tectonic cache may still cause a network check of the default bundle. For a disconnected build use a local Tectonic bundle archive or directory, including its `SHA256SUM`. Set `SECOND_SHADOW_TEX_BUNDLE` to the actual bundle path before invoking the commands. Do not point it at the surrounding cache. A nonexistent override stops the build. The checkers write generated files into fresh scratch directories and compare to the released products. The separate pdfLaTeX check requires no Tectonic bundle.
+
+```sh
+python3 -B -m unittest -v field.test_typeset
+python3 -B -m regional.guide --engine tectonic --offline
+python3 -B -m cadence.north_page --engine tectonic
+python3 -B -m cadence.east.booklet --engine tectonic
+python3 -B -m cadence.east.note.build --from-package --offline --render --exact
+```
+
 For TeX builds with an existing local Tectonic resource bundle, set `SECOND_SHADOW_TEX_BUNDLE` to its absolute path and run `python3 paper/build.py --engine tectonic --offline`.
 
 ## Additional December events

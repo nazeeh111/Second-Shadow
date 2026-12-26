@@ -13,6 +13,8 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
+from field.typeset import command
+
 from .bounds import HERE, ROOT, clock_enclosure, need
 
 DATA = ROOT / "cadence/meridians.csv"
@@ -164,13 +166,7 @@ def build(tex, engine, offline):
         "FORCE_SOURCE_DATE": "1",
         "TZ": "UTC",
     }
-    cmd = [engine]
-    if engine == "tectonic":
-        cmd.append("--keep-logs")
-        if offline:
-            cmd.append("-C")
-    else:
-        cmd.extend(["-halt-on-error", "-interaction=nonstopmode"])
+    cmd = command(engine, offline=offline)
     for _ in range(1 if engine == "tectonic" else 2):
         subprocess.run([*cmd, "guide.tex"], cwd=out, env=env, check=True)
     log = (out / "guide.log").read_text(errors="replace")
