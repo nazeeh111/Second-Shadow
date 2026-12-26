@@ -1,0 +1,83 @@
+{
+  "action": "ABSTAIN",
+  "apparent_pair_only": {
+    "bearing_deg": 1.0801978,
+    "object_offsets": [
+      5.4,
+      0.0
+    ],
+    "separation_mas": 152.027017,
+    "star_offsets": [
+      0.0,
+      0.0
+    ]
+  },
+  "at_printed_second": {
+    "bearing_deg": 1.0816902,
+    "object_offsets": [
+      -34.86402,
+      0.275682
+    ],
+    "separation_mas": 151.602698,
+    "star_offsets": [
+      -40.0,
+      -0.3
+    ]
+  },
+  "centers_deg_mas": {
+    "apparent": [
+      1.0518057,
+      152.025615
+    ],
+    "astrometric": [
+      1.0586339,
+      151.025778
+    ],
+    "jpl_at_printed_second": [
+      0.8725316,
+      151.293225
+    ]
+  },
+  "clock_sha256": "21a46b1853363e74eae83eedfecfbd049f213c2475260f3a71695cb52aa7e739",
+  "closest_for_same_star": {
+    "impact_km": 240.8419091,
+    "normal_deg": 0.71449272,
+    "time_after_printed_s": 0.10323517
+  },
+  "directions": {
+    "apparent": [
+      "06 31 30.0125 +21 31 52.948",
+      "06 31 30.0127 +21 31 53.100"
+    ],
+    "astrometric": [
+      "06 29 50.6175 +21 33 00.019",
+      "06 29 50.6177 +21 33 00.170"
+    ]
+  },
+  "dr3": "3376075917951396096",
+  "event": 111934,
+  "exclusions": [],
+  "forecast_sha256": "96d5f8fe98aae9c1d1d554c8a509a40eb54a7d6ab24dcb2f4fe09265e22d4356",
+  "motion_sha256": "b4eaae17e0c92ad6ea3dadd785773aa497e87a42beb8a8a582d9d3f87792c128",
+  "necessary_lead": {
+    "max_lead_us": 105823,
+    "min_lead_us": 99318,
+    "nearest_20ms_grid_compatible": false,
+    "nearest_second_ruled_out_by_bound": false,
+    "nearest_tenth_compatible": false
+  },
+  "offset_units": [
+    "microsecond of RA time",
+    "milliarcsecond of declination"
+  ],
+  "page_sha256": "9b40580929afce869619c9c8ca711508731595749e92644fd34c672d75e0e60c",
+  "path_update": false,
+  "plan_commit": "2f38cda32fdab7b4809f0d6fa269d9001fe9ffb1",
+  "plan_sha256": "02effd4da9bd31f5fadae7e340674fe0db7ffbb9f58232a66f5a46abe41a0582",
+  "provider_convention_established": false,
+  "recording_utc": [
+    "15:54:45",
+    "16:00:15"
+  ],
+  "source": "https://gaiamoons.imcce.fr/occ.php?p=111934"
+}
