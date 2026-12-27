@@ -73,7 +73,59 @@ def missing(spans, x):
     )
 
 
+# Canonical uncompressed results from public replay 52178460814. Recompressing
+# the same result on another platform can change the compressed bytes.
+DEPOSIT = {
+    "ctio": "60290ee682414f8beaeebb2f30abf79fd6deeeb3b7a9dbd150c73bd660b8ead7",
+    "fgs": "496182f251cde1ec0b33a6c289a5a5d62bc5446bfb3c9bf07d2b6187351217bf",
+}
+
+
+def examine(screen):
+    rows = screen["fractions_by_denominator"]
+    check(set(rows) == {"1", "2", "4"}, "dilution cases")
+    quiet = not screen["blank_tags_us"]
+    complete = all(not rows[d]["samples"]["0"]["gaps"] for d in ("1", "2"))
+    expected = (
+        "REVIEW BLANK"
+        if not quiet
+        else ("CONDITIONAL REHEARSAL PASS" if complete else "INCOMPLETE COVERAGE")
+    )
+    check(screen["status"] == expected, "blank or baseline disposition")
+    for row in rows.values():
+        lim, miss = row["limit_us"], row["first_failure"]
+        check(lim is None or (type(lim) is int and 0 <= lim <= 125000), "delay")
+        check(row["censored"] is (lim == 125000), "delay cap")
+        check(set(row["samples"]) == {"0", "30000", "125000"}, "missing lag")
+        if lim == 125000:
+            check(miss is None, "failure beyond cap")
+            continue
+        h = 0 if lim is None else lim + 1
+        check(
+            miss is not None
+            and set(miss) == {"arrival_twice_us", "lag_us"}
+            and type(miss["lag_us"]) is int
+            and miss["lag_us"] == h
+            and type(miss["arrival_twice_us"]) is int
+            and 6000000 < miss["arrival_twice_us"] < 654000000,
+            "failure witness",
+        )
+        # The gaps widen monotonically as delay increases. A claimed failure
+        # must persist at every larger sampled delay.
+        x2 = miss["arrival_twice_us"]
+        for level, obs in row["samples"].items():
+            if int(level) >= h:
+                check(
+                    any(2 * a < x2 < 2 * b for a, b, _, _ in obs["gaps"]),
+                    "failure outside gap",
+                )
+            if int(level) == h:
+                first = obs["gaps"][:1]
+                check(first and sum(first[0][:2]) == x2, "first gap")
+
+
 def validate(doc, source):
+    """Recount answers and bind all unsampled thresholds to the deposited replay."""
     seed, step = SOURCES[source]
     data = doc["inputs"]
     check(
@@ -124,6 +176,7 @@ def validate(doc, source):
             and screen["physical_false_exclusion_rate"] is None,
             "field credit",
         )
+        examine(screen)
         for row in screen["fractions_by_denominator"].values():
             for lag, obs in row["samples"].items():
                 residual = 324000000
@@ -199,7 +252,9 @@ def validate(doc, source):
             "incorrect counts",
         )
         endpoint(row["matched"], row["lower_ppm"])
-    return digest(packed(doc))
+    result = digest(packed(doc))
+    check(result == DEPOSIT[source], "differs from published receipt")
+    return result
 
 
 if __name__ == "__main__":

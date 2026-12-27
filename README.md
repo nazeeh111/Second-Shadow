@@ -6,6 +6,8 @@ Can observers rule out an asteroid moon if every telescope records a clean light
 
 **[What if every telescope on Earth recorded the entire event?](cadence/east/earth/)** A near-aligned 4.30 km moon can prolong a single disappearance. Even with ideal cameras across Earth, the chance of no separate dip is at least **5.545%** in this case for the full radius and period ranges. This geometric result preserves the December 30 decision. [Five-page paper](cadence/east/earth/reach.pdf) · [LaTeX bundle](cadence/east/earth/reach-source.tar.gz) · [Verify the calculation](cadence/east/earth/check.py).
 
+**[Check the full 330 seconds before observing](dips/window30/)** · Use a separate quiet rehearsal. The test checks whether every modeled arrival from second 3 to 327 remains detectable at a supported response delay. Includes two independent readers, 49,152 blind injections into archival recordings and four unmodified controls. No field credit.
+
 **[December 26 orbit check](cadence/east/ephemeris.md)** · The [29-sample Horizons comparison](https://github.com/nazeeh111/Second-Shadow/actions/runs/51904734362) puts geocentric closest approach 0.044 s later and 1.129 km nearer the center of Earth in projection. The direction differs under a literal reading of the chart angle. Do not apply these values as local corrections. Recheck the provider's latest site prediction before travel.
 
 **[Why 47 milliarcseconds need not move the track](cadence/east/frame/)** · With a common apparent coordinate system, the JPL asteroid paired with either stellar fit agrees with all eight printed coordinates and the rounded separation. Neither pair explains the bearing at the stated second. Keep the observing clock unchanged.

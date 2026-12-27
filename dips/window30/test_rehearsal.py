@@ -122,6 +122,38 @@ class Durations(unittest.TestCase):
             self.assertEqual(delays.limit(intervals), None if low < 0 else low)
 
 
+class Deposits(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = audit.decode((audit.HERE / "ctio.json.z").read_bytes())
+
+    def test_changed_limits_and_blank(self):
+        quiet = self.doc["windows"]["626626"]["screen"]
+        row = quiet["fractions_by_denominator"]["2"]
+        noisy = self.doc["windows"]["0"]["screen"]
+        for target, key, value, reason in (
+            (row, "limit_us", 124999, "failure witness"),
+            (row, "censored", True, "delay cap"),
+            (row, "first_failure", None, "failure witness"),
+            (noisy, "status", "INCOMPLETE COVERAGE", "disposition"),
+        ):
+            with self.subTest(key=key), patch.dict(target, {key: value}):
+                with self.assertRaisesRegex(ValueError, reason):
+                    audit.validate(self.doc, "ctio")
+
+    def test_plausible_but_forged_limit(self):
+        # Consistent with *all* sampled gaps. Only a full replay or an
+        # independently pinned receipt can reject this coordinated edit.
+        screen = self.doc["windows"]["626626"]["screen"]
+        row = screen["fractions_by_denominator"]["2"]
+        first = row["samples"]["125000"]["gaps"][0]
+        witness = {"lag_us": 125000, "arrival_twice_us": sum(first[:2])}
+        with patch.dict(row, limit_us=124999, first_failure=witness):
+            audit.examine(screen)
+            with self.assertRaisesRegex(ValueError, "published receipt"):
+                audit.validate(self.doc, "ctio")
+
+
 class Challenge(unittest.TestCase):
     def test_integrate(self):
         # Compare exact per-frame differences with separate rational interpolation.
