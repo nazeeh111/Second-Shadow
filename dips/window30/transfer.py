@@ -153,7 +153,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", choices=blind.SEEDS)
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--dir", type=Path, default=Path("build/window30"))
+    parser.add_argument("--dir", type=Path, default=Path(".work/window30"))
     parser.add_argument(
         "--emit",
         action="store_true",
