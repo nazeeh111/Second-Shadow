@@ -96,7 +96,9 @@ jobs:
           python3 -B -m cadence.east.check_direct
           python3 -B -m cadence.east.frame.compare
           python3 -IB cadence/east/frame/check.py
-          python3 -B -m unittest -v cadence.east.frame.test_compare
+          python3 -B -m cadence.east.frame.instant
+          python3 -IB cadence/east/frame/check_instant.py
+          python3 -B -m unittest -v cadence.east.frame.test_compare cadence.east.frame.test_instant
           python3 -B -m unittest -v cadence.east.test_bearing cadence.east.test_direct_inputs cadence.east.test_direct
           python3 -B -m unittest -v cadence.east.test_orbit cadence.east.test_geocenter
           python3 -B -m cadence.east.clock

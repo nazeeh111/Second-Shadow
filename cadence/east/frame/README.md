@@ -4,6 +4,8 @@
 
 [Question fixed before calculation](https://github.com/nazeeh111/Second-Shadow/blob/00c73bd873bc66d245abcf011a6ad0010c1005f2/cadence/east/frame/plan.md) · [Numerical results](comparison.json) · [Earth vectors and rotations](vectors.json) · [Separate calculator](check.py) · [Prior comparison](../direct.md)
 
+[Which instant gives 1.08°?](instants.md) In a two-segment angular model both catalogue alternatives can match the angle a few tens of milliseconds before the printed second. Distance is still decreasing at those instants. No clock correction follows.
+
 ## Why the 47 mas difference matters
 
 For [GaiaMoons 111934](https://gaiamoons.imcce.fr/occ.php?p=111934), the [recorded Horizons asteroid](../direct-rays.json) at 15:57:13 UTC agrees with the printed astrometric coordinates. Its airless apparent right ascension differs by −3,375.04 µs of time, or −50.6256 milliarcseconds (mas) in that coordinate. Projected onto the sky with the declination factor, the displacement is 47.093 mas west. The [Horizons manual](https://ssd.jpl.nasa.gov/horizons/manual.html) defines quantity 2 for an Earth observer with Earth orientation corrections to the IAU 1976/1980 model. Replacing just the apparent asteroid with this value, while retaining the apparent star printed on the chart, gives 158.599 mas and a bearing of −16.220°. It mixes two sources whose conventions have yet to be reconciled.

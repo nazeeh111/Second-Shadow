@@ -1,0 +1,204 @@
+{
+  "action": "ABSTAIN",
+  "event": 111934,
+  "exclusions": [],
+  "measured": false,
+  "parent": "b9ce2475421f359ac5bafcd6a45d758e666ff91698ebc8b5fc925ae406a93dab",
+  "path_correction": false,
+  "plan": "3253e21f5cac811081c6314f7f517618dcab1e1c8e28bacc6dc7d27d99e5c2f1",
+  "registration": "7d0f4be1abee2cd11a09ab4dc95b9fb75c67f050",
+  "schema": "paired-instant-1",
+  "sites": 0,
+  "stars": {
+    "dr3": {
+      "at_minimum": [
+        151.63009,
+        0.8873256
+      ],
+      "closest_ns": [
+        8356162,
+        8356163
+      ],
+      "coordinate_half_bin_fraction_left": 0.2247,
+      "enter_ns": [
+        -47222813,
+        -47222812
+      ],
+      "leave_ns": [
+        -44411300,
+        -44411299
+      ],
+      "minimum_minus_last_ns": 52767461,
+      "planar_separations_mas": [
+        151.630994,
+        151.630905
+      ],
+      "possible_integer_ms": [
+        -47,
+        -46,
+        -45
+      ],
+      "relative_units": [
+        [
+          11838645,
+          151464961
+        ],
+        [
+          2426783,
+          151610689
+        ],
+        [
+          -6981732,
+          151756408
+        ]
+      ],
+      "spherical_controls": [
+        [
+          151.92692,
+          4.46921
+        ],
+        [
+          151.63011,
+          0.91704
+        ],
+        [
+          151.91692,
+          -2.6341
+        ]
+      ],
+      "stress": {
+        "crossing_error_ns": 432919,
+        "derivative_upper_units_s": [
+          -22730,
+          -22676
+        ]
+      },
+      "witness": {
+        "all_eight_inside": true,
+        "angle_inside": true,
+        "residuals_us_mas": {
+          "object_date": [
+            37.9403,
+            -0.24641
+          ],
+          "object_icrf": [
+            -3.84656,
+            0.27094
+          ],
+          "star_date": [
+            32.98961,
+            0.1496
+          ],
+          "star_icrf": [
+            20.87696,
+            -0.35829
+          ]
+        },
+        "separation_inside": true,
+        "smallest_fraction_left": 0.24119,
+        "spherical": [
+          151.63096,
+          1.08065
+        ]
+      },
+      "witness_ms": -46
+    },
+    "dr4_association": {
+      "at_minimum": [
+        151.667202,
+        0.8873196
+      ],
+      "closest_ns": [
+        20247854,
+        20247855
+      ],
+      "coordinate_half_bin_fraction_left": 0.21203,
+      "enter_ns": [
+        -35350635,
+        -35350634
+      ],
+      "leave_ns": [
+        -32538434,
+        -32538433
+      ],
+      "minimum_minus_last_ns": 52786287,
+      "planar_separations_mas": [
+        151.668106,
+        151.668017
+      ],
+      "possible_integer_ms": [
+        -35,
+        -34,
+        -33
+      ],
+      "relative_units": [
+        [
+          11951088,
+          151500335
+        ],
+        [
+          2539225,
+          151646064
+        ],
+        [
+          -6869289,
+          151791782
+        ]
+      ],
+      "spherical_controls": [
+        [
+          151.97098,
+          4.51043
+        ],
+        [
+          151.66732,
+          0.95929
+        ],
+        [
+          151.94714,
+          -2.59113
+        ]
+      ],
+      "stress": {
+        "crossing_error_ns": 432919,
+        "derivative_upper_units_s": [
+          -22729,
+          -22677
+        ]
+      },
+      "witness": {
+        "all_eight_inside": true,
+        "angle_inside": true,
+        "residuals_us_mas": {
+          "object_date": [
+            29.84671,
+            -0.24467
+          ],
+          "object_icrf": [
+            -11.94224,
+            0.27236
+          ],
+          "star_date": [
+            24.93186,
+            0.11422
+          ],
+          "star_icrf": [
+            12.82473,
+            -0.39398
+          ]
+        },
+        "separation_inside": true,
+        "smallest_fraction_left": 0.21203,
+        "spherical": [
+          151.66806,
+          1.0802
+        ]
+      },
+      "witness_ms": -34
+    }
+  },
+  "stress_units_per_axis": 4000,
+  "t0": "2026-12-30T15:57:13Z",
+  "time_correction": false,
+  "units_per_mas": 1000000
+}
