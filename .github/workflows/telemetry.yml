@@ -1,10 +1,18 @@
 name: Recover blinded dips at the FGS sample cadence
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      calibration:
+        description: Select the previously registered replay or the 330 second transfer
+        type: choice
+        required: true
+        default: legacy
+        options: [legacy, window30]
 permissions:
   contents: read
 jobs:
   stress:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: inputs.calibration == 'legacy' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -27,3 +35,35 @@ jobs:
           sha256sum .work/fgs/results.json
           cmp .work/fgs/results.json dips/forty/results.json
           git diff --exit-code
+  window30:
+    if: inputs.calibration == 'window30' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [fgs, ctio]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Check the quiet-camera gates and both arrival readers
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS --quiet
+          python3 -B -m unittest -v dips.window30.test_rehearsal
+      - name: Replay archived signals with the isolated detector and recount every tag
+        env:
+          RECORD: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          python3 -Bu -m dips.window30.transfer "$RECORD" --fetch --emit
+          python3 -Bu -m dips.window30.audit "$RECORD" --file "build/window30/$RECORD/receipt.json.z"
+          if test -f "dips/window30/$RECORD.json.z"; then
+            python3 -B -c 'import sys,zlib,pathlib; a,b=sys.argv[1:]; assert zlib.decompress(pathlib.Path(a).read_bytes()) == zlib.decompress(pathlib.Path(b).read_bytes())' "build/window30/$RECORD/receipt.json.z" "dips/window30/$RECORD.json.z"
+          fi
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
