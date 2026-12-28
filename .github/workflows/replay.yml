@@ -117,6 +117,11 @@ jobs:
           python3 -IB cadence/east/earth/controls.py
           python3 -B -m unittest -v cadence.east.earth.test_earth cadence.east.earth.test_article
           python3 -B -m cadence.east.earth.article --check
+          python3 -B -m cadence.east.resolution.solve
+          python3 -IB cadence/east/resolution/check.py
+          python3 -B -m cadence.east.resolution.threshold
+          python3 -B -m cadence.east.resolution.certify
+          python3 -B -m unittest discover -v -s cadence/east/resolution -t .
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet

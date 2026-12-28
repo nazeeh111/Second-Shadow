@@ -1,0 +1,135 @@
+{
+  "all_labels_possible": false,
+  "decision": "ABSTAIN",
+  "event": 111934,
+  "event_half_width_s": 600,
+  "exclusions": [],
+  "kind": "prospective_scalar_bound_only",
+  "lead_domain_s": [
+    900,
+    129600
+  ],
+  "limiting_labels": [
+    "GM1.2",
+    "GM3.2"
+  ],
+  "limits_by_extra_gap_m": {
+    "central": {
+      "0": {
+        "absolute_upper_mm": 570960000,
+        "compatible_at_threshold": [
+          "DR4.1.area_equivalent.1",
+          "DR4.1.area_equivalent.2",
+          "DR4.1.primary.1",
+          "DR4.1.primary.2",
+          "DR4.2.primary.1",
+          "DR4.2.primary.2",
+          "GM1.1",
+          "GM1.2",
+          "GM2.1",
+          "GM2.2",
+          "GM3.1",
+          "GM3.2",
+          "GM4.1",
+          "GM4.2"
+        ],
+        "half_turn": 1,
+        "infimum_mm": [
+          79659099,
+          79659100
+        ],
+        "phase_offset_pi": [
+          601,
+          26172
+        ],
+        "strict_lower": true,
+        "witness_UTC": "2026-12-30T08:41:01Z",
+        "witness_lead_s": 26172
+      },
+      "1600": {
+        "absolute_upper_mm": 570960000,
+        "compatible_at_threshold": [
+          "DR4.1.area_equivalent.1",
+          "DR4.1.area_equivalent.2",
+          "DR4.1.primary.1",
+          "DR4.1.primary.2",
+          "DR4.2.primary.1",
+          "DR4.2.primary.2",
+          "GM1.1",
+          "GM1.2",
+          "GM2.1",
+          "GM2.2",
+          "GM3.1",
+          "GM3.2",
+          "GM4.1",
+          "GM4.2"
+        ],
+        "half_turn": 1,
+        "infimum_mm": [
+          81246939,
+          81246940
+        ],
+        "phase_offset_pi": [
+          601,
+          26172
+        ],
+        "strict_lower": true,
+        "witness_UTC": "2026-12-30T08:41:01Z",
+        "witness_lead_s": 26172
+      }
+    },
+    "expanded": {
+      "0": {
+        "absolute_upper_mm": 1090270000,
+        "compatible_at_threshold": [
+          "GM1.2",
+          "GM2.2",
+          "GM3.2",
+          "GM4.2"
+        ],
+        "half_turn": 0,
+        "infimum_mm": [
+          269060465,
+          269060466
+        ],
+        "phase_offset_pi": [
+          1501,
+          22050
+        ],
+        "strict_lower": true,
+        "witness_UTC": "2026-12-30T15:42:13Z",
+        "witness_lead_s": 900
+      },
+      "1600": {
+        "absolute_upper_mm": 1090270000,
+        "compatible_at_threshold": [
+          "GM1.2",
+          "GM2.2",
+          "GM3.2",
+          "GM4.2"
+        ],
+        "half_turn": 0,
+        "infimum_mm": [
+          270611706,
+          270611707
+        ],
+        "phase_offset_pi": [
+          1501,
+          22050
+        ],
+        "strict_lower": true,
+        "witness_UTC": "2026-12-30T15:42:13Z",
+        "witness_lead_s": 900
+      }
+    }
+  },
+  "measurements": 0,
+  "revision": "5ce67490bc3ec7d9565922f7bda664cf4e80ba8f",
+  "sources": {
+    "check.py": "00779a8d92acddf08ae6b4c2914546b435b6cec6c7b49ceda6efae0e91e4347e",
+    "solve.py": "b05fd34e8fa595b718ea0f8330a4e173f1542423ce0fb2c2c32593a3fe29fda9",
+    "threshold-plan.md": "d784e14fc4fd347f24c3fa0ebb9a9300345bf7c147fb4d86cbc8fba1c9ab6055",
+    "times.json": "6d6a31275325101008347f2ac398603b2557e346b9ab68705fc60f65cbf88952"
+  },
+  "time_error_s": 1
+}
