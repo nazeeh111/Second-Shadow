@@ -151,10 +151,21 @@ async function cases(page) {
           }
           assert.equal(await id("interval").innerText(),expected(0));
           assert.ok(await id("prev").isDisabled());
+          const rects=await id("row-"+d).locator(".miss").getAttribute("d");
+          const lost=[...rects.matchAll(/v([.0-9e+\-]+)H/g)].reduce((s,x)=>s+Number(x[1])*2000000/24,0);
+          assert.ok(Math.abs(lost-324000000+certified_us)<0.001,"chart areas differ from receipt");
           if(gaps.length>1) {
             await id("next").click();
             assert.equal(await id("interval").innerText(),expected(1));
             await id("prev").click();
+            assert.equal(await id("interval").innerText(),expected(0));
+            await id("widest").click();
+            const widths=gaps.map(([a,b])=>b-a);
+            assert.equal(await id("interval").innerText(),expected(widths.indexOf(Math.max(...widths))));
+            await id("jump").press("End");
+            assert.equal(await id("interval").innerText(),expected(gaps.length-1));
+            assert.ok(await id("next").isDisabled());
+            await id("jump").press("Home");
             assert.equal(await id("interval").innerText(),expected(0));
           }
         } else {

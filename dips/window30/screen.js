@@ -27,27 +27,49 @@
     parent.appendChild(el);
     return el;
   }
-  function mark(node,holes,lo,hi,focus,zoom=false) {
+  // Two-second bins preserve the total duration. A tick above the plot
+  // signals a gap too brief to change the bar appreciably at phone scale.
+  function strip(node,holes,focus) {
     node.replaceChildren();
-    const x=t=>800*(t-lo)/(hi-lo);
-    const y=zoom?7:13, height=zoom?24:12;
-    svg(node,"rect","cover",{x:0,y,width:800,height});
-    let rects="",ticks="";
-    for(const [a,b] of holes) {
-      if(b<=lo||a>=hi) continue;
-      const left=Math.max(0,x(a)),right=Math.min(800,x(b));
-      rects+="M"+left+" "+y+"H"+right+"v"+height+"H"+left+"Z";
-      // Fixed-width ticks signal very narrow gaps without inventing duration.
-      ticks+="M"+((left+right)/2)+" "+(y-3)+"v"+(height+6);
+    const width=2000000;
+    const lost=Array((end-start)/width).fill(0);
+    let missing=0;
+    for(const [lo,hi] of holes) {
+      missing+=hi-lo;
+      for(let i=Math.floor((lo-start)/width);start+i*width<hi;i++) {
+        const left=start+i*width;
+        lost[i]+=Math.min(hi,left+width)-Math.max(left,lo);
+      }
     }
+    ensure(lost.every(v=>v>=0 && v<=width) && lost.reduce((s,n)=>s+n,0)===missing);
+    svg(node,"rect","cover",{x:0,y:11,width:800,height:24});
+    let rects="",ticks="";
+    lost.forEach((x,i)=>{
+      if(!x) return;
+      const a=i*800/lost.length,b=(i+1)*800/lost.length;
+      rects+="M"+a+" 11H"+b+"v"+(24*x/width)+"H"+a+"Z";
+      ticks+="M"+((a+b)/2)+" 6v5";
+    });
     if(rects) {
       svg(node,"path","miss",{d:rects});
       svg(node,"path","marker",{d:ticks});
     }
-    if(focus && !zoom) {
-      const k=x((focus[0]+focus[1])/2);
-      svg(node,"path","focus",{d:"M"+(k-8)+" 0h16l-8 10Z"});
+    if(focus) {
+      const k=800*((focus[0]+focus[1])/2-start)/(end-start);
+      svg(node,"path","focus",{d:"M"+(k-9)+" 0h18l-9 10Z"});
     }
+  }
+  function zoom(node,holes,lo,hi) {
+    node.replaceChildren();
+    const x=t=>800*(t-lo)/(hi-lo);
+    svg(node,"rect","cover",{x:0,y:6,width:800,height:26});
+    let rects="";
+    for(const [a,b] of holes) {
+      if(b<=lo||a>=hi) continue;
+      const left=Math.max(0,x(a)),right=Math.min(800,x(b));
+      rects+="M"+left+" 6H"+right+"v26H"+left+"Z";
+    }
+    svg(node,"path","miss",{d:rects});
   }
   function part(d) {return state.fractions_by_denominator[d]}
   function current(d) {return part(d).samples[state.lag_us]}
@@ -77,7 +99,7 @@
     for(const k of all) {
       const el=$("row-"+k);
       el.setAttribute("aria-pressed",String(d===k));
-      mark(el.querySelector("svg"),current(k).gaps,start,end,d===k && gap);
+      strip(el.querySelector("svg"),current(k).gaps,d===k && gap);
     }
     text("selected",names[d]+" light at "+ms(state.lag_us));
     $("pager").hidden=$("zoom").hidden=!gap;
@@ -86,9 +108,13 @@
       text("location",fmt(index+1)+" of "+fmt(gaps.length));
       $("prev").disabled=index===0;
       $("next").disabled=index===gaps.length-1;
-      const mid=(a+b)/2, half=Math.max(5000,1.5*(b-a));
+      $("jump").max=String(gaps.length);
+      $("jump").value=String(index+1);
+      $("jump").setAttribute("aria-valuetext","Gap "+(index+1)+" of "+gaps.length);
+      $("seek").hidden=gaps.length<=1;
+      const mid=(a+b)/2, half=Math.max(1,1.5*(b-a));
       const lo=Math.max(start,Math.floor(mid-half)),hi=Math.min(end,Math.ceil(mid+half));
-      mark($("lens"),gaps,lo,hi,gap,true);
+      zoom($("lens"),gaps,lo,hi);
       text("zoom-label","Detail from "+seconds(lo)+" to "+seconds(hi)+" s");
       text("interval",(left?"[":"(")+seconds(a)+", "+seconds(b)+(right?"]":")")+
         " s · "+fmt(b-a)+" µs uncovered");
@@ -96,6 +122,7 @@
         count(gaps.length)+" total "+seconds(end-start-certified_us)+" s. "+
         "Parentheses exclude endpoints. Brackets include them.");
     } else {
+      $("seek").hidden=true;
       text("interval","Every arrival in the 324 s interval is covered in this model.");
       text("total","");
       text("location","");
@@ -104,7 +131,7 @@
     }
     const witness=resolution.first_failure;
     text("witness",witness ?
-      "At "+ms(witness.lag_us)+", the first gap contains the arrival at "+
+      "First failing delay "+ms(witness.lag_us)+". Its first gap contains the arrival at "+
         (witness.arrival_twice_us/2e6).toFixed(7)+" s." :
       "Coverage holds through 125 ms. Larger delays were outside the search.");
   }
@@ -156,6 +183,8 @@
       $("row-"+k).querySelector("svg").replaceChildren();
     }
     $("lens").replaceChildren();
+    $("jump").value=$("jump").max="1";
+    $("jump").removeAttribute("aria-valuetext");
     $("read").disabled=false;
   }
   function clear() {
@@ -223,11 +252,23 @@
   all.forEach(addRow);
   $("prev").onclick=()=>{if(state && index>0) {index--;details()}};
   $("next").onclick=()=>{if(state && index+1<current(d).gaps.length) {index++;details()}};
+  $("jump").oninput=()=>{
+    if(!state) return;
+    const next=Number($("jump").value)-1;
+    if(current(d).gaps[next]) {index=next;details()}
+  };
+  $("widest").onclick=()=>{
+    if(!state || !current(d).gaps.length) return;
+    const gaps=current(d).gaps;
+    index=gaps.reduce((best,[a,b],i)=>b-a>gaps[best][1]-gaps[best][0]?i:best,0);
+    details();
+  };
   $("source").onchange=display;
   for(const b of buttons) b.onclick=()=>{delay=+b.dataset.lag;display()};
   $("private").onclick=()=>choose("private");
   $("examples").onclick=()=>choose("public");
   $("links").hidden=local;
+  $("mobile-links").hidden=local;
   if(local) {
     $("lag").oninput=$("shared").oninput=forget;
     $("read").onclick=read;

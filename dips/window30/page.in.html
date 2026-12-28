@@ -109,7 +109,7 @@
       <div class="caption"><span>Disappearing light</span><span>Delay limit</span></div>
       <div id="tracks" role="group" aria-label="Select a disappearing light fraction"></div>
       <div class="axis" aria-hidden="true"><span>3 s</span><span>84</span><span>165</span><span>246</span><span>327 s</span></div>
-      <p class="key note"><span>Covered</span><span>Gap</span>Thin gaps are enlarged. Select a row to inspect it.</p>
+      <p class="key note"><span>Covered</span><span>Gap</span>Height shows time in each 2 s bin. A tick flags any gap.</p>
       <div class="detail">
         <div class="line">
           <h3 id="selected"></h3>
@@ -118,6 +118,10 @@
             <span id="location"></span>
             <button type="button" aria-label="Next gap" id="next">→</button>
           </div>
+        </div>
+        <div id="seek" hidden>
+          <input type="range" min="1" max="1" step="1" value="1" aria-label="Choose a gap by number" id="jump" autocomplete="off">
+          <button type="button" id="widest">Widest gap</button>
         </div>
         <div id="zoom" hidden>
           <svg id="lens" role="img" aria-label="Selected gap and nearby coverage" viewBox="0 0 800 38" preserveAspectRatio="none"></svg>
@@ -136,11 +140,15 @@
       <summary>What this check can tell you</summary>
       <p>The calculation uses a fixed 330 s baseline. It tests every real arrival between 3 and 327 seconds. Both ends of the recording are needed to estimate the background. Alerts must fall within 100 ms of the center.</p>
       <p>A 4.30 km disk passes 1 km from center at 14.21–15.66 km/s. The modeled intrinsic drop is 1.3 magnitudes. Full, half and quarter refer to the share of the light from the affected source. Only full and half determine the decision.</p>
-      <p>Each sample can mix the two tabulated optical bounds over a ±17.5 ms timing allowance and a causal delay from zero to the selected bound. The delay limit is the greatest whole microsecond supported by this rule. The search stops at 125 ms. A gap is an arrival without a guarantee. It does not establish a miss.</p>
+      <p>Either tabulated optical profile can apply. The response can average light over a ±17.5 ms timing allowance and a causal delay from zero to the selected bound. The delay limit is the greatest whole microsecond supported by this rule. The search stops at 125 ms. A gap is an arrival without a guarantee. It does not establish a miss.</p>
       <p>A blank alert is a detector tag before injecting a dip. Overlapping tags need not be separate events. Review any such baseline first. Unknown response tails, changing noise, saturation, negative filter weights or different optics invalidate transfer to a camera.</p>
       <p>These archive examples use known data. The three CTIO segments are from the U14 880 nm record. Their 10 ms cadence is outside the private check. Only one of six complete Hubble FGS segments met the archive gate. None supplies field evidence for Aeolia.</p>
     </details>
   </section>
+  <div id="mobile-links" hidden>
+    <a href="aeolia30.html">Field guide</a>
+    <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/window30">Method and evidence</a>
+  </div>
 </main>
 </div>
 <script>@@CODE@@</script>
