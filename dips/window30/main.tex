@@ -1,0 +1,272 @@
+% Anonymous source. Authors and affiliations must be supplied by the submitter.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=.99in,top=.91in,bottom=.95in,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{17,45,54}
+\definecolor{accent}{RGB}{0,94,80}
+\hypersetup{pdftitle={How much response delay can a short occultation search tolerate?},
+ pdfauthor={},colorlinks=true,citecolor=accent,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .3pt minus .3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newcommand{\topic}[1]{\par{\bfseries\color{accent}#1}\enspace}
+\newcommand{\parthead}[2]{\clearpage{\color{accent}\small\bfseries #1\par}
+ {\Large\bfseries #2\par}\vspace{2pt}}
+\newcommand{\s}{\,\mathrm{s}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\code}[2]{\href{https://github.com/nazeeh111/Second-Shadow/tree/#1/dips/window30}{#2}}
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries How much response delay can a short\\[3pt] occultation search tolerate?\par}
+\end{center}
+\begin{abstract}
+A camera may recover every randomly injected dimming in a test yet lack a
+guarantee at some arrival times. We derive a delay limit for a local
+contrast detector on a fixed noise trace. We test all real arrival times in
+the interior of a 330\,s recording under bounded timing errors, two
+tabulated optical profiles and a range of response kernels. Two quiet
+ground-based clips recovered all 680 sampled half-light trials in each
+tested condition. At 125\,ms of allowed delay the sufficient rule still
+left 45 gaps. It covered every arrival up to 81.619 and 96.295\,ms,
+respectively. The result constrains a numerical rehearsal. It cannot
+authenticate a telescope response or establish the absence of a moon.
+\end{abstract}
+
+\topic{The question.}
+Suppose a separate, quiet recording is available before a stellar
+occultation. How large a causal delay can the camera introduce before
+we lose a guarantee that an alert will fall within \(100\ms\) of a dip?
+We retain the baseline, including its fluctuations, and add an optical
+deficit. A time tag is an alert when the mean within \(25\ms\) is at most
+82\% of each positive background mean at distances \(2.30\)--\(2.75\s\)
+on opposite sides. Require at least three central samples. We test
+centers in \(I=[3,327]\s\). Both ends of the 330\,s record are needed
+for background estimation.
+
+\topic{Material.}
+We reprocessed two known archives with a
+\code{7c0de1534b88302e4326a3f63851c87b1e9dce25}{fixed analysis plan}.
+The 1982 April 22 Cerro Tololo (CTIO) U14 series at 880\,nm supplies
+three disjoint segments from two previously screened runs \cite{ctio}.
+For Hubble Fine Guidance Sensor (FGS) file F64Y0106M, we sum four
+photon counters at nominal 25\,ms spacing \cite{nasa,stsci}. Only
+segment 4 of six fixed segments passes the count screen. No segment
+is moved to improve its result.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Series and index & Blank tags & Half-light limit & Gaps at 125 ms & Duration (s)\\
+\midrule
+CTIO 0      & 455 & none & 822 & 33.425735\\
+CTIO 626626 & 0 & 81.619 ms & 32 & 0.244386\\
+CTIO 659626 & 0 & 96.295 ms & 13 & 0.138253\\
+FGS 4       & 0 & \(\ge125\) ms & 0 & 0.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table 1.} CTIO indices are first sample numbers. The FGS index
+counts segments. Both start at zero. The final columns concern half
+light and give the number and total length of intervals without proof.
+All four clips cover full light to the search cap. All four have gaps
+for quarter light even at zero delay. The 455 tags require review before
+interpreting matches in the first clip.
+
+\topic{How often will random trials probe these gaps?}
+At 125\,ms the two quiet CTIO clips leave 244,354 and 138,240 of the
+\(N=324{,}000{,}001\) integer centers uncovered. Conditional on drawing
+341 and 339 placements in these clips, respectively, the probability
+that no draw enters any of the 45 gaps is
+\[
+ (1-244354/N)^{341}(1-138240/N)^{339}=0.669018\ldots
+\]
+Two actual draws entered gaps, both in the first quiet clip. Both
+triggered alerts. A missing guarantee need not imply a miss.
+
+\parthead{1 \quad Model and derivation}{A continuous arrival test from discrete samples}
+\topic{What is fixed.}
+Use a 4.30\,km disk at 1\,km impact parameter, two stored diffraction
+profiles and an intrinsic drop of 1.3 magnitudes. The affected component
+contributes \(1/d\) of the combined light, for \(d\in\{1,2,4\}\).
+The reference speed of \(14.5\,\mathrm{km\,s^{-1}}\) is multiplied by any
+factor in \([0.98,1.08]\). The profiles are piecewise linear primitives
+on a \(250\us\) mesh, using the stored binary64 values as exact inputs.
+Their slopes determine the deficits. This convention confines the
+numerical claim to the tabulated model.
+
+Let \(M\) be the lower median in fixed signal units, \(C_z\) the central
+mean and \(B_z\) the lesser background mean for a candidate tag \(z\).
+An integer decrement of at least
+\[
+ q_z=\lceil C_z-0.82B_z\rceil
+\]
+at every central sample suffices when the background is unchanged. A
+nonpositive \(q_z\) already gives a blank alert. Let \(L(u)\) be the
+smallest signed fractional deficit at absolute model times up to \(u\),
+over both profiles. Include both slopes at knots. Use outward rounding
+for the depth \(1-10^{-0.52}\), taking its upper endpoint for negative
+slopes. The stored lower envelope is rounded down in units of \(10^{-15}\).
+
+\topic{Separate the two ends of a causal kernel.}
+Any central sample lies within \(25\ms\) of \(z\). Allow a further
+\(17.5\ms\) for shutter half-width and clock error, plus a sample-dependent
+delay in \([0,H]\), with \(0\le H\le125\ms\). Any normalized
+nonnegative mixture supported there preserves a common lower bound.
+For each tag take the largest whole-microsecond \(r_z\le225\ms\) satisfying
+\[
+ \left\lfloor\frac{M}{d}L\!\left(1.08(42.5\ms+r_z)\right)\right\rfloor
+ \ge q_z .
+\]
+Omit tags with no such radius. At the slow endpoint even the nearest
+flank is \(0.98(2.30-0.10-0.0175-0.125)=2.01635\) model seconds away,
+outside the two-second support. For arrival \(t\), the two inequalities
+\(t\ge z-r_z\) and \(t\le z+r_z-H\) protect both extremes. Intersect
+with \(I\) and the matching tolerance, giving
+\[
+ \begin{gathered}
+ [a_z,\min(b_z,c_z-H)], \qquad c_z=z+r_z,\\
+ a_z=\max(3\s,z-100\ms,z-r_z), \qquad b_z=\min(327\s,z+100\ms).
+ \end{gathered}
+\]
+Subtracting delay after clipping \(c_z\) to the tolerance would discard
+valid slack.
+
+\topic{Maximality within the rule.}
+Partition \(I\) at all \(a_z,b_z\). On an open piece \((x,y)\), the set
+of eligible tags is fixed. Its worst slack is \(\max_z c_z-y\), the
+infimum as time approaches \(y\). Take the minimum across pieces and
+the search cap. An empty active set or negative slack fails at zero.
+Closed intervals cover every knot when the open pieces pass.
+A greater delay than an interior limit leaves a nonempty gap.
+This proves maximality for the sufficient rule only.
+
+\parthead{2 \quad Numerical experiment}{What the blinded detector actually recovered}
+\topic{Protocol.}
+Draw 1,024 placements with replacement per source, selecting a segment
+uniformly and then a whole microsecond uniformly in \(I\). Reuse each
+placement for both profiles, both speed endpoints, two pure delays
+and three light fractions. Integrate the shifted primitive across a
+rectangular shutter of 10\,ms (CTIO) or 25\,ms (FGS). Subtract the signed
+decrement after rounding it down. Shuffle the trials
+with one unmodified control per eligible segment. A separate detector
+process sees only the signal and sampling convention. It returns
+49,156 replies, including four controls.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Source & Light & Matches at 0 ms & Matches at 125 ms & Lower bound at 125 ms\\
+\midrule
+CTIO & Full    & 1024 & 1024 & 99.3316\%\\
+     & Half    & 1019 & 1015 & 97.8083\%\\
+     & Quarter & 857--864 & 667--705 & 60.4160\%\\
+\addlinespace
+FGS  & Full    & 1024 & 1024 & 99.3316\%\\
+     & Half    & 1024 & 1024 & 99.3316\%\\
+     & Quarter & 684--718 & 405--446 & 34.8793\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Table 2.} Each match count is out of 1,024. Ranges span
+four speed--profile combinations. The final column takes their
+smallest simultaneous lower limit. A match requires at least one tag
+within \(100\ms\), even if other tags occur elsewhere.
+
+\topic{Uncertainty.}
+For \(k>0\) matches, round the exact one-sided binomial endpoint
+\cite{cp} down to the largest millionth \(p\) with
+\[
+ \sum_{j=k}^{1024}{1024\choose j}p^j(1-p)^{1024-j}\le 0.05/48 .
+\]
+Use zero when \(k=0\). A union bound covers all 48 conditions with
+at least 95\% confidence under independent random draws within each
+condition. Reusing draws across conditions does not increase the number
+of independent records. These limits average over the specified
+placements on the selected traces. They make no worst-arrival claim.
+
+\topic{Post hoc blank check.}
+The CTIO placements divide as 344, 341 and 339 among the three
+segments in Table 1. Of all 1,024 placements, 23 already have a
+matching tag in the corresponding unmodified control. Those same
+23 match after injection in all conditions. Among the remaining 1,001
+placements, half light matches 996 times at zero delay and 992 times
+at 125\,ms. Counting only the two completely quiet segments gives
+680 of 680 at both delays for every speed--profile pair. These
+subsets are descriptive and do not replace the registered test.
+
+\topic{A gap between grid points.}
+The first loss in CTIO 626626 at \(81.620\ms\) contains
+\(129.8198615\s\). In CTIO 659626 at \(96.296\ms\) it contains
+\(194.1824535\s\). These two open gaps are one microsecond wide.
+Neither contains a whole microsecond. An arbitrarily large experiment
+on that grid cannot test these particular gaps.
+
+\parthead{3 \quad Interpretation}{What to measure before using the result}
+\topic{A rehearsal is separate from an event.}
+Use a quiet field under the intended camera settings and reduction.
+Keep all frames, including padding needed to guarantee the endpoints.
+Store midpoints relative to the recording start, exposures and absolute
+timing bounds in microseconds. Include positive net flux, uncertainty
+and a quality flag per frame. Reject missing, saturated or flagged
+frames, and require signal-to-noise of at least ten per frame.
+Check the unmodified series before interpreting the coverage calculation.
+
+\topic{Timing.}
+The operator screen requires nonoverlapping 20--25\,ms exposures,
+at most 5\,ms absolute midpoint uncertainty, at most 25\,ms between
+midpoints and at least 90\% shutter duty for each adjacent pair and for
+the full span. A verified constant offset cancels in adjacent intervals.
+It still matters at the ends. For each candidate common displacement,
+each shutter's minimum overlap with the window occurs at an endpoint
+of its remaining timing interval. Summing those minima gives a
+piecewise linear function of the common displacement. Check its
+breakpoints and endpoints.
+
+\topic{Limits on transfer.}
+CTIO's 10\,ms cadence is outside that operator screen. The assumed
+FGS clock and shutter are test fixtures. A hard support bound on the
+additional response delay needs an independent end-to-end measurement.
+A fitted time constant alone cannot bound the last contribution.
+A negative filter weight, changing background, a different optical
+profile or appreciable changes in photon noise invalidate the transfer.
+Full and half light must cover every arrival for a quiet
+rehearsal to pass. The quarter-light case tests dilution separately.
+
+\topic{Decision.}
+For a suspected companion, a single combined disappearance can be
+consistent with both bodies. Even a perfect result for an isolated
+dip cannot fix that geometric ambiguity. We abstain from a physical
+exclusion. The experiment estimates neither an observer's actual
+efficiency nor the incidence of false exclusions.
+
+\topic{Reproduction.}
+The \code{ad1a1534fd47837a2a98f0de4d6f3cca114cf8da}{frozen results}
+include all alert times and both original readers. One sweeps interval
+endpoints. The other recomputes sample sums and optical bounds and
+checks the limit and the next microsecond. A separate
+\code{e4a67f7e59a02390148d24c2b36aad8a83f44788}{offline implementation}
+reproduces the archived thresholds and gaps. The placement and
+control tags suffice to reconstruct the post hoc counts.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1.4pt}
+\bibitem{ctio} NASA Planetary Data System, Ring-Moon Systems Node.
+\href{https://pds-rings.seti.org/pds4/bundles/uranus_occs_earthbased/uranus_occ_support/document/user_guide/earth-based-uranus-stellar-occultation-user-guide.pdf}{Earth-based Uranus stellar occultation user guide},
+Table 1, U14 CTIO, 400\,cm, 880\,nm.
+\bibitem{nasa} NASA. \href{https://science.data.nasa.gov/fits/sample-files}{Sample FITS files},
+HST FGS, \(89{,}688\times7\) array.
+\bibitem{stsci} Space Telescope Science Institute.
+\href{https://hst-docs.stsci.edu/fgsdhb/chapter-2-fgs-data-products/2-1-engineering-telemetry-data}{FGS Data Handbook, Section 2.1}, Engineering Telemetry Data, Table 2.2.
+\bibitem{cp} C.~J. Clopper and E.~S. Pearson (1934).
+\emph{Biometrika} \textbf{26}, 404--413.
+\href{https://doi.org/10.1093/biomet/26.4.404}{doi:10.1093/biomet/26.4.404}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,10 @@ A rehearsal for the [December 30 Aeolia recording](../../cadence/east/). Use a *
 
 A trial asks whether the detector is guaranteed to tag a modeled secondary dip within 100 ms of its center, at **every** real arrival time from 3 to 327 seconds after the rehearsal starts. The first and last three seconds are essential background. They receive no guarantee. The [plan](plan.md) was [committed before this calculation](https://github.com/nazeeh111/Second-Shadow/commit/7c0de1534b88302e4326a3f63851c87b1e9dce25). Earlier outcomes on these sources were known.
 
+[Four-page note](delay.pdf) · [LaTeX source](delay-source.tar.gz) · [Check the numerical tables](article.py)
+
+**A perfect sample score can leave gaps.** Both quiet CTIO segments together matched 680 of 680 half-light placements in each condition, even at 125 ms. The continuous screen still left 45 intervals without a guarantee at that delay. Two sampled centers actually lay in those gaps and triggered alerts. The counts on the quiet subset are a follow-up analysis. The registered results below retain the noisy segment.
+
 ## Use the self-contained browser
 
 Open the [rehearsal viewer](https://nazeeh111.github.io/Second-Shadow/response30.html) for the archive examples. Select **Private check** to save [one offline HTML file](../../docs/response30.html). Open it directly from disk before choosing a quiet CSV. The hosted page accepts no files. The local page makes no network requests and writes no recording to storage. Keep the browser, computer and any screen sharing private.
@@ -91,6 +95,12 @@ done
 ```
 
 A C++ compiler and access to the pinned public archives are needed for the full replay. The [manual archive workflow](../../.github/workflows/telemetry.yml) offers the same test with `calibration=window30`. A separate local Mac run reproduced the Hubble result byte for byte after decompression. The CTIO raw replay ran on the public Linux runner. No raw photometry or private observer coordinates are deposited.
+
+## Reproduce the paper
+
+From the root, run `python3.14 -B -m dips.window30.article --check` to compare the one-file archive, both numerical tables and the post hoc breakdown to all replies. The [separate recount](diagnostic.py) reports 992 matches out of 1,001 placements without a prior alert for CTIO half light at 125 ms. It conditions on 341 and 339 draws in the two quiet clips and uses exact integer arithmetic for the 66.9018% probability of drawing no center in those 45 gaps. This probability concerns where the injections land.
+
+Run `python3.14 -B -m dips.window30.article --from-package --engine pdflatex --render` with TeX Live and Poppler to typeset the extracted source twice plus a final reference pass. The command checks page headings, values, fonts and warnings, then renders every page under `.work/window30/typeset`. Use `--engine tectonic` with a populated offline bundle to repeat the local build. Add `--exact` only to compare against the original toolchain. The anonymous source leaves author names and affiliations to the submitter.
 
 ## Validate the browser
 
