@@ -4,6 +4,12 @@ A rehearsal for the [December 30 Aeolia recording](../../cadence/east/). Use a *
 
 A trial asks whether the detector is guaranteed to tag a modeled secondary dip within 100 ms of its center, at **every** real arrival time from 3 to 327 seconds after the rehearsal starts. The first and last three seconds are essential background. They receive no guarantee. The [plan](plan.md) was [committed before this calculation](https://github.com/nazeeh111/Second-Shadow/commit/7c0de1534b88302e4326a3f63851c87b1e9dce25). Earlier outcomes on these sources were known.
 
+## Use the self-contained browser
+
+Open the [rehearsal viewer](https://nazeeh111.github.io/Second-Shadow/response30.html) for the archive examples. Select **Private check** to save [one offline HTML file](../../docs/response30.html). Open it directly from disk before choosing a quiet CSV. The hosted page accepts no files. The local page makes no network requests and writes no recording to storage. Keep the browser, computer and any screen sharing private.
+
+The browser accepts 13,200–25,000 unquoted rows with the header below, UTF-8 and LF or CRLF line endings, up to 16 MiB. Use Python for quoted cells and longer padding. The browser works in exact integer photometric units and searches the delay threshold by repeated interval unions. It labels its output as a preview. Confirm it with the two independent Python calculations before using it to assess the setup.
+
 ## Run a private check
 
 Use Python 3.14 from the repository root. Keep the input and output outside any shared or versioned directory. Pipe the bytes on standard input to avoid putting the filename in the diagnostic. This example assumes **independent evidence** that the extra delay is at most 30,000 microseconds. Replace that value with your justified bound.
@@ -85,3 +91,12 @@ done
 ```
 
 A C++ compiler and access to the pinned public archives are needed for the full replay. The [manual archive workflow](../../.github/workflows/telemetry.yml) offers the same test with `calibration=window30`. A separate local Mac run reproduced the Hubble result byte for byte after decompression. The CTIO raw replay ran on the public Linux runner. No raw photometry or private observer coordinates are deposited.
+
+## Validate the browser
+
+```sh
+python3.14 -B -m dips.window30.page
+python3.14 -B -m dips.window30.probe
+```
+
+The first command compares a fresh build with the distributed HTML, including the policy hashes for its script and style. Add `--write` only to rebuild it. The second compares all reported values with Python using Node.js and synthetic stress cases. After a raw replay, repeat with `--archive fgs` and `--archive ctio` to compare every saved gap as well. The [guide workflow](../../.github/workflows/guide.yml) drives the deployed page and an offline copy at 14 widths. The only file selections in its tests are generated examples.

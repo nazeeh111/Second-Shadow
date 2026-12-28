@@ -61,6 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -Bu -m dips.window30.transfer "$RECORD" --fetch
+          python3 -Bu -m dips.window30.probe --archive "$RECORD"
           python3 -Bu -m dips.window30.audit "$RECORD" --file ".work/window30/$RECORD/receipt.json.z"
           python3 -B -c 'import sys,zlib,pathlib; a,b=sys.argv[1:]; assert zlib.decompress(pathlib.Path(a).read_bytes()) == zlib.decompress(pathlib.Path(b).read_bytes())' ".work/window30/$RECORD/receipt.json.z" "dips/window30/$RECORD.json.z"
           git diff --exit-code

@@ -35,8 +35,10 @@ jobs:
           node comparison/render-test.cjs
           if [[ '${{ inputs.live }}' == 'true' ]]; then node comparison/render-test.cjs --live; fi
           node dips/brief/browse.cjs
+          node dips/window30/browser.cjs
           if [[ '${{ inputs.live }}' == 'true' ]]; then
             GUIDE_PREVIEWS='${{ inputs.previews }}' node dips/brief/browse.cjs --live
+            GUIDE_PREVIEWS='${{ inputs.previews }}' node dips/window30/browser.cjs --live
           fi
           sha256sum .work/guide/*.png
           git diff --exit-code

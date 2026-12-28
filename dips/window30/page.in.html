@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'sha256-@@STYLE@@'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Camera rehearsal · Aeolia, December 30 · Second Shadow</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to analysis</a>
+<div class="app">
+<aside>
+  <div class="identity">
+    <svg aria-hidden="true" width="32" height="30" viewBox="0 0 32 30">
+      <circle cx="12" cy="15" r="10" fill="currentColor"/>
+      <circle cx="22" cy="14" r="8" fill="#f8f7f1" stroke="#00675c" stroke-width="1.9"/>
+      <circle cx="22" cy="14" r="2" fill="#00675c"/>
+    </svg>
+    Second Shadow
+  </div>
+  <p class="context">Aeolia · 30 Dec 2026</p>
+  <nav aria-label="Camera rehearsal">
+    <button type="button" id="examples" aria-pressed="true">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16v12H2zM2 10h3l2-4 3 8 3-6 2 2h3"/></svg>
+      Archive examples
+    </button>
+    <button type="button" id="private" aria-pressed="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2M10 12v2"/></svg>
+      Private check
+    </button>
+  </nav>
+  <div id="links" hidden>
+    <a href="aeolia30.html">Field guide</a>
+    <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/dips/window30">Method and evidence</a>
+  </div>
+</aside>
+<main id="work">
+  <header>
+    <h1>Camera rehearsal</h1>
+    <p>Would a short dip trigger an alert anywhere in the tested interval?</p>
+  </header>
+  <noscript>Withhold judgement. This calculation needs JavaScript. The offline Python reader is an alternative.</noscript>
+  <p role="alert" id="startup">Withhold judgement until the calculation loads.</p>
+  <div id="controls" hidden>
+    <section class="bar" id="public-controls" aria-label="Archive controls">
+      <label>Recording
+        <select id="source">
+          <option value="ctio-626626">CTIO · sample 626626</option>
+          <option value="ctio-659626">CTIO · sample 659626</option>
+          <option value="ctio-0">CTIO · sample 0</option>
+          <option value="fgs-4">Hubble · chunk 4</option>
+        </select>
+      </label>
+      <div>
+        <span id="lag-label">Extra delay up to</span>
+        <div class="switch" role="group" aria-labelledby="lag-label">
+          <button type="button" data-lag="0" aria-pressed="false">0 ms</button>
+          <button type="button" data-lag="30000" aria-pressed="false">30 ms</button>
+          <button type="button" data-lag="125000" aria-pressed="true">125 ms</button>
+        </div>
+      </div>
+    </section>
+    <section id="private-controls" class="sheet" hidden aria-labelledby="private-heading">
+      <h2 id="private-heading">Use a separate quiet recording</h2>
+      <p>Use your observing settings and a quiet star field. Keep event recordings separate. Do not remove, fill or repair poor frames.</p>
+      <div id="hosted" hidden>
+        <p>This page accepts files only when opened from disk. Download the single HTML file, then open it locally. The check works with the network disconnected.</p>
+        <a class="primary" href="response30.html" download="response30.html">Download offline check</a>
+      </div>
+      <div id="local" hidden>
+        <p>Enter a measured upper bound on response delay. A time constant alone is insufficient. Leave the shared clock component at zero unless independently verified.</p>
+        <div class="inputs">
+          <label>Delay bound (µs)<input type="text" inputmode="numeric" autocomplete="off" id="lag" placeholder="0 to 125000" maxlength="12"></label>
+          <label>Shared clock bound (µs)<input type="text" inputmode="numeric" autocomplete="off" id="shared" value="0" maxlength="12"></label>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="read">Choose quiet CSV</button>
+          <button type="button" id="clear">Clear</button>
+        </div>
+        <p class="note">Your file stays on this device. The page discards its name and saves no data. Changing a bound or leaving this view clears the result.</p>
+        <p role="status" id="file-state"></p>
+      </div>
+      <details>
+        <summary>CSV format and requirements</summary>
+        <code>mid_us,exposure_us,clock_bound_us,flux,sigma,quality</code>
+        <p>Use one unquoted, comma-separated row per frame. Supply integers in microseconds relative to the rehearsal start for midpoint, exposure and total timing error. Then give positive linear flux, its one-sigma uncertainty and the literal flag <code>ok</code>. Require signal-to-noise of 10 or higher per frame.</p>
+        <p>Include 330 s plus any padding. Use nonoverlapping 20–25 ms exposures. Require at most 5 ms absolute clock error and 25 ms spacing, with at least 90% duty at every pair and overall. Use 13,200–25,000 rows and at most 16 MiB of UTF-8 here. The Python reader also accepts quoted fields and longer padding.</p>
+        <p>The browser calculation is a preview. Confirm privately with the two Python readers before interpreting a result. Set the same clock and delay limits in both places.</p>
+      </details>
+    </section>
+  </div>
+  <section id="analysis" aria-label="Coverage" hidden>
+    <div class="decision" role="status">
+      <div>
+        <h2 id="headline"></h2>
+        <p id="reason"></p>
+      </div>
+      <div class="count"><span>Blank alerts</span><strong id="blank"></strong></div>
+    </div>
+    <p id="record" class="note"></p>
+    <div class="sheet" id="figure">
+      <div class="line">
+        <h2>Arrival coverage</h2>
+        <p class="note" id="range">3 to 327 s after start</p>
+      </div>
+      <div class="caption"><span>Disappearing light</span><span>Delay limit</span></div>
+      <div id="tracks" role="group" aria-label="Select a disappearing light fraction"></div>
+      <div class="axis" aria-hidden="true"><span>3 s</span><span>84</span><span>165</span><span>246</span><span>327 s</span></div>
+      <p class="key note"><span>Covered</span><span>Gap</span>Thin gaps are enlarged. Select a row to inspect it.</p>
+      <div class="detail">
+        <div class="line">
+          <h3 id="selected"></h3>
+          <div id="pager">
+            <button type="button" aria-label="Previous gap" id="prev">←</button>
+            <span id="location"></span>
+            <button type="button" aria-label="Next gap" id="next">→</button>
+          </div>
+        </div>
+        <div id="zoom" hidden>
+          <svg id="lens" role="img" aria-label="Selected gap and nearby coverage" viewBox="0 0 800 38" preserveAspectRatio="none"></svg>
+          <p class="note" id="zoom-label"></p>
+        </div>
+        <p id="interval" aria-live="polite"></p>
+        <p id="total"></p>
+        <p id="witness"></p>
+      </div>
+    </div>
+  </section>
+  <section class="foot">
+    <h2>Abstain from exclusion</h2>
+    <p>The forecast allows the moon to hide behind the primary event. Even perfect coverage here cannot rule out that orbit.</p>
+    <details>
+      <summary>What this check can tell you</summary>
+      <p>The calculation uses a fixed 330 s baseline. It tests every real arrival between 3 and 327 seconds. Both ends of the recording are needed to estimate the background. Alerts must fall within 100 ms of the center.</p>
+      <p>A 4.30 km disk passes 1 km from center at 14.21–15.66 km/s. The modeled intrinsic drop is 1.3 magnitudes. Full, half and quarter refer to the share of the light from the affected source. Only full and half determine the decision.</p>
+      <p>Each sample can mix the two tabulated optical bounds over a ±17.5 ms timing allowance and a causal delay from zero to the selected bound. The delay limit is the greatest whole microsecond supported by this rule. The search stops at 125 ms. A gap is an arrival without a guarantee. It does not establish a miss.</p>
+      <p>A blank alert is a detector tag before injecting a dip. Overlapping tags need not be separate events. Review any such baseline first. Unknown response tails, changing noise, saturation, negative filter weights or different optics invalidate transfer to a camera.</p>
+      <p>These archive examples use known data. The three CTIO segments are from the U14 880 nm record. Their 10 ms cadence is outside the private check. Only one of six complete Hubble FGS segments met the archive gate. None supplies field evidence for Aeolia.</p>
+    </details>
+  </section>
+</main>
+</div>
+<script>@@CODE@@</script>
+</body>
+</html>

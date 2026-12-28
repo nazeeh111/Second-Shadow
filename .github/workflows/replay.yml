@@ -34,6 +34,8 @@ jobs:
           python3 -B -m unittest -v dips.window30.test_rehearsal
           python3 -Bu -m dips.window30.audit fgs
           python3 -Bu -m dips.window30.audit ctio
+          python3 -B -m dips.window30.page
+          python3 -B -m dips.window30.probe
           python3 -B -m dips.sweep.cohort
           python3 -B -m dips.sweep.attest
           python3 -B -m dips.sweep.score
