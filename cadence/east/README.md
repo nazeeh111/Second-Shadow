@@ -18,6 +18,10 @@
 
 [Check both directions together](frame/) · Applying a common IAU 2006/2000A reduction lets both catalogue fits reproduce all eight displayed coordinates. Neither fit explains the 1.08° bearing at the printed second. Do not shift the path using a difference between absolute apparent positions.
 
+## Match a camera to both primary contacts
+
+Use the [optional local check](reconcile.md) to connect the clock log and the independently reduced report for each camera. Record the roster, usable intervals and failures before inspecting the signal. Retain every camera, including unreported ones. This checks for a whole usable exposure before, inside and after the primary on one clock. A local timing result cannot certify a null.
+
 ## In the field
 
 1. Use the guide to identify the star, nominal crossing and nearby sources. Public marks are **simulated**. Four fall over water. For 112°, 117° and 121° E the map marks possible alternatives at 112.25°, 116.75° and 120.25° E respectively. The coastline screens out open water only. No road, access, weather, permission, horizon or observer has been verified. Survey a safe location privately and recompute its circumstances before use. Never interpret the central crossing time as the start or stop time.

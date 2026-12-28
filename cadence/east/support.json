@@ -1,0 +1,254 @@
+{
+  "clock": "synthetic",
+  "event_clock": 111934,
+  "exclusions": [],
+  "field": "ABSTAIN",
+  "field_credit": false,
+  "half_width_us": 7500,
+  "observations": 0,
+  "plan_sha256": "800fe985097e5e0cd4211d6efc38a9c7e2c2efc9fcbdb800215b44f3e6da6185",
+  "primary": "synthetic",
+  "reference_us": 144107500,
+  "segments": [
+    {
+      "full_timing": true,
+      "label": "all_good",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 655870000,
+          "union_sha256": "3fa4eea5e4e3c956d29aba9cddb28d9ec5f31c6cb5b3c8c09bc0ec0553c29924",
+          "unsupported_components": 2,
+          "widest_unsupported_us2": 65000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 263920000,
+          "union_sha256": "d4505fdf3e829499cd9a94ff98b264690d88da3eb150398172c152eee57592f9",
+          "unsupported_components": 13197,
+          "widest_unsupported_us2": 65000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 659670000,
+          "union_sha256": "c3eea7cf72e474c91486888ce7046b7f2261f07e443f3d5dd22e9018e8c362bd",
+          "unsupported_components": 2,
+          "widest_unsupported_us2": 65000
+        }
+      ],
+      "unqualified": 0
+    },
+    {
+      "full_timing": false,
+      "label": "0",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 611170000,
+          "union_sha256": "18b5fffdf370f07406fb087ba442b5f157927b9a6df7ce0ed3cad10bfa09a96c",
+          "unsupported_components": 2,
+          "widest_unsupported_us2": 44765000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 246040000,
+          "union_sha256": "7a302616d0f0e29de84db790bb4858cfeae85ea8a92e3c1e77ce8586bddbd4ff",
+          "unsupported_components": 12303,
+          "widest_unsupported_us2": 44765000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 614970000,
+          "union_sha256": "daeb2174dffca8558d36f49757e3671faede0aa0e09e708742504d025316ab05",
+          "unsupported_components": 2,
+          "widest_unsupported_us2": 44765000
+        }
+      ],
+      "unqualified": 449
+    },
+    {
+      "full_timing": false,
+      "label": "1",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 651540000,
+          "union_sha256": "cf632721c92631b465a8d4843bd1c91c3163448ed3a1e6e7dd0eb7dbe8450914",
+          "unsupported_components": 3,
+          "widest_unsupported_us2": 4330000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 263760000,
+          "union_sha256": "696f0260f64ebcebb5a215d154b3630ebd089adf943572d571cfec4549d6e094",
+          "unsupported_components": 13189,
+          "widest_unsupported_us2": 430000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 659140000,
+          "union_sha256": "213dd60dd7698a4fbc4489a896dd3ab60a9e77d09c7973d75a854a7e81027618",
+          "unsupported_components": 3,
+          "widest_unsupported_us2": 530000
+        }
+      ],
+      "unqualified": 4
+    },
+    {
+      "full_timing": false,
+      "label": "2",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 651540000,
+          "union_sha256": "5a115a41a5b0e56dfdb3d9668c50d488f8783e0b5844e256f15423e6d4f7a4ee",
+          "unsupported_components": 3,
+          "widest_unsupported_us2": 4330000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 263760000,
+          "union_sha256": "1a1e1b89c533a02532515a4ba9a54692f0b37cb5bb792c62e7f0c25c4c4ef25a",
+          "unsupported_components": 13189,
+          "widest_unsupported_us2": 430000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 659140000,
+          "union_sha256": "93f35c006e41789d569a049a3b4c27d252426bfd922405b38546338fb81cad31",
+          "unsupported_components": 3,
+          "widest_unsupported_us2": 530000
+        }
+      ],
+      "unqualified": 4
+    },
+    {
+      "full_timing": false,
+      "label": "3",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 638550000,
+          "union_sha256": "6f73c2f75d65edae9417f0affc66708338be704eda72c62e025d59544e80879e",
+          "unsupported_components": 6,
+          "widest_unsupported_us2": 4330000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 263280000,
+          "union_sha256": "312a7b3393c6982cec6111a75f52704e1690efbdab59d6ae0ecaa1a91e566db9",
+          "unsupported_components": 13165,
+          "widest_unsupported_us2": 430000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 657550000,
+          "union_sha256": "7da16a8983dd7c114b581edfc69274030504e287404ce91ac9c88e727fd99bb7",
+          "unsupported_components": 6,
+          "widest_unsupported_us2": 530000
+        }
+      ],
+      "unqualified": 16
+    },
+    {
+      "full_timing": true,
+      "label": "4",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 655870000,
+          "union_sha256": "3fa4eea5e4e3c956d29aba9cddb28d9ec5f31c6cb5b3c8c09bc0ec0553c29924",
+          "unsupported_components": 2,
+          "widest_unsupported_us2": 65000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 263920000,
+          "union_sha256": "d4505fdf3e829499cd9a94ff98b264690d88da3eb150398172c152eee57592f9",
+          "unsupported_components": 13197,
+          "widest_unsupported_us2": 65000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 659670000,
+          "union_sha256": "c3eea7cf72e474c91486888ce7046b7f2261f07e443f3d5dd22e9018e8c362bd",
+          "unsupported_components": 2,
+          "widest_unsupported_us2": 65000
+        }
+      ],
+      "unqualified": 0
+    },
+    {
+      "full_timing": false,
+      "label": "5",
+      "placements": [
+        {
+          "domain_us2": 656000000,
+          "duration_us": 2000000,
+          "reference_included": true,
+          "supported_us2": 651540000,
+          "union_sha256": "df141c858e1fb36c6c2084b33d2e753cb91e349f3e9a4e02a03104c973d1affd",
+          "unsupported_components": 3,
+          "widest_unsupported_us2": 4330000
+        },
+        {
+          "domain_us2": 659900000,
+          "duration_us": 50000,
+          "reference_included": true,
+          "supported_us2": 263760000,
+          "union_sha256": "62e548e6a0eb1b8351f49e4bab7c402c84b4a44e6f1204f605a1aa7035e82174",
+          "unsupported_components": 13189,
+          "widest_unsupported_us2": 430000
+        },
+        {
+          "domain_us2": 659800000,
+          "duration_us": 100000,
+          "reference_included": true,
+          "supported_us2": 659140000,
+          "union_sha256": "799fbe97e6e9a7fc8259de1c0446a1b4b66252fcbc097b742b99e5b7999568e0",
+          "unsupported_components": 3,
+          "widest_unsupported_us2": 530000
+        }
+      ],
+      "unqualified": 4
+    }
+  ],
+  "source_sha256": "1aa50edcfb6aff799098cc809acb25906be0d9b47a01ef86392074fcac4f96d6",
+  "span_us": 330000000
+}
