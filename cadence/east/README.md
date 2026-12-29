@@ -22,6 +22,8 @@
 
 [What two resolved images would tell us](two_images/) · The signed component across the track can constrain a restricted simulation. Two component measurements alone still cannot locate every allowed companion to within 4 km. Keep the complete relative positions and the original calibration. None of the simulated offsets are field coordinates. [Read the seven-page study](two_images/positions.pdf) · [Download LaTeX](two_images/positions-source.tar.gz).
 
+[Rehearse a lost station](https://nazeeh111.github.io/Second-Shadow/coverage30.html) · Switch off an offset in the synthetic two-image example and see whether a distinct position can replace it in time. The [warning study](reserves/) checks every subset and distinguishes advance redeployment from a loss during recording. The field decision stays ABSTAIN.
+
 ## Match a camera to both primary contacts
 
 Use the [optional local check](reconcile.md) to connect the clock log and the independently reduced report for each camera. Record the roster, usable intervals and failures before inspecting the signal. Retain every camera, including unreported ones. This checks for a whole usable exposure before, inside and after the primary on one clock. A local timing result cannot certify a null.

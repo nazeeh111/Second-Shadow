@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'sha256-@@STYLE@@'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>Station loss rehearsal · Aeolia · Second Shadow</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to the station controls</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://nazeeh111.github.io/Second-Shadow/">
+      <svg aria-hidden="true" width="32" height="30" viewBox="0 0 32 30">
+        <circle cx="12" cy="15" r="10" fill="currentColor"/>
+        <circle cx="22" cy="14" r="8" fill="#f8f7f1" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="22" cy="14" r="2" fill="currentColor"/>
+      </svg>
+      Second Shadow
+    </a>
+    <nav aria-label="Observing resources">
+      <a href="https://nazeeh111.github.io/Second-Shadow/aeolia30.html">Field guide</a>
+      <a href="https://nazeeh111.github.io/Second-Shadow/response30.html">Camera check</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <p class="kicker">Simulated telescope array</p>
+      <h1>Station loss rehearsal</h1>
+      <p>Remove a telescope to see where a moon could pass unseen.</p>
+    </div>
+    <div class="veto" id="field">
+      <strong>Aeolia · 30 Dec 2026</strong>
+      <p>Abstain from exclusion. No confirmed sites or resolved images.</p>
+    </div>
+  </div>
+  <noscript>JavaScript is required to change this example. Field decision remains ABSTAIN.</noscript>
+  <div id="failure" hidden role="alert">The simulation failed its checks. Disregard the results. Abstain from exclusion.</div>
+  <div id="tool" hidden>
+    <div class="controls">
+      <label for="choose">Starting layout</label>
+      <select id="choose">
+        <option value="six">6 active · minimum cover</option>
+        <option value="eight">8 active · one spare suffices</option>
+        <option value="all">13 active · no warning needed</option>
+        <option value="five">5 active · high average, one gap</option>
+        <option value="stagger">6 active · staggered</option>
+        <option value="uniform">6 active · uniform on the original list</option>
+        <option value="empty">0 active · build your own</option>
+      </select>
+      <div class="changes">
+        <button id="undo" type="button" disabled>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M3 8h8a5 5 0 0 1 5 5v2"/></svg>Undo
+        </button>
+        <button id="reset" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4v5h5M3.6 8a6.7 6.7 0 1 1 .5 5"/></svg>Reset
+        </button>
+      </div>
+    </div>
+    <div class="work">
+      <section class="chart" aria-labelledby="axis">
+        <div class="axis">
+          <h2 id="axis">Cross-track offsets <span>(km)</span></h2>
+          <p id="count"></p>
+        </div>
+        <p class="instruction">Select a position to cycle through active, lost and empty. Each active telescope covers 1 km on either side.</p>
+        <div id="panels"></div>
+        <div class="key" aria-label="Shading under the positions">
+          <span><i></i>One hit</span>
+          <span><i class="double"></i>Two hits</span>
+          <span><i class="missing"></i>Gap</span>
+        </div>
+        <p class="explain">The bars show two possible ranges for one moon. The space between the ranges is omitted. Offsets are simulated distances, never travel coordinates.</p>
+      </section>
+      <aside class="outcome" id="outcome" aria-labelledby="label">
+        <div class="headline">
+          <h2 id="label" class="kicker">Simulated miss bound</h2>
+          <p><strong id="upper"></strong><span>5% limit</span></p>
+        </div>
+        <dl>
+          <div><dt>Uncovered length</dt><dd id="length"></dd></div>
+          <div><dt>Mean hit rate</dt><dd id="hit"></dd></div>
+          <div><dt>Mean two-hit rate</dt><dd id="two"></dd></div>
+        </dl>
+        <h3 id="result"></h3>
+        <p id="advice"></p>
+        <button id="action" type="button"></button>
+        <p class="note">A replacement only counts if it records the entire required interval.</p>
+      </aside>
+    </div>
+    <p id="feedback" class="sr" role="status" aria-atomic="true"></p>
+    <details id="numbers">
+      <summary>Exact gaps and station lists</summary>
+      <div class="details"><p id="inventory"></p><p id="intervals"></p></div>
+    </details>
+  </div>
+  <section class="methods" aria-labelledby="warnings">
+    <div>
+      <h2 id="warnings">How much warning do you have?</h2>
+      <p>These minima require the matching starting layout and access to its spare sites. Only 6 of the 166 complete eight-station layouts can handle every single loss with one spare. Advance warning must allow time to move and start recording.</p>
+    </div>
+    <table>
+      <caption class="sr">Minimum active stations on the 1 km grid for one loss</caption>
+      <thead><tr><th>Warning</th><th>Active</th><th>Spares</th><th>Total</th></tr></thead>
+      <tbody>@@ROWS@@</tbody>
+    </table>
+  </section>
+  <details id="assumptions">
+    <summary>How the simulation works</summary>
+    <div class="details">
+      <p>Two synthetic reductions of a pair of signed images give different cross-track predictions. Both alternatives include a shared path shift of up to 1 km. A working station covers a closed interval 2 km wide.</p>
+      <p>For the assumed loss model, complete coverage gives a 4% upper bound on no detection. The budget allows 1% for shared model error, 2% for regional outage and 1% for conditional signal loss. Even a tiny uncovered interval makes the conservative upper bound 100% because a permitted location could fall there.</p>
+      <p>The mean gives both alternatives equal weight and averages over uniform component and path shifts. The two-hit rate requires two stations covering the same location. Neither average controls the worst position. These assumptions have no field calibration.</p>
+      <p>Advance warning assumes a known failure at one position with all remaining stations fixed. Lost sites are unavailable. A clouded, absent or partial recording supplies no negative evidence here. The recovery calculation minimizes additions anywhere still open, even if more instruments would be needed than originally reserved.</p>
+      <p>With distinct positions at 0.5 km spacing, 12 active telescopes suffice without warning. Actual access, independent losses and the ability to move in time are unknown.</p>
+    </div>
+  </details>
+  <footer>
+    <span>Works offline · No files or locations collected</span>
+    <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/cadence/east/reserves">Proof and data</a>
+  </footer>
+</main>
+<script>@@CODE@@</script>
+</body>
+</html>

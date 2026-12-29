@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4dJq78gWCOQmUMFZZfaN9quuZ7XCKdT4mwezI5YMxRs='; style-src 'sha256-Olr6M9zik5f1vo4Xmiaooy91vDJ0t0ctum8mtGTp2IE='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>Station loss rehearsal · Aeolia · Second Shadow</title>
+<style>:root {
+  --ink: #152f2d;
+  --slate: #495f5b;
+  --line: #ccd5ce;
+  --accent: #00675c;
+  --dark: #094e48;
+  --paper: #f8f7f1;
+  --wash: #e8f0e9;
+  --warn: #953611;
+  --cream: #f8ede3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: var(--dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid #8f3d13;
+  outline-offset: 3px;
+}
+button,
+select,
+summary {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button,
+select {
+  border: 1px solid #aabbb2;
+  background: transparent;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+button:hover:not(:disabled),
+select:hover {
+  background: #e1ebe3;
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+[hidden] {
+  display: none !important;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  top: 8px;
+  background: white;
+  padding: 8px;
+}
+.wrap {
+  width: min(1120px, 100% - 96px);
+  margin: auto;
+}
+header,
+.controls,
+.methods,
+details {
+  border-bottom: 1px solid var(--line);
+}
+.mast,
+nav,
+.brand,
+.intro,
+.axis,
+.changes,
+.controls,
+.key,
+.key span,
+footer,
+.changes button {
+  display: flex;
+  align-items: center;
+}
+.mast,
+.intro,
+.axis,
+footer {
+  justify-content: space-between;
+  gap: 16px;
+}
+.mast {
+  height: 64px;
+}
+.brand {
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.brand svg {
+  color: var(--accent);
+  flex: none;
+}
+nav {
+  gap: 24px;
+}
+nav a,
+footer {
+  font-size: 0.875rem;
+}
+.intro {
+  padding: 36px 0 28px;
+  align-items: center;
+}
+.kicker {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+h1,
+.methods h2,
+.headline strong {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(2rem, 4.3vw, 3.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  margin: 4px 0 8px;
+}
+.intro p:not(.kicker),
+.instruction,
+.explain,
+.methods p,
+.details,
+.note,
+footer {
+  color: var(--slate);
+}
+.veto {
+  max-width: 304px;
+  border-left: 2px solid var(--warn);
+  padding-left: 16px;
+  font-size: 0.9375rem;
+}
+.veto strong,
+.veto strong + p::first-line {
+  font-weight: 600;
+}
+.veto strong {
+  color: var(--warn);
+}
+.veto p {
+  margin-top: 4px;
+}
+.controls {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  gap: 16px;
+}
+.controls label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+select {
+  background-color: #fffefa;
+  padding-right: 32px;
+  max-width: 100%;
+}
+.changes {
+  margin-left: auto;
+  gap: 8px;
+}
+.changes button {
+  gap: 8px;
+  padding: 8px 12px;
+}
+.changes svg {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 18px;
+  height: 18px;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 32%);
+  gap: clamp(28px, 4vw, 60px);
+  padding: 28px 0 32px;
+}
+.axis h2,
+.outcome h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.axis span,
+.unit {
+  font-weight: 400;
+}
+.axis p,
+.band p,
+.key,
+.explain,
+.note {
+  font-size: 0.875rem;
+}
+.axis p,
+.band p {
+  color: var(--slate);
+}
+.instruction {
+  font-size: 0.9375rem;
+  margin: 8px 0 20px;
+  max-width: 65ch;
+}
+.band + .band {
+  margin-top: 16px;
+}
+.band-head {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.band h3 {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+.band p.gap {
+  color: var(--warn);
+  font-weight: 600;
+}
+.stations {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+}
+.pos {
+  width: 85.71428571%;
+  margin-inline: auto;
+}
+.pos .stations {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.site {
+  position: relative;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 0;
+  min-height: 72px;
+  min-width: 0;
+  color: var(--slate);
+}
+.site strong {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.site small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.site i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #748984;
+  border-radius: 50%;
+  background: var(--paper);
+  position: relative;
+  margin: 4px 0 2px;
+}
+.site i:before,
+.site i:after {
+  content: "";
+  position: absolute;
+}
+.site.active i {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.site.active i:before {
+  width: 6px;
+  height: 6px;
+  top: 6px;
+  left: 6px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.site.active {
+  color: var(--dark);
+}
+.site.lost {
+  color: var(--warn);
+}
+.site.lost i {
+  border-color: var(--warn);
+}
+.lost i:before,
+.lost i:after {
+  left: 8px;
+  top: 2px;
+  height: 14px;
+  width: 2px;
+  background: var(--warn);
+  transform: rotate(45deg);
+}
+.lost i:after {
+  transform: rotate(-45deg);
+}
+.plot {
+  display: block;
+  width: 100%;
+  height: 52px;
+  overflow: visible;
+}
+.plot .axisline {
+  stroke: #9aafa6;
+  stroke-width: 1;
+}
+.plot .pin {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.plot .edge {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.plot line {
+  vector-effect: non-scaling-stroke;
+}
+.plot .hit {
+  fill: var(--accent);
+}
+.plot .two {
+  fill: var(--dark);
+}
+.plot .double-line {
+  fill: var(--paper);
+}
+.plot .break {
+  fill: var(--cream);
+}
+.plot .hatch {
+  stroke: var(--warn);
+  stroke-width: 2;
+}
+.key {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: 12px 0 8px;
+}
+.key span {
+  gap: 8px;
+}
+.key i {
+  display: inline-block;
+  background: var(--accent);
+  width: 24px;
+  height: 12px;
+  border-radius: 1px;
+}
+.key .double {
+  background: var(--dark);
+  border-block: 5px solid var(--dark);
+  background-clip: padding-box;
+  background-color: var(--paper);
+}
+.key .missing {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cream),
+    var(--cream) 4px,
+    var(--warn) 4px,
+    var(--warn) 6px
+  );
+  border: 1px solid var(--warn);
+}
+.explain {
+  margin: 8px auto 0;
+  max-width: 66ch;
+  text-align: center;
+}
+.outcome {
+  background: var(--wash);
+  border-top: 3px solid var(--accent);
+  padding: 20px 24px 24px;
+  align-self: start;
+}
+.outcome.warn {
+  background: var(--cream);
+  border-color: var(--warn);
+}
+.outcome.warn .headline,
+.outcome.warn .kicker {
+  color: var(--warn);
+}
+.headline {
+  color: var(--dark);
+}
+.headline p {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.headline strong {
+  font-size: 3.75rem;
+  letter-spacing: -0.055em;
+  line-height: 1.18;
+}
+.headline span {
+  font-size: 0.9375rem;
+}
+dl {
+  margin: 12px 0 20px;
+  font-size: 0.9375rem;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #28393238;
+  padding: 8px 0;
+}
+dl div:last-child {
+  border-bottom: 1px solid #28393238;
+}
+dd {
+  font-weight: 650;
+}
+#advice {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  margin: 8px 0 16px;
+}
+#action {
+  color: white;
+  background: var(--dark);
+  border-color: var(--dark);
+  width: 100%;
+  padding: 12px;
+  line-height: 1.3;
+}
+#action:hover {
+  background: #073b37;
+}
+.note {
+  margin-top: 12px;
+}
+details {
+  font-size: 0.9375rem;
+}
+#numbers {
+  border-top: 1px solid var(--line);
+}
+summary {
+  padding: 16px 0;
+  color: var(--dark);
+  font-weight: 650;
+}
+.details {
+  max-width: 76ch;
+  padding: 0 0 24px;
+}
+.details p + p {
+  margin-top: 12px;
+}
+.methods {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 64px;
+  padding: 32px 0;
+}
+.methods h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.methods p {
+  font-size: 0.9375rem;
+  margin-top: 12px;
+  max-width: 56ch;
+}
+table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  width: 100%;
+  align-self: start;
+}
+td,
+th {
+  text-align: right;
+  padding: 8px 4px;
+  vertical-align: top;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+td:last-child,
+th:last-child {
+  padding-right: 0;
+  font-weight: 650;
+}
+th {
+  color: var(--slate);
+  font-size: 0.875rem;
+}
+tr + tr,
+tbody {
+  border-top: 1px solid var(--line);
+}
+footer {
+  padding: 24px 0 40px;
+}
+#failure,
+noscript {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--warn);
+}
+@media (max-width: 980px) {
+  .wrap {
+    width: calc(100% - 48px);
+  }
+  .work {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .methods {
+    gap: 32px;
+  }
+  .outcome {
+    padding: 20px;
+  }
+  .veto {
+    max-width: 276px;
+  }
+  .intro {
+    gap: 28px;
+  }
+  .site strong {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 795px) {
+  .work,
+  .methods {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .intro {
+    display: block;
+    padding: 24px 0;
+  }
+  .veto {
+    max-width: none;
+    margin-top: 20px;
+    padding-left: 12px;
+  }
+  .veto strong + p::first-line {
+    font-weight: 400;
+  }
+  .veto p {
+    margin-top: 0;
+  }
+  .controls {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .controls label {
+    width: 100%;
+  }
+  .changes {
+    gap: 4px;
+  }
+  .methods p {
+    max-width: none;
+  }
+  .axis h2 {
+    font-size: 1.0625rem;
+  }
+  .outcome {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  .headline,
+  dl {
+    grid-column: 1;
+  }
+  .outcome h3,
+  #advice,
+  #action,
+  .note {
+    grid-column: 2;
+  }
+  .outcome h3 {
+    grid-row: 1;
+  }
+  #advice {
+    grid-row: 2;
+  }
+  #action {
+    grid-row: 3;
+  }
+  .note {
+    grid-row: 4;
+  }
+  .headline {
+    grid-row: 1/3;
+  }
+  dl {
+    grid-row: 3/5;
+    align-self: start;
+    margin: 0;
+  }
+}
+@media (max-width: 595px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .mast {
+    height: 56px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 1rem;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 24px;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav a {
+    font-size: 0.8125rem;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .controls label {
+    align-self: center;
+  }
+  .controls select {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    padding-left: 8px;
+  }
+  .changes button {
+    padding: 4px 8px;
+    gap: 4px;
+    font-size: 0.875rem;
+    min-height: 40px;
+  }
+  .work {
+    padding: 20px 0;
+    gap: 20px;
+  }
+  .intro {
+    padding: 20px 0;
+  }
+  .intro p {
+    font-size: 0.9375rem;
+  }
+  .intro .kicker {
+    font-size: 0.6875rem;
+  }
+  .veto {
+    margin-top: 16px;
+  }
+  .axis {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .band-head {
+    margin-bottom: 4px;
+  }
+  .site small {
+    font-size: 0.6875rem;
+  }
+  .key {
+    gap: 8px 16px;
+  }
+  .key span {
+    gap: 4px;
+  }
+  .site i {
+    width: 22px;
+    height: 22px;
+  }
+  .explain {
+    text-align: left;
+  }
+  .outcome {
+    display: block;
+  }
+  .headline strong {
+    font-size: 3.25rem;
+  }
+  dl {
+    margin: 12px 0 16px;
+  }
+  .methods {
+    padding: 24px 0;
+    gap: 12px;
+  }
+  .methods h2 {
+    font-size: 1.5rem;
+  }
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+@media (max-width: 380px) {
+  nav a:last-child {
+    display: none;
+  }
+  .changes svg {
+    display: none;
+  }
+  .wrap {
+    width: calc(100% - 24px);
+  }
+  .site strong {
+    font-size: 0.875rem;
+  }
+  .site small {
+    font-size: 0.625rem;
+  }
+  .key {
+    font-size: 0.8125rem;
+    gap: 12px;
+  }
+  .band p {
+    font-size: 0.8125rem;
+  }
+  .outcome {
+    padding: 16px;
+  }
+  th {
+    font-size: 0.8125rem;
+  }
+  .band h3 {
+    font-size: 0.875rem;
+  }
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html {
+    font-size: 11pt;
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .mast {
+    height: auto;
+    padding-bottom: 8px;
+  }
+  .intro {
+    padding: 16px 0;
+  }
+  .intro h1 {
+    font-size: 24pt;
+  }
+  nav,
+  .controls,
+  .instruction,
+  #action,
+  footer,
+  #assumptions {
+    display: none;
+  }
+  .work {
+    grid-template-columns: 1.55fr 1fr;
+    gap: 20px;
+    padding: 16px 0;
+  }
+  .outcome {
+    display: block;
+    padding: 12px;
+  }
+  .chart,
+  .methods,
+  .outcome,
+  .band {
+    break-inside: avoid;
+  }
+  .methods {
+    gap: 24px;
+    padding: 16px 0;
+  }
+  .headline strong {
+    font-size: 30pt;
+  }
+  .axis {
+    flex-wrap: wrap;
+  }
+  .site {
+    break-inside: avoid;
+  }
+  .site i {
+    margin-top: 0;
+  }
+  #numbers:not([open]) {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to the station controls</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://nazeeh111.github.io/Second-Shadow/">
+      <svg aria-hidden="true" width="32" height="30" viewBox="0 0 32 30">
+        <circle cx="12" cy="15" r="10" fill="currentColor"/>
+        <circle cx="22" cy="14" r="8" fill="#f8f7f1" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="22" cy="14" r="2" fill="currentColor"/>
+      </svg>
+      Second Shadow
+    </a>
+    <nav aria-label="Observing resources">
+      <a href="https://nazeeh111.github.io/Second-Shadow/aeolia30.html">Field guide</a>
+      <a href="https://nazeeh111.github.io/Second-Shadow/response30.html">Camera check</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <p class="kicker">Simulated telescope array</p>
+      <h1>Station loss rehearsal</h1>
+      <p>Remove a telescope to see where a moon could pass unseen.</p>
+    </div>
+    <div class="veto" id="field">
+      <strong>Aeolia · 30 Dec 2026</strong>
+      <p>Abstain from exclusion. No confirmed sites or resolved images.</p>
+    </div>
+  </div>
+  <noscript>JavaScript is required to change this example. Field decision remains ABSTAIN.</noscript>
+  <div id="failure" hidden role="alert">The simulation failed its checks. Disregard the results. Abstain from exclusion.</div>
+  <div id="tool" hidden>
+    <div class="controls">
+      <label for="choose">Starting layout</label>
+      <select id="choose">
+        <option value="six">6 active · minimum cover</option>
+        <option value="eight">8 active · one spare suffices</option>
+        <option value="all">13 active · no warning needed</option>
+        <option value="five">5 active · high average, one gap</option>
+        <option value="stagger">6 active · staggered</option>
+        <option value="uniform">6 active · uniform on the original list</option>
+        <option value="empty">0 active · build your own</option>
+      </select>
+      <div class="changes">
+        <button id="undo" type="button" disabled>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M3 8h8a5 5 0 0 1 5 5v2"/></svg>Undo
+        </button>
+        <button id="reset" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4v5h5M3.6 8a6.7 6.7 0 1 1 .5 5"/></svg>Reset
+        </button>
+      </div>
+    </div>
+    <div class="work">
+      <section class="chart" aria-labelledby="axis">
+        <div class="axis">
+          <h2 id="axis">Cross-track offsets <span>(km)</span></h2>
+          <p id="count"></p>
+        </div>
+        <p class="instruction">Select a position to cycle through active, lost and empty. Each active telescope covers 1 km on either side.</p>
+        <div id="panels"></div>
+        <div class="key" aria-label="Shading under the positions">
+          <span><i></i>One hit</span>
+          <span><i class="double"></i>Two hits</span>
+          <span><i class="missing"></i>Gap</span>
+        </div>
+        <p class="explain">The bars show two possible ranges for one moon. The space between the ranges is omitted. Offsets are simulated distances, never travel coordinates.</p>
+      </section>
+      <aside class="outcome" id="outcome" aria-labelledby="label">
+        <div class="headline">
+          <h2 id="label" class="kicker">Simulated miss bound</h2>
+          <p><strong id="upper"></strong><span>5% limit</span></p>
+        </div>
+        <dl>
+          <div><dt>Uncovered length</dt><dd id="length"></dd></div>
+          <div><dt>Mean hit rate</dt><dd id="hit"></dd></div>
+          <div><dt>Mean two-hit rate</dt><dd id="two"></dd></div>
+        </dl>
+        <h3 id="result"></h3>
+        <p id="advice"></p>
+        <button id="action" type="button"></button>
+        <p class="note">A replacement only counts if it records the entire required interval.</p>
+      </aside>
+    </div>
+    <p id="feedback" class="sr" role="status" aria-atomic="true"></p>
+    <details id="numbers">
+      <summary>Exact gaps and station lists</summary>
+      <div class="details"><p id="inventory"></p><p id="intervals"></p></div>
+    </details>
+  </div>
+  <section class="methods" aria-labelledby="warnings">
+    <div>
+      <h2 id="warnings">How much warning do you have?</h2>
+      <p>These minima require the matching starting layout and access to its spare sites. Only 6 of the 166 complete eight-station layouts can handle every single loss with one spare. Advance warning must allow time to move and start recording.</p>
+    </div>
+    <table>
+      <caption class="sr">Minimum active stations on the 1 km grid for one loss</caption>
+      <thead><tr><th>Warning</th><th>Active</th><th>Spares</th><th>Total</th></tr></thead>
+      <tbody><tr><td>Advance</td><td>6</td><td>2</td><td>8</td></tr>
+<tr><td>Advance</td><td>8</td><td>1</td><td>9</td></tr>
+<tr><td>None</td><td>13</td><td>0</td><td>13</td></tr></tbody>
+    </table>
+  </section>
+  <details id="assumptions">
+    <summary>How the simulation works</summary>
+    <div class="details">
+      <p>Two synthetic reductions of a pair of signed images give different cross-track predictions. Both alternatives include a shared path shift of up to 1 km. A working station covers a closed interval 2 km wide.</p>
+      <p>For the assumed loss model, complete coverage gives a 4% upper bound on no detection. The budget allows 1% for shared model error, 2% for regional outage and 1% for conditional signal loss. Even a tiny uncovered interval makes the conservative upper bound 100% because a permitted location could fall there.</p>
+      <p>The mean gives both alternatives equal weight and averages over uniform component and path shifts. The two-hit rate requires two stations covering the same location. Neither average controls the worst position. These assumptions have no field calibration.</p>
+      <p>Advance warning assumes a known failure at one position with all remaining stations fixed. Lost sites are unavailable. A clouded, absent or partial recording supplies no negative evidence here. The recovery calculation minimizes additions anywhere still open, even if more instruments would be needed than originally reserved.</p>
+      <p>With distinct positions at 0.5 km spacing, 12 active telescopes suffice without warning. Actual access, independent losses and the ability to move in time are unknown.</p>
+    </div>
+  </details>
+  <footer>
+    <span>Works offline · No files or locations collected</span>
+    <a href="https://github.com/nazeeh111/Second-Shadow/tree/main/cadence/east/reserves">Proof and data</a>
+  </footer>
+</main>
+<script>"use strict";
+
+// Exact arithmetic in millimetres. All unit cells are closed by continuity
+// when their interior is covered. Isolated covered endpoints have zero mass.
+function createCoverage(data) {
+  const km = 1000000;
+  const grid = [...data.grid];
+  const all = (1 << grid.length) - 1;
+  function requireThat(ok) {
+    if (!ok) throw new Error("Invalid simulated coverage input.");
+  }
+  requireThat(
+    data.field === "ABSTAIN" &&
+      grid.length === 13 &&
+      grid.every((p, i) => p === (i < 7 ? i - 91 : i + 60)),
+  );
+  function mask(sites) {
+    let m = 0;
+    for (const site of sites) {
+      const i = grid.indexOf(site);
+      requireThat(i >= 0 && !(m & (1 << i)));
+      m |= 1 << i;
+    }
+    return m;
+  }
+  function validate(active, lost) {
+    requireThat(
+      Number.isInteger(active) &&
+        Number.isInteger(lost) &&
+        active >= 0 &&
+        lost >= 0 &&
+        active <= all &&
+        lost <= all &&
+        !(active & lost),
+    );
+  }
+  function positions(bits) {
+    validate(bits, 0);
+    return grid.filter((_, i) => bits & (1 << i));
+  }
+  function squared(z) {
+    return z > 0 ? BigInt(z) ** 2n : 0n;
+  }
+  function massAt(t, a, b) {
+    return (
+      squared(t - a + km) -
+      squared(t - b + km) -
+      squared(t - a - km) +
+      squared(t - b - km)
+    );
+  }
+  const pieces = [];
+  const bands = data.bands.map(([a, b], index) => {
+    const first = index ? 7 : 0,
+      end = index ? 13 : 7;
+    requireThat(Number.isSafeInteger(a) && Number.isSafeInteger(b) && a < b);
+    const left = a - km,
+      right = b + km;
+    requireThat(
+      Math.floor(left / km) === grid[first] &&
+        Math.ceil(right / km) === grid[end - 1],
+    );
+    const scale = 4n * BigInt(km) * BigInt(b - a);
+    let total = 0n;
+    const parts = [];
+    for (let i = first; i < end - 1; i++) {
+      const low = Math.max(left, grid[i] * km);
+      const high = Math.min(right, grid[i + 1] * km);
+      const weight = massAt(high, a, b) - massAt(low, a, b);
+      requireThat(high > low && weight > 0n);
+      total += weight;
+      const piece = { index, i, low, high, weight, pair: 3 << i };
+      parts.push(piece);
+      pieces.push(piece);
+    }
+    requireThat(total === scale);
+    return { first, end, left, right, parts, scale };
+  });
+  requireThat(bands.length === 2 && pieces.length === 11);
+  function fraction(top, bottom) {
+    let x = top,
+      y = bottom;
+    while (y) [x, y] = [y, x % y];
+    return [top / x, bottom / x];
+  }
+  function mean(a, b) {
+    return fraction(a[0] * b[1] + b[0] * a[1], 2n * a[1] * b[1]);
+  }
+  function percent([a, b]) {
+    const value = (2000000n * a + b) / (2n * b);
+    if (value === 1000000n && a < b) return ">99.9999%";
+    if (value === 0n && a > 0n) return "<0.0001%";
+    return (Number(value) / 10000).toFixed(4).replace(/\.?0+$/, "") + "%";
+  }
+  function assess(active) {
+    validate(active, 0);
+    const results = bands.map(({ parts, scale }) => {
+      let hit = 0n,
+        twice = 0n,
+        missed = 0;
+      const gaps = [];
+      const levels = parts.map(({ pair, low, high, weight }) => {
+        const selected = pair & active;
+        if (selected) hit += weight;
+        if (selected === pair) twice += weight;
+        if (!selected) {
+          missed += high - low;
+          if (gaps.length && gaps.at(-1)[1] === low) gaps.at(-1)[1] = high;
+          else gaps.push([low, high]);
+        }
+        return selected === pair ? 2 : selected ? 1 : 0;
+      });
+      return {
+        levels,
+        missed,
+        gaps,
+        hit: fraction(hit, scale),
+        two: fraction(twice, scale),
+      };
+    });
+    const [negative, positive] = results;
+    const missing = negative.missed + positive.missed;
+    return {
+      results,
+      missing,
+      upper: missing ? 100 : 4,
+      hit: mean(negative.hit, positive.hit),
+      two: mean(negative.two, positive.two),
+    };
+  }
+  // Exchange a left endpoint for the right one whenever possible.
+  // Future cells only touch the right endpoint. -1 means blocked.
+  function repair(active, lost) {
+    validate(active, lost);
+    let additional = 0;
+    for (const { pair, i } of pieces) {
+      if (pair & (active | additional)) continue;
+      if ((lost & pair) === pair) return -1;
+      const upper = 2 << i;
+      additional |= lost & upper ? 1 << i : upper;
+    }
+    return additional;
+  }
+  function blocked(lost) {
+    validate(0, lost);
+    const piece = pieces.find(({ pair }) => (lost & pair) === pair);
+    return piece ? positions(piece.pair) : [];
+  }
+  return {
+    grid,
+    all,
+    bands,
+    mask,
+    positions,
+    assess,
+    repair,
+    blocked,
+    percent,
+  };
+}
+
+if (typeof module !== "undefined" && module.exports)
+  module.exports = { createCoverage };
+
+"use strict";
+
+(() => {
+  const get = (id) => document.getElementById(id);
+  function run() {
+    const data = {"bands":[[-89298921,-86971216],[68011784,70200843]],"field":"ABSTAIN","grid":[-91,-90,-89,-88,-87,-86,-85,67,68,69,70,71,72],"presets":{"all":[-91,-90,-89,-88,-87,-86,-85,67,68,69,70,71,72],"eight":[-90,-89,-87,-86,68,69,70,71],"empty":[],"five":[-90,-88,-86,68,70],"six":[-90,-88,-86,68,69,71],"stagger":[-90,-88,-86,67,69,71],"uniform":[67,68,69,70,71,72]}};
+    const calc = createCoverage(data);
+    const { grid, bands, positions, mask, assess, repair, blocked, percent } =
+      calc;
+    const km = 1000000;
+    const choose = get("choose");
+    const panels = get("panels");
+    function signed(p) {
+      return p < 0 ? "−" + Math.abs(p) : "+" + p;
+    }
+    const list = (offsets) =>
+      offsets.length ? offsets.map(signed).join(", ") + " km" : "none";
+    function metres(mm) {
+      return (
+        (mm / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 }) + " m"
+      );
+    }
+    function kmText(mm) {
+      return (mm < 0 ? "−" : "+") + (Math.abs(mm) / km).toFixed(6);
+    }
+    function stationLabel(bits) {
+      const n = positions(bits).length;
+      return n === 1 ? "1 active station" : n + " active stations";
+    }
+    function element(type, className, text) {
+      const node = document.createElement(type);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+    function svg(type, attrs) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", type);
+      for (const [k, v] of Object.entries(attrs))
+        node.setAttribute(k, String(v));
+      return node;
+    }
+    function draw(plot, index, levels) {
+      const { first, end, parts, left, right } = bands[index];
+      const size = (end - first) * 100;
+      const x = (mm) => 50 + 100 * (mm / km - grid[first]);
+      const line = (x1, y1, x2, y2, name) =>
+        svg("line", { x1, y1, x2, y2, class: name });
+      const rect = (a, b, y, height, props) =>
+        svg("rect", { x: a, y, height, width: b - a, ...props });
+      plot.replaceChildren();
+      const defs = svg("defs", {});
+      const pattern = svg("pattern", {
+        id: "gaps" + index,
+        patternUnits: "userSpaceOnUse",
+        width: 9,
+        height: 9,
+      });
+      pattern.append(
+        svg("path", { d: "M-1 1 1 -1M-1 10 10 -1M8 10 10 8", class: "hatch" }),
+      );
+      defs.append(pattern);
+      plot.append(defs);
+      plot.append(line(50, 29, size - 50, 29, "axisline"));
+      for (let i = first; i < end; i++) {
+        const px = x(grid[i] * km);
+        const on = !!(active & (1 << i));
+        plot.append(line(px, on ? 2 : 24, px, 34, on ? "pin" : "axisline"));
+      }
+      for (const [k, { low, high }] of parts.entries()) {
+        const a = x(low),
+          b = x(high);
+        if (!levels[k]) {
+          plot.append(rect(a, b, 19, 20, { class: "break" }));
+          plot.append(rect(a, b, 19, 20, { fill: "url(#gaps" + index + ")" }));
+        } else {
+          plot.append(
+            rect(a, b, 19, 20, { class: levels[k] === 2 ? "two" : "hit" }),
+          );
+          if (levels[k] === 2)
+            plot.append(rect(a, b, 27, 4, { class: "double-line" }));
+        }
+      }
+      for (const edge of [x(left), x(right)])
+        plot.append(line(edge, 14, edge, 44, "edge"));
+    }
+    const history = [];
+    let active = 0,
+      lost = 0;
+    const sites = [];
+    const rows = bands.map(({ first, end }, index) => {
+      const section = element("section", "band");
+      const head = element("div", "band-head");
+      const label = element(
+        "h3",
+        "",
+        index ? "Positive band" : "Negative band",
+      );
+      label.id = "band" + index;
+      section.setAttribute("aria-labelledby", label.id);
+      const caption = element("p");
+      caption.id = "gap" + index;
+      head.append(label, caption);
+      const strip = element("div", index ? "pos" : "neg");
+      const controls = element("div", "stations");
+      for (let i = first; i < end; i++) {
+        const bit = 1 << i;
+        const btn = element("button", "site");
+        btn.setAttribute("type", "button");
+        btn.id = "site" + i;
+        const status = element("small");
+        const icon = element("i");
+        icon.setAttribute("aria-hidden", "true");
+        const offset = element("strong", "", signed(grid[i]));
+        btn.append(offset, status, icon);
+        btn.addEventListener("click", () => {
+          if (active & bit) change(active ^ bit, lost | bit);
+          else if (lost & bit) change(active, lost ^ bit);
+          else change(active | bit, lost);
+        });
+        controls.append(btn);
+        sites.push({ btn, status });
+      }
+      const plot = svg("svg", {
+        class: "plot",
+        viewBox: "0 0 " + (end - first) * 100 + " 52",
+        preserveAspectRatio: "none",
+        "aria-hidden": "true",
+      });
+      strip.append(controls, plot);
+      section.append(head, strip);
+      panels.append(section);
+      return { caption, plot };
+    });
+
+    function refresh() {
+      const state = assess(active);
+      const extra = repair(active, lost);
+      const before = positions(active),
+        failed = positions(lost);
+      const targets = extra < 0 ? [] : positions(extra);
+      const limits = before.map((p) => {
+        const bit = mask([p]);
+        const other = repair(active ^ bit, lost | bit);
+        return [p, other === -1 ? Infinity : positions(other).length];
+      });
+      const need = Math.max(0, ...limits.map((pair) => pair[1]));
+      const gaps = [];
+      for (const [i, { btn, status }] of sites.entries()) {
+        const bit = 1 << i;
+        const [name, action] =
+          active & bit
+            ? ["Active", "Mark lost"]
+            : lost & bit
+              ? ["Lost", "Make empty"]
+              : ["Empty", "Activate"];
+        btn.className = "site " + name.toLowerCase();
+        btn.setAttribute(
+          "aria-label",
+          signed(grid[i]) + " km, " + name.toLowerCase() + ". " + action + ".",
+        );
+        btn.title = action;
+        status.textContent = name;
+      }
+      const touches = (t) => before.some((p) => Math.abs(t - km * p) <= km);
+      for (const [j, { caption, plot }] of rows.entries()) {
+        const { missed, levels, gaps: spans } = state.results[j];
+        caption.classList.toggle("gap", missed > 0);
+        caption.textContent = missed
+          ? metres(missed) + " uncovered"
+          : "Covered";
+        draw(plot, j, levels);
+        for (const [lo, hi] of spans) {
+          gaps.push(
+            (touches(lo) ? "(" : "[") +
+              kmText(lo) +
+              ", " +
+              kmText(hi) +
+              (touches(hi) ? ")" : "]"),
+          );
+        }
+      }
+      get("count").textContent = stationLabel(active);
+      get("outcome").classList.toggle("warn", state.upper > 5);
+      get("upper").textContent = state.upper + "%";
+      get("length").textContent = metres(state.missing);
+      get("hit").textContent = percent(state.hit);
+      get("two").textContent = percent(state.two);
+      const result = get("result"),
+        advice = get("advice"),
+        action = get("action");
+      if (extra === -1) {
+        result.textContent = "No repair on this grid";
+        advice.textContent =
+          "The two ends of a missing segment are both lost at " +
+          list(blocked(lost)) +
+          ". Every other position falls short.";
+        action.textContent = "Reset this layout";
+        action.onclick = reset;
+      } else if (extra > 0) {
+        const n = targets.length;
+        result.textContent =
+          n === 1 ? "One addition closes the gap" : n + " additions needed";
+        advice.textContent =
+          "The current array misses possible positions. With enough warning, add " +
+          list(targets) +
+          ".";
+        action.textContent =
+          n === 1 ? "Add " + list(targets) : "Add " + n + " telescopes";
+        action.onclick = () => change(active | extra, lost);
+      } else {
+        result.textContent = "Both bands covered";
+        if (need === 0)
+          advice.textContent =
+            "Every position has two hits. One more loss leaves full coverage without moving a telescope.";
+        else if (need === Infinity)
+          advice.textContent =
+            "At least one further loss would leave a gap no other position on this grid can fill.";
+        else
+          advice.textContent =
+            (failed.length ? "Another loss may need " : "A loss may need ") +
+            (need === 1
+              ? "one replacement"
+              : "up to " + need + " replacements") +
+            ". Each spare must reach an empty position before recording starts.";
+        const example = limits.find(([, n]) => n === need)[0];
+        const bit = mask([example]);
+        action.textContent = "Try losing " + signed(example) + " km";
+        action.onclick = () => change(active ^ bit, lost | bit);
+      }
+      get("inventory").textContent =
+        "Active offsets are " +
+        list(before) +
+        ". Lost offsets are " +
+        list(failed) +
+        ". Empty offsets are " +
+        list(positions(calc.all ^ (active | lost))) +
+        ".";
+      get("intervals").textContent = gaps.length
+        ? "Uncovered intervals in km are " +
+          gaps.join(" and ") +
+          ". A square bracket includes that endpoint. A parenthesis leaves it out."
+        : "No gaps. The ranges in km are " +
+          bands
+            .map((b) => "[" + kmText(b.left) + ", " + kmText(b.right) + "]")
+            .join(" and ") +
+          ".";
+      get("undo").disabled = !history.length;
+      get("feedback").textContent =
+        stationLabel(active) +
+        ". " +
+        state.upper +
+        "% simulated miss bound. " +
+        metres(state.missing) +
+        " uncovered. " +
+        result.textContent +
+        ". " +
+        advice.textContent +
+        " Field decision remains abstain.";
+    }
+    function change(next, blocked) {
+      history.push([active, lost]);
+      active = next;
+      lost = blocked;
+      refresh();
+    }
+    function reset() {
+      if (!Object.hasOwn(data.presets, choose.value))
+        throw Error("Unknown layout");
+      active = mask(data.presets[choose.value]);
+      lost = 0;
+      history.length = 0;
+      refresh();
+    }
+    choose.addEventListener("change", reset);
+    get("reset").addEventListener("click", reset);
+    get("undo").addEventListener("click", () => {
+      if (!history.length) return;
+      [active, lost] = history.pop();
+      refresh();
+      if (!history.length) get("reset").focus({ preventScroll: true });
+    });
+    choose.value = "six";
+    if (
+      assess(mask(data.presets.six)).upper !== 4 ||
+      repair(mask(data.presets.six) ^ mask([68]), mask([68])) !== mask([67]) ||
+      assess(mask(data.presets.five)).upper !== 100
+    )
+      throw Error("Invalid starting layout");
+    reset();
+    get("tool").hidden = false;
+  }
+  function fail() {
+    get("tool").hidden = true;
+    get("failure").hidden = false;
+  }
+  window.addEventListener("error", fail);
+  try {
+    run();
+  } catch (error) {
+    fail();
+    throw error;
+  }
+})();
+</script>
+</body>
+</html>

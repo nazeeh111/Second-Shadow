@@ -1,0 +1,20 @@
+{
+  "field": "ABSTAIN",
+  "layouts": 8192,
+  "minimum_insertions": {
+    "0": 14535,
+    "1": 69887,
+    "2": 142956,
+    "3": 160902,
+    "4": 107386,
+    "5": 42464,
+    "6": 9280,
+    "7": 921,
+    "8": 21,
+    "impossible": 1045971
+  },
+  "repair_bytes_sha256": "32aa28a0626eaa14a5f88b3fb7f301cd75b5e33f733cd15b149a4702c64b1501",
+  "reserves_sha256": "478e4f2e794262ee7c91cfff90c03efc2afa491922c8a42d61958b913352336f",
+  "scores_sha256": "d3747c3e920ba1138ec0ce85f31f9698a413919f131ecb4d6957ba6207aa824f",
+  "states": 1594323
+}
