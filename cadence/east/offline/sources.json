@@ -1,0 +1,290 @@
+{
+  "forecast": "eafda3bf10d66ea8a1431b6cabec4f92be541cbc",
+  "revision": "a04d00d56c1a813a2a7bc4828c648ab52a1fe0b0",
+  "members": {
+    "aeolia30.csv": [
+      "docs/aeolia30.csv",
+      "2747712b3cf78ab35cad3de5be9182aedf96178e7e2bddf049a271bdaab1e0ac"
+    ],
+    "aeolia30.html": [
+      "docs/aeolia30.html",
+      "7ed74be1d351cc784fc6cc8fb734cbab94d0982cfba17e9739c233f7a3111c28"
+    ],
+    "aeolia30.kml": [
+      "docs/aeolia30.kml",
+      "194c2f4be4f9599d49cae05c67d0ceb5e202b1b51965d1f1c3303d78bc30e0cf"
+    ],
+    "aeolia30.pdf": [
+      "docs/aeolia30.pdf",
+      "6aa737e5cb9e51335eb497a5176b05f53c81d93320ce34e0e7935a5c2b0577ac"
+    ],
+    "analysis/LICENSE": [
+      "LICENSE",
+      "521fa8840fca1128d4be6254008a4f5c3255c6848e2df0983a79f38a1f4281cd"
+    ],
+    "analysis/cadence/__init__.py": [
+      "cadence/__init__.py",
+      "1d3b00d01bff0969385511a0cdf01de4fbb6f911c16627f5ab8effc8a11ad679"
+    ],
+    "analysis/cadence/chart.json": [
+      "cadence/chart.json",
+      "8a037f9c76c148fbcd955e5390f482357026ee99794141a0a330ea3d5fd1e6e3"
+    ],
+    "analysis/cadence/check.py": [
+      "cadence/check.py",
+      "1b7297b3fd04155675406e89ce1f0fce048d36e37a847c312d2e02f2ee9c6694"
+    ],
+    "analysis/cadence/compare.py": [
+      "cadence/compare.py",
+      "09558452ba2ca3ebfd9cb5d46c15d345b6aee74f27f70bf3d1afb1e99a0befc2"
+    ],
+    "analysis/cadence/east/__init__.py": [
+      "cadence/east/__init__.py",
+      "dcc21cb629f23742c181966260e03933be65f85a3a5cdbae72a5f03f8e5032b6"
+    ],
+    "analysis/cadence/east/chart.json": [
+      "cadence/east/chart.json",
+      "bbcdc4dac6bf14a0f412de4913968bd55648933e99366129df1735c414cbad45"
+    ],
+    "analysis/cadence/east/check.py": [
+      "cadence/east/check.py",
+      "3f18951f830a29e3904efa8057c94fa6c2f956acb5b283a1a65e8223d460ea80"
+    ],
+    "analysis/cadence/east/check_clock.py": [
+      "cadence/east/check_clock.py",
+      "8fe4800f5e828bcf5c3de2331dab4fba73814f8728ed97425fc048a587682c1c"
+    ],
+    "analysis/cadence/east/clock.json": [
+      "cadence/east/clock.json",
+      "21a46b1853363e74eae83eedfecfbd049f213c2475260f3a71695cb52aa7e739"
+    ],
+    "analysis/cadence/east/clock.py": [
+      "cadence/east/clock.py",
+      "4677dd68f7665c0a09f240555d9cba39a910c2db5df2ed3b1258e600fa061124"
+    ],
+    "analysis/cadence/east/decision.md": [
+      "cadence/east/decision.md",
+      "747d924f1867c959fa84313d1bc9c2125dfefaf4e0604eace23f0d4468cd0c62"
+    ],
+    "analysis/cadence/east/files.json": [
+      "cadence/east/files.json",
+      "1cb37c415d9c6bd23798fb925fd5d6be407af101888ad1beec011e6e8086e170"
+    ],
+    "analysis/cadence/east/forecast.json": [
+      "cadence/east/forecast.json",
+      "96d5f8fe98aae9c1d1d554c8a509a40eb54a7d6ab24dcb2f4fe09265e22d4356"
+    ],
+    "analysis/cadence/east/offsets.json": [
+      "cadence/east/offsets.json",
+      "372eac58406ee7e898779f99461fff1f725b6b8cf4ab3d6d64a13fa9ed1ca49e"
+    ],
+    "analysis/cadence/east/plan.md": [
+      "cadence/east/plan.md",
+      "c0a65d288f2937d62624ce0a8b797b01c72c6b51f3c5614a5e7d29a17d318c7d"
+    ],
+    "analysis/cadence/east/reconcile.md": [
+      "cadence/east/reconcile.md",
+      "a36eba177b83bc7d5238283647ec9fc81a8d621b3d71660bee2e930b64f87b4a"
+    ],
+    "analysis/cadence/east/reconcile.py": [
+      "cadence/east/reconcile.py",
+      "131608ae9906de473b8fcaa508daeacf30a25dacdd4bc3a62c251d996de591c2"
+    ],
+    "analysis/cadence/east/returns.py": [
+      "cadence/east/returns.py",
+      "171dd03b971cf69a1786477421f1f9862694f52773ef3b07ffb20ae88e65c08f"
+    ],
+    "analysis/cadence/east/sources.py": [
+      "cadence/east/sources.py",
+      "6afa086533f602e38e7440fe8044a5585f78bf67e8daea4eaec6dc8e858a3c0d"
+    ],
+    "analysis/cadence/east/stellar.json": [
+      "cadence/east/stellar.json",
+      "ad4e9369b608140c93bd756c7d7413d599871722ee1ce800b66568971a26b786"
+    ],
+    "analysis/cadence/field23/__init__.py": [
+      "cadence/field23/__init__.py",
+      "63d52684938cf35c972f6edfd9d089fffb04066544441037b0b33fe1e82f47d5"
+    ],
+    "analysis/cadence/field23/check.py": [
+      "cadence/field23/check.py",
+      "ef326da2f6c5aa48d58054ec0852a7da98eeff18965ddf269631419d9f8300b4"
+    ],
+    "analysis/cadence/field23/contacts.py": [
+      "cadence/field23/contacts.py",
+      "b038a7ad068fe9b12fabb24b7463d028be6ce0fce47ae2d4d0ee926365d6c549"
+    ],
+    "analysis/cadence/followup.py": [
+      "cadence/followup.py",
+      "894d11ef45eaa05a3c8318345e6449215fe4a665d736f350722c415f43719e64"
+    ],
+    "analysis/cadence/north.py": [
+      "cadence/north.py",
+      "c7ee827b3ef34e371dc13effa6dc13f471363ec2699566b9f7e8801a3b66846b"
+    ],
+    "analysis/cadence/north_check.py": [
+      "cadence/north_check.py",
+      "f1577944d719b61e543874a73318e8f8b0933f7e9971657ac331b80524f8f153"
+    ],
+    "analysis/cadence/north_frames.py": [
+      "cadence/north_frames.py",
+      "c0c87c41dc8cedea255b8323d652b46fe2b27bf7ba1a4f25029ab8a68d56c466"
+    ],
+    "analysis/cadence/precision.py": [
+      "cadence/precision.py",
+      "e349c9b7b98bd201b97016cdabc1bb93bbcea79a4eda5a8eae4a210e32824be4"
+    ],
+    "analysis/cadence/targets.json": [
+      "cadence/targets.json",
+      "6a0e6501ddd0e86906a9cf4f4c826b6ffeb6d3a2c764458e98eb4fd4ac89944b"
+    ],
+    "analysis/cadence/visibility.py": [
+      "cadence/visibility.py",
+      "71094543acb5b6ae4ba2768d251df7153de1da16f6172f72e6bca934977a5d99"
+    ],
+    "analysis/comparison/__init__.py": [
+      "comparison/__init__.py",
+      "8e957af89e8e2992ad2b369363dd680346e19ddbde50458c555c2ec5629daaec"
+    ],
+    "analysis/comparison/arrokoth.py": [
+      "comparison/arrokoth.py",
+      "db73bb6640b87d04ad7813ab1a9d697cddcfb899c58db85681fa9fda94efde46"
+    ],
+    "analysis/comparison/matched.py": [
+      "comparison/matched.py",
+      "e571d0aaab45ffc1b0f4c674d6459bc1f79163ee1cfb90563ff50641eb877e3f"
+    ],
+    "analysis/dr4-protocol.json": [
+      "dr4-protocol.json",
+      "a384697eb15b3a41a39a2d642c4d8b98e1ddb30d9b94ba215a2c4bf53d00c4c4"
+    ],
+    "analysis/epochs/__init__.py": [
+      "epochs/__init__.py",
+      "fb928f8f477e6f3f948b239e5f96a7124ebb1b86165f46617cc731ccefcf930a"
+    ],
+    "analysis/epochs/check.py": [
+      "epochs/check.py",
+      "25a77f5bc38a96d9a637dcb293316271dddb8f4970c0360a953325878ba3a870"
+    ],
+    "analysis/epochs/geometry.py": [
+      "epochs/geometry.py",
+      "1c16bff38f58ebbf51a36ab274834a60d062dec3b7cd0fc5a31e7d0e9ac8d888"
+    ],
+    "analysis/event.json": [
+      "event.json",
+      "fd7804339fecfd84d7583732124e0ce65617ef8a86bc834614fc96e5d7ac27a8"
+    ],
+    "analysis/field/__init__.py": [
+      "field/__init__.py",
+      "4c367319871aeba51935ac7af10eedc04990c66cb2c0aec1d73543b5de734a48"
+    ],
+    "analysis/field/catalog.py": [
+      "field/catalog.py",
+      "a6f0f202bcf07de81f950b262cc220c33cfcab00971dc20e0c7f5cfef1c51f14"
+    ],
+    "analysis/field/crossing.py": [
+      "field/crossing.py",
+      "56f9322efd216dcefa770b45d6155ff896987087107997e86a75a9ab3223048e"
+    ],
+    "analysis/field/diagnostic.py": [
+      "field/diagnostic.py",
+      "d32b95b1bb278fa5d058d163313e0a1142f9abb3310e42582c00437521c4bcfc"
+    ],
+    "analysis/field/frames.py": [
+      "field/frames.py",
+      "58e3688ba090dbb24e7b221091c68e64c4cc429391e9b3950b21cfa441df2363"
+    ],
+    "analysis/field/manifest.py": [
+      "field/manifest.py",
+      "9c8d3cfd713c90f39378bb8529507fb5bd16b8e0d6b12868a89124e8a80d4f88"
+    ],
+    "analysis/field/pair_index.py": [
+      "field/pair_index.py",
+      "07352e155bf730df533637510124d81fe24871be3824b235a19dededb0ca266e"
+    ],
+    "analysis/field/primary-plan.md": [
+      "field/primary-plan.md",
+      "e3ad95efc8650eb5618007664d3d7a5a81650b64172cf1b0dad54627e73625d7"
+    ],
+    "analysis/field/primary.py": [
+      "field/primary.py",
+      "2e8f07abea71abed27538356385f6e67b51a438974bc321175facbb45c3685f1"
+    ],
+    "analysis/field/regional.py": [
+      "field/regional.py",
+      "3afe066f0346de31d1038f15b18ec9947ce013f612b2997fbbef99ac39d474d6"
+    ],
+    "analysis/forecast.json": [
+      "forecast.json",
+      "80bdd37c1412cdd5c9ddeadc9e76a72439a3ade0d31321a21e384817781850f7"
+    ],
+    "analysis/gaia/README.md": [
+      "gaia/README.md",
+      "565a66703c23cb56246e0684b0fbb7b2e269e420003d821c67537f39083ac8df"
+    ],
+    "analysis/gaia/scales.json": [
+      "gaia/scales.json",
+      "ab23f605292298ded65c2e263bcf36a7611fa1163dc0c0f72403ea9f8abe385f"
+    ],
+    "analysis/geometry.py": [
+      "geometry.py",
+      "4c9fa6119c399a67fadce8b9b7de63aabd08be58eb68518dfa67dce7798b0e1b"
+    ],
+    "analysis/planner.py": [
+      "planner.py",
+      "ed707f3965caa5d3f98c67be5099b350e31ac78d3a1503e9cf777a96c806d1c3"
+    ],
+    "analysis/protocol.md": [
+      "protocol.md",
+      "f6961f76b275beedd5f5feb3a3df44201f6d5195733bbc60f7b04540f1d066fa"
+    ],
+    "analysis/regional/__init__.py": [
+      "regional/__init__.py",
+      "6754f65b65a69c0490d7608d311bc0d7d8bc275d58544a14bfba49a9385f0d05"
+    ],
+    "analysis/regional/bounds.py": [
+      "regional/bounds.py",
+      "bb8f31f18584dae6210611b41e7a04e68bddc21b9c640a9242b64ede4872cf75"
+    ],
+    "analysis/regional/clip.py": [
+      "regional/clip.py",
+      "838c546714c2629a3b8ae157c9554997035c6185d6e94c81a883cc8731d56e9a"
+    ],
+    "analysis/track/__init__.py": [
+      "track/__init__.py",
+      "bb7f24c7f84c600a8fd0207db5fd55599d771cdb4e8a9cc44e7cefc042bd9525"
+    ],
+    "analysis/track/chart.py": [
+      "track/chart.py",
+      "6dc969e04e236c239bebd14bf3d03ca7f01d7d5e5616e651bd15ec65691963a5"
+    ],
+    "analysis/track/compare.py": [
+      "track/compare.py",
+      "df8c0e2bd3c41c4023485e9e7c57032f1406ce907e2023aa636284f3b77c60f5"
+    ],
+    "analysis/track/source.py": [
+      "track/source.py",
+      "75f3c74de6909164c1f31bf5c1d63124ef8ea906e7270c65aeb6e38c9b3289f8"
+    ],
+    "contacts30.csv": [
+      "docs/contacts30.csv",
+      "54d05158a39b8d1164b46d72514c8103ed564f4e8e1d5002e5bd429d4b8aadb4"
+    ],
+    "frame-check.html": [
+      "docs/frame-check.html",
+      "e07296b775120947a0912fdc8e02b58e670fbfd80125df4f2780232f7387e88a"
+    ],
+    "response30.html": [
+      "docs/response30.html",
+      "f20090239095a959e15ed2bc26e9571b1b3381741dc2ba7fb4d1987075ca3049"
+    ],
+    "roster.csv": [
+      "cadence/east/roster.csv",
+      "2d4b3ee811b9afccb5f99b99861bb6c174a45dc193f971d59e9dd576a016d007"
+    ],
+    "timing30.csv": [
+      "docs/timing30.csv",
+      "2a2b5f473594f6dd5ea2963cae0b509d64c67731221f04016e85d232cc8a1349"
+    ]
+  }
+}

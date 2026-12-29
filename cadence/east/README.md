@@ -52,7 +52,7 @@ python3 -B -m unittest -v cadence.east.test_assets test_public
 python3 -B public_packet.py --check
 ~~~
 
-The [web page](../../docs/aeolia30.html) works from a local copy. Save the five linked downloads separately. JavaScript links the selection to the map. All rows, clocks and the field checklist remain readable with scripting disabled. The [browser tests](browser.cjs) run inside [the static guide check](../../.github/workflows/guide.yml).
+The [offline observer packet](https://nazeeh111.github.io/Second-Shadow/aeolia30.zip) contains the map, the printed sheet, all reference points, the clock and camera checks, blank forms, the forecast and its local readers. Download and extract it before travel. Open `index.html`. The [verification instructions](offline/) include the original ZIP digest, supported commands and failure tests. The [map alone](../../docs/aeolia30.html) also works locally if you save the five linked downloads separately. JavaScript links the selection to the map. All rows, clocks and the field checklist remain readable with scripting disabled. The [browser tests](browser.cjs) run inside [the static guide check](../../.github/workflows/guide.yml).
 
 The [booklet builder](booklet.py) generates the LaTeX and both vector figures. Use `python3 -B -m cadence.east.booklet --engine pdflatex` with TeX Live and Poppler for a second typesetting check. With the original cached Tectonic environment use `--engine tectonic` for the [exact build](booklet.json).
 

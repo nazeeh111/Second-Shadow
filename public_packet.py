@@ -93,13 +93,22 @@ def public_files():
         or "07:18:15" not in northern
     ):
         raise ValueError("review the separate dates and return status")
+    if hashlib.sha256(read("docs/aeolia30.zip")).hexdigest() != (
+        "2feb0fd02b0285c12b55a426d5f0a0122ecdd5731a754677d82a9b794badb2b3"
+    ):
+        raise ValueError("unexpected East Asia download")
+    read("docs/response30.html")
+    read("docs/coverage30.html")
     when = receipt["as_of_utc"][11:19]
     body = f"""
 <div id="observations">
 <p><a href="aeolia30.html">30 December map and times →</a>
-<span>East Asia · Aeolia and a different star · <b>15:54:45–16:00:15 UTC</b></span>
-<span>Exploratory only. No confirmed stations. The recording crosses midnight on UTC+8 clocks.</span>
-<span><a href="frame-check.html#111934">Check the 30 December frame log offline</a> · Timing only</span></p>
+<span>East Asia · <b>15:54:45–16:00:15 UTC</b> · Gaia DR3 3376075917951396096</span>
+<span>Only within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. The recording crosses midnight on UTC+8 clocks.</span>
+<span><strong>Abstain from exclusion.</strong> No confirmed stations. Check the latest <a href="https://gaiamoons.imcce.fr/occ.php?p=111934">site prediction</a> before travel.</span>
+<span class="downloads"><a href="aeolia30.zip" download>Download the 30 December packet</a> · ZIP, 1.05 MB · <a href="aeolia30.pdf">Print the East Asia map</a></span>
+<span>Extract and open index.html. <a href="{PROJECT}/tree/{SNAPSHOT}/cadence/east/offline">Verify the files</a></span>
+<span><a href="response30.html">Rehearse the camera</a> · <a href="frame-check.html#111934">Check the 30 December frame log offline</a></span></p>
 <div class="archived"><strong>21 December archive</strong> · Both recording windows have closed.
 The <a href="{PROJECT}/blob/{SNAPSHOT}/field/after.md">first check at {when} UTC</a> had no usable reports.
 The result is unknown. No moon model is excluded.</div>
@@ -121,6 +130,7 @@ The outcome remains unknown.</div>
 <a href="{PROJECT}/blob/{SNAPSHOT}/dips/disc/README.md#private-camera-rehearsal">Camera rehearsal</a>
 <a href="frame-check.html">Check a timing CSV</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/field/frames.md">Verify frame timing</a>
+<a href="coverage30.html">Rehearse a failure on two simulated bands</a>
 <a href="chords.html">Try a station loss</a>
 <a href="calendar.html">Compare dates</a>
 <a href="moving.html">Test paired backups</a>
@@ -129,6 +139,17 @@ The outcome remains unknown.</div>
 <a href="{PROJECT}/tree/{SNAPSHOT}/epochs">Two-night test</a>
 <a href="{PROJECT}">Code and evidence</a>
 </nav>"""
+    field = field.replace(
+        "Field sheet 01 &nbsp; · &nbsp; 21 December 2026 UTC",
+        "(396) Aeolia &nbsp; · &nbsp; December 2026 UTC",
+    ).replace(
+        "<h1>(396) Aeolia &nbsp; / &nbsp; Germany</h1>",
+        "<h1>21 December archive · Germany</h1>",
+    )
+    field = field.replace(
+        "<title>Second Shadow • Aeolia field sheet</title>",
+        "<title>Second Shadow · Aeolia on 30 December 2026 · East Asia and archives</title>",
+    )
     field = field.replace("</header>", "</header>" + body)
     note = (
         '<p id="regional-clock"><b>Eastern US observers</b> · The German interval ends '
@@ -168,6 +189,13 @@ The outcome remains unknown.</div>
 #observations .archived{font-size:15px;color:#314b57}
 #observations p{border-left:4px solid #006269;padding:10px 16px;background:#e4eee9;margin:12px 0 18px}
 #observations p a{font-weight:700}
+#observations p:first-child{border-top:3px solid #006269;border-left:0;padding:18px 20px}
+#observations p:first-child>a:first-child{font:normal clamp(24px,4.8vw,34px)/1.18 Georgia,serif}
+#observations p:first-child span{margin-top:8px}
+#observations .downloads{border-top:1px solid #91b6ad;padding-top:12px}
+#observations .downloads a:first-child{background:#055e56;color:white;border-radius:5px;padding:10px 14px;display:inline-block;text-decoration:none}
+#observations .downloads a:first-child:hover{text-decoration:underline}
+#observations p:nth-of-type(2){border-color:#829590;background:#edece6}
 #observations span{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
 #observations span b{display:inline-block;white-space:nowrap;margin-right:4px}
 @media(max-width:580px){#observations span b{display:block}}

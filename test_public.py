@@ -23,6 +23,8 @@ class Meta(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         row = dict(attrs)
+        if tag == "meta" and row.get("name") == "description":
+            self.meta["description"] = row["content"]
         if tag == "meta" and row.get("name", "").startswith("citation_"):
             if row["name"] in self.meta:
                 raise ValueError("duplicate paper metadata")
@@ -59,6 +61,17 @@ class Publication(unittest.TestCase):
         self.assertIn("contact.html", head.links)
         self.assertIn("aeolia23.html", head.links)
         self.assertIn("aeolia30.html", head.links)
+        for file in (
+            "aeolia30.zip",
+            "aeolia30.pdf",
+            "response30.html",
+            "coverage30.html",
+        ):
+            self.assertIn(file, head.links)
+        self.assertIn("21 December archive · Germany", doc)
+        self.assertIn("3376075917951396096", doc)
+        self.assertNotIn("Field sheet 01", doc)
+        self.assertNotIn("21 Dec 2026", head.meta["description"])
         self.assertIn("<b>15:54:45–16:00:15 UTC</b>", doc)
         self.assertLess(doc.index("30 December map"), doc.index("21 December archive"))
         self.assertIn(public_packet.PROJECT + "/blob/main/field/after.md", head.links)
@@ -113,6 +126,9 @@ class Publication(unittest.TestCase):
             "docs/aeolia23.html",
             "cadence/east/forecast.json",
             "docs/aeolia30.html",
+            "docs/aeolia30.zip",
+            "docs/response30.html",
+            "docs/coverage30.html",
             "docs/aeolia30.csv",
             "docs/contacts30.csv",
             "docs/timing30.csv",

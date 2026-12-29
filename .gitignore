@@ -9,6 +9,7 @@ gaia/*.parquet
 dips/scores.csv
 returns*.csv
 *.zip
+!docs/aeolia30.zip
 /tmp*/
 .stackplus-review/
 gaia/aeolia.json

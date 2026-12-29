@@ -37,6 +37,10 @@ jobs:
           node dips/brief/browse.cjs
           node dips/window30/browser.cjs
           node cadence/east/reserves/browser.cjs
+          python3 -B -m cadence.east.offline.bundle
+          python3 -IB -m zipfile -e docs/aeolia30.zip "$RUNNER_TEMP/east-111934"
+          python3 -IB "$RUNNER_TEMP/east-111934/Aeolia-111934/verify.py"
+          node cadence/east/offline/browser.cjs "$RUNNER_TEMP/east-111934/Aeolia-111934"
           if [[ '${{ inputs.live }}' == 'true' ]]; then
             GUIDE_PREVIEWS='${{ inputs.previews }}' node dips/brief/browse.cjs --live
             GUIDE_PREVIEWS='${{ inputs.previews }}' node dips/window30/browser.cjs --live

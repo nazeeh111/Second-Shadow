@@ -16,7 +16,7 @@ async function main() {
     const errors = [];
     page.on("pageerror", e=>errors.push(e.message));
     if (live) {
-      for (const file of ["index.html","aeolia30.html","aeolia30.csv","aeolia30.kml","aeolia30.pdf","contacts30.csv","timing30.csv","aeolia23.html","aeolia23.pdf","aeolia23.csv","aeolia23.kml","timing23.csv","contacts23.csv","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
+      for (const file of ["index.html","aeolia30.zip","aeolia30.html","aeolia30.csv","aeolia30.kml","aeolia30.pdf","contacts30.csv","timing30.csv","aeolia23.html","aeolia23.pdf","aeolia23.csv","aeolia23.kml","timing23.csv","contacts23.csv","contact.html","frame-check.html","field-sheet.pdf","aeolia.pdf","sitemap.xml","us-east.html","us-east.pdf","chords.html","chords.js","chord-data.js","calendar.html","calendar-data.js","calendar.js","moving.html","moving.css","moving.js","moving-data.js","rows.html","rows.js","rows.css","coverage.csv","sites.csv","map.kml"]) {
         const r = await context.request.get(base+file+"?revision="+process.env.GITHUB_SHA);
         assert.equal(r.status(),200,file);
         assert.ok(readFileSync(resolve("docs",file)).equals(await r.body()),"stale public file "+file);
@@ -28,6 +28,10 @@ async function main() {
     assert.match(await page.locator("article").innerText(),/0\.42″.+2\.59″/);
     assert.match(await page.getByRole("link",{name:"Verify frame timing"}).getAttribute("href"),/\/blob\/main\/field\/frames\.md$/);
     const dates = page.locator("#observations");
+    assert.equal(await dates.getByRole("link",{name:"Download the 30 December packet"}).getAttribute("href"),"aeolia30.zip");
+    assert.equal(await dates.getByRole("link",{name:"Print the East Asia map"}).getAttribute("href"),"aeolia30.pdf");
+    assert.match(await dates.innerText(), /3376075917951396096/);
+    assert.match(await page.locator("h1").innerText(), /21 December archive/);
     assert.equal(await dates.getByRole("link",{name:/30 December map/}).getAttribute("href"),"aeolia30.html");
     assert.equal(await dates.getByRole("link",{name:/Check the 30 December frame/}).getAttribute("href"),"frame-check.html#111934");
     assert.equal(await dates.getByRole("link",{name:/Check the 23 December frame/}).getAttribute("href"),"frame-check.html#111927");

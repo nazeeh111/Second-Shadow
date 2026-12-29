@@ -20,6 +20,8 @@ jobs:
           python3 checker.py
           python3 paper/check.py
           python3 -m unittest test_sources test_public -v
+          python3 -B -m cadence.east.offline.bundle
+          python3 -B -m unittest -v cadence.east.offline.test_packet
           python3 -B overlap/solve.py
           python3 -B overlap/check.py
           python3 -B -m overlap.limits
