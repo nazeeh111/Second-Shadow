@@ -1,0 +1,39 @@
+{
+  "archive": "0c572f87f1010575930dcb473115791d6a6b18f90626be62b0614192344196a6",
+  "citations": {
+    "buie": "https://doi.org/10.3847/1538-3881/ab6ced",
+    "event": "https://gaiamoons.imcce.fr/occ.php?p=111934",
+    "lallemand": "https://arxiv.org/abs/2606.13353",
+    "model": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_phys_model.html",
+    "period": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_detections.html",
+    "recovery": "https://doi.org/10.1137/20M1328476",
+    "tanga": "https://arxiv.org/abs/2612.04628v1"
+  },
+  "exclusions": [],
+  "files": {
+    "cadence/east/two_images/README.md": "73c0457adf9f76a0d2c9a6dadcc3e24f851562e184153bfd7364b5507cd13c6a",
+    "cadence/east/two_images/__init__.py": "b3d391b7a9d0252f5031ab92c1523530bca06e3b4ccdd380c5f795790902a939",
+    "cadence/east/two_images/array-plan.md": "e65fd059c96ce1db4e5bffbe30d35322b71a3118e6cf01a0bd2276a2f2a72eed",
+    "cadence/east/two_images/array.json": "852a413b09611afb7e2e6ace7e5fdd025b4eda5daeecdcd848c51f989a187383",
+    "cadence/east/two_images/array.py": "7c3fc09d5830263f8d52726ec24e8b8be1b18296280783c2cb361df3a8214c50",
+    "cadence/east/two_images/audit.py": "10219b01a568848af6728a3112634692e5ae8b16979761dc6aae97d4e74c6e6e",
+    "cadence/east/two_images/check.py": "4780d51dd4a03afbc7c53f904710d5ada6fb00d9fa9ac12bb794d6e844f67d6e",
+    "cadence/east/two_images/followup.md": "667808627376ab044430c79249dad28d12daf9ca75c9caf8574328757ca14945",
+    "cadence/east/two_images/menu.csv": "0e95d155a7a725b1e4d316a924c018f9e10a4d173af4d05af164ce73ddb0c189",
+    "cadence/east/two_images/plan.md": "c605655e2d38469ce1ee81198cb01eac4c4ba1f56d85569f858a918a5aedcdf2",
+    "cadence/east/two_images/planes.json": "474ec9d2e637b6aca74ae9d9931d7a290478e231f265b3f1ba10aa2b33951bb6",
+    "cadence/east/two_images/proof.md": "554068871f67b52c71b634fb05a82cfb91eae9d6bd7c279e1b99ed48c80c1cef",
+    "cadence/east/two_images/report.json": "a4f40c5a32524eda5704f4b5b420f11a9eb6d38a00aa5c89af72bf0a2a589f4c",
+    "cadence/east/two_images/search.py": "b47950a3e274bc333c4b60a54e7334594b3bc71f6c9f3c09e5f0940a011cfdb6",
+    "cadence/east/two_images/signed.json": "566ada79737604537eebef6433c8c2529ef79caff417c14e6e8434c8fcc5b1be",
+    "cadence/east/two_images/signed.py": "ffcc642376de5d1d8b23244b631a5f2aa1fa9bc78e75d81d2f31f216cb7653bb",
+    "cadence/east/two_images/test_design.py": "05e28f12cc867c03a815596952d4649e95d8d5a6d10a836bf478ada1b326ab81"
+  },
+  "pages": 7,
+  "pdf": "2b7aa910d0d6559765eba1c736099ac43bebea3d0417c913371c3e3f7644c00d",
+  "physical_evidence": false,
+  "source": "af10a750bd1c0bd336fd02c9a8d3d0bcf78079aa43496fb4b873d980be2efd83",
+  "source_date_epoch": 1798502400,
+  "status": "ABSTAIN",
+  "study_revision": "a8a920fd76c991b3512eb82012d828291784777b"
+}

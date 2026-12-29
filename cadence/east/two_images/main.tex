@@ -1,0 +1,546 @@
+% Standalone anonymous preprint. Author and submission metadata remain open.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1in,top=0.91in,bottom=0.96in,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{25,41,57}
+\definecolor{green}{RGB}{0,94,84}
+\definecolor{rulegrey}{RGB}{191,204,211}
+\definecolor{rust}{RGB}{146,52,24}
+\hypersetup{pdftitle={Two signed positions before an asteroid occultation},
+ pdfauthor={},colorlinks=true,urlcolor=green,citecolor=green,linkcolor=green}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt plus 0.3pt minus 0.2pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newcommand{\pagehead}[2]{\clearpage{\color{green}\bfseries\small #1\par}
+ {\Large\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par{\bfseries\color{green}#1}\enspace}
+\newcommand{\km}{\,\mathrm{km}}
+\newcommand{\s}{\,\mathrm{s}}
+\newcommand{\rev}{a8a920fd76c991b3512eb82012d828291784777b}
+\newcommand{\fast}[2]{\put(#1,#2){\makebox(0,0){\color{rust}\rule{2.6pt}{2.6pt}}}}
+\newcommand{\slow}[2]{\put(#1,#2){\makebox(0,0){\color{green}\small$\bullet$}}}
+\newcommand{\joint}[2]{\put(#1,#2){\makebox(0,0){\color{ink}\small$\diamond$}}}
+\newcommand{\core}[3]{\put(#1,#2){\color{green}\rule{52pt}{3.2pt}}%
+ \put(#1,#2){\color{green}\rule{0.7pt}{5pt}}%
+ \put(#1,#2){\makebox(52,0)[br]{\color{green}\rule{0.7pt}{5pt}}}%
+ \put(#1,#2){\makebox(52,18){#3}}}
+\newcommand{\axis}[3]{\put(#1,13){\color{rulegrey}\rule{156pt}{1pt}}%
+ \put(#1,5){\makebox(0,0)[l]{#2}}\put(#1,5){\makebox(156,0)[r]{#3}}}
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Two signed positions before\\[3pt] an asteroid occultation\par}
+\vspace{4pt}
+{\large Transverse precision and placement for (396) Aeolia}
+\end{center}
+\begin{abstract}
+Can two earlier observations locate the shadow of a candidate
+satellite well enough to plan a telescope array?
+We study one signed component in a fixed projection plane.
+With periods of 14--15 hours and circular radii of 100--126 km,
+the best affine estimate on a one-minute grid allows 1.865 km of
+error per observation in addition to a common 0.25 km offset,
+for a 3 km prediction target. A wider family motivated by
+(396) Aeolia admits two orbits giving identical readings but
+disagreeing by more than 8.33 km at the event.
+For two hypothetical reductions under the restricted model,
+six simulated stations are necessary and sufficient.
+Five can cover 99.77\% on average while retaining an uncovered interval.
+No resolved measurements or field exclusions enter the analysis.
+\end{abstract}
+
+\topic{Design.}
+Consider the prediction for 30 December 2026 at 15:57:13 UTC,
+GaiaMoons event 111934, with Gaia DR3 star 3376075917951396096 \cite{event}. Suppose an imager measures the
+signed displacement of one center from the other, normal to the
+predicted track. Fix the later image at 15 minutes before the event.
+Choose the earlier one between 30 and 180 minutes before it,
+at any integer minute. Both epochs refer to the same plane.
+No position is inferred from a separation range.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Allowed error per image and earlier UTC}\\
+\cmidrule(l){2-3}
+Estimator & 3 km target & 4 km target\\
+\midrule
+Constant velocity & 388 m at 15:27:13 & 761 m at 15:21:13\\
+Period fixed at 14.5 h & 1,845 m at 13:39:13 & 2,678 m at 13:17:13\\
+Optimized affine & 1,865 m at 13:36:13 & 2,703 m at 13:13:13\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.}
+Restricted family, all phases and poles. The later image time
+is 15:42:13 UTC on the same day. Budgets are rounded down.
+All estimators receive the same 151 choices. These are design
+times for hypothetical astrometry, separate from the occultation
+recording window.\par}
+
+\topic{Interpretation.}
+The fixed-period rule is close to the optimum in both columns.
+The useful time between images depends on the uncertainty in the period.
+Moving the older exposure farther back can help constrain velocity
+but increases sensitivity to the unknown orbital rate.
+The expanded family fails both uniform error targets even with
+exact measurements.
+
+\topic{Decision.}
+A null would count against the stipulated moon family only if the
+chance of seeing no distinct secondary dip were at most 5\% for
+\emph{each} allowed model. The array example assumes a 4.30--4.80 km
+satellite, a specified detection core and full usable recordings.
+The field campaign has no verified sensitivity or usable returns in this
+analysis. A missing or clouded recording gives no negative evidence.
+
+\pagehead{1 \quad Measurement model}{Which motions must a prediction cover?}
+
+Occultations can reveal short displacements between a primary body and
+a companion \cite{lallemand}. Gaia astrometry admits competing satellite
+solutions \cite{tanga,period,model}. Here we ask a design question
+before attempting a full orbital reduction. Let $t$ be a positive
+lead in seconds and let $y(-t)$ be one signed transverse component in
+kilometres. In relative circular motion of radius $R$ and period $P$,
+\begin{equation}
+ e(t)=(\cos\omega t,\sin\omega t),\qquad
+ \omega=2\pi/P,\qquad
+ y(-t)=r\cdot e(t),\quad \|r\|\le R .
+ \label{harmonic}
+\end{equation}
+Every vector in this coefficient disk is attainable. Append a third
+component to $r/R$ to give a unit vector. Complete it to a row of
+an orthogonal matrix. Its first two columns then give orbit axes
+whose components along the chosen normal yield~\eqref{harmonic}.
+The largest allowed radius suffices when testing all projections.
+
+\topic{Alternatives.}
+The restricted example uses $100\le R\le126$ km and
+$14\le P/3600\le15$. For the expanded test take all the labels below
+and do not assign weights. Period and radius vary independently within
+each row. This is a kinematic stress test. It neither imposes a common
+system mass across labels nor fits a posterior distribution.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Labels & Maximum radius (km) & Period (h)\\
+\midrule
+GM1.1, GM3.1 & 194.38 & $14.54\pm2.29$\\
+GM1.2, GM3.2 & 1090.27 & $14.54\pm2.29$\\
+GM2.1, GM4.1 & 139.33 & $14.27\pm0.16$\\
+GM2.2, GM4.2 & 285.01 & $14.27\pm0.16$\\
+\midrule
+DR4 branch 1 & $4.32 R_1$ & Both\\
+DR4 branch 2 & $5.23 R_2$ & Both\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.}
+The first four rows each represent two equal catalogue entries
+\cite{event}. In each DR4 row cross $7.088\pm0.030$ and
+$14.293\pm0.392$ h with both primary sizes,
+$R_j=19.715\km$ and $R_j=19.715\km/\sqrt{1+b_j^2}$,
+where $b_1=0.1481$ and $b_2=0.9173$ are the two moon-to-primary
+radius ratios. This gives 16 labels in total.\par}
+
+\topic{Errors.}
+Write $p=900\s$ for the shorter lead and $q$ for the longer one.
+For $t=p,q$, record $z_t=y(-t)+b+\epsilon_t$ with $|b|\le c=0.25\km$
+and $|\epsilon_t|\le E$. Both readings must share the same orbit,
+direction, units and bias. The box allows arbitrary dependence.
+The separate error includes time uncertainty. A one-second error
+costs at most $2\pi R/P$ times one second, rounded up to 16 m and
+156 m for the restricted and expanded families respectively.
+
+\pagehead{2 \quad Estimation}{An exact worst error with uncertain period}
+
+Predict $y(0)$ by $u z_p-v z_q$. A constant term cannot help
+because the class is centrally symmetric. For each period and radius
+the worst absolute error is exactly
+\begin{equation}
+ R\|e(0)-u e(p)+v e(q)\|+c|u-v|+E(|u|+|v|).
+ \label{risk}
+\end{equation}
+Choose $r$ along the vector inside the norm, then select the error
+signs to reinforce the discrepancy. The common bias enters once.
+Bounded observation errors also arise in optimal recovery
+\cite{recovery}. We prove the result here directly because a
+union over orbital rates need not be a convex model.
+
+\topic{Which signs can work?}
+Both families admit the member $R=104.78\km$, $P=14.27$ h.
+If $v\le0$, take the component of the residual vector along
+$(\sin\omega p,-\cos\omega p)$. It is at least $\sin\omega p$
+since $\sin(\omega(q-p))>0$. If $u\le v$, projecting on
+$e((p+q)/2)$ instead gives at least $\cos(\omega(p+q)/2)$.
+After multiplying by this radius, each lower bound exceeds 4 km
+throughout the grid. Any feasible estimator therefore has $u>v>0$.
+
+\topic{A continuum from two endpoints.}
+Differentiate the squared norm in~\eqref{risk} with respect to
+$\omega$ and divide by $2\sin(\omega q)>0$. This gives
+\begin{equation}
+ up\frac{\sin(\omega p)}{\sin(\omega q)}
+ -vq+uv(q-p)\frac{\sin(\omega(q-p))}{\sin(\omega q)} .
+ \label{rate}
+\end{equation}
+Here $0<\omega q<\pi$ in every row. For $0<t<q$ the logarithmic
+derivative of $\sin(\omega t)/\sin(\omega q)$ is positive because
+$x\cot x$ decreases on $(0,\pi)$. Indeed its derivative has numerator
+$\sin x\cos x-x<0$. Expression~\eqref{rate} is increasing. The norm
+can have an interior minimum, but its maximum is at an endpoint.
+Thus neither phase nor period needs a sampling grid.
+
+\topic{Controls.}
+Straight-line continuation uses $(u,v)=(q,p)/(q-p)$.
+The fixed-period estimator uses
+\[
+ (u,v)=\frac{(\sin\omega_0q,\sin\omega_0p)}
+                    {\sin(\omega_0(q-p))},
+ \qquad \omega_0=\frac{2\pi}{52200\s}.
+\]
+Both have the required signs and are scored over the actual
+period intervals. For a single image at $p$, minimization at a
+fixed endpoint with $\theta=\omega p$ and $E=0$ gives
+$c\cos\theta+\sqrt{R^2-c^2}\sin\theta$. The maximizing endpoint's
+weight attains this bound across the family to the printed precision.
+The worst errors exceed 14.35 km and 139.66 km respectively.
+
+\pagehead{3 \quad Certificate}{Bounding the optimum at each minute}
+
+Put $\lambda=1/(u+v)$ and $d=(u-v)/(u+v)$. For each period
+endpoint $i$ use the corresponding $e_i$ and maximal radius $R_i$.
+For an allowed prediction error $W$ in kilometres, define
+\begin{align}
+ f_i&=\lambda e_i(0)-\tfrac{1+d}{2}e_i(p)
+                        +\tfrac{1-d}{2}e_i(q), \label{residual}\\
+ G(\lambda,d)&=W\lambda-cd-\max_i R_i\|f_i\|. \label{budget}
+\end{align}
+The condition is $0\le E\le G$. A negative value means this estimator
+fails at zero separate error. We can search the closed rectangle
+$0\le\lambda\le2$, $0\le d\le1$ for an upper bound. When $\lambda\ge2$,
+the norm is at least $\lambda-1$, and the common 104.78 km example
+precludes feasibility. The proposed estimators lie in the interior.
+
+\topic{An upper certificate.}
+A numerical search proposes a point and three vectors per case.
+For an endpoint $i$ and any $h$ with $\|h\|\le R_i$,
+Cauchy--Schwarz gives the necessary inequality
+\begin{equation}
+ W\lambda-cd-h\cdot f_i\ \ge\ E .
+ \label{plane}
+\end{equation}
+Use the same signed cosine and sine coordinates as
+in~\eqref{harmonic}. In particular the second component of $f_i$
+is $(-(1+d)\sin(\omega_i p)+(1-d)\sin(\omega_i q))/2$.
+A point satisfying all three upper inequalities must still be
+tested against every endpoint. If their intersection with the
+rectangle is empty, the proposed $E$ is impossible.
+
+\topic{An example.}
+For $W=3\km$ on the restricted grid the winning lead is $8460\s$.
+The stored coordinates are
+\[
+ \lambda=0.823280255701802,\qquad d=0.774758765044015.
+\]
+Direct evaluation guarantees $1.86559735\km$. The three upper
+planes preclude $1.86559737\km$. Every other minute has an upper
+bound at most $1.86558075\km$. For $W=4\km$ the optimum lies between
+$2.70367070$ and $2.70367072\km$ at $9840\s$.
+
+\topic{Independent replay.}
+The first verifier bounds trigonometric values using integer Taylor
+sums, rounding each term outwards. It eliminates $\lambda$ and $d$
+successively from the linear inequalities. A second calculation uses
+rational polynomials and evaluates~\eqref{plane} at three points to
+recover each plane. It examines all pairs of boundary lines.
+A nonempty compact polygon, including a line segment or point,
+has a vertex. All 604 upper intersections are empty at the stated
+upper endpoints. The $0.02$ mm bracket describes arithmetic
+precision alone. The proof gives no optimum between candidate minutes.
+
+\pagehead{4 \quad Information limit}{Two orbits with identical measurements}
+
+Does the expanded family fail because we restricted the estimator
+to be affine? Consider the GM1.2 label with radius $1090.27\km$.
+Use either $P_f=44100\s$ or $P_s=60588\s$. For any fixed $q$ in
+the allowed range and value $m$ in the table below, take
+\begin{equation}
+ y(-t)=m\,\frac{\cos(\omega(t-(p+q)/2))}
+                  {\cos(\omega(q-p)/2)} .
+ \label{duplicate}
+\end{equation}
+Both orbits give $z_p=z_q=m$ with zero errors. The required amplitude
+is largest at the fastest rate and the greatest $q$ of each range.
+It is smaller than the allowed radius in both cases.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Older lead $q$ (s) & $m$ (km) & Amplitude below (km) & Gap above (km)\\
+\midrule
+1800--2700 & 1080 & 1088.941 & 8.332441\\
+2700--10800 & 820 & 1076.899 & 9.529852\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 3.}
+The last column bounds the disagreement in the event component
+over each continuous range of leads. In each row both observations equal $m$.\par}
+
+The event value divided by $m$ is $\cos(\omega p)-
+\sin(\omega p)\tan(\omega(q-p)/2)$. Its derivative in $q$ is
+$-\omega\sin(\omega p)\sec^2(\omega(q-p)/2)/2$. The magnitude of this
+derivative increases with frequency here. The difference between the slow and fast orbits' event positions
+therefore increases with $q$. The smallest discrepancy is at the
+left endpoint of each interval.
+
+\begin{center}
+\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(403,130)
+\put(45,28){\color{rulegrey}\rule{0.5pt}{96pt}}
+\put(45,28){\color{rulegrey}\rule{345pt}{0.5pt}}
+\put(45,65){\color{rulegrey}\rule{345pt}{0.5pt}}
+\put(45,102){\color{rulegrey}\rule{345pt}{0.5pt}}
+\put(0,28){\makebox(38,0)[r]{1060}}
+\put(0,65){\makebox(38,0)[r]{1070}}
+\put(0,102){\makebox(38,0)[r]{1080}}
+\put(45,17){\makebox(0,0){0}}
+\put(102.5,17){\makebox(0,0){5}}
+\put(160,17){\makebox(0,0){10}}
+\put(217.5,17){\makebox(0,0){15}}
+\put(275,17){\makebox(0,0){20}}
+\put(332.5,17){\makebox(0,0){25}}
+\put(390,17){\makebox(0,0){30}}
+\put(45,1){\makebox(345,0){Minutes before the event}}
+\slow{45.000}{67.216}
+\fast{45.000}{36.386}
+\slow{56.500}{70.612}
+\fast{56.500}{42.786}
+\slow{68.000}{73.856}
+\fast{68.000}{48.898}
+\slow{79.500}{76.945}
+\fast{79.500}{54.721}
+\slow{91.000}{79.881}
+\fast{91.000}{60.257}
+\slow{102.500}{82.663}
+\fast{102.500}{65.503}
+\slow{114.000}{85.291}
+\fast{114.000}{70.460}
+\slow{125.500}{87.765}
+\fast{125.500}{75.128}
+\slow{137.000}{90.085}
+\fast{137.000}{79.505}
+\slow{148.500}{92.250}
+\fast{148.500}{83.592}
+\slow{160.000}{94.261}
+\fast{160.000}{87.388}
+\slow{171.500}{96.118}
+\fast{171.500}{90.893}
+\slow{183.000}{97.821}
+\fast{183.000}{94.107}
+\slow{194.500}{99.368}
+\fast{194.500}{97.030}
+\slow{206.000}{100.761}
+\fast{206.000}{99.661}
+\joint{217.500}{102.000}
+\slow{229.000}{103.084}
+\fast{229.000}{104.047}
+\slow{240.500}{104.013}
+\fast{240.500}{105.802}
+\slow{252.000}{104.787}
+\fast{252.000}{107.265}
+\slow{263.500}{105.407}
+\fast{263.500}{108.435}
+\slow{275.000}{105.871}
+\fast{275.000}{109.313}
+\slow{286.500}{106.181}
+\fast{286.500}{109.898}
+\slow{298.000}{106.336}
+\fast{298.000}{110.191}
+\slow{309.500}{106.336}
+\fast{309.500}{110.191}
+\slow{321.000}{106.181}
+\fast{321.000}{109.898}
+\slow{332.500}{105.871}
+\fast{332.500}{109.313}
+\slow{344.000}{105.407}
+\fast{344.000}{108.435}
+\slow{355.500}{104.787}
+\fast{355.500}{107.265}
+\slow{367.000}{104.013}
+\fast{367.000}{105.802}
+\slow{378.500}{103.084}
+\fast{378.500}{104.047}
+\joint{390.000}{102.000}
+\end{picture}
+\end{center}
+{\small\textbf{Figure 1.}
+Transverse position in km at one-minute intervals for $q=1800\s$.
+{\color{green}Circles} mark the longer period and
+{\color{rust}squares} the shorter one. Diamonds mark the identical
+readings. The event is at the left.\par}
+
+\topic{Consequence.}
+For each real lead in this interval, any point prediction from the two
+numbers must err by over 4 km on at least one admissible orbit.
+This obstruction concerns one measured component. It leaves open
+inference with both coordinates or additional orbital constraints.
+
+\pagehead{5 \quad Conditional inference}{What changes after receiving particular values?}
+
+Write $X,Y$ for the true components at $p,q$. For same-sign readings
+bounded away from zero, reflect both as needed to make them positive.
+Solving~\eqref{harmonic} at the two epochs gives
+\begin{equation}
+ y(0)=AX-BY,\qquad
+ A=\frac{\sin(\omega q)}{\sin(\omega(q-p))},\quad
+ B=\frac{\sin(\omega p)}{\sin(\omega(q-p))}.
+ \label{continuation}
+\end{equation}
+For the cases here $q\ge2p$ and $\omega(p+q)<\pi$. Thus $A>B>0$.
+The sine ratios give decreasing $A$ and nondecreasing $B$ with
+frequency. The minimum occurs at the fastest allowed rate with
+$X=z_p-c-E$, $Y=z_q-c+E$. Reverse the error signs at the slow
+endpoint for the maximum. Both values must be physically possible.
+We check over the entire box that
+\[
+ X^2+\left(\frac{Y-X\cos(\omega(q-p))}
+                    {\sin(\omega(q-p))}\right)^2\le R^2 .
+\]
+Then every intermediate component is attained by continuity.
+
+\topic{Equal components.}
+Suppose $z_p=z_q=70\km$ and $q=1800\s$. Every label admits
+these readings. Then $B=1$ and $A=2\cos(\omega p)$.
+Keeping all event values in $[65,73]\km$ requires $E$ no greater
+than a cutoff between 443.781 and 443.782 m. The lower edge at
+the shortest DR4 period limits this example. Taking $E=500$ m
+allows a component as small as $64.834\km$ to the displayed precision.
+
+\topic{Two restricted alternatives.}
+For a separate simulation take $q=8460\s$ and $E=500$ m.
+Use $y(-t)=s\cos(2\pi t/51372)$ with $t$ in seconds,
+$s=-88$ or $+69$ km and radius $104.78\km$. Round readings to
+the nearest millimetre. Keep one unknown primary translation of
+up to 1 km for all stations. The final column includes this translation.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$s$ & Recent reading & Earlier reading & Translated interval\\
+\midrule
+$-88$ & $-87.467394$ & $-44.947303$ & $[-90.298921,-85.971216]$\\
+$+69$ & $+68.582389$ & $+35.242771$ & $[67.011784,71.200843]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 4.}
+All values are in km. Outer limits are rounded away from the interval.
+The two reductions are possible alternative inputs to the same
+array design. No astrometric observations enter this table.\par}
+
+\topic{Minimum.}
+Credit each fully usable station with the interval of radius 1 km
+around its transverse position. From the inward rounded endpoints
+of each translated interval take the two edges and midpoint.
+The six points are at least $2.0945285\km$ apart. Each station
+can cover at most one point, even at arbitrary real coordinates.
+Six integer positions suffice as shown on the next page.
+
+\pagehead{6 \quad Deployment test}{Mean coverage and the cost of a station loss}
+
+\begin{center}
+\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,59)
+\axis{10}{$-91$}{$-85$}
+\axis{218}{$+66$}{$+72$}
+\put(28.228,14){\color{rust}\rule{112.520pt}{5pt}}
+\put(244.306,14){\color{rust}\rule{108.916pt}{5pt}}
+\core{10}{24}{$-90$}\core{62}{24}{$-88$}\core{114}{24}{$-86$}
+\core{270}{24}{$+69$}\core{322}{24}{$+71$}\core{244}{43}{$+68$}
+\end{picture}
+\end{center}
+{\small\textbf{Figure 2.}
+The two panels have the same scale in km with the intervening
+region omitted. Each {\color{green}green bar} spans one credited
+interval. The {\color{rust}lower bars} show the two translated
+ranges from Table 4.\par}
+
+Give both alternatives equal weight for comparison only. Average over
+a uniform component in each rounded interval and an independent shared
+uniform primary translation. Integrating their convolution exactly
+gives the mean fraction covered by at least one station.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Mean coverage} & Six sites\\
+\cmidrule(lr){2-3}
+Optimization & Five sites & Six sites & Worst miss bound\\
+\midrule
+Maximin or detection first & 99.7697\% & 100\% & 4\%\\
+Uniform, maximin & 36.6691\% & 50\% & 100\%\\
+Uniform, mean first & 50\% & 50\% & 100\%\\
+Regular or staggered \cite{buie} & 99.7652\% & 100\% & 4\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 5.}
+Optimization on a fixed 28-position grid. The last method adapts
+a published spacing strategy. The first row has mean double coverage
+of 16.9961\% at six sites, the last row zero.\par}
+
+\topic{Conditions.}
+Only full coverage receives the assumed union bound of 1\% model
+loss, 2\% regional outage and 1\% signal loss. Every deletion from
+Figure 2 opens a gap. Replacing $+68$ by $+67$ or $+69$ by $+70$
+works for those losses. To survive any one loss, all 13 integer
+positions in $[-91,-85]$ and $[67,72]$ are forced, since only
+adjacent integers can cover the interior of a unit segment.
+These are simulated coordinates. The \href{https://github.com/nazeeh111/Second-Shadow/tree/\rev/cadence/east/two_images}{data and checks}
+do not establish site access, a resolved star, a distinct dip, timing
+or sensitivity. No satellite is excluded.
+
+{\footnotesize This work uses ESA Gaia data processed by the Gaia Data Processing
+and Analysis Consortium, funded by national institutions including
+those in the Gaia Multilateral Agreement.\par}
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{event} GaiaMoons.
+\href{https://gaiamoons.imcce.fr/occ.php?p=111934}{(396) Aeolia, 30 December 2026}, event 111934, JPL79.
+\bibitem{tanga} Gaia Collaboration, P. Tanga et al.
+Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry.
+\href{https://arxiv.org/abs/2612.04628v1}{arXiv:2612.04628v1} (2026).
+\bibitem{period} ESA. \emph{Gaia DR4 Documentation}, release 1.0,
+\href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_detections.html}{Sect. 25.11.2, Astrometric satellite detections}.
+\bibitem{model} ESA. \emph{Gaia DR4 Documentation}, release 1.0,
+\href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_phys_model.html}{Sect. 25.11.3, Astrometric satellite physical model}.
+\bibitem{lallemand} R. Lallemand et al.
+Detection and characterisation of binary asteroid candidates through stellar occultations.
+\href{https://arxiv.org/abs/2606.13353}{arXiv:2606.13353} (2026).
+\bibitem{recovery} M. Ettehad and S. Foucart.
+Instances of computational optimal recovery: Dealing with observation errors.
+\emph{SIAM/ASA J. Uncertain. Quantif.} 9, 1438--1456 (2021).
+\href{https://doi.org/10.1137/20M1328476}{doi:10.1137/20M1328476}.
+\bibitem{buie} M. W. Buie et al.
+Size and shape constraints of (486958) Arrokoth from stellar occultations.
+\emph{AJ} 159, 130 (2020).
+\href{https://doi.org/10.3847/1538-3881/ab6ced}{doi:10.3847/1538-3881/ab6ced}.
+\end{thebibliography}
+\endgroup
+\end{document}

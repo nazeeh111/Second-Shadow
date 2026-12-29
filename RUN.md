@@ -253,11 +253,14 @@ python3 -IB cadence/east/two_images/audit.py
 python3 -B -m cadence.east.two_images.search
 python3 -B -m cadence.east.two_images.signed
 python3 -B -m cadence.east.two_images.array
-python3 -B -m unittest -v cadence.east.two_images.test_design
+python3 -B -m unittest -v cadence.east.two_images.test_design cadence.east.two_images.test_article
+python3 -B -m cadence.east.two_images.article --check
 python3 -B -m cadence.east.two_images.array --drop 68
 ```
 
 Expect a minimum of six abstract positions, loss of complete coverage after removing +68 km, and +67 km as a distinct substitute. Retain **ABSTAIN** for every field record. The [input-only calculation](cadence/east/two_images/#reproduce-without-sending-data) accepts no site identifiers.
+
+To compile the [anonymous seven-page note](cadence/east/two_images/positions.pdf) from the [archived source](cadence/east/two_images/positions-source.tar.gz), run `python3 -B -m cadence.east.two_images.article --from-package --engine pdflatex --render` with TeX Live and Poppler. With the same Tectonic inputs as the issued PDF, use `--from-package --offline --render --exact` to compare bytes. The source contains all equations, picture coordinates and references.
 
 ## Additional December events
 

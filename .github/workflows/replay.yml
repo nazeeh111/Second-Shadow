@@ -128,7 +128,8 @@ jobs:
           python3 -B -m cadence.east.two_images.search
           python3 -B -m cadence.east.two_images.signed
           python3 -B -m cadence.east.two_images.array --drop 68
-          python3 -B -m unittest -v cadence.east.two_images.test_design
+          python3 -B -m unittest -v cadence.east.two_images.test_design cadence.east.two_images.test_article
+          python3 -B -m cadence.east.two_images.article --check
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet
