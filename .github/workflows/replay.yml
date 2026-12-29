@@ -135,6 +135,9 @@ jobs:
           python3 -B -m cadence.east.reserves.page
           python3 -B -m unittest -v cadence.east.reserves.test_reserves
           node cadence/east/reserves/verify.cjs
+          python3 -B -m cadence.east.reserves.uniform
+          python3 -IB cadence/east/reserves/certify_uniform.py
+          python3 -B -m unittest -v cadence.east.reserves.test_uniform
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet
