@@ -18,6 +18,8 @@
 
 [Check both directions together](frame/) · Applying a common IAU 2006/2000A reduction lets both catalogue fits reproduce all eight displayed coordinates. Neither fit explains the 1.08° bearing at the printed second. Do not shift the path using a difference between absolute apparent positions.
 
+[What one earlier image could establish](resolution/) · For a resolved pair, keep both components of its displacement, their uncertainties and the precise time. A lower bound on distance alone cannot guarantee separate shadows while retaining every candidate. The hypothetical image times in the [six-page paper](resolution/separation.pdf) do not change the recording window or authorize travel. [LaTeX source](resolution/separation-source.tar.gz).
+
 ## Match a camera to both primary contacts
 
 Use the [optional local check](reconcile.md) to connect the clock log and the independently reduced report for each camera. Record the roster, usable intervals and failures before inspecting the signal. Retain every camera, including unreported ones. This checks for a whole usable exposure before, inside and after the primary on one clock. A local timing result cannot certify a null.

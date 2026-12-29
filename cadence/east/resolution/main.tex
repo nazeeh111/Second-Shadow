@@ -1,0 +1,402 @@
+% Standalone anonymous preprint. Author and submission metadata remain open.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1in,top=0.91in,bottom=0.96in,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{25,41,57}
+\definecolor{green}{RGB}{0,94,84}
+\definecolor{rulegrey}{RGB}{191,204,211}
+\definecolor{rust}{RGB}{146,52,24}
+\hypersetup{pdftitle={What one separation measurement can tell an occultation campaign},
+ pdfauthor={},colorlinks=true,urlcolor=green,citecolor=green,linkcolor=green}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt plus 0.3pt minus 0.2pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newcommand{\pagehead}[2]{\clearpage{\color{green}\bfseries\small #1\par}
+ {\Large\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par{\bfseries\color{green}#1}\enspace}
+\newcommand{\km}{\,\mathrm{km}}
+\newcommand{\s}{\,\mathrm{s}}
+\newcommand{\window}[3]{\put(#1,#2){\color{green}\rule{#3pt}{9pt}}}
+\newcommand{\rev}{11352b998ae4751acf5315e8d276d57e12e3e371}
+
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries What one separation measurement can tell\\[3pt]
+an occultation campaign\par}
+\vspace{5pt}
+{\large A timing bound for the candidate companion of (396) Aeolia}
+\end{center}
+
+\begin{abstract}
+Can an earlier image ensure that an asteroid and a possible moon will
+cast disjoint shadows? We assume only a lower bound on the projected
+distance, circular motion and an interval of possible periods. We give
+a sharp test over every phase and orientation consistent with that
+information. For a prediction on 30 December 2026, the optimal
+measurement time changes from a half orbit in advance to the latest
+allowed epoch when the orbit ranges expand. The corresponding
+separation cutoff increases from 79.66 to 269.06 km. Neither cutoff
+can be met while retaining every candidate model. These conditional
+results provide no observation or companion exclusion.
+\end{abstract}
+
+\topic{Question.}
+A binary asteroid can produce a single continuous disappearance.
+Before selecting observing sites, it is useful to know which
+independent data could rule out overlap. We consider the
+GaiaMoons prediction for (396) Aeolia at 15:57:13 UTC on
+30 December 2026 \cite{event}. The star is Gaia DR3
+3376075917951396096. Let a separate, resolved observation
+have a quoted lead $L$ from 15 minutes to 36 hours, with a possible
+timestamp error of one second. Assume it establishes a hard lower
+bound $D$ on the projected distance between the two centers.
+Retain every compatible solution and ask for strict separation
+throughout the 1200 seconds centered on the event.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrlr@{}}
+\toprule
+Parameters & Margin & Cutoff (km) & Image UTC & Labels \\
+\midrule
+Central & 0 km   & 79.659099--79.659100 & 08:41:01 & 14 \\
+Central & 1.6 km & 81.246939--81.246940 & 08:41:01 & 14 \\
+Expanded & 0 km & 269.060465--269.060466 & 15:42:13 & 4 \\
+Expanded & 1.6 km & 270.611706--270.611707 & 15:42:13 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Infimum of $D$ over all allowed image epochs,
+a sufficient epoch on 30 December for values strictly above this
+cutoff, and the number of compatible labels immediately above it.
+The 1 mm brackets describe arithmetic error alone.}
+
+\topic{Interpretation.}
+The maximum radii for the central and expanded
+calculations are 570.96 and 1090.27 km, respectively. A bound
+above a panel's maximum contradicts that panel. It provides no
+guarantee for an empty family. No measured value of $D$ is available.
+The listed times are hypothetical earlier image epochs. The
+occultation recording schedule is unchanged.
+
+\pagehead{1 \quad Geometry}{A sharp bound without a position angle}
+
+Use a fixed plane perpendicular to the line of sight at the event.
+Any conversion from a resolved image must already bound distance,
+center identification, light time and the change of projection plane.
+A photocenter residual alone does not supply $D$.
+
+\topic{One radius.}
+Let the radius of the relative circular orbit be $a\ge D>0$.
+Write $\Pi$ for projection and let $u,v$ be perpendicular vectors
+of length $a$. At the image epoch the separation is $u$. After
+rotation by $\theta$ it is $u\cos\theta+v\sin\theta$. Put
+$d=\|\Pi u\|$ and $e=\Pi u/d$. Since $u/a$ and $v/a$ are orthonormal,
+\[
+  (e\cdot u)^2+(e\cdot v)^2\le a^2
+  \quad\Longrightarrow\quad |e\cdot v|\le\sqrt{a^2-d^2}.
+\]
+Let $x$ be the distance from $\theta$ to the nearest multiple of
+$\pi$, so $0\le x\le\pi/2$. Taking the component along $e$ and
+using $d\ge D$, we obtain the minimum projected distance
+\begin{equation}
+  f(a,D,x)=\max\bigl\{0,\ D\cos x-\sqrt{a^2-D^2}\sin x\bigr\}.
+  \label{eq:min}
+\end{equation}
+
+\topic{Attainment.}
+Choose a plane through the line of sight and a sky axis.
+For a positive minimum take $u=(D,0,\sqrt{a^2-D^2})$ with the
+third axis along the line of sight. Set
+$v=\pm(-\sqrt{a^2-D^2},0,D)$, choosing the sign for cancellation.
+If the expression inside the maximum is nonpositive, choose instead
+$d=a\sin x\ge D$. The same construction now projects to zero.
+This second step uses the freedom of a lower bound alone.
+An additional upper bound could change the result.
+
+\topic{A whole interval.}
+At fixed $x$, increasing $a$ cannot raise the minimum.
+For one solution with largest radius $A$, let $H$ equal the sum of
+the two physical radii plus a nonnegative margin. If $D>A$ the
+solution is incompatible. If $D\le H$ and the solution is compatible,
+the desired strict guarantee is impossible. Otherwise, for
+$H<D\le A$, equation~\eqref{eq:min} exceeds $H$ precisely when
+\begin{equation}
+ x/\pi < \delta,\qquad
+ \delta=\frac{\arcsin(D/A)-\arcsin(H/A)}{\pi}.
+ \label{eq:angle}
+\end{equation}
+Indeed the unclipped term is $A\sin(\arcsin(D/A)-x)$.
+One orbit attaining failure at even a single time refutes the
+guarantee. It need not attain the minimum at every time. All sites
+share that orbit. A common displacement of the two shadows cannot
+alter their separation.
+
+\topic{Scope.}
+This test is exact under the stated scalar information and
+fixed-plane motion model. A failure means that overlap or insufficient
+margin remains possible. It does not predict a particular light curve.
+
+\pagehead{2 \quad Timing}{Choose the image epoch before the orbit is known}
+
+Write $L$ in seconds. Let the common relative period $P$ range over $[p,q]$ in seconds.
+Our allowance for elapsed time is $C=600+1=601\s$, accounting
+for every time being tested and the uncertain image epoch.
+The set of possible elapsed half turns is the continuous interval
+\[
+ [w_-,w_+]=\left[\frac{2(L-C)}q,\frac{2(L+C)}p\right].
+\]
+Here the radius and period ranges are independent stress constraints.
+A fixed physical system has one $P$. Taking the interval expresses
+the requirement to cover every allowed value of that fixed period.
+
+Because $\delta<1/2$, the allowed phase intervals are disjoint.
+The entire interval $[w_-,w_+]$ must fit in one open band centered on
+some integer $n\ge0$. Hence the exact eligible leads obey
+\begin{equation}
+ \frac{q(n-\delta)}2+C < L <
+ \frac{p(n+\delta)}2-C .
+ \label{eq:lead}
+\end{equation}
+The lower condition is automatic for $n=0$ in our domain.
+Testing only $p$ and $q$ could miss a quarter orbit at an interior
+period. For instance, with $L=5000\s$ and $P$ between
+10000 and 30000 s, $P=20000\s$ gives a quarter orbit at the
+central instant, even though neither endpoint does.
+
+\topic{Best offset over real leads.}
+Near $n$ the worst offset in half turns is
+$\max(n-w_-,w_+-n)$. If this is at least $1/2$ for every integer $n$,
+the elapsed interval includes a half-integer and the worst offset
+is $1/2$. For $n=0$ the best choice is the smallest lead, 900 s.
+For positive $n$ we minimize the larger of two affine functions,
+one increasing and one decreasing. Equating them gives
+\begin{equation}
+ L_n=\frac{npq-C(q-p)}{p+q},\qquad
+ s_n=\frac{n(q-p)+4C}{p+q}.
+ \label{eq:centers}
+\end{equation}
+The unrestricted minimum $s_n$ cannot decrease with $n$.
+Restricting $L$ to the specified domain can only increase that
+minimum. For the limiting solutions below $L_1$ lies inside
+the domain. Thus $s=\min\{2(900+C)/p,s_1\}$ is attained,
+and both panels give $s<1/2$. Inverting \eqref{eq:angle} gives
+the sharp threshold for that solution,
+\begin{equation}
+ D_*=H\cos(\pi s)+\sqrt{A^2-H^2}\sin(\pi s),
+ \qquad H<A\cos(\pi s).
+ \label{eq:limit}
+\end{equation}
+Equality is insufficient because a tangency is allowed.
+For fixed parameters the same witness works for every larger
+compatible lower bound. If $H\ge A\cos(\pi s)$, even $D=A$
+cannot enforce strict separation.
+
+\pagehead{3 \quad Application}{Which candidate limits the campaign?}
+
+Gaia residuals can support competing satellite solutions
+\cite{tanga,period,model}. We retain the original catalogue labels
+as alternatives, assigning no weights. To test the loss of information, allow all orbit poles even for
+physical scales inferred under more specific assumptions. The first four rows below
+each represent two identical GaiaMoons entries \cite{event}.
+The last two each generate four tests by crossing two periods with
+two conventions for the size of the primary.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Labels & Primary radius & Moon radius & Orbit radius & Period (h) \\
+\midrule
+GM1.1, GM3.1 & 19.70 & 2.40 & $125.60\pm68.78$ & $14.54\pm2.29$ \\
+GM1.2, GM3.2 & 19.70 & 19.00 & $570.96\pm519.31$ & $14.54\pm2.29$ \\
+GM2.1, GM4.1 & 19.70 & 2.15 & $104.78\pm34.55$ & $14.27\pm0.16$ \\
+GM2.2, GM4.2 & 19.70 & 19.05 & $174.68\pm110.33$ & $14.27\pm0.16$ \\
+\midrule
+DR4 branch 1 & $R$ & $0.1481R$ & $4.32R$ & Both \\
+DR4 branch 2 & $R$ & $0.9173R$ & $5.23R$ & Both \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} All radii are in km. Central calculations
+omit the displayed spreads. Expanded calculations use the full
+intervals with physical sizes fixed. For DR4 take $R=19.715\km$
+or $R=19.715\km/\sqrt{1+b^2}$, where $b$ is the moon-to-primary
+radius ratio. The period alternatives in hours are
+$7.088\pm0.030$ and $14.293\pm0.392$.}
+
+\topic{Limiting case.}
+GM1.2 and GM3.2 have the largest $A$ in each panel. They remain
+compatible whenever any label does. With central parameters,
+$p=q=52344\s$ and $s=601/26172$ at $L=26172\s$. With expanded
+parameters $A=1090.27\km$, $p=44100\s$ and $q=60588\s$.
+The best offset is now $1501/22050$ at $L=900\s$.
+Equation~\eqref{eq:limit} with $H=38.7$ or $40.3\km$ gives
+the four brackets in Table 1.
+
+\topic{Sufficiency across solutions.}
+For each bracket, every other solution is either incompatible at
+its lower endpoint or already passes there at the displayed
+witness, except for the identical limiting row. The compatible
+set is unchanged between the two endpoints. Equation~\eqref{eq:min}
+is nondecreasing in $D$, proving sufficiency above the exact
+cutoff even when the compatible set later shrinks.
+
+The second area-equivalent DR4 orbit has radius below 76 km.
+Consequently no lower bound preserving all 16 labels can succeed.
+Even if the epoch were exact, the 1200 s event interval alone
+forces an offset of at least $1200/52344$ half turns on the
+central GM1.2 orbit. Substituting $D=76\km$ in \eqref{eq:min}
+then permits separation below $38.7\km$.
+
+\pagehead{4 \quad Sensitivity}{A 70 km bound at different times}
+
+Suppose $D=70\km$ and require an additional $1.6\km$
+of geometric clearance. All 16 labels remain compatible.
+At this distance the timing choice matters within narrower
+groups. The central small-moon estimates have six windows in
+common. The expanded group has only one.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Group & Central & Expanded & Latest expanded interval \\
+\midrule
+GM2.1 alone & 6 & 6 & 15:19:06--15:42:13 \\
+All small GM labels & 6 & 1 & 15:38:27--15:42:13 \\
+All DR4 labels & 5 & 3 & 08:39:53--09:04:11 \\
+All labels & 0 & 0 & None \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 3.} Counts of disjoint intervals of eligible
+whole-second image epochs. All displayed intervals fall on
+30 December 2026 UTC. The small GM group comprises the four
+GaiaMoons labels ending in .1.}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(448,112)
+\small
+{\color{rulegrey}
+\multiput(77,26)(60,0){7}{\line(0,1){70}}
+\multiput(77,39)(0,24){3}{\line(1,0){360}}}
+\put(0,84){GM2.1}
+\put(0,60){Small GM}
+\put(0,36){DR4}
+\put(77,17){\makebox(0,0){0}}
+\put(137,17){\makebox(0,0){6}}
+\put(197,17){\makebox(0,0){12}}
+\put(257,17){\makebox(0,0){18}}
+\put(317,17){\makebox(0,0){24}}
+\put(377,17){\makebox(0,0){30}}
+\put(437,17){\makebox(0,0){36}}
+\put(257,1){\makebox(0,0){Hours before the event}}
+\window{79.500}{83}{3.853}
+\window{142.617}{83}{11.286}
+\window{214.767}{83}{9.686}
+\window{286.917}{83}{8.086}
+\window{359.067}{83}{6.486}
+\window{431.217}{83}{4.886}
+\window{79.500}{59}{0.628}
+\window{145.839}{35}{4.050}
+\window{217.244}{35}{3.222}
+\window{290.669}{35}{0.378}
+\end{picture}
+\end{center}
+{\small\textbf{Figure 1.} Green segments show eligible image leads
+using the expanded ranges. Lengths are proportional to elapsed
+time. The shortest DR4 window lasts 136 seconds from first to
+last timestamp. All three DR4 intervals miss the single remaining
+small GM interval.}
+
+\topic{Meaning of the margin.}
+In the projected linear model the common path speed is
+$14.95\km/\mathrm{s}$. Allow $0.47\km/\mathrm{s}$ for an
+observer on the rotating Earth. For any fixed division of the
+relative orbit about the system center, either disk center has speed
+relative to that observer bounded by
+\[
+ 14.95+0.47+2\pi A/p <16\quad(\mathrm{km/s}).
+\]
+At contact with one disk, the observer is more than $1.6\km$
+from the other disk. Any contact with that other disk must be
+more than $0.1\s$ away in time, provided both contacts occur
+inside the test interval at the same observer. Two sites can have
+simultaneous contacts. A grazing chord can be arbitrarily short.
+
+\topic{Observation design.}
+A campaign needs the full relative displacement and covariance
+to select a transect. Multiple epochs can constrain the period and
+pole. Reducing a resolved image to a single lower bound loses both
+direction and upper-distance information.
+
+\pagehead{5 \quad Verification}{Checks, assumptions and limits of the result}
+
+\topic{Computation.}
+The finite comparison covers ten proposed lower bounds from 30
+to 1000 km, two margins, two parameter panels and 16 labels.
+The first solver evaluates equation~\eqref{eq:angle} by the
+half-angle arctangent with rational outward rounding and an
+alternating-series remainder. Rounding the two ends of each
+resulting open interval in both directions gives the same set
+of integer seconds. A separate reader works directly with
+equation~\eqref{eq:min}. It brackets sine and cosine by integer
+Taylor sums and locates the first and last passing second on
+opposite sides of each minimum in \eqref{eq:centers}. All 640
+cases and 160 group comparisons agree.
+
+The continuous threshold question was posed after seeing those
+comparisons. For each lower endpoint of Table 1 the second
+reader verifies failure at the proposed optimal offset. It then
+intersects every open band giving a strictly smaller offset with
+the closed lead domain. All intersections are empty. For the
+upper endpoint it verifies the witness directly. No sampling
+error enters either assertion. The
+\href{https://github.com/nazeeh111/Second-Shadow/tree/\rev/cadence/east/resolution}{versioned inputs, programs and certificates}
+include an interior-period failure and explicit edge-on orbits.
+
+\topic{Scope.}
+The analysis treats a static point source, opaque disks, constant
+period and a fixed plane. The radius and period ranges are stress
+tests without a probability law. We have no resolved image,
+calibrated field light curves or independent test of this forecast.
+Timing windows do not establish observability from any location.
+Practical reductions must address blending, diffraction, cadence,
+sensitivity and shared errors \cite{lallemand,sora}. An array could
+miss a separated shadow. Conversely, overlap can still permit
+distinct features. No 5\% bound on missing a moon follows from
+this geometric screen. Missing or clouded records give no negative
+evidence. No moon model is excluded.
+
+{\footnotesize This work uses data from the ESA mission Gaia, processed by
+the Gaia Data Processing and Analysis Consortium with funding from
+national institutions, including those in the Gaia Multilateral Agreement.\par}
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{event} GaiaMoons.
+\href{https://gaiamoons.imcce.fr/occ.php?p=111934}{(396) Aeolia, 30 December 2026}, event 111934, JPL79.
+\bibitem{tanga} Gaia Collaboration, P. Tanga et al.
+Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry.
+\href{https://arxiv.org/abs/2612.04628v1}{arXiv:2612.04628v1} (2026).
+\bibitem{period} ESA. \emph{Gaia DR4 Documentation}, release 1.0,
+\href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_detections.html}{Sect. 25.11.2, Astrometric satellite detections}.
+\bibitem{model} ESA. \emph{Gaia DR4 Documentation}, release 1.0,
+\href{https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_phys_model.html}{Sect. 25.11.3, Astrometric satellite physical model}.
+\bibitem{lallemand} R. Lallemand et al.
+Detection and characterisation of binary asteroid candidates through stellar occultations.
+\href{https://arxiv.org/abs/2606.13353}{arXiv:2606.13353} (2026).
+\bibitem{sora} A. R. Gomes-J\'unior et al.
+SORA: Stellar occultation reduction and analysis. \emph{MNRAS} 511, 1167--1181 (2022).
+\href{https://doi.org/10.1093/mnras/stac032}{doi:\nolinkurl{10.1093/mnras/stac032}}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,31 @@
+{
+  "archive": "0676b6cee7552905019d5501b9f00d8439a2e6e3648b74b591d893fd537f3f4a",
+  "citations": {
+    "event": "https://gaiamoons.imcce.fr/occ.php?p=111934",
+    "lallemand": "https://arxiv.org/abs/2606.13353",
+    "model": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_phys_model.html",
+    "period": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_astrometric_satellite_detections.html",
+    "sora": "https://doi.org/10.1093/mnras/stac032",
+    "tanga": "https://arxiv.org/abs/2612.04628v1"
+  },
+  "exclusions": [],
+  "files": {
+    "cadence/east/resolution/certify.py": "29c2f6fa0bcb9f9f61ab84971c43ec6fbb170a2eae61de67e50396b473761d84",
+    "cadence/east/resolution/check.py": "00779a8d92acddf08ae6b4c2914546b435b6cec6c7b49ceda6efae0e91e4347e",
+    "cadence/east/resolution/limits.json": "add9c1668f5be3e2ba7d65b467d891907bf224ac93d335807bde52c47fa3b456",
+    "cadence/east/resolution/plan.md": "bc5867ef6689bcba6215b45464f1c2e4b89bf42f56f9c965d54f6d434f6c06c2",
+    "cadence/east/resolution/solve.py": "b05fd34e8fa595b718ea0f8330a4e173f1542423ce0fb2c2c32593a3fe29fda9",
+    "cadence/east/resolution/test_threshold.py": "bf602bdb47f94f62cf13cbabd3380249462084bac55be83b0cbcdaf344b9a9f5",
+    "cadence/east/resolution/test_windows.py": "5ddec615a19a4d257df858e6841fd6f0725bdcc2d335355d97a101056413c7f8",
+    "cadence/east/resolution/threshold-plan.md": "d784e14fc4fd347f24c3fa0ebb9a9300345bf7c147fb4d86cbc8fba1c9ab6055",
+    "cadence/east/resolution/threshold.py": "dced79076b94c4e320d2daf75e432c5a7303d6e9f6093d25a3cbb676d41884e6",
+    "cadence/east/resolution/times.json": "6d6a31275325101008347f2ac398603b2557e346b9ab68705fc60f65cbf88952"
+  },
+  "pages": 6,
+  "pdf": "89a5b51afef5acb0d861e65628fc4ffca15cfd18efd82137d412f056cb80626c",
+  "physical_evidence": false,
+  "source": "056c98acf63b39e2a69d6263bc0be05d413816a4d49c21c35b21b6db61159d56",
+  "source_date_epoch": 1798502400,
+  "status": "ABSTAIN",
+  "study_revision": "11352b998ae4751acf5315e8d276d57e12e3e371"
+}

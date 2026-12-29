@@ -227,6 +227,22 @@ python3 -B -m cadence.east.note.build --from-package --offline --render --exact
 
 For TeX builds with an existing local Tectonic resource bundle, set `SECOND_SHADOW_TEX_BUNDLE` to its absolute path and run `python3 paper/build.py --engine tectonic --offline`.
 
+## Test an earlier separation measurement for December 30
+
+Use the [geometry study](cadence/east/resolution/) to test a proposed hard lower bound on the separation in the event plane. For example, the second command asks what a bound of 70 km would imply for a 1.6 km clearance. Times from this calculation apply to a hypothetical earlier image, never to an occultation recording. No case supplies a measured orbit or exclusion credit.
+
+```sh
+python3 -B -m cadence.east.resolution.solve
+python3 -B -m cadence.east.resolution.solve --lower-km 70 --gap-m 1600
+python3 -IB cadence/east/resolution/check.py
+python3 -B -m cadence.east.resolution.threshold
+python3 -B -m cadence.east.resolution.certify
+python3 -B -m unittest discover -v -s cadence/east/resolution -t .
+python3 -B -m cadence.east.resolution.article --check
+```
+
+To inspect a fresh build from the [archived source](cadence/east/resolution/separation-source.tar.gz), run `python3 -B -m cadence.east.resolution.article --from-package --engine pdflatex --render` with TeX Live and Poppler. To reproduce the published PDF bytes with Tectonic and the cached TeX inputs, use `python3 -B -m cadence.east.resolution.article --from-package --offline --render --exact`.
+
 ## Additional December events
 
 [Compare the four predictions](cadence/README.md). This addition has no station list and never changes the field decision. Run `python3 -m cadence.compare --check` and `python3 -m cadence.check` for the continuous period analysis. Use `python3 -m unittest cadence.test_schedule -v` to check boundary and corrupted-evidence cases.

@@ -122,6 +122,7 @@ jobs:
           python3 -B -m cadence.east.resolution.threshold
           python3 -B -m cadence.east.resolution.certify
           python3 -B -m unittest discover -v -s cadence/east/resolution -t .
+          python3 -B -m cadence.east.resolution.article --check
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet
