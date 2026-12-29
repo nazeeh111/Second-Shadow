@@ -1,0 +1,358 @@
+{
+  "ambiguity_GM1.2": [
+    {
+      "earlier_lead_s": [
+        1800,
+        2700
+      ],
+      "equal_readings_km": 1080,
+      "max_amplitude_mm": [
+        1088940183,
+        1088940184
+      ],
+      "minimum_gap_mm": [
+        8332441,
+        8332442
+      ]
+    },
+    {
+      "earlier_lead_s": [
+        2700,
+        10800
+      ],
+      "equal_readings_km": 820,
+      "max_amplitude_mm": [
+        1076898486,
+        1076898487
+      ],
+      "minimum_gap_mm": [
+        9529852,
+        9529853
+      ]
+    }
+  ],
+  "array_plan": "222b76566a3a80d7440c99abbcba47189ebfd87b",
+  "equal": {
+    "by_label": {
+      "DR4.1.area_equivalent.1": {
+        "amplitude_bound_mm": 72251927,
+        "exact_readings_mm": [
+          66547122,
+          66604853
+        ],
+        "inner_mm": [
+          64834118,
+          68318476
+        ],
+        "outer_mm": [
+          64834117,
+          68318477
+        ]
+      },
+      "DR4.1.area_equivalent.2": {
+        "amplitude_bound_mm": 73050099,
+        "exact_readings_mm": [
+          69107139,
+          69199842
+        ],
+        "inner_mm": [
+          67366707,
+          70941268
+        ],
+        "outer_mm": [
+          67366706,
+          70941269
+        ]
+      },
+      "DR4.1.primary.1": {
+        "amplitude_bound_mm": 72251927,
+        "exact_readings_mm": [
+          66547122,
+          66604853
+        ],
+        "inner_mm": [
+          64834118,
+          68318476
+        ],
+        "outer_mm": [
+          64834117,
+          68318477
+        ]
+      },
+      "DR4.1.primary.2": {
+        "amplitude_bound_mm": 73050099,
+        "exact_readings_mm": [
+          69107139,
+          69199842
+        ],
+        "inner_mm": [
+          67366707,
+          70941268
+        ],
+        "outer_mm": [
+          67366706,
+          70941269
+        ]
+      },
+      "DR4.2.area_equivalent.1": {
+        "amplitude_bound_mm": 72251927,
+        "exact_readings_mm": [
+          66547122,
+          66604853
+        ],
+        "inner_mm": [
+          64834118,
+          68318476
+        ],
+        "outer_mm": [
+          64834117,
+          68318477
+        ]
+      },
+      "DR4.2.area_equivalent.2": {
+        "amplitude_bound_mm": 73050099,
+        "exact_readings_mm": [
+          69107139,
+          69199842
+        ],
+        "inner_mm": [
+          67366707,
+          70941268
+        ],
+        "outer_mm": [
+          67366706,
+          70941269
+        ]
+      },
+      "DR4.2.primary.1": {
+        "amplitude_bound_mm": 72251927,
+        "exact_readings_mm": [
+          66547122,
+          66604853
+        ],
+        "inner_mm": [
+          64834118,
+          68318476
+        ],
+        "outer_mm": [
+          64834117,
+          68318477
+        ]
+      },
+      "DR4.2.primary.2": {
+        "amplitude_bound_mm": 73050099,
+        "exact_readings_mm": [
+          69107139,
+          69199842
+        ],
+        "inner_mm": [
+          67366707,
+          70941268
+        ],
+        "outer_mm": [
+          67366706,
+          70941269
+        ]
+      },
+      "GM1.1": {
+        "amplitude_bound_mm": 74149779,
+        "exact_readings_mm": [
+          68850601,
+          69390668
+        ],
+        "inner_mm": [
+          67112917,
+          71134139
+        ],
+        "outer_mm": [
+          67112916,
+          71134140
+        ]
+      },
+      "GM1.2": {
+        "amplitude_bound_mm": 74149779,
+        "exact_readings_mm": [
+          68850601,
+          69390668
+        ],
+        "inner_mm": [
+          67112917,
+          71134139
+        ],
+        "outer_mm": [
+          67112916,
+          71134140
+        ]
+      },
+      "GM2.1": {
+        "amplitude_bound_mm": 72943261,
+        "exact_readings_mm": [
+          69133367,
+          69171341
+        ],
+        "inner_mm": [
+          67392653,
+          70912461
+        ],
+        "outer_mm": [
+          67392652,
+          70912462
+        ]
+      },
+      "GM2.2": {
+        "amplitude_bound_mm": 72943261,
+        "exact_readings_mm": [
+          69133367,
+          69171341
+        ],
+        "inner_mm": [
+          67392653,
+          70912461
+        ],
+        "outer_mm": [
+          67392652,
+          70912462
+        ]
+      },
+      "GM3.1": {
+        "amplitude_bound_mm": 74149779,
+        "exact_readings_mm": [
+          68850601,
+          69390668
+        ],
+        "inner_mm": [
+          67112917,
+          71134139
+        ],
+        "outer_mm": [
+          67112916,
+          71134140
+        ]
+      },
+      "GM3.2": {
+        "amplitude_bound_mm": 74149779,
+        "exact_readings_mm": [
+          68850601,
+          69390668
+        ],
+        "inner_mm": [
+          67112917,
+          71134139
+        ],
+        "outer_mm": [
+          67112916,
+          71134140
+        ]
+      },
+      "GM4.1": {
+        "amplitude_bound_mm": 72943261,
+        "exact_readings_mm": [
+          69133367,
+          69171341
+        ],
+        "inner_mm": [
+          67392653,
+          70912461
+        ],
+        "outer_mm": [
+          67392652,
+          70912462
+        ]
+      },
+      "GM4.2": {
+        "amplitude_bound_mm": 72943261,
+        "exact_readings_mm": [
+          69133367,
+          69171341
+        ],
+        "inner_mm": [
+          67392653,
+          70912461
+        ],
+        "outer_mm": [
+          67392652,
+          70912462
+        ]
+      }
+    },
+    "earlier_lead_s": 1800,
+    "limiting_ends": [
+      [
+        "DR4.1.area_equivalent.1",
+        0
+      ],
+      [
+        "DR4.1.primary.1",
+        0
+      ],
+      [
+        "DR4.2.area_equivalent.1",
+        0
+      ],
+      [
+        "DR4.2.primary.1",
+        0
+      ]
+    ],
+    "max_separate_mm": [
+      443781,
+      443782
+    ],
+    "opposite_sign_possible": true,
+    "readings_mm": [
+      70000000,
+      70000000
+    ]
+  },
+  "evidence": "synthetic examples",
+  "field": "ABSTAIN",
+  "measured_images": 0,
+  "near_lead_s": 900,
+  "restricted": {
+    "alternatives": [
+      {
+        "affine_mm": [
+          -89470156,
+          -86787609
+        ],
+        "amplitude_bound_mm": 89589392,
+        "inner_mm": [
+          -89298920,
+          -86971217
+        ],
+        "outer_mm": [
+          -89298921,
+          -86971216
+        ],
+        "readings_mm": [
+          -87467394,
+          -44947303
+        ],
+        "time_zero_mm": -88000000
+      },
+      {
+        "affine_mm": [
+          67759783,
+          70442330
+        ],
+        "amplitude_bound_mm": 70466359,
+        "inner_mm": [
+          68011785,
+          70200842
+        ],
+        "outer_mm": [
+          68011784,
+          70200843
+        ],
+        "readings_mm": [
+          68582389,
+          35242771
+        ],
+        "time_zero_mm": 69000000
+      }
+    ],
+    "earlier_lead_s": 8460
+  },
+  "separate_error_mm": 500000,
+  "shared_error_mm": 250000
+}

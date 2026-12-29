@@ -243,6 +243,22 @@ python3 -B -m cadence.east.resolution.article --check
 
 To inspect a fresh build from the [archived source](cadence/east/resolution/separation-source.tar.gz), run `python3 -B -m cadence.east.resolution.article --from-package --engine pdflatex --render` with TeX Live and Poppler. To reproduce the published PDF bytes with Tectonic and the cached TeX inputs, use `python3 -B -m cadence.east.resolution.article --from-package --offline --render --exact`.
 
+## Reproduce the conditional two-image study
+
+[Two resolved images](cadence/east/two_images/) concerns signed components in a fixed event plane. Both inputs and stations in the example are synthetic. The first two readers work separately from the search. The last command removes one simulated station and lists any distinct replacement offsets.
+
+```sh
+python3 -IB cadence/east/two_images/check.py
+python3 -IB cadence/east/two_images/audit.py
+python3 -B -m cadence.east.two_images.search
+python3 -B -m cadence.east.two_images.signed
+python3 -B -m cadence.east.two_images.array
+python3 -B -m unittest -v cadence.east.two_images.test_design
+python3 -B -m cadence.east.two_images.array --drop 68
+```
+
+Expect a minimum of six abstract positions, loss of complete coverage after removing +68 km, and +67 km as a distinct substitute. Retain **ABSTAIN** for every field record. The [input-only calculation](cadence/east/two_images/#reproduce-without-sending-data) accepts no site identifiers.
+
 ## Additional December events
 
 [Compare the four predictions](cadence/README.md). This addition has no station list and never changes the field decision. Run `python3 -m cadence.compare --check` and `python3 -m cadence.check` for the continuous period analysis. Use `python3 -m unittest cadence.test_schedule -v` to check boundary and corrupted-evidence cases.

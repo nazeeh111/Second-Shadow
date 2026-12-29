@@ -20,6 +20,8 @@
 
 [What one earlier image could establish](resolution/) · For a resolved pair, keep both components of its displacement, their uncertainties and the precise time. A lower bound on distance alone cannot guarantee separate shadows while retaining every candidate. The hypothetical image times in the [six-page paper](resolution/separation.pdf) do not change the recording window or authorize travel. [LaTeX source](resolution/separation-source.tar.gz).
 
+[What two resolved images would tell us](two_images/) · The signed component across the track can constrain a restricted simulation. Two component measurements alone still cannot locate every allowed companion to within 4 km. Keep the complete relative positions and the original calibration. None of the simulated offsets are field coordinates.
+
 ## Match a camera to both primary contacts
 
 Use the [optional local check](reconcile.md) to connect the clock log and the independently reduced report for each camera. Record the roster, usable intervals and failures before inspecting the signal. Retain every camera, including unreported ones. This checks for a whole usable exposure before, inside and after the primary on one clock. A local timing result cannot certify a null.

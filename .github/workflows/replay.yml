@@ -123,6 +123,12 @@ jobs:
           python3 -B -m cadence.east.resolution.certify
           python3 -B -m unittest discover -v -s cadence/east/resolution -t .
           python3 -B -m cadence.east.resolution.article --check
+          python3 -IB cadence/east/two_images/check.py
+          python3 -IB cadence/east/two_images/audit.py
+          python3 -B -m cadence.east.two_images.search
+          python3 -B -m cadence.east.two_images.signed
+          python3 -B -m cadence.east.two_images.array --drop 68
+          python3 -B -m unittest -v cadence.east.two_images.test_design
           python3 -B -m cadence.east.table
           python3 -B -m cadence.east.page
           python3 -B -m cadence.east.booklet
