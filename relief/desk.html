@@ -20,6 +20,7 @@
 <div class="notice"><strong>Planning exercise</strong><span>All examples are simulated. Aeolia remains <b>ABSTAIN</b> even with full coverage.</span><a href="https://nazeeh111.github.io/Second-Shadow/aeolia30.html">Field decision ↗</a></div>
 <noscript>This tool requires JavaScript. The command-line planner and independent Python reader are available under Method.</noscript>
 <div class="board">
+<button aria-controls="settings" aria-expanded="false" id="conditions"><span id="compact"></span><b>Change</b></button>
 <aside id="settings">
 <h2>Conditions</h2>
 <label>Roster<select id="roster"><option value="notice">Valley · 13 sites</option><option value="grid">Instant reserves · 13 sites</option><option value="precision">Mixed cameras · 6 sites</option><option value="local" disabled>Local roster</option></select></label>
@@ -31,6 +32,7 @@
 <div class="quick"><button id="less" aria-label="One second less">−1 s</button><button id="more" aria-label="One second more">+1 s</button><button id="zero">No notice</button></div>
 <p class="help">A reserve must be ready before the first required exposure. Include travel, setup and a verified clock.</p>
 <button id="clear" class="link">Reset example</button>
+<button id="done" class="blue">See decision</button>
 </aside>
 <div class="chart">
 <div id="pending" role="status"></div>

@@ -91,6 +91,15 @@
   }
   function update(clear = false) {
     const id = ++seq;
+    put(
+      "compact",
+      [
+        el("roster").selectedOptions[0].textContent,
+        el("warning").value + " s",
+        el("loss").selectedOptions[0].textContent,
+        "up to " + el("spares").value + " in reserve",
+      ].join(" · "),
+    );
     if (run) {
       run.terminate();
       run = null;
@@ -429,6 +438,15 @@
       track.style.height = Math.max(1, ends.length) * 28 + 4 + "px";
     }
   }
+  function showSettings(flag) {
+    el("conditions").setAttribute("aria-expanded", String(flag));
+    el("conditions").querySelector("b").textContent = flag ? "Hide" : "Change";
+    if (!flag) el("conditions").focus();
+    el("conditions").scrollIntoView({ block: "nearest" });
+  }
+  el("conditions").onclick = () =>
+    showSettings(el("conditions").getAttribute("aria-expanded") !== "true");
+  el("done").onclick = () => showSettings(false);
   el("loss").onchange = el("spares").onchange = () => update();
   el("warning").oninput = () => update();
   el("range").oninput = () => {

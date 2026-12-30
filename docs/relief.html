@@ -849,6 +849,92 @@ textarea {
     grid-row: auto;
   }
 }
+#conditions,
+#done {
+  display: none;
+}
+@media (max-width: 750px) {
+  #conditions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink);
+    gap: 9px;
+    text-align: left;
+    min-width: 0;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  #conditions span {
+    overflow-wrap: anywhere;
+  }
+  #conditions b {
+    color: var(--sea);
+    font-weight: 650;
+  }
+  #conditions[aria-expanded="false"] + aside {
+    display: none;
+  }
+  #done {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .heading p {
+    display: none;
+  }
+  .heading {
+    align-items: center;
+    margin: 18px 0 14px;
+    gap: 9px;
+  }
+  .heading h1 {
+    font-size: clamp(28px, 6.8vw, 39px);
+  }
+  .notice {
+    font-size: 13px;
+    display: block;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .notice strong,
+  .notice a {
+    margin-right: 6px;
+  }
+  .notice strong {
+    display: none;
+  }
+  .heading button {
+    padding-inline: 8px;
+  }
+  .board {
+    gap: 11px;
+  }
+  #subplan {
+    padding-block: 11px 5px;
+  }
+  .choice {
+    margin-top: 10px;
+  }
+  #result .stat div:first-child {
+    width: auto;
+  }
+}
+@media (max-width: 412px) {
+  .heading h1 {
+    font-size: 27px;
+  }
+  .heading button {
+    font-size: 13px;
+  }
+  .logo {
+    font-size: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .heading h1 {
+    font-size: 24px;
+  }
+}
 @media print {
   header,
   button,
@@ -925,6 +1011,7 @@ textarea {
 <div class="notice"><strong>Planning exercise</strong><span>All examples are simulated. Aeolia remains <b>ABSTAIN</b> even with full coverage.</span><a href="https://nazeeh111.github.io/Second-Shadow/aeolia30.html">Field decision ↗</a></div>
 <noscript>This tool requires JavaScript. The command-line planner and independent Python reader are available under Method.</noscript>
 <div class="board">
+<button aria-controls="settings" aria-expanded="false" id="conditions"><span id="compact"></span><b>Change</b></button>
 <aside id="settings">
 <h2>Conditions</h2>
 <label>Roster<select id="roster"><option value="notice">Valley · 13 sites</option><option value="grid">Instant reserves · 13 sites</option><option value="precision">Mixed cameras · 6 sites</option><option value="local" disabled>Local roster</option></select></label>
@@ -936,6 +1023,7 @@ textarea {
 <div class="quick"><button id="less" aria-label="One second less">−1 s</button><button id="more" aria-label="One second more">+1 s</button><button id="zero">No notice</button></div>
 <p class="help">A reserve must be ready before the first required exposure. Include travel, setup and a verified clock.</p>
 <button id="clear" class="link">Reset example</button>
+<button id="done" class="blue">See decision</button>
 </aside>
 <div class="chart">
 <div id="pending" role="status"></div>
@@ -1971,6 +2059,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = FleetKit;
   }
   function update(clear = false) {
     const id = ++seq;
+    put(
+      "compact",
+      [
+        el("roster").selectedOptions[0].textContent,
+        el("warning").value + " s",
+        el("loss").selectedOptions[0].textContent,
+        "up to " + el("spares").value + " in reserve",
+      ].join(" · "),
+    );
     if (run) {
       run.terminate();
       run = null;
@@ -2309,6 +2406,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = FleetKit;
       track.style.height = Math.max(1, ends.length) * 28 + 4 + "px";
     }
   }
+  function showSettings(flag) {
+    el("conditions").setAttribute("aria-expanded", String(flag));
+    el("conditions").querySelector("b").textContent = flag ? "Hide" : "Change";
+    if (!flag) el("conditions").focus();
+    el("conditions").scrollIntoView({ block: "nearest" });
+  }
+  el("conditions").onclick = () =>
+    showSettings(el("conditions").getAttribute("aria-expanded") !== "true");
+  el("done").onclick = () => showSettings(false);
   el("loss").onchange = el("spares").onchange = () => update();
   el("warning").oninput = () => update();
   el("range").oninput = () => {

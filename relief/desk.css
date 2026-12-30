@@ -840,6 +840,92 @@ textarea {
     grid-row: auto;
   }
 }
+#conditions,
+#done {
+  display: none;
+}
+@media (max-width: 750px) {
+  #conditions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink);
+    gap: 9px;
+    text-align: left;
+    min-width: 0;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  #conditions span {
+    overflow-wrap: anywhere;
+  }
+  #conditions b {
+    color: var(--sea);
+    font-weight: 650;
+  }
+  #conditions[aria-expanded="false"] + aside {
+    display: none;
+  }
+  #done {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .heading p {
+    display: none;
+  }
+  .heading {
+    align-items: center;
+    margin: 18px 0 14px;
+    gap: 9px;
+  }
+  .heading h1 {
+    font-size: clamp(28px, 6.8vw, 39px);
+  }
+  .notice {
+    font-size: 13px;
+    display: block;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .notice strong,
+  .notice a {
+    margin-right: 6px;
+  }
+  .notice strong {
+    display: none;
+  }
+  .heading button {
+    padding-inline: 8px;
+  }
+  .board {
+    gap: 11px;
+  }
+  #subplan {
+    padding-block: 11px 5px;
+  }
+  .choice {
+    margin-top: 10px;
+  }
+  #result .stat div:first-child {
+    width: auto;
+  }
+}
+@media (max-width: 412px) {
+  .heading h1 {
+    font-size: 27px;
+  }
+  .heading button {
+    font-size: 13px;
+  }
+  .logo {
+    font-size: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .heading h1 {
+    font-size: 24px;
+  }
+}
 @media print {
   header,
   button,

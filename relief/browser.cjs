@@ -112,11 +112,19 @@ async function run() {
       428, 390, 375, 370, 360, 320,
     ]) {
       await width(w);
+      if (w <= 750) assert.equal(await at("settings").isVisible(), false);
+      if (w === 390) {
+        const bounds = await at("result").boundingBox();
+        assert(bounds.y + bounds.height < 520, "first screen");
+      }
       if ([1280, 390].includes(w)) await shot(String(w));
     }
     await hit("after");
     assert.match(await txt("score"), /100%/);
     await hit("after");
+    await hit("conditions");
+    await width(320);
+    assert.equal(await at("settings").isVisible(), true);
     await hit("less");
     assert.match(await txt("result"), /360 s/);
     assert.match(await txt("result"), /300 s/);
@@ -144,12 +152,15 @@ async function run() {
     assert.match(await txt("gap"), /67.011784 to 68 km/);
     assert.match(await kit(), /1000000 ppm/);
     await width(390);
+    await hit("done");
+    await at("map").scrollIntoViewIfNeeded();
     await shot("returns");
     await page.getByLabel("E67", { exact: true }).check();
     assert.match(await txt("score"), /^4%/);
     assert.match(await kit(), /40000 ppm/);
     await hit("none");
     assert.match(await txt("score"), /100%/);
+    await hit("conditions");
     await select("roster", "precision");
     await hit("less");
     assert.match(await txt("result"), /No qualifying/);
