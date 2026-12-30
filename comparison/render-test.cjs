@@ -31,6 +31,8 @@ async function main() {
     assert.equal(await dates.getByRole("link",{name:"Download the 30 December packet"}).getAttribute("href"),"aeolia30.zip");
     assert.equal(await dates.getByRole("link",{name:"Print the East Asia map"}).getAttribute("href"),"aeolia30.pdf");
     assert.match(await dates.innerText(), /3376075917951396096/);
+    assert.match(await dates.innerText(), /Window closed[\s\S]*16:56:12 UTC check[\s\S]*outcome is unknown/);
+    assert.match(await dates.getByRole("link",{name:/16:56:12 UTC/}).getAttribute("href"),/\/cadence\/east\/after\.md$/);
     assert.match(await page.locator("h1").innerText(), /21 December archive/);
     assert.equal(await dates.getByRole("link",{name:/30 December map/}).getAttribute("href"),"aeolia30.html");
     assert.equal(await dates.getByRole("link",{name:/Check the 30 December frame/}).getAttribute("href"),"frame-check.html#111934");

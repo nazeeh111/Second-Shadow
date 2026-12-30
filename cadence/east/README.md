@@ -1,10 +1,12 @@
 # East Asia · (396) Aeolia · 30 December 2026
 
+**Window closed.** [The first project check](after.md) at 16:56:12 UTC on 30 December found no submitted recordings. The outcome is unknown. Preserve any late returns privately and [check them against the camera roster](reconcile.md). The linked forecast materials describe the original plan.
+
 [Check the terrestrial limit](earth/) for the full analysis interval. A moon can extend a single disappearance. The moving-disk calculation still requires abstention even for an ideal array across Earth.
 
 [Open the map](https://nazeeh111.github.io/Second-Shadow/aeolia30.html) · [Print the two-page map, finder and private log](../../docs/aeolia30.pdf) · [Reference points](../../docs/aeolia30.csv) · [KML](../../docs/aeolia30.kml)
 
-**Record continuously from 15:54:45 to 16:00:15 UTC.** On a UTC+8 clock start at 23:54:45 on December 30 and finish at 00:00:15 on December 31. Use UTC in every log. Add setup time and guard frames. This window applies only within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. Check the latest [GaiaMoons prediction](https://gaiamoons.imcce.fr/occ.php?p=111934) before leaving. The target is **DR3 3376075917951396096**. The India prediction later that day is a different star.
+**The requested window was 15:54:45 to 16:00:15 UTC.** On a UTC+8 clock this ran from 23:54:45 on December 30 to 00:00:15 on December 31. Use UTC in every log. The window applied only within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. The [GaiaMoons prediction](https://gaiamoons.imcce.fr/occ.php?p=111934) concerns **DR3 3376075917951396096**. The India prediction later that day is a different star.
 
 **No exclusion deployment qualifies.** The forecast tests a separate secondary drop. Even a complete set of perfect light curves can miss a fully hidden moon. [Decision and proof](decision.md) · [Pre-analysis plan](plan.md) · [Frozen forecast](forecast.json). A precise primary timing or independently confirmed companion signal would still be useful. Refer any shoulder, candidate or ambiguous contact for independent reduction.
 
@@ -52,7 +54,7 @@ python3 -B -m unittest -v cadence.east.test_assets test_public
 python3 -B public_packet.py --check
 ~~~
 
-The [offline observer packet](https://nazeeh111.github.io/Second-Shadow/aeolia30.zip) contains the map, the printed sheet, all reference points, the clock and camera checks, blank forms, the forecast and its local readers. Download and extract it before travel. Open `index.html`. The [verification instructions](offline/) include the original ZIP digest, supported commands and failure tests. The [map alone](../../docs/aeolia30.html) also works locally if you save the five linked downloads separately. JavaScript links the selection to the map. All rows, clocks and the field checklist remain readable with scripting disabled. The [browser tests](browser.cjs) run inside [the static guide check](../../.github/workflows/guide.yml).
+The [offline observer packet](https://nazeeh111.github.io/Second-Shadow/aeolia30.zip) contains the map, the printed sheet, all reference points, the clock and camera checks, blank forms, the forecast and its local readers. Extract the archive and open `index.html`. The [verification instructions](offline/) include the original ZIP digest, supported commands and failure tests. The [map alone](../../docs/aeolia30.html) also works locally if you save the five linked downloads separately. JavaScript links the selection to the map. All rows, clocks and the field checklist remain readable with scripting disabled. The [browser tests](browser.cjs) run inside [the static guide check](../../.github/workflows/guide.yml).
 
 The [booklet builder](booklet.py) generates the LaTeX and both vector figures. Use `python3 -B -m cadence.east.booklet --engine pdflatex` with TeX Live and Poppler for a second typesetting check. With the original cached Tectonic environment use `--engine tectonic` for the [exact build](booklet.json).
 

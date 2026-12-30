@@ -49,6 +49,21 @@ def public_files():
     follow = json.loads(read("cadence/field23/after.json"))
     northern = read("docs/aeolia23.html").decode()
     east = json.loads(read("cadence/east/forecast.json"))
+    result = json.loads(read("cadence/east/after.json"))
+    if (
+        result["event"] != east["event"]
+        or result["star_dr3"] != east["star_dr3"]
+        or result["as_of_utc"] != "2026-12-30T16:56:12Z"
+        or result["field"] != "ABSTAIN"
+        or result["usable_recordings"] != 0
+        or result["claim_of_no_dip"] is not False
+        or result["primary_residual_s"] is not None
+        or result["false_exclusion_rate"] is not None
+        or result["miss_upper"] != 1
+        or result["exclusions"] != []
+        or result["independent_validation"] != "PENDING"
+    ):
+        raise ValueError("review the East Asia return status")
     next_sheet = read("docs/aeolia30.html").decode()
     references = list(csv.DictReader(read("docs/aeolia30.csv").decode().splitlines()))
     if (
@@ -103,10 +118,10 @@ def public_files():
     when = receipt["as_of_utc"][11:19]
     body = f"""
 <div id="observations">
-<p><a href="aeolia30.html">30 December map and times →</a>
+<p><a href="aeolia30.html">30 December map and times · Archive →</a>
 <span>East Asia · <b>15:54:45–16:00:15 UTC</b> · Gaia DR3 3376075917951396096</span>
-<span>Only within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. The recording crosses midnight on UTC+8 clocks.</span>
-<span><strong>Abstain from exclusion.</strong> No confirmed stations. Check the latest <a href="https://gaiamoons.imcce.fr/occ.php?p=111934">site prediction</a> before travel.</span>
+<span><strong>Window closed.</strong> No recordings had reached the project at the <a href="{PROJECT}/blob/{SNAPSHOT}/cadence/east/after.md">{result["as_of_utc"][11:19]} UTC check</a> on 30 December. The outcome is unknown. <strong>Abstain from exclusion.</strong></span>
+<span>The <a href="https://gaiamoons.imcce.fr/occ.php?p=111934">forecast</a> applies within 23–25° N, 112–122° E and −100 to 4,000 m above the WGS84 ellipsoid. The interval crosses midnight on UTC+8 clocks.</span>
 <span class="downloads"><a href="aeolia30.zip" download>Download the 30 December packet</a> · ZIP, 1.05 MB · <a href="aeolia30.pdf">Print the East Asia map</a></span>
 <span>Extract and open index.html. <a href="{PROJECT}/tree/{SNAPSHOT}/cadence/east/offline">Verify the files</a></span>
 <span><a href="response30.html">Rehearse the camera</a> · <a href="frame-check.html#111934">Check the 30 December frame log offline</a></span></p>
@@ -150,7 +165,7 @@ The outcome remains unknown.</div>
     )
     field = field.replace(
         "<title>Second Shadow • Aeolia field sheet</title>",
-        "<title>Second Shadow · Aeolia on 30 December 2026 · East Asia and archives</title>",
+        "<title>Second Shadow · Aeolia forecasts and return checks · December 2026 archive</title>",
     )
     field = field.replace("</header>", "</header>" + body)
     note = (

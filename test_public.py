@@ -71,6 +71,14 @@ class Publication(unittest.TestCase):
             self.assertIn(file, head.links)
         self.assertIn("21 December archive · Germany", doc)
         self.assertIn("3376075917951396096", doc)
+        self.assertIn("Window closed.", doc)
+        self.assertIn("16:56:12 UTC check", doc)
+        self.assertIn("The outcome is unknown.", doc)
+        self.assertIn("Archive of three", head.meta["description"])
+        self.assertNotIn("before travel", doc)
+        self.assertIn(
+            public_packet.PROJECT + "/blob/main/cadence/east/after.md", head.links
+        )
         self.assertNotIn("Field sheet 01", doc)
         self.assertNotIn("21 Dec 2026", head.meta["description"])
         self.assertIn("<b>15:54:45–16:00:15 UTC</b>", doc)
@@ -126,6 +134,7 @@ class Publication(unittest.TestCase):
             "cadence/field23/contacts.csv",
             "docs/aeolia23.html",
             "cadence/east/forecast.json",
+            "cadence/east/after.json",
             "docs/aeolia30.html",
             "docs/aeolia30.zip",
             "docs/response30.html",
