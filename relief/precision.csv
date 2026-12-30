@@ -1,0 +1,11 @@
+site,band,left_km,right_km,miss_ppm,ready_s,group,state
+*,Central,-0.65,1.25,20000,,,target
+*,Alternative,2.2,2.2,0,,,target
+First,Central,-1,0,30612,30,A,fixed
+Second,Central,0,1.25,30612,12,B,free
+Second,Alternative,2,2.2,50000,12,B,free
+Third,Central,-1,0,30612,15,C,free
+Fourth,Central,0,1.5,30612,45,D,spare
+Fourth,Alternative,2.2,2.3,50000,45,D,spare
+Hazy,Central,-1,1.5,30613,0,A,free
+Ineligible,Central,-1,1.5,100,0,,lost

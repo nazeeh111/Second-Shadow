@@ -1,0 +1,16 @@
+{
+  "artificial": true,
+  "cases_and_solutions": "821d0466bfba26bfae529c6ab58b502f456db76ef623bab901b77951c8abab97",
+  "counts": {
+    "blocked": 137,
+    "group": 77,
+    "none": 38,
+    "one": 77,
+    "planned": 55,
+    "positive_notice": 4,
+    "returned": 128
+  },
+  "discrepancies": 0,
+  "n": 192,
+  "plan": "f31f445b143928c24ff5caa07c4d0aee60c4df293e492171543435f388427e76"
+}
