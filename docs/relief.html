@@ -519,6 +519,12 @@ input[type="checkbox"] {
   text-overflow: ellipsis;
   min-width: 2px;
 }
+.narrow-names {
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
 .track .arc.spare {
   background: var(--warm);
   color: #342710;
@@ -1008,7 +1014,7 @@ textarea {
 </div></header>
 <main class="wrap">
 <div class="heading"><div><h1>Reserve planner</h1><p>How many telescopes will you need if a site drops out?</p></div><button id="edit">Use my roster</button></div>
-<div class="notice"><strong>Planning exercise</strong><span>All examples are simulated. Aeolia remains <b>ABSTAIN</b> even with full coverage.</span><a href="https://nazeeh111.github.io/Second-Shadow/aeolia30.html">Field decision ↗</a></div>
+<div class="notice"><strong>Planning exercise</strong><span>All examples are simulated. Aeolia remains <b>ABSTAIN</b> even with full coverage.</span> <a href="https://nazeeh111.github.io/Second-Shadow/aeolia30.html">Field decision ↗</a></div>
 <noscript>This tool requires JavaScript. The command-line planner and independent Python reader are available under Method.</noscript>
 <div class="board">
 <button aria-controls="settings" aria-expanded="false" id="conditions"><span id="compact"></span><b>Change</b></button>
@@ -2373,6 +2379,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = FleetKit;
         .map((v) => ({ a: Math.max(b.a, v.a), b: Math.min(b.b, v.b), k: v.k }))
         .sort((a, b) => a.a - b.a || a.b - b.b);
       const ends = [];
+      const hiddenNames = [];
       function slot(node, left, right) {
         const full = b.b === b.a;
         const start = full ? 0 : ((left - b.a) * 100) / (b.b - b.a);
@@ -2401,9 +2408,20 @@ if (typeof module !== "undefined" && module.exports) module.exports = FleetKit;
         piece.style.top = lane * 28 + 4 + "px";
         piece.title = name + " · " + api.km(s.a) + " to " + api.km(s.b) + " km";
         piece.setAttribute("aria-label", piece.title);
-        if (size < 3) piece.textContent = "";
+        // Provide full codes under the lane when a strip is too narrow.
+        if (size < 3 || piece.scrollWidth > piece.clientWidth) {
+          piece.textContent = "";
+          hiddenNames.push(name);
+        }
       }
       track.style.height = Math.max(1, ends.length) * 28 + 4 + "px";
+      if (hiddenNames.length)
+        append(
+          row,
+          "p",
+          "Short segments · " + names([...new Set(hiddenNames)]),
+          "narrow-names",
+        );
     }
   }
   function showSettings(flag) {
@@ -2515,6 +2533,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = FleetKit;
       put("error", e.message);
     }
   };
+  let frame;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (doc && !el("valid").hidden) paint();
+    });
+  });
   demo("notice");
 })();
 </script>

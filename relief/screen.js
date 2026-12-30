@@ -405,6 +405,7 @@
         .map((v) => ({ a: Math.max(b.a, v.a), b: Math.min(b.b, v.b), k: v.k }))
         .sort((a, b) => a.a - b.a || a.b - b.b);
       const ends = [];
+      const hiddenNames = [];
       function slot(node, left, right) {
         const full = b.b === b.a;
         const start = full ? 0 : ((left - b.a) * 100) / (b.b - b.a);
@@ -433,9 +434,20 @@
         piece.style.top = lane * 28 + 4 + "px";
         piece.title = name + " · " + api.km(s.a) + " to " + api.km(s.b) + " km";
         piece.setAttribute("aria-label", piece.title);
-        if (size < 3) piece.textContent = "";
+        // Provide full codes under the lane when a strip is too narrow.
+        if (size < 3 || piece.scrollWidth > piece.clientWidth) {
+          piece.textContent = "";
+          hiddenNames.push(name);
+        }
       }
       track.style.height = Math.max(1, ends.length) * 28 + 4 + "px";
+      if (hiddenNames.length)
+        append(
+          row,
+          "p",
+          "Short segments · " + names([...new Set(hiddenNames)]),
+          "narrow-names",
+        );
     }
   }
   function showSettings(flag) {
@@ -547,5 +559,12 @@
       put("error", e.message);
     }
   };
+  let frame;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (doc && !el("valid").hidden) paint();
+    });
+  });
   demo("notice");
 })();

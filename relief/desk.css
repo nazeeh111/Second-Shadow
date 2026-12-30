@@ -510,6 +510,12 @@ input[type="checkbox"] {
   text-overflow: ellipsis;
   min-width: 2px;
 }
+.narrow-names {
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
 .track .arc.spare {
   background: var(--warm);
   color: #342710;
