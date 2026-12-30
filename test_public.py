@@ -66,6 +66,7 @@ class Publication(unittest.TestCase):
             "aeolia30.pdf",
             "response30.html",
             "coverage30.html",
+            "relief.html",
         ):
             self.assertIn(file, head.links)
         self.assertIn("21 December archive · Germany", doc)
@@ -129,6 +130,7 @@ class Publication(unittest.TestCase):
             "docs/aeolia30.zip",
             "docs/response30.html",
             "docs/coverage30.html",
+            "docs/relief.html",
             "docs/aeolia30.csv",
             "docs/contacts30.csv",
             "docs/timing30.csv",

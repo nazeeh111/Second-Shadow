@@ -137,6 +137,11 @@ jobs:
           python3 -B -m cadence.east.reserves.page
           python3 -B -m unittest -v cadence.east.reserves.test_reserves
           node cadence/east/reserves/verify.cjs
+          python3 -IB relief/fixtures.py
+          python3 -B relief/test_plan.py -v
+          python3 -B relief/unseen.py
+          python3 -IB relief/page.py
+          node relief/worker.cjs
           python3 -B -m cadence.east.reserves.uniform
           python3 -IB cadence/east/reserves/certify_uniform.py
           python3 -B -m unittest -v cadence.east.reserves.test_uniform

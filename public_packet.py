@@ -99,6 +99,7 @@ def public_files():
         raise ValueError("unexpected East Asia download")
     read("docs/response30.html")
     read("docs/coverage30.html")
+    read("docs/relief.html")
     when = receipt["as_of_utc"][11:19]
     body = f"""
 <div id="observations">
@@ -131,6 +132,7 @@ The outcome remains unknown.</div>
 <a href="frame-check.html">Check a timing CSV</a>
 <a href="{PROJECT}/blob/{SNAPSHOT}/field/frames.md">Verify frame timing</a>
 <a href="coverage30.html">Rehearse a failure on two simulated bands</a>
+<a href="relief.html">Plan for late reserves and shared outages</a>
 <a href="chords.html">Try a station loss</a>
 <a href="calendar.html">Compare dates</a>
 <a href="moving.html">Test paired backups</a>
