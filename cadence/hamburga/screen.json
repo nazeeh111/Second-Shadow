@@ -1,0 +1,855 @@
+{
+  "brightest": "AE",
+  "forecast_times": {
+    "A": "2027-01-06T00:07Z",
+    "B": "2027-01-06T05:40Z",
+    "C": "2027-01-06T23:09Z",
+    "D": "2027-01-10T23:08Z",
+    "E": "2027-01-26T13:48Z"
+  },
+  "fractions": "exact degree quotients",
+  "half_window_s": 240,
+  "hypotheses": {
+    "asteroid": 449,
+    "physical": {
+      "k1": 0.18539999425411224,
+      "k1error": 0.0714000016450882,
+      "k2": 0.8808000087738037,
+      "k2error": 0.07079999893903732,
+      "pole_lat": 13.0,
+      "pole_long": 67.0,
+      "rel_separation1": 7.650000095367432,
+      "rel_separation1_error": 1.2300000190734863,
+      "rel_separation2": 9.010000228881836,
+      "rel_separation2_error": 1.559999942779541
+    },
+    "signal": {
+      "confidence_interval_period": 3.927000045776367,
+      "radius": 32.638999938964844,
+      "radius_error": 0.0560000017285347,
+      "wobble_period": 35.999000549316406,
+      "wobble_period_error": 1.6089999675750732
+    },
+    "source_id": "-4284962806"
+  },
+  "interval_denominator": 100000000,
+  "measurements": 0,
+  "model": "orthographic circular disk geometry",
+  "pair": {
+    "AB": {
+      "gap_seconds": 19980,
+      "nominal": {
+        "attained": {
+          "half_turn": 0,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            2379541655,
+            2379541657
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            3007044047,
+            3007044048
+          ],
+          "sufficient_caps": [
+            5,
+            30
+          ]
+        },
+        "separation_deg": "255590400/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 0,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            2147791540,
+            2147791541
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            2775293931,
+            2775293933
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "separation_deg": "629145600/12133799"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 0,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            1846759997,
+            1846759998
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            2474262388,
+            2474262390
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "separation_deg": "1022361600/20932723"
+      }
+    },
+    "AC": {
+      "gap_seconds": 82920,
+      "nominal": {
+        "attained": {
+          "half_turn": 1,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            1863360383,
+            1863360385
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            2490862775,
+            2490862776
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "separation_deg": "231234588/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 1,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            883592203,
+            883592205
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            1511094595,
+            1511094596
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "separation_deg": "6184752516/157739387"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 1,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            -389076535,
+            -389076534
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            238425856,
+            238425858
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "554340132/20932723"
+      }
+    },
+    "AD": {
+      "gap_seconds": 428460,
+      "nominal": {
+        "attained": {
+          "half_turn": 7,
+          "type": "long_gap_short_period"
+        },
+        "box": {
+          "critical_angle": [
+            3809416608,
+            3809416610
+          ],
+          "sufficient_caps": [
+            5,
+            30
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            4436919000,
+            4436919001
+          ],
+          "sufficient_caps": [
+            5,
+            30
+          ]
+        },
+        "separation_deg": "323058492/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 7,
+          "type": "long_gap_short_period"
+        },
+        "box": {
+          "critical_angle": [
+            -1765391925,
+            -1765391924
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -1137889534,
+            -1137889532
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "1834591644/144242117"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 6,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "AE": {
+      "gap_seconds": 1777260,
+      "nominal": {
+        "attained": {
+          "half_turn": 27,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            4526427176,
+            4526427177
+          ],
+          "sufficient_caps": [
+            5,
+            30
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            5153929567,
+            5153929569
+          ],
+          "sufficient_caps": [
+            5,
+            30
+          ]
+        },
+        "separation_deg": "356890356/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 27,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 25,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "BC": {
+      "gap_seconds": 62940,
+      "nominal": {
+        "attained": {
+          "half_turn": 1,
+          "type": "long_gap_short_period"
+        },
+        "box": {
+          "critical_angle": [
+            -2654431159,
+            -2654431158
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2026928768,
+            -2026928766
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "18064356/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 1,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 1,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "BD": {
+      "gap_seconds": 408480,
+      "nominal": {
+        "attained": {
+          "half_turn": 6,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            2299204444,
+            2299204445
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            2926706835,
+            2926706836
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "separation_deg": "251799720/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 6,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            -2549721048,
+            -2549721046
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -1922218656,
+            -1922218655
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "769065240/157739387"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 6,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "BE": {
+      "gap_seconds": 1757280,
+      "nominal": {
+        "attained": {
+          "half_turn": 27,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            -1023726910,
+            -1023726909
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -396224519,
+            -396224518
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "95008500/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 26,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 25,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "CD": {
+      "gap_seconds": 345540,
+      "nominal": {
+        "attained": {
+          "half_turn": 5,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            2815385715,
+            2815385717
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "mean": {
+          "critical_angle": [
+            3442888107,
+            3442888108
+          ],
+          "sufficient_caps": [
+            5,
+            30
+          ]
+        },
+        "separation_deg": "276155532/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 5,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            -1285521711,
+            -1285521710
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -658019320,
+            -658019318
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "2763205524/157739387"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 5,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "CE": {
+      "gap_seconds": 1694340,
+      "nominal": {
+        "attained": {
+          "half_turn": 26,
+          "type": "short_gap_long_period"
+        },
+        "box": {
+          "critical_angle": [
+            -507545639,
+            -507545637
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            119956753,
+            119956754
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "119364312/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 26,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 24,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    },
+    "DE": {
+      "gap_seconds": 1348800,
+      "nominal": {
+        "attained": {
+          "half_turn": 21,
+          "type": "long_gap_short_period"
+        },
+        "box": {
+          "critical_angle": [
+            152318923,
+            152318924
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            779821314,
+            779821316
+          ],
+          "sufficient_caps": [
+            5
+          ]
+        },
+        "separation_deg": "150499764/4718461"
+      },
+      "one": {
+        "attained": {
+          "half_turn": 20,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      },
+      "wide": {
+        "attained": {
+          "half_turn": 19,
+          "type": "alias"
+        },
+        "box": {
+          "critical_angle": [
+            -3037275396,
+            -3037275395
+          ],
+          "sufficient_caps": []
+        },
+        "mean": {
+          "critical_angle": [
+            -2409773004,
+            -2409773003
+          ],
+          "sufficient_caps": []
+        },
+        "separation_deg": "0"
+      }
+    }
+  },
+  "priority": [
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "BC",
+    "BD",
+    "BE",
+    "CD",
+    "CE",
+    "DE"
+  ],
+  "protocol": "1b7094d9bc3bd8c07f126fab09b8acb93ced3094",
+  "single": {
+    "1": {
+      "box_contact_angle": [
+        1128931320,
+        1128931322
+      ],
+      "contact_angle": [
+        891414266,
+        891414267
+      ],
+      "nesting_angle": [
+        611265326,
+        611265328
+      ],
+      "nominal": {
+        "0": {
+          "aligned_phase_certain": true,
+          "class": "obstruction",
+          "lower_bound_percent": [
+            605107565,
+            605107567
+          ]
+        },
+        "1/5": {
+          "aligned_phase_certain": true,
+          "class": "obstruction",
+          "lower_bound_percent": [
+            582885343,
+            582885344
+          ]
+        }
+      },
+      "scale": {
+        "orbital_scale_km": 245.50462,
+        "primary_radius_km": 32.09211,
+        "satellite_diameter_km": 11.89975
+      }
+    },
+    "2": {
+      "box_contact_angle": [
+        1518637697,
+        1518637698
+      ],
+      "contact_angle": [
+        1204886501,
+        1204886502
+      ],
+      "nesting_angle": [
+        75803057,
+        75803058
+      ],
+      "nominal": {
+        "0": {
+          "aligned_phase_certain": true,
+          "class": "undecided",
+          "lower_bound_percent": [
+            10149488,
+            10149490
+          ]
+        },
+        "1/5": {
+          "aligned_phase_certain": false,
+          "class": "undecided",
+          "lower_bound_percent": [
+            0,
+            0
+          ]
+        }
+      },
+      "scale": {
+        "orbital_scale_km": 220.6803,
+        "primary_radius_km": 24.49282,
+        "satellite_diameter_km": 43.14655
+      }
+    }
+  },
+  "sky_track": null,
+  "station_deployment": "ABSTAIN",
+  "top_pairs": [
+    "AB"
+  ],
+  "transfer": {
+    "objects": {
+      "no_resolved_test": 225,
+      "obstruction": 366,
+      "tested_without_obstruction": 127
+    },
+    "physical_branch_slots": {
+      "tested": 988,
+      "unpaired": 450
+    },
+    "signal_by_slot": {
+      "obstruction": 615,
+      "undecided": 1147,
+      "unpaired": 640
+    }
+  },
+  "units": "degrees except percentages and lengths as labelled"
+}

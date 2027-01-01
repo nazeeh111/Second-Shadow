@@ -19,6 +19,9 @@ jobs:
           sha256sum --check SHA256SUMS
           python3 checker.py
           python3 paper/check.py
+          python3 -B -m cadence.hamburga.screen
+          python3 -B -m cadence.hamburga.check
+          python3 -B -m unittest -v cadence.hamburga.test_screen
           python3 -m unittest test_sources test_public -v
           python3 -B -m cadence.east.offline.bundle
           python3 -B -m unittest -v cadence.east.offline.test_packet
